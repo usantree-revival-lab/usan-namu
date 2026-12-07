@@ -1,0 +1,607 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>우산나무 공유우산</title>
+<style>
+  :root{
+    --bg:#f4f7f5;
+    --card:#ffffff;
+    --ink:#152c25;
+    --dim:#566d64;
+    --line:#d6e2dc;
+    --accent:#257a57;
+    --accent-soft:#e4f2eb;
+    --warn:#c45c17;
+    --warn-soft:#fdf1e7;
+    --danger:#b83333;
+    --danger-soft:#fdecec;
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    padding:16px 14px 40px;
+  }
+  body[data-mode="return"]{--accent:#1e5f8a;--accent-soft:#e6f1f8}
+  body[data-mode="repair"]{--accent:#b65314;--accent-soft:#fceddf}
+  .wrap{max-width:460px;margin:0 auto}
+  .hero{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .logo{
+    width:46px;height:46px;flex:0 0 46px;border-radius:14px;
+    background:var(--accent-soft);display:grid;place-items:center;
+  }
+  .brand{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .tagline{font-size:12.5px;color:var(--dim);margin-top:2px}
+
+  .mode-bar{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    background:#e7eeea;padding:5px;border-radius:14px;margin-bottom:14px;
+  }
+  .mode-btn{
+    border:0;background:transparent;padding:10px 6px;border-radius:10px;
+    font-size:14px;font-weight:700;color:var(--dim);cursor:pointer;
+  }
+  .mode-btn.on{
+    background:var(--card);color:var(--accent);
+    box-shadow:0 2px 8px rgba(0,0,0,.06);
+  }
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 16px 20px;box-shadow:0 6px 22px rgba(21,44,37,.05);
+  }
+  .site-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--accent-soft);color:var(--accent);
+    padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:10px;
+  }
+  .h-title{font-size:19px;font-weight:800;margin:0 0 4px}
+  .h-desc{font-size:13.5px;color:var(--dim);margin:0 0 16px;line-height:1.5}
+
+  .field{margin-bottom:14px}
+  .label{display:block;font-size:13px;font-weight:700;margin-bottom:6px;color:var(--ink)}
+  .label span{font-weight:500;color:var(--dim);font-size:12px}
+  input,textarea,select{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;
+    padding:11px 12px;font-size:15px;font-family:inherit;color:var(--ink);
+    background:#fff;outline:none;
+  }
+  input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+  input:disabled,select:disabled{background:#f3f6f4;color:var(--dim)}
+  textarea{min-height:76px;resize:vertical}
+
+  .check-row{
+    display:flex;align-items:flex-start;gap:8px;margin-top:8px;
+    font-size:13px;color:var(--dim);line-height:1.45;cursor:pointer;
+  }
+  .check-row input[type="checkbox"]{
+    width:18px;height:18px;margin:1px 0 0;flex:0 0 18px;accent-color:var(--accent);
+  }
+
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:600;cursor:pointer;
+  }
+  .chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+  .notice{
+    background:var(--warn-soft);border:1px solid #f0cfb4;border-radius:12px;
+    padding:12px;font-size:13px;line-height:1.55;color:#68330c;margin-bottom:14px;
+  }
+  .notice b{display:block;margin-bottom:3px;font-size:13.5px}
+  .photo-links{display:flex;gap:8px;margin-top:9px;flex-wrap:wrap}
+  .photo-links a{
+    text-decoration:none;background:#fff;border:1px solid #e6b892;color:#68330c;
+    padding:7px 11px;border-radius:9px;font-size:12.5px;font-weight:700;
+  }
+
+  .err-box{
+    display:none;background:var(--danger-soft);border:1px solid #f1bcbc;
+    color:var(--danger);border-radius:12px;padding:11px 12px;
+    font-size:13.5px;font-weight:600;line-height:1.45;margin-bottom:12px;
+  }
+  .err-box.on{display:block}
+
+  .confirm-box{
+    display:none;background:#fff9eb;border:1.5px solid #e7c06b;
+    color:#5d4307;border-radius:12px;padding:13px 12px;
+    font-size:13.5px;line-height:1.5;margin-bottom:12px;
+  }
+  .confirm-box.on{display:block}
+  .confirm-actions{display:flex;gap:8px;margin-top:10px}
+  .confirm-actions button{
+    flex:1;border-radius:10px;padding:10px;font-size:13.5px;font-weight:700;cursor:pointer;
+  }
+  .btn-cancel{border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+  .btn-ok{border:0;background:var(--accent);color:#fff}
+
+  .submit{
+    width:100%;border:0;background:var(--accent);color:#fff;
+    padding:14px;border-radius:13px;font-size:16px;font-weight:700;cursor:pointer;margin-top:4px;
+  }
+  .submit:disabled{opacity:.6}
+
+  .done{display:none;text-align:center;padding:24px 12px}
+  .done.on{display:block}
+  .done h2{font-size:21px;font-weight:800;margin:8px 0 8px;color:var(--accent)}
+  .done p{font-size:14px;color:var(--dim);line-height:1.65;margin:0 0 16px}
+  .due-badge{
+    display:inline-block;background:var(--accent-soft);color:var(--accent);
+    padding:8px 14px;border-radius:10px;font-size:13.5px;font-weight:700;margin-bottom:14px;
+  }
+  .again{
+    border:1.5px solid var(--line);background:#fff;color:var(--ink);
+    border-radius:12px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;
+  }
+</style>
+</head>
+<body data-mode="rent">
+<div class="wrap">
+  <div class="hero">
+    <div class="logo">
+      <svg width="28" height="28" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <path d="M24 5C13 5 5.5 13 5 22h38C42.5 13 35 5 24 5Z" fill="#257a57"/>
+        <path d="M24 5c-4.5 0-7 7-7 17h14c0-10-2.5-17-7-17Z" fill="#5fbd92"/>
+        <path d="M24 22v17" stroke="#152c25" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M24 39c0 3-2.4 4.6-4.6 4.6" stroke="#152c25" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand">우산나무 공유우산</div>
+      <div class="tagline">되살림공유연구소 · 쓰고 제자리에 돌려놓는 공유우산</div>
+    </div>
+  </div>
+
+  <div class="mode-bar" role="tablist">
+    <button type="button" class="mode-btn on" data-m="rent">1. 대여</button>
+    <button type="button" class="mode-btn" data-m="return">2. 반납</button>
+    <button type="button" class="mode-btn" data-m="repair">3. 우산수선</button>
+  </div>
+
+  <div class="card" id="formCard">
+    <div id="formBody">
+      <div class="site-pill" id="sitePill">📍 거점: <span id="siteLabel">거점을 선택해 주세요</span></div>
+      <h1 class="h-title" id="modeTitle">우산 대여하기</h1>
+      <p class="h-desc" id="modeDesc">우산 번호와 대여자 정보만 적으면 바로 끝납니다.</p>
+
+      <div class="field">
+        <span class="label">거점 장소</span>
+        <select id="siteSelect"></select>
+      </div>
+
+      <div class="field">
+        <span class="label">우산 번호 <span>(우산에 적힌 숫자 1~75 입력)</span></span>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+          <span style="font-weight:700;font-size:15px;color:var(--accent);background:var(--accent-soft);padding:10px 12px;border-radius:12px">U-</span>
+          <input id="umbNumInput" type="number" inputmode="numeric" min="1" max="75" placeholder="숫자만 넣으세요 (예: 1, 15)" style="flex:1">
+        </div>
+        <select id="umbSelect"></select>
+        <div id="umbMatched" style="font-size:12.5px;margin-top:6px;color:var(--accent);font-weight:700;display:none"></div>
+        <label class="check-row">
+          <input type="checkbox" id="umbUnknownChk">
+          <span>번호 스티커가 지워져서 안 보여요</span>
+        </label>
+      </div>
+
+      <div id="rentFields">
+        <div class="field">
+          <span class="label">이름</span>
+          <input id="nameInput" placeholder="홍길동">
+        </div>
+        <div class="field">
+          <span class="label">연락처 <span>(반납 안내용)</span></span>
+          <input id="phoneInput" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000">
+        </div>
+        <div class="field">
+          <span class="label">거주지 <span>(동네 단위만 적어 주세요)</span></span>
+          <input id="areaInput" placeholder="예: 완주 고산면, 전주 효자동">
+        </div>
+        <label class="check-row" style="margin-bottom:14px">
+          <input type="checkbox" id="agreeChk">
+          <span>입력하신 연락처는 우산 반납 안내 목적으로만 사용되며 안전하게 관리됩니다. (동의)</span>
+        </label>
+      </div>
+
+      <div id="returnFields" style="display:none">
+        <div class="field">
+          <span class="label">연락처 <span>(대여할 때 적으신 번호)</span></span>
+          <input id="returnPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000">
+        </div>
+      </div>
+
+      <div id="repairFields" style="display:none">
+        <div class="field">
+          <span class="label">고장 부위 <span>(해당하는 곳을 모두 눌러 주세요)</span></span>
+          <div class="chips" id="issueChips"></div>
+        </div>
+        <div class="notice">
+          <b>[우산 수리 안내]</b>
+          수리 비용은 2,000원~ 우산 가격 대비 파손 정도에 따라 부과되며, 수선 불가일 경우 사전 연락을 통해 안내드립니다.
+          <div class="photo-links">
+            <a href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카톡으로 사진 보내기</a>
+            <a href="https://www.daangn.com/kr/local-profile/8778tpx5mtye/" target="_blank" rel="noopener">🥕 당근으로 사진 보내기</a>
+          </div>
+        </div>
+        <div class="field">
+          <span class="label">연락처 <span>(수선 안내받을 번호 · 선택)</span></span>
+          <input id="repairPhone" type="tel" inputmode="numeric" maxlength="13" placeholder="010-0000-0000">
+        </div>
+      </div>
+
+      <div class="field" id="noteWrap" style="display:none">
+        <span class="label" id="noteLabel">한 줄 후기 <span>(비워 두셔도 됩니다)</span></span>
+        <textarea id="noteInput" placeholder="잘 썼습니다!"></textarea>
+      </div>
+
+      <div class="err-box" id="errBox"></div>
+
+      <div class="confirm-box" id="confirmBox">
+        <div id="confirmMsg"></div>
+        <div class="confirm-actions">
+          <button type="button" class="btn-cancel" id="confirmCancel">다시 입력</button>
+          <button type="button" class="btn-ok" id="confirmOk">네, 진행할게요</button>
+        </div>
+      </div>
+
+      <button type="button" class="submit" id="submitBtn">대여 완료하기</button>
+    </div>
+
+    <div class="done" id="doneBox">
+      <h2 id="doneTitle">접수가 완료되었습니다!</h2>
+      <div class="due-badge" id="dueBadge" style="display:none"></div>
+      <p id="doneDesc">기록이 공유우산 대장에 바로 저장되었어요.</p>
+      <button type="button" class="again" id="againBtn">처음으로 돌아가기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SITES = ['율소리카페','청촌방앗간','고산고등학교','호남제일고','모음집'];
+  var UMBS = [];
+  for (var i = 1; i <= 75; i++) {
+    UMBS.push('U-' + ('000' + i).slice(-3));
+  }
+  var ISSUES = ['우산살 부러짐','천 찢어짐/구멍','손잡이·버튼 고장','기타'];
+
+  var qs = new URLSearchParams(location.search);
+  var init = window.__INIT__ || {};
+  var rawSite = qs.get('site') || init.site || '';
+  var rawMode = qs.get('mode') || init.mode || 'rent';
+  var rawUmb  = qs.get('umb')  || init.umb  || '';
+  if (['rent','return','repair'].indexOf(rawMode) < 0) rawMode = 'rent';
+
+  var state = {
+    mode: rawMode,
+    site: SITES.indexOf(rawSite) >= 0 ? rawSite : '',
+    umb: rawUmb,
+    umbUnknown: false,
+    issues: [],
+    submitting: false
+  };
+
+  function formatPhone(v) {
+    var d = String(v || '').replace(/\D/g, '').slice(0, 11);
+    if (d.length < 4) return d;
+    if (d.length < 8) return d.slice(0, 3) + '-' + d.slice(3);
+    if (d.length === 10) return d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    return d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  }
+
+  function isValidPhone(v) {
+    return /^01[016789]\d{7,8}$/.test(String(v || '').replace(/\D/g, ''));
+  }
+
+  function showError(msg) {
+    var box = document.getElementById('errBox');
+    if (!msg) { box.classList.remove('on'); box.textContent = ''; return; }
+    box.textContent = msg;
+    box.classList.add('on');
+  }
+
+  function hideConfirm() {
+    document.getElementById('confirmBox').classList.remove('on');
+  }
+
+  ['phoneInput','returnPhone','repairPhone'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(e){
+      e.target.value = formatPhone(e.target.value);
+      showError('');
+    });
+  });
+
+  function renderChips(){
+    var ss = document.getElementById('siteSelect');
+    ss.innerHTML = '';
+    var sp = document.createElement('option');
+    sp.value = ''; sp.textContent = '거점을 선택해 주세요';
+    ss.appendChild(sp);
+    SITES.forEach(function(s){
+      var o = document.createElement('option');
+      o.value = s; o.textContent = s;
+      if (state.site === s) o.selected = true;
+      ss.appendChild(o);
+    });
+
+    var us = document.getElementById('umbSelect');
+    us.innerHTML = '';
+    var p = document.createElement('option');
+    p.value = ''; p.textContent = '또는 목록에서 선택하세요 (U-001 ~ U-075)';
+    us.appendChild(p);
+    UMBS.forEach(function(u){
+      var o = document.createElement('option');
+      o.value = u; o.textContent = u;
+      if (!state.umbUnknown && state.umb === u) o.selected = true;
+      us.appendChild(o);
+    });
+    updateUmbMatched();
+
+    var ic = document.getElementById('issueChips'); ic.innerHTML = '';
+    ISSUES.forEach(function(it){
+      var on = state.issues.indexOf(it) >= 0;
+      var b = document.createElement('button'); b.type='button';
+      b.className = 'chip' + (on ? ' on' : '');
+      b.textContent = it;
+      b.onclick = function(){
+        var idx = state.issues.indexOf(it);
+        if (idx >= 0) state.issues.splice(idx, 1); else state.issues.push(it);
+        showError('');
+        renderChips();
+      };
+      ic.appendChild(b);
+    });
+  }
+
+  function updateUmbMatched(){
+    var el = document.getElementById('umbMatched');
+    if (state.umbUnknown) {
+      el.textContent = '✓ 번호 미확인(지워짐)으로 접수합니다';
+      el.style.display = 'block';
+      return;
+    }
+    if (!state.umb) { el.style.display = 'none'; return; }
+    if (UMBS.indexOf(state.umb) >= 0) {
+      el.style.color = 'var(--accent)';
+      el.textContent = '✓ ' + state.umb + ' 선택됨';
+    } else {
+      el.style.color = 'var(--danger)';
+      el.textContent = '1부터 75 사이의 우산 번호를 입력해 주세요';
+    }
+    el.style.display = 'block';
+  }
+
+  function render(){
+    showError('');
+    hideConfirm();
+    document.body.setAttribute('data-mode', state.mode);
+    Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function(btn){
+      btn.classList.toggle('on', btn.getAttribute('data-m') === state.mode);
+    });
+    document.getElementById('siteLabel').textContent = state.site || '거점을 선택해 주세요';
+    document.getElementById('umbNumInput').value = state.umbUnknown ? '' : (state.umb || '').replace(/^U-0*/i, '');
+    document.getElementById('umbNumInput').disabled = state.umbUnknown;
+    document.getElementById('umbSelect').disabled = state.umbUnknown;
+
+    var rentF = document.getElementById('rentFields');
+    var retF  = document.getElementById('returnFields');
+    var repF  = document.getElementById('repairFields');
+    var noteW = document.getElementById('noteWrap');
+    var title = document.getElementById('modeTitle');
+    var desc  = document.getElementById('modeDesc');
+    var btn   = document.getElementById('submitBtn');
+
+    if (state.mode === 'rent') {
+      rentF.style.display = 'block'; retF.style.display = 'none'; repF.style.display = 'none'; noteW.style.display = 'none';
+      title.textContent = '우산 대여하기';
+      desc.textContent = state.site ? '거점이 선택되어 있어요. 우산 번호와 대여자 정보만 적어 주세요.' : '현재 계신 거점과 우산 번호, 대여자 정보를 적어 주세요.';
+      btn.textContent = '대여 완료하기';
+    } else if (state.mode === 'return') {
+      rentF.style.display = 'none'; retF.style.display = 'block'; repF.style.display = 'none'; noteW.style.display = 'block';
+      document.getElementById('noteLabel').innerHTML = '한 줄 후기 <span>(비워 두셔도 됩니다)</span>';
+      document.getElementById('noteInput').placeholder = '잘 썼습니다!';
+      title.textContent = '우산 반납하기';
+      desc.textContent = '우산 번호와 대여하실 때 적으신 연락처를 입력해 주세요.';
+      btn.textContent = '반납 완료하기';
+    } else {
+      rentF.style.display = 'none'; retF.style.display = 'none'; repF.style.display = 'block'; noteW.style.display = 'block';
+      document.getElementById('noteLabel').innerHTML = '수리 요청 내용 <span>(어디가 고장 났는지 간단히 적어 주세요)</span>';
+      document.getElementById('noteInput').placeholder = '예: 우산살 한 개가 휘었어요';
+      title.textContent = '우산 수선 요청하기';
+      desc.textContent = '고장 부위를 체크하시고, 가능하면 카톡·당근으로 사진도 보내 주세요.';
+      btn.textContent = '수선 요청 접수하기';
+    }
+    renderChips();
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('.mode-btn'), function(btn){
+    btn.onclick = function(){ state.mode = btn.getAttribute('data-m'); render(); };
+  });
+
+  document.getElementById('siteSelect').addEventListener('change', function(e){
+    state.site = e.target.value;
+    document.getElementById('siteLabel').textContent = state.site || '거점을 선택해 주세요';
+    showError('');
+  });
+
+  document.getElementById('umbUnknownChk').addEventListener('change', function(e){
+    state.umbUnknown = e.target.checked;
+    state.umb = state.umbUnknown ? 'U-미확인' : '';
+    render();
+  });
+
+  document.getElementById('umbSelect').addEventListener('change', function(e){
+    state.umb = e.target.value;
+    document.getElementById('umbNumInput').value = (state.umb || '').replace(/^U-0*/i, '');
+    showError('');
+    updateUmbMatched();
+  });
+
+  document.getElementById('umbNumInput').addEventListener('input', function(e){
+    var raw = e.target.value.replace(/\D/g, '');
+    showError('');
+    if (!raw) {
+      state.umb = '';
+      renderChips();
+      return;
+    }
+    var n = parseInt(raw, 10);
+    if (n < 1 || n > 75) {
+      state.umb = 'U-' + raw;
+      renderChips();
+      return;
+    }
+    state.umb = 'U-' + ('000' + n).slice(-3);
+    renderChips();
+  });
+
+  function buildPayload(forceConfirm) {
+    var phone = '';
+    if (state.mode === 'rent') phone = document.getElementById('phoneInput').value.trim();
+    else if (state.mode === 'return') phone = document.getElementById('returnPhone').value.trim();
+    else phone = document.getElementById('repairPhone').value.trim();
+
+    return {
+      mode: state.mode,
+      site: state.site,
+      umb: state.umbUnknown ? 'U-미확인' : state.umb,
+      name: document.getElementById('nameInput').value.trim(),
+      phone: phone,
+      area: document.getElementById('areaInput').value.trim(),
+      agreed: document.getElementById('agreeChk').checked,
+      issues: state.issues.slice(),
+      note: document.getElementById('noteInput').value.trim(),
+      forceConfirm: !!forceConfirm
+    };
+  }
+
+  function validateClient(p) {
+    if (!p.site) return '거점 장소를 먼저 선택해 주세요.';
+    if (!state.umbUnknown) {
+      if (!p.umb) return '우산 번호를 입력하거나 "번호가 지워졌어요"를 체크해 주세요.';
+      if (UMBS.indexOf(p.umb) < 0) return '우산 번호는 1부터 75 사이 숫자로 입력해 주세요.';
+    }
+    if (p.mode === 'rent') {
+      if (!p.name || p.name.length < 2) return '이름을 두 글자 이상 입력해 주세요.';
+      if (!isValidPhone(p.phone)) return '정확한 휴대폰 번호(예: 010-1234-5678)를 입력해 주세요.';
+      if (!p.area || p.area.length < 2) return '거주지(동네 이름)를 적어 주세요.';
+      if (!p.agreed) return '연락처 수집·이용 안내에 동의해 주세요.';
+    } else if (p.mode === 'return') {
+      if (!isValidPhone(p.phone)) return '대여하실 때 적으신 정확한 휴대폰 번호를 입력해 주세요.';
+    } else if (p.mode === 'repair') {
+      if (p.issues.length === 0 && !p.note) return '고장 부위를 선택하거나 수리 내용을 적어 주세요.';
+      if (p.phone && !isValidPhone(p.phone)) return '연락처를 적으실 경우 정확한 휴대폰 번호를 입력해 주세요.';
+    }
+    return '';
+  }
+
+  function sendPayload(forceConfirm) {
+    if (state.submitting) return;
+    showError('');
+    hideConfirm();
+    var payload = buildPayload(forceConfirm);
+    var err = validateClient(payload);
+    if (err) { showError(err); return; }
+
+    var btn = document.getElementById('submitBtn');
+    state.submitting = true;
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+
+    function showDone(res){
+      state.submitting = false;
+      btn.disabled = false;
+      document.getElementById('formBody').style.display = 'none';
+      document.getElementById('doneBox').classList.add('on');
+      var badge = document.getElementById('dueBadge');
+      var doneDesc = document.getElementById('doneDesc');
+      if (payload.mode === 'rent') {
+        var due = (res && res.dueDate) ? res.dueDate : '7일 이내';
+        badge.textContent = '📅 반납 예정일: ' + due + ' (가까운 거점에 반납)';
+        badge.style.display = 'inline-block';
+        doneDesc.textContent = '대여가 기록되었어요. 쓰신 뒤 가까운 우산나무 거점에 반납해 주세요!';
+      } else if (payload.mode === 'return') {
+        badge.style.display = 'none';
+        doneDesc.textContent = '반납 처리가 완료되었습니다. 함께해 주셔서 고맙습니다!';
+      } else {
+        badge.style.display = 'none';
+        doneDesc.textContent = '수선 요청이 접수되었어요. 확인 후 연락드리겠습니다.';
+      }
+    }
+
+    if (typeof google !== 'undefined' && google.script && google.script.run) {
+      google.script.run
+        .withSuccessHandler(function(res){
+          state.submitting = false;
+          btn.disabled = false;
+          if (res && res.ok) {
+            showDone(res);
+          } else if (res && res.needConfirm) {
+            renderBtnLabel();
+            document.getElementById('confirmMsg').textContent = res.message;
+            document.getElementById('confirmBox').classList.add('on');
+          } else {
+            renderBtnLabel();
+            showError((res && res.error) || '저장에 실패했습니다. 입력 내용을 다시 확인해 주세요.');
+          }
+        })
+        .withFailureHandler(function(){
+          state.submitting = false;
+          btn.disabled = false;
+          renderBtnLabel();
+          showError('인터넷 연결이 잠시 불안정합니다. 입력하신 내용은 그대로 있으니 다시 눌러 주세요.');
+        })
+        .submitRecord(payload);
+    } else {
+      fetch('https://script.google.com/macros/s/AKfycbxlzVBYWr5U9IkI2wKk-GmYij43JHl0niFo-TMQiwOeH3FJGpoTitixqO6PzR9p08Cj/exec', {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        state.submitting = false;
+        btn.disabled = false;
+        if (res && res.ok) {
+          showDone(res);
+        } else if (res && res.needConfirm) {
+          renderBtnLabel();
+          document.getElementById('confirmMsg').textContent = res.message;
+          document.getElementById('confirmBox').classList.add('on');
+        } else {
+          renderBtnLabel();
+          showError((res && res.error) || '저장에 실패했습니다. 입력 내용을 다시 확인해 주세요.');
+        }
+      })
+      .catch(function(){
+        state.submitting = false;
+        btn.disabled = false;
+        renderBtnLabel();
+        showError('인터넷 연결이 잠시 불안정합니다. 입력하신 내용은 그대로 있으니 다시 눌러 주세요.');
+      });
+    }
+  }
+
+  function renderBtnLabel() {
+    var btn = document.getElementById('submitBtn');
+    btn.textContent = state.mode === 'rent' ? '대여 완료하기' : (state.mode === 'return' ? '반납 완료하기' : '수선 요청 접수하기');
+  }
+
+  document.getElementById('submitBtn').onclick = function(){ sendPayload(false); };
+  document.getElementById('confirmCancel').onclick = function(){ hideConfirm(); };
+  document.getElementById('confirmOk').onclick = function(){ sendPayload(true); };
+
+  document.getElementById('againBtn').onclick = function(){
+    document.getElementById('doneBox').classList.remove('on');
+    document.getElementById('formBody').style.display = 'block';
+    render();
+  };
+
+  render();
+})();
+</script>
+</body>
+</html>
