@@ -47,11 +47,11 @@
 
   /* ── 상태 ───────────────────────────────────────────── */
   var state = {
-    layer: 'jb', cat: 'all', q: '', favOnly: false,
-    openId: null,          // 지금 팝업이 열려 있는 장소 id
-    suppressClose: false,  // 마커를 다시 그리면서 닫히는 것은 '닫힘'으로 치지 않음
-    popupAt: 0,            // 팝업을 연 시각 (같은 탭의 잔여 클릭 무시용)
-    userClosedAt: 0        // 사용자가 직접 닫은 시각 (자동 되살림 제외용)
+    layer: 'jb', cat: 'all', region: 'all', q: '', favOnly: false,
+    openId: null,          // 지금 상세 카드가 열려 있는 장소 id
+    suppressClose: false,
+    popupAt: 0,
+    userClosedAt: 0
   };
   var places = [];            // 현재 화면에 쓰는 전체 데이터
   var markers = [];           // { place, marker } (좌표 있는 장소만)
@@ -373,14 +373,36 @@
   }
 
   function filtered() {
-    var q = norm(state.q);
+    var tokens = String(state.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
     return layerPlaces().filter(function (p) {
       if (state.favOnly && !isFav(p.id)) return false;
+      if (state.region !== 'all' && p.region !== state.region) return false;
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
-      if (!q) return true;
+      if (!tokens.length) return true;
       var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours].join(' '));
-      return hay.indexOf(q) !== -1;
+      return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
     });
+  }
+
+  function renderRegions() {
+    var sel = $('regionSelect');
+    if (!sel) return;
+    var pool = layerPlaces();
+    var counts = {};
+    pool.forEach(function (p) {
+      if (p.region) counts[p.region] = (counts[p.region] || 0) + 1;
+    });
+    var regions = Object.keys(counts).sort(function (a, b) {
+      return counts[b] - counts[a] || a.localeCompare(b, 'ko');
+    });
+    var html = '<option value="all">전체 지역 (' + pool.length + ')</option>';
+    regions.forEach(function (r) {
+      var label = r.replace(/^전북\s+/, '');
+      html += '<option value="' + esc(r) + '">' + esc(label) + ' (' + counts[r] + ')</option>';
+    });
+    sel.innerHTML = html;
+    sel.value = counts[state.region] ? state.region : 'all';
+    if (sel.value === 'all') state.region = 'all';
   }
 
   function renderChips() {
@@ -461,6 +483,7 @@
 
   function render() {
     var list = filtered();
+    renderRegions();
     renderChips();
     renderList(list);
     renderMarkers(list);
@@ -559,6 +582,7 @@
     closeDetail();
     state.layer = layer;
     state.cat = 'all';
+    state.region = 'all';
     state.favOnly = false;
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       var on = t.getAttribute('data-layer') === layer;
@@ -729,19 +753,41 @@
 
     var search = $('search');
     var timer = null;
+    function applySearch(openList) {
+      clearTimeout(timer);
+      state.q = search.value.trim();
+      $('clearSearch').hidden = !state.q;
+      render();
+      if (openList) {
+        fitLayer();
+        if (window.matchMedia('(max-width:900px)').matches) openPanel();
+      }
+    }
     search.addEventListener('input', function () {
       clearTimeout(timer);
-      timer = setTimeout(function () {
-        state.q = search.value.trim();
-        $('clearSearch').hidden = !state.q;
-        render();
-      }, 90);
+      timer = setTimeout(function () { applySearch(false); }, 90);
+    });
+    search.addEventListener('compositionend', function () {
+      applySearch(false);
     });
     search.addEventListener('keydown', function (e) {
-      if (e.key === 'Enter') { e.preventDefault(); state.q = search.value.trim(); render(); }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        search.blur();
+        applySearch(true);
+      }
+    });
+    $('btnSearch').addEventListener('click', function () {
+      search.blur();
+      applySearch(true);
     });
     $('clearSearch').addEventListener('click', function () {
-      search.value = ''; state.q = ''; $('clearSearch').hidden = true; render(); search.focus();
+      search.value = ''; state.q = ''; $('clearSearch').hidden = true; render(); fitLayer(); search.focus();
+    });
+    $('regionSelect').addEventListener('change', function () {
+      state.region = this.value;
+      render();
+      fitLayer();
     });
 
     $('list').addEventListener('click', function (e) {
