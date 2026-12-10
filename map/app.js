@@ -47,7 +47,7 @@
 
   /* ── 상태 ───────────────────────────────────────────── */
   var state = {
-    layer: 'jb', cat: 'all', q: '',
+    layer: 'jb', cat: 'all', q: '', favOnly: false,
     openId: null,          // 지금 팝업이 열려 있는 장소 id
     suppressClose: false,  // 마커를 다시 그리면서 닫히는 것은 '닫힘'으로 치지 않음
     popupAt: 0,            // 팝업을 연 시각 (같은 탭의 잔여 클릭 무시용)
@@ -60,6 +60,79 @@
   var ignoreHash = false;
 
   var $ = function (id) { return document.getElementById(id); };
+
+  /* ── 즐겨찾기 (브라우저 localStorage에 저장 — 로그인·서버 불필요) ── */
+  var FAV_KEY = 'usan-namu-favorites-v1';
+  var favs = loadFavs();
+
+  function loadFavs() {
+    try {
+      var raw = window.localStorage.getItem(FAV_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      var obj = {};
+      if (Array.isArray(arr)) {
+        arr.forEach(function (id) { if (typeof id === 'string' && id) obj[id] = 1; });
+      }
+      return obj;
+    } catch (e) { return {}; }
+  }
+  function saveFavs() {
+    try { window.localStorage.setItem(FAV_KEY, JSON.stringify(Object.keys(favs))); } catch (e) {}
+  }
+  function isFav(id) { return !!favs[id]; }
+  function favCount() { return Object.keys(favs).length; }
+  function favLabel(on) { return on ? '⭐ 즐겨찾기 저장됨' : '☆ 즐겨찾기 저장'; }
+
+  function syncFavButtons(id) {
+    var on = isFav(id);
+    Array.prototype.forEach.call(document.querySelectorAll('[data-fav="' + id + '"]'), function (el) {
+      el.classList.toggle('is-on', on);
+      el.setAttribute('aria-pressed', on ? 'true' : 'false');
+      el.textContent = el.classList.contains('fav-btn') ? favLabel(on) : (on ? '★' : '☆');
+      el.title = on ? '즐겨찾기에서 빼기' : '즐겨찾기에 저장';
+    });
+  }
+
+  function updateFavChip() {
+    var chip = document.querySelector('[data-favfilter]');
+    if (chip) {
+      var n = chip.querySelector('.n');
+      if (n) n.textContent = favCount();
+      chip.setAttribute('aria-pressed', state.favOnly ? 'true' : 'false');
+      chip.classList.toggle('is-active', state.favOnly);
+    }
+    var btn = $('btnFavCopy');
+    if (btn) btn.hidden = !(state.favOnly && favCount() > 0);
+  }
+
+  function toggleFav(id) {
+    if (!id) return;
+    if (favs[id]) delete favs[id]; else favs[id] = 1;
+    saveFavs();
+    syncFavButtons(id);
+    updateFavChip();
+    if (state.favOnly) {
+      state.openId = null;   // 필터에서 빠져나가는 항목이므로 떨어진 팝업은 닫습니다
+      render();
+    }
+  }
+
+  function copyFavText() {
+    var mine = places.filter(function (p) { return isFav(p.id); });
+    mine.sort(function (a, b) {
+      return (a.layer === b.layer) ? (a.no - b.no) : (a.layer === 'jb' ? -1 : 1);
+    });
+    if (!mine.length) return '';
+    var lines = ['⭐ 내 즐겨찾기 — 전북 되살림·순환 지도 (' + mine.length + '곳)', ''];
+    mine.forEach(function (p, i) {
+      lines.push((i + 1) + '. ' + p.name + (p.region ? ' [' + p.region + ']' : ''));
+      if (p.addr) lines.push('   주소: ' + p.addr);
+      if (p.tel && p.tel !== '확인 필요') lines.push('   전화: ' + p.tel);
+      if (p.hours) lines.push('   운영: ' + p.hours);
+    });
+    lines.push('', '지도: https://usantree-revival-lab.github.io/usan-namu/map/', ORG_NAME);
+    return lines.join('\n');
+  }
 
   /* ── 유틸 ───────────────────────────────────────────── */
   function esc(s) {
@@ -221,6 +294,15 @@
       var el = e.popup && e.popup.getElement && e.popup.getElement();
       var btn = el && el.querySelector && el.querySelector('.leaflet-popup-close-button');
       if (btn) btn.addEventListener('click', function () { state.userClosedAt = Date.now(); });
+      // 팝업 내부는 Leaflet이 클릭 전파를 막아 두어, 별 버튼은 팝업 안에서 직접 연결합니다
+      var favBtn = el && el.querySelector && el.querySelector('[data-fav]');
+      if (favBtn) {
+        favBtn.addEventListener('click', function (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          toggleFav(favBtn.getAttribute('data-fav'));
+        });
+      }
     });
 
     map.on('popupclose', function (e) {
@@ -285,6 +367,7 @@
       (p.region ? '<span class="badge" style="background:#eef2ec;color:#2b5c4b">' + esc(p.region) + '</span>' : '') + '</div>' +
       '<h3>' + esc(p.name) + '</h3>' +
       (rows.length ? '<dl>' + rows.join('') + '</dl>' : '') +
+      '<button type="button" class="fav-btn' + (isFav(p.id) ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (isFav(p.id) ? 'true' : 'false') + '" title="' + (isFav(p.id) ? '즐겨찾기에서 빼기' : '즐겨찾기에 저장') + '">' + favLabel(isFav(p.id)) + '</button>' +
       '<div class="pop-actions">' +
         '<a class="kakao" href="' + kakaoUrl(p) + '" target="_blank" rel="noopener">카카오맵</a>' +
         '<a class="naver" href="' + naverUrl(p) + '" target="_blank" rel="noopener">네이버지도</a>' +
@@ -301,6 +384,7 @@
   function filtered() {
     var q = norm(state.q);
     return layerPlaces().filter(function (p) {
+      if (state.favOnly && !isFav(p.id)) return false;
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
       if (!q) return true;
       var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours].join(' '));
@@ -316,8 +400,10 @@
     var cats = LAYERS[state.layer].cats.filter(function (c) { return counts[c]; });
     Object.keys(counts).forEach(function (c) { if (cats.indexOf(c) === -1) cats.push(c); });
 
-    var html = '<button type="button" class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" data-cat="all">' +
-               '<span class="dot" style="background:linear-gradient(135deg,#2f7d5b,#8cc63f)"></span>전체 <span class="n">' + pool.length + '</span></button>';
+    var html = '<button type="button" class="chip chip-fav' + (state.favOnly ? ' is-active' : '') + '" data-favfilter="1" aria-pressed="' + (state.favOnly ? 'true' : 'false') + '">' +
+               '<span class="dot" style="background:#f6c445"></span>⭐ 즐겨찾기 <span class="n">' + favCount() + '</span></button>';
+    html += '<button type="button" class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" data-cat="all">' +
+            '<span class="dot" style="background:linear-gradient(135deg,#2f7d5b,#8cc63f)"></span>전체 <span class="n">' + pool.length + '</span></button>';
     cats.forEach(function (c) {
       html += '<button type="button" class="chip' + (state.cat === c ? ' is-active' : '') + '" data-cat="' + esc(c) + '">' +
               '<span class="dot" style="background:' + catColor(c) + '"></span>' + esc(c) +
@@ -374,10 +460,17 @@
           '<p class="item-sub">' + esc([p.region, p.desc].filter(Boolean).join(' · ')) + '</p>' +
           '<span class="item-tag">' + esc(p.cat) + '</span>' +
           (p.lat === null ? '<span class="item-tag warn">위치 미확인</span>' : '') +
-        '</div></li>';
+        '</div>' +
+        '<button type="button" class="item-fav' + (isFav(p.id) ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (isFav(p.id) ? 'true' : 'false') + '" title="' + (isFav(p.id) ? '즐겨찾기에서 빼기' : '즐겨찾기에 저장') + '">' + (isFav(p.id) ? '★' : '☆') + '</button>' +
+        '</li>';
     });
     ul.innerHTML = html;
     $('emptyMsg').hidden = list.length > 0;
+    if (!list.length) {
+      $('emptyMsg').innerHTML = state.favOnly
+        ? '아직 즐겨찾기한 곳이 없습니다.<br>팝업이나 목록의 ☆를 눌러 저장해 보세요.'
+        : '조건에 맞는 곳이 없습니다.<br>다른 검색어나 카테고리를 눌러 보세요.';
+    }
   }
 
   function render() {
@@ -398,6 +491,7 @@
     $('panelTitle').textContent = LAYERS[state.layer].title;
     $('cnt-jb').textContent = places.filter(function (p) { return p.layer === 'jb'; }).length || '–';
     $('cnt-national').textContent = places.filter(function (p) { return p.layer === 'national'; }).length || '–';
+    updateFavChip();
   }
 
   function highlightInList(id) {
@@ -484,6 +578,7 @@
     if (!LAYERS[layer]) return;
     state.layer = layer;
     state.cat = 'all';
+    state.favOnly = false;
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       var on = t.getAttribute('data-layer') === layer;
       t.classList.toggle('is-active', on);
@@ -641,6 +736,11 @@
     $('chips').addEventListener('click', function (e) {
       var chip = e.target.closest('.chip');
       if (!chip) return;
+      if (chip.hasAttribute('data-favfilter')) {
+        state.favOnly = !state.favOnly;
+        render();
+        return;
+      }
       state.cat = chip.getAttribute('data-cat');
       render();
     });
@@ -663,12 +763,27 @@
     });
 
     $('list').addEventListener('click', function (e) {
+      if (e.target.closest('.item-fav')) return;      // 별 버튼은 장소 열기와 별개
       var li = e.target.closest('.item');
       if (li) selectPlace(li.getAttribute('data-id'));
     });
     $('list').addEventListener('keydown', function (e) {
       var li = e.target.closest('.item');
       if (li && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); selectPlace(li.getAttribute('data-id')); }
+    });
+
+    /* 즐겨찾기 버튼(팝업·목록 공통) */
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-fav]');
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFav(b.getAttribute('data-fav'));
+    });
+
+    $('btnFavCopy').addEventListener('click', function () {
+      var text = copyFavText();
+      if (text) copyText(text, $('btnFavCopy'));
     });
 
     /* 모바일 목록 시트 */

@@ -127,9 +127,14 @@ a{color:var(--green-600)}
 .chip .n{font-size:11.5px;color:var(--ink-3);font-weight:700}
 .chip.is-active{background:var(--green-800);border-color:var(--green-800);color:#fff}
 .chip.is-active .n{color:#cfe4d8}
+.chip-fav{border-color:#f0d600;color:#7a5c00;background:#fffbeb}
+.chip-fav .dot{background:#f6c445}
+.chip-fav.is-active{background:#f6c445;border-color:#e8b800;color:#3a2a00}
+.chip-fav.is-active .n{color:#6b5200}
 .chip:not(.is-active):hover{background:#f5f7f3}
-.meta-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
 .result-count{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.btn-favcopy{font-size:12px;padding:6px 10px;border-radius:10px}
 .only-mobile{display:none}
 
 /* ── 지도 + 목록 ─────────────────────── */
@@ -169,6 +174,12 @@ a{color:var(--green-600)}
   background:#eef2ec;border-radius:6px;padding:1px 6px;margin-top:5px;margin-right:4px;
 }
 .item-tag.warn{background:#fdf1e7;color:#c45c17}
+.item-fav{
+  flex:0 0 auto;align-self:flex-start;border:0;background:transparent;cursor:pointer;
+  font-size:16px;line-height:1;padding:0 2px 0 0;margin-left:auto;color:#c9c3b4;
+}
+.item-fav:hover{color:#e8a000}
+.item-fav.is-on{color:#f0a500}
 
 /* 클러스터 */
 .marker-cluster{background:transparent}
@@ -214,6 +225,14 @@ a{color:var(--green-600)}
 }
 .pop-actions .kakao{background:#fee500;border-color:#f0d600;color:#3a2a00}
 .pop-actions .naver{background:#03c75a;border-color:#03b352;color:#fff}
+.fav-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;
+  border:1px solid var(--line);background:#fdfcf9;border-radius:10px;
+  padding:8px 10px;margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--ink-2);
+  transition:background .12s,border-color .12s;
+}
+.fav-btn:hover{background:#fffbeb;border-color:#f0d600}
+.fav-btn.is-on{background:#fff7cc;border-color:#f0d600;color:#7a5c00}
 .pop-note{
   margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);
   font-size:11.5px;color:var(--ink-3);line-height:1.45;
