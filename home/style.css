@@ -78,7 +78,7 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 
 /* ── 첫 화면 ───────────────────────────── */
 .hero{padding:38px 0 8px}
-.hero-in{display:grid;gap:34px}
+.hero-in{display:grid;gap:14px}
 @media (min-width:880px){
   .hero-in{grid-template-columns:1.12fr .88fr;gap:52px;align-items:center;padding:44px 0 30px}
 }
@@ -163,8 +163,8 @@ h1 em{font-style:normal;color:var(--green)}
 }
 
 /* ── 섹션 공통 ─────────────────────────── */
-.sec{padding:58px 0}
-@media (min-width:900px){.sec{padding:84px 0}}
+.sec{padding:54px 0}
+@media (min-width:900px){.sec{padding:76px 0}}
 .sec-head{
   display:flex;align-items:center;gap:10px;
   padding-top:18px;margin-bottom:26px;
@@ -285,13 +285,38 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
   background:#fff;border:1px solid var(--line);
   border-left:3px solid var(--brand);
   border-radius:6px 18px 18px 6px;
-  padding:24px 22px;
+  padding:22px 20px;
+  margin-top:22px;
   font-size:15px;line-height:1.85;color:var(--ink);
 }
 .box.quote .sign{display:block;margin-top:12px;font-size:12.5px;color:var(--dim);letter-spacing:.02em}
 
 .print{max-width:430px;margin:0 auto}
 @media (min-width:900px){.print{margin:0}}
+
+/* 분류 막대 */.catbox{
+  border:1px solid var(--line);border-radius:20px;
+  padding:24px 20px 20px;
+}
+@media (min-width:760px){.catbox{padding:28px 26px 24px}}
+.catbox h3{font-size:13px;letter-spacing:.02em;color:var(--dim);font-weight:700}
+.cats{display:grid;gap:14px;margin-top:18px}
+.cats li{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:5px 10px}
+.cats .cl{font-size:13.5px;color:var(--ink)}
+.cats b{font-size:13.5px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums}
+.cats .bar{grid-column:1/-1;height:5px;border-radius:99px;background:#EDF4F0;overflow:hidden}
+.cats .bar i{display:block;height:100%;border-radius:99px;background:var(--brand)}
+
+/* 활동 이력 */
+.tl li{
+  display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:6px 14px;
+  padding:20px 0;border-top:1px solid var(--line);
+}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl b{font-size:16.5px;line-height:1.45;letter-spacing:-.025em}
+.tl .yr{font-size:12.5px;color:var(--faint);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.tl .desc{grid-column:1 / -1;font-size:14.5px !important;color:var(--body);line-height:1.7}
+.tl .fine{grid-column:1 / -1;font-size:12.5px !important;color:var(--dim);line-height:1.65}
 
 /* ── 거점 ──────────────────────────────── */
 .places{border-top:1px solid var(--line)}
