@@ -144,6 +144,12 @@
   function catColor(c) { return (CATS[c] && CATS[c].color) || '#6b7280'; }
   function searchName(p) { return String(p.name).replace(/\s*\([^)]*\)\s*$/, '').trim() || p.name; }
 
+  /* 이름표 글자: 너무 길면 줄입니다(꼬리 괄호는 CSS로도 잘리지 않게 미리 제거) */
+  function labelText(name) {
+    var s = String(name || '').replace(/\s*\([^)]*\)\s*$/, '').trim() || String(name || '');
+    return s.length > 18 ? s.slice(0, 17).trim() + '…' : s;
+  }
+
   function telHref(raw) {
     var first = String(raw || '').split('/')[0].trim();
     if (!/\d/.test(first)) return '';
@@ -424,6 +430,15 @@
       var marker = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.name, riseOnHover: true });
       marker._placeId = p.id;
       marker.bindPopup(popupHtml(p), { maxWidth: 300, minWidth: 260, autoPanPadding: [24, 24] });
+      // 핀 아래에 장소명 이름표를 항상 붙입니다(클러스터 안에 묶인 동안은 보이지 않음).
+      // interactive:false — 이름표가 핀 클릭을 가로막지 않습니다.
+      marker.bindTooltip(labelText(p.name), {
+        permanent: true,
+        direction: 'bottom',
+        offset: [0, 1],
+        className: 'pin-label',
+        interactive: false
+      });
       marker.on('click', function () { highlightInList(p.id); });
       cluster.addLayer(marker);
       markers.push({ place: p, marker: marker });
