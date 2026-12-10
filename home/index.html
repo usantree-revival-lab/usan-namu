@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" as="image" href="assets/brand-usan.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -251,23 +251,34 @@
           <h2>맡아 해 온 일</h2>
           <p>되살림공유연구소와 대표가 맡아 해 온 사업을 적었습니다. 연도는 공개 자료로 확인되는 것만 적고, 확인되지 않은 것은 비워 두었습니다.</p>
         </div>
-        <ul class="tl">
-          <li>
-            <b>완주군 다회용기 대여 사업</b>
-            <p class="desc">되살림공유연구소 대표가 공유마을사회적협동조합을 통해 진행한 사업입니다.</p>
+        <div class="acts">
+          <div class="tabs" role="tablist" aria-label="맡아 해 온 일">
+            <button class="tab on" type="button" role="tab" id="tab-1" aria-controls="act-1" aria-selected="true">
+              <span class="n">01</span>다회용기 대여
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-2" aria-controls="act-2" aria-selected="false" tabindex="-1">
+              <span class="n">02</span>공유우산 시범 <span class="yr">2024</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-3" aria-controls="act-3" aria-selected="false" tabindex="-1">
+              <span class="n">03</span>순환 지도 <span class="yr">2026</span>
+            </button>
+          </div>
+          <div class="pane on" role="tabpanel" id="act-1" aria-labelledby="tab-1">
+            <h3>완주군 다회용기 대여 사업</h3>
+            <p class="desc">되살림공유연구소 대표가 공유마을사회적협동조합을 통해 진행한 사업입니다. 다회용기를 빌려 쓰고 돌려주는 흐름을 군 안에서 처음 만들어 본 일이었습니다.</p>
             <p class="fine">공유마을사회적협동조합은 되살림공유연구소와 별개의 법인입니다.</p>
-          </li>
-          <li>
-            <b>고산고등학교 공유우산 대여·반납 시스템 시범 운영</b>
-            <span class="yr">2024</span>
-            <p class="desc">학교에 공유우산 대여·반납 시스템을 시범으로 설치했습니다.</p>
-          </li>
-          <li>
-            <b>전북 되살림·순환 지도 제작·운영</b>
-            <span class="yr">2026</span>
-            <p class="desc">지역의 새활용·수리·다회용기·공유·제로웨이스트 거점과 전국 업사이클링 시설을 모아 145곳을 올렸습니다.</p>
-          </li>
-        </ul>
+          </div>
+          <div class="pane" role="tabpanel" id="act-2" aria-labelledby="tab-2" hidden>
+            <h3>고산고등학교 공유우산 대여·반납 시스템 시범 운영</h3>
+            <p class="desc">학교에 공유우산 대여·반납 시스템을 시범으로 설치해, 학생들이 우산을 빌려 쓰고 학교로 돌려놓는 흐름을 만들어 봤습니다.</p>
+            <p class="fine">지금도 고산고등학교는 공유우산 거점 세 곳 가운데 하나입니다.</p>
+          </div>
+          <div class="pane" role="tabpanel" id="act-3" aria-labelledby="tab-3" hidden>
+            <h3>전북 되살림·순환 지도 제작·운영</h3>
+            <p class="desc">지역의 새활용·수리·다회용기·공유·제로웨이스트 거점과 전국 업사이클링 시설을 모아 145곳을 한 장에 올렸습니다. 없어진 곳과 새로 생긴 곳을 계속 확인해 고칩니다.</p>
+            <p class="fine">방문 전에 여는지 확인하실 수 있도록 마지막 확인 날짜를 함께 적었습니다.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -354,6 +365,32 @@
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   [].slice.call(document.querySelectorAll('main section[id]')).forEach(function(s){ io.observe(s); });
+})();
+
+(function(){
+  var tabs = [].slice.call(document.querySelectorAll('.tabs .tab'));
+  if (!tabs.length) return;
+  function pick(tab){
+    tabs.forEach(function(t){
+      var on = t === tab;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      var pane = document.getElementById(t.getAttribute('aria-controls'));
+      if (pane){ pane.hidden = !on; pane.classList.toggle('on', on); }
+    });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ pick(t); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key === 'ArrowRight') n = tabs[(i + 1) % tabs.length];
+      if (e.key === 'ArrowLeft') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      if (e.key === 'Home') n = tabs[0];
+      if (e.key === 'End') n = tabs[tabs.length - 1];
+      if (n){ e.preventDefault(); n.focus(); pick(n); }
+    });
+  });
 })();
 </script>
 

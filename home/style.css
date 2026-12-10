@@ -403,6 +403,26 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 }
 
 /* ── 접근성 ────────────────────────────── */
+.acts{min-width:0}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.tab{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:9px 13px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;
+  font-family:inherit;font-size:13px;color:var(--body);
+  transition:background .15s,border-color .15s,color .15s;
+}
+.tab .n{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--faint);font-variant-numeric:tabular-nums}
+.tab .yr{font-size:10.5px;font-weight:700;color:var(--faint);font-variant-numeric:tabular-nums}
+.tab:hover{border-color:var(--brand);color:var(--deep)}
+.tab.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.tab.on .n,.tab.on .yr{color:rgba(255,255,255,.72)}
+.pane{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.pane[hidden]{display:none}
+.pane h3{margin:0 0 8px;font-size:16.5px;line-height:1.45;color:var(--ink)}
+.pane .desc{margin:0 0 10px;font-size:14px;line-height:1.75;color:var(--body)}
+.pane .fine{margin:0;font-size:12px;line-height:1.6;color:var(--dim)}
+
 a:focus-visible,.btn:focus-visible{
   outline:2px solid rgba(31,149,91,.55);
   outline-offset:3px;
