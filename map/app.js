@@ -754,6 +754,7 @@
       if (chip.hasAttribute('data-favfilter')) {
         state.favOnly = !state.favOnly;
         render();
+        if (state.favOnly) fitLayer();   // 저장한 곳이 보이도록 화면을 맞춥니다
         return;
       }
       state.cat = chip.getAttribute('data-cat');
