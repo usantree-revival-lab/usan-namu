@@ -38,7 +38,7 @@
   var LAYERS = {
     jb:       { title: '전북 순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
                 cats: ['수리·수선', '공유', '제로웨이스트', '지속협·기관·단체'] },
-    national: { title: '전국 업사이클링', center: [36.35, 127.9],  zoom: 8, minZoom: 8,
+    national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 9, minZoom: 9,
                 cats: ['공공 새활용센터', '협회·유관기관', '업사이클링 기업·단체'] }
   };
 
@@ -635,7 +635,7 @@
     initMap();
     bind();
 
-    fetch('data.json?v=7', { cache: 'no-store' })
+    fetch('data.json?v=8', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
