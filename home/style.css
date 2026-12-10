@@ -254,8 +254,9 @@ h1 em{font-style:normal;color:var(--green)}
   padding:10px 12px;background:#fff;border-top:1px solid var(--line);
 }
 .panel .shot{border-color:rgba(255,255,255,.16);box-shadow:0 22px 46px rgba(4,26,17,.35)}
+.panel .shot img{height:210px;object-fit:cover;object-position:52% 50%}
 @media (min-width:900px){
-  .panel .shot img{height:300px;object-fit:cover;object-position:52% 50%}
+  .panel .shot img{height:300px}
 }
 .panel .shot figcaption{background:#0B3C28;color:rgba(255,255,255,.62);border-top:1px solid rgba(255,255,255,.12)}
 
