@@ -112,7 +112,7 @@
     syncFavButtons(id);
     updateFavChip();
     if (state.favOnly) {
-      state.openId = null;   // 필터에서 빠져나가는 항목이므로 떨어진 팝업은 닫습니다
+      closeDetail();         // 필터에서 빠져나가는 항목이므로 열려 있던 카드는 닫습니다
       render();
     }
   }
@@ -290,60 +290,34 @@
     map.addLayer(cluster);
 
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
+  }
 
-    map.on('popupopen', function (e) {
-      var src = e.popup && e.popup._source;
-      state.openId = (src && src._placeId) || null;
-      state.popupAt = Date.now();
-      if (state.openId) highlightInList(state.openId);
-      // × 버튼은 '사용자가 직접 닫은 것'으로 기록 → 자동 되살림 대상에서 뺍니다
-      var el = e.popup && e.popup.getElement && e.popup.getElement();
-      var btn = el && el.querySelector && el.querySelector('.leaflet-popup-close-button');
-      if (btn) btn.addEventListener('click', function () { state.userClosedAt = Date.now(); });
-      // 팝업 내부는 Leaflet이 클릭 전파를 막아 두어, 별 버튼은 팝업 안에서 직접 연결합니다
-      var favBtn = el && el.querySelector && el.querySelector('[data-fav]');
-      if (favBtn) {
-        favBtn.addEventListener('click', function (ev) {
-          ev.preventDefault();
-          ev.stopPropagation();
-          toggleFav(favBtn.getAttribute('data-fav'));
-        });
-      }
-    });
+  function openDetail(p) {
+    var card = $('detailCard');
+    if (!card || !p) return;
+    state.openId = p.id;
+    card.innerHTML =
+      '<button type="button" class="detail-close" id="btnDetailClose" aria-label="상세 닫기">✕</button>' +
+      popupHtml(p) +
+      (p.lat === null ? '<p class="pop-note"><b>안내</b> 주소가 공개되지 않아 지도에 표시하지 못했습니다.</p>' : '');
+    card.hidden = false;
+    var closeBtn = $('btnDetailClose');
+    if (closeBtn) closeBtn.addEventListener('click', closeDetail);
+    markListItem(p.id);
+    Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (n) { n.classList.remove('is-open'); });
+    var found = markers.filter(function (m) { return m.place.id === p.id; })[0];
+    if (found && found.marker) {
+      var icon = found.marker.getElement && found.marker.getElement();
+      if (icon) icon.classList.add('is-open');
+    }
+  }
 
-    map.on('popupclose', function (e) {
-      Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (el) {
-        el.classList.remove('is-open');
-      });
-      Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (el) {
-        el.classList.remove('is-open');
-      });
-      if (state.suppressClose) return;                 // 재렌더로 인한 닫힘은 기억해 두고 다시 엽니다
-      var src = e.popup && e.popup._source;
-      var srcId = (src && src._placeId) || null;
-      if (!srcId || srcId === state.openId) state.openId = null;
-    });
-
-    // 빈 지도(또는 다른 곳)를 눌렀을 때만 닫습니다.
-    // 팝업을 연 직후 터치 클릭이 지도까지 올라와 곧바로 닫히는 현상을 막습니다.
-    map.on('click', function (e) {
-      if (Date.now() - state.popupAt < 900) return;
-      var t = e.originalEvent && e.originalEvent.target;
-      if (t && t.closest && t.closest('.leaflet-marker-icon, .leaflet-popup, .leaflet-tooltip, .marker-cluster')) return;
-      state.userClosedAt = Date.now();
-      map.closePopup();
-    });
-
-    // 줌/이동 애니메이션 끝난 뒤에도 사용자가 닫은 게 아니라면 팝업이 유지되도록 확인합니다.
-    map.on('zoomend moveend', function () {
-      if (!state.openId) return;
-      if (state.userClosedAt && Date.now() - state.userClosedAt < 2500) return;
-      if (map._popup && map._popup._source && map._popup._source._placeId === state.openId) return;
-      var cur = markers.filter(function (m) { return m.place.id === state.openId; })[0];
-      if (cur && map.hasLayer(cur.marker)) {
-        cur.marker.openPopup();
-      }
-    });
+  function closeDetail() {
+    state.openId = null;
+    var card = $('detailCard');
+    if (card) { card.hidden = true; card.innerHTML = ''; }
+    Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (el) { el.classList.remove('is-open'); });
+    Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (el) { el.classList.remove('is-open'); });
   }
 
   /* 팝업이 열린 채로 목록을 볼 수 있는 화면인지 */
@@ -431,16 +405,13 @@
 
   function renderMarkers(list) {
     if (!cluster) return;
-    var keepId = state.openId;              // 다시 그리기 전에 열려 있던 팝업
-    state.suppressClose = true;
+    var keepId = state.openId;
     cluster.clearLayers();
-    state.suppressClose = false;
     markers = [];
     list.forEach(function (p) {
       if (p.lat === null || p.lng === null) return;
       var marker = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.name, riseOnHover: true });
       marker._placeId = p.id;
-      marker.bindPopup(popupHtml(p), { maxWidth: 300, minWidth: 260, autoPanPadding: [24, 24] });
       // 핀 아래에 장소명 이름표를 항상 붙입니다(클러스터 안에 묶인 동안은 보이지 않음).
       // interactive:false — 이름표가 핀 클릭을 가로막지 않습니다.
       marker.bindTooltip(labelText(p.name), {
@@ -450,27 +421,16 @@
         className: 'pin-label',
         interactive: false
       });
-      marker.on('click', function () { highlightInList(p.id); });
+      marker.on('click', function () { openDetail(p); });
       cluster.addLayer(marker);
       markers.push({ place: p, marker: marker });
     });
-    // 시트 데이터가 늦게 도착해 마커를 다시 그려도, 보고 있던 팝업은 그대로 유지합니다.
     if (keepId) {
       var again = markers.filter(function (m) { return m.place.id === keepId; })[0];
-      if (!again) {
-        state.openId = null;
-      } else {
-        state.openId = keepId;
-        var restore = function () {
-          if (state.openId !== keepId) return;
-          if (!map.hasLayer(again.marker)) return;      // 아직 클러스터 안(합쳐진 상태)
-          again.marker.openPopup();
-          var icon = again.marker.getElement();
-          if (icon) icon.classList.add('is-open');
-          markListItem(keepId);
-        };
-        restore();
-        setTimeout(restore, 90);      // 클러스터에 마커가 다시 붙는 시점을 한 번 더 확인
+      if (again) {
+        var icon = again.marker.getElement && again.marker.getElement();
+        if (icon) icon.classList.add('is-open');
+        markListItem(keepId);
       }
     }
   }
@@ -553,42 +513,30 @@
   function selectPlace(id, opts) {
     opts = opts || {};
     var found = markers.filter(function (m) { return m.place.id === id; })[0];
-    markListItem(id);
 
     if (!found) {
-      // 좌표 미확인 장소: 지도 중앙에 안내 팝업으로 보여 줍니다
       var p0 = places.filter(function (x) { return x.id === id; })[0];
-      if (p0) {
-        L.popup({ maxWidth: 300, minWidth: 260 })
-          .setLatLng(map.getCenter())
-          .setContent(popupHtml(p0) + '<p class="pop-note"><b>안내</b> 주소가 공개되지 않아 지도에 표시하지 못했습니다.</p>')
-          .openOn(map);
-      }
+      if (p0) openDetail(p0);
       if (window.matchMedia('(max-width:900px)').matches) closePanel();
       return;
     }
 
     var p = found.place;
     if (window.matchMedia('(max-width:900px)').matches) closePanel();
+    openDetail(p);
 
-    var reveal = function () {
-      state.userClosedAt = 0;
-      state.openId = p.id;
-      found.marker.openPopup();
-      ensurePopupOpen(found.marker, p.id);
-    };
     if (opts.fly !== false) {
       if (cluster && cluster.zoomToShowLayer) {
-        setTimeout(function () { cluster.zoomToShowLayer(found.marker, reveal); }, 30);
+        setTimeout(function () {
+          cluster.zoomToShowLayer(found.marker, function () {
+            var icon = found.marker.getElement && found.marker.getElement();
+            if (icon) icon.classList.add('is-open');
+          });
+        }, 30);
       } else {
         map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 });
-        setTimeout(reveal, 700);
       }
-    } else { reveal(); }
-
-    Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (n) { n.classList.remove('is-open'); });
-    var icon = found.marker.getElement();
-    if (icon) icon.classList.add('is-open');
+    }
   }
 
   function fitLayer() {
@@ -608,6 +556,7 @@
   function setLayer(layer, opts) {
     opts = opts || {};
     if (!LAYERS[layer]) return;
+    closeDetail();
     state.layer = layer;
     state.cat = 'all';
     state.favOnly = false;
@@ -836,7 +785,10 @@
       el.addEventListener('click', closeModal);
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && !$('modal').hidden) closeModal();
+      if (e.key === 'Escape') {
+        if (!$('modal').hidden) closeModal();
+        else if ($('detailCard') && !$('detailCard').hidden) closeDetail();
+      }
     });
 
     var form = $('reqForm');

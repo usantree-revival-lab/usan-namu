@@ -139,7 +139,7 @@ a{color:var(--green-600)}
 .only-mobile{display:none}
 
 /* ── 지도 + 목록 ─────────────────────── */
-.stage{flex:1 1 auto;min-height:0;display:flex;overflow:hidden}
+.stage{flex:1 1 auto;min-height:0;display:flex;overflow:hidden;position:relative}
 .map{flex:1 1 auto;min-width:0;min-height:0;background:#dfe6df;z-index:1}
 .panel{
   order:-1;
@@ -250,6 +250,26 @@ a{color:var(--green-600)}
 }
 .pop-note b{color:var(--ink-2);font-weight:700}
 
+/* ── 고정 상세 카드 (모바일·PC 공통, 절대 안 사라짐) ── */
+.detail-card{
+  position:absolute;right:16px;bottom:24px;z-index:1050;
+  width:min(340px,calc(100% - 32px));max-height:calc(100% - 40px);
+  overflow-y:auto;background:#fff;border-radius:16px;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line);
+  animation:rise .18s ease;
+}
+.detail-card[hidden]{display:none}
+.detail-card .pop{padding:15px 16px 14px}
+.detail-card .pop h3{padding-right:34px}
+.detail-close{
+  position:absolute;top:10px;right:10px;z-index:2;
+  border:0;background:#f1efe6;color:#4a544e;
+  width:30px;height:30px;border-radius:999px;
+  font-size:15px;font-weight:800;line-height:1;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.detail-close:hover{background:#e3ded2;color:var(--ink)}
+
 /* ── 하단 ───────────────────────────── */
 .foot{
   flex:0 0 auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -350,6 +370,10 @@ a{color:var(--green-600)}
   .panel-head{padding:8px 14px 8px}
   .foot{padding:5px 12px;font-size:10.5px;gap:4px}
   .leaflet-popup-content{width:min(272px,72vw) !important}
+  .detail-card{
+    position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
+    width:auto;max-height:min(54dvh,430px);z-index:1150;border-radius:18px;
+  }
   .modal{padding:0;align-items:flex-end}
   .modal-card{width:100%;border-radius:20px 20px 0 0;max-height:92dvh;padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
   .grid2{grid-template-columns:1fr 1fr}
