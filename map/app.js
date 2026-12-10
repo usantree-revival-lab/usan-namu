@@ -327,11 +327,22 @@
     // 빈 지도(또는 다른 곳)를 눌렀을 때만 닫습니다.
     // 팝업을 연 직후 터치 클릭이 지도까지 올라와 곧바로 닫히는 현상을 막습니다.
     map.on('click', function (e) {
-      if (Date.now() - state.popupAt < 500) return;
+      if (Date.now() - state.popupAt < 900) return;
       var t = e.originalEvent && e.originalEvent.target;
-      if (t && t.closest && t.closest('.leaflet-marker-icon, .leaflet-popup')) return;
+      if (t && t.closest && t.closest('.leaflet-marker-icon, .leaflet-popup, .leaflet-tooltip, .marker-cluster')) return;
       state.userClosedAt = Date.now();
       map.closePopup();
+    });
+
+    // 줌/이동 애니메이션 끝난 뒤에도 사용자가 닫은 게 아니라면 팝업이 유지되도록 확인합니다.
+    map.on('zoomend moveend', function () {
+      if (!state.openId) return;
+      if (state.userClosedAt && Date.now() - state.userClosedAt < 2500) return;
+      if (map._popup && map._popup._source && map._popup._source._placeId === state.openId) return;
+      var cur = markers.filter(function (m) { return m.place.id === state.openId; })[0];
+      if (cur && map.hasLayer(cur.marker)) {
+        cur.marker.openPopup();
+      }
     });
   }
 
@@ -558,20 +569,26 @@
     }
 
     var p = found.place;
+    if (window.matchMedia('(max-width:900px)').matches) closePanel();
+
     var reveal = function () {
       state.userClosedAt = 0;
+      state.openId = p.id;
       found.marker.openPopup();
       ensurePopupOpen(found.marker, p.id);
     };
     if (opts.fly !== false) {
-      if (cluster && cluster.zoomToShowLayer) cluster.zoomToShowLayer(found.marker, reveal);
-      else { map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 }); setTimeout(reveal, 700); }
+      if (cluster && cluster.zoomToShowLayer) {
+        setTimeout(function () { cluster.zoomToShowLayer(found.marker, reveal); }, 30);
+      } else {
+        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 });
+        setTimeout(reveal, 700);
+      }
     } else { reveal(); }
 
     Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (n) { n.classList.remove('is-open'); });
     var icon = found.marker.getElement();
     if (icon) icon.classList.add('is-open');
-    if (window.matchMedia('(max-width:900px)').matches) closePanel();
   }
 
   function fitLayer() {
@@ -632,9 +649,9 @@
       $('dataStatus').textContent = '구글 시트 실시간 연동 (' +
         places.length + '곳, ' + new Date().toLocaleDateString('ko-KR') + ' 기준)';
       $('dataStatus').classList.add('live');
-      // 내장 데이터와 같은 내용이면 다시 그리지 않습니다
-      // (불필요한 재렌더가 보고 있던 팝업을 닫는 일을 없앱니다)
-      if (before !== JSON.stringify(list)) render();
+      // 내장 데이터와 같은 내용이면 다시 그리지 않습니다.
+      // 또한 사용자가 지금 팝업을 보고 있을 때는 마커를 지웠다 다시 그리지 않고 숫자만 갱신합니다.
+      if (before !== JSON.stringify(list) && !state.openId) render();
       else renderCounts();
       return true;
     }).catch(function (e) {
