@@ -12,6 +12,9 @@
         '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('전국_업사이클링')
   };
   var REPORT_EMAIL = 'justicejeonju@gmail.com';
+  /* 문의는 개인 전화번호 대신 카카오 채널 채팅으로 받습니다 */
+  var KAKAO_CHAT = 'https://pf.kakao.com/_lpxlWn/chat';
+  var ORG_NAME = '우산나무(되살림공유연구소)';
   /* 장소 제보: 구글 폼 (응답은 justicejeonju@gmail.com 계정에 쌓입니다) */
   var REQUEST_FORM = {
     action: 'https://docs.google.com/forms/d/e/1FAIpQLScrBcHK2pags7VjHNTMk2avumZw6CgNyIHW7CCk1tJnbJlkGw/formResponse',
@@ -43,7 +46,13 @@
   };
 
   /* ── 상태 ───────────────────────────────────────────── */
-  var state = { layer: 'jb', cat: 'all', q: '' };
+  var state = {
+    layer: 'jb', cat: 'all', q: '',
+    openId: null,          // 지금 팝업이 열려 있는 장소 id
+    suppressClose: false,  // 마커를 다시 그리면서 닫히는 것은 '닫힘'으로 치지 않음
+    popupAt: 0,            // 팝업을 연 시각 (같은 탭의 잔여 클릭 무시용)
+    userClosedAt: 0        // 사용자가 직접 닫은 시각 (자동 되살림 제외용)
+  };
   var places = [];            // 현재 화면에 쓰는 전체 데이터
   var markers = [];           // { place, marker } (좌표 있는 장소만)
   var cluster = null;
@@ -170,7 +179,8 @@
       center: LAYERS[state.layer].center,
       zoom: LAYERS[state.layer].zoom,
       zoomControl: true,
-      worldCopyJump: true
+      worldCopyJump: true,
+      closePopupOnClick: false   // 지도 클릭으로 닫는 것은 아래에서 직접, 탭 직후 오작동 없이 처리
     });
     var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -202,14 +212,46 @@
 
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
-    map.on('popupclose', function () {
+    map.on('popupopen', function (e) {
+      var src = e.popup && e.popup._source;
+      state.openId = (src && src._placeId) || null;
+      state.popupAt = Date.now();
+      if (state.openId) highlightInList(state.openId);
+      // × 버튼은 '사용자가 직접 닫은 것'으로 기록 → 자동 되살림 대상에서 뺍니다
+      var el = e.popup && e.popup.getElement && e.popup.getElement();
+      var btn = el && el.querySelector && el.querySelector('.leaflet-popup-close-button');
+      if (btn) btn.addEventListener('click', function () { state.userClosedAt = Date.now(); });
+    });
+
+    map.on('popupclose', function (e) {
       Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (el) {
         el.classList.remove('is-open');
       });
       Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (el) {
         el.classList.remove('is-open');
       });
+      if (state.suppressClose) return;                 // 재렌더로 인한 닫힘은 기억해 두고 다시 엽니다
+      var src = e.popup && e.popup._source;
+      var srcId = (src && src._placeId) || null;
+      if (!srcId || srcId === state.openId) state.openId = null;
     });
+
+    // 빈 지도(또는 다른 곳)를 눌렀을 때만 닫습니다.
+    // 팝업을 연 직후 터치 클릭이 지도까지 올라와 곧바로 닫히는 현상을 막습니다.
+    map.on('click', function (e) {
+      if (Date.now() - state.popupAt < 500) return;
+      var t = e.originalEvent && e.originalEvent.target;
+      if (t && t.closest && t.closest('.leaflet-marker-icon, .leaflet-popup')) return;
+      state.userClosedAt = Date.now();
+      map.closePopup();
+    });
+  }
+
+  /* 팝업이 열린 채로 목록을 볼 수 있는 화면인지 */
+  function listOnScreen() {
+    if (!window.matchMedia('(max-width:900px)').matches) return true;
+    var panel = $('panel');
+    return !!panel && panel.classList.contains('is-open');
   }
 
   function pinIcon(p) {
@@ -286,16 +328,39 @@
 
   function renderMarkers(list) {
     if (!cluster) return;
+    var keepId = state.openId;              // 다시 그리기 전에 열려 있던 팝업
+    state.suppressClose = true;
     cluster.clearLayers();
+    state.suppressClose = false;
     markers = [];
     list.forEach(function (p) {
       if (p.lat === null || p.lng === null) return;
       var marker = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.name, riseOnHover: true });
+      marker._placeId = p.id;
       marker.bindPopup(popupHtml(p), { maxWidth: 300, minWidth: 260, autoPanPadding: [24, 24] });
       marker.on('click', function () { highlightInList(p.id); });
       cluster.addLayer(marker);
       markers.push({ place: p, marker: marker });
     });
+    // 시트 데이터가 늦게 도착해 마커를 다시 그려도, 보고 있던 팝업은 그대로 유지합니다.
+    if (keepId) {
+      var again = markers.filter(function (m) { return m.place.id === keepId; })[0];
+      if (!again) {
+        state.openId = null;
+      } else {
+        state.openId = keepId;
+        var restore = function () {
+          if (state.openId !== keepId) return;
+          if (!map.hasLayer(again.marker)) return;      // 아직 클러스터 안(합쳐진 상태)
+          again.marker.openPopup();
+          var icon = again.marker.getElement();
+          if (icon) icon.classList.add('is-open');
+          markListItem(keepId);
+        };
+        restore();
+        setTimeout(restore, 90);      // 클러스터에 마커가 다시 붙는 시점을 한 번 더 확인
+      }
+    }
   }
 
   function renderList(list) {
@@ -320,7 +385,12 @@
     renderChips();
     renderList(list);
     renderMarkers(list);
+    renderCounts();
+  }
 
+  /* 마커는 그대로 두고 숫자·제목만 갱신합니다 */
+  function renderCounts() {
+    var list = filtered();
     var total = layerPlaces().length;
     $('resultCount').textContent = list.length === total
       ? total + '곳 모두 표시 중'
@@ -333,15 +403,31 @@
   function highlightInList(id) {
     var el = document.querySelector('.item[data-id="' + id.replace(/"/g, '\\"') + '"]');
     if (!el) return;
-    if (el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // 숨겨진 모바일 하단 시트를 억지로 스크롤하면 화면이 튀므로, 보일 때만 맞춰 줍니다.
+    if (listOnScreen() && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     el.classList.add('is-open');
+  }
+
+  /* 확대·클러스터 애니메이션 중에 팝업이 닫혀 버리는 경우를 대비해 잠시 뒤 한 번 더 확인합니다 */
+  function ensurePopupOpen(marker, id) {
+    [260, 900].forEach(function (delay) {
+      setTimeout(function () {
+        if (!map || !map.hasLayer(marker)) return;                       // 클러스터 안이거나 필터로 빠짐
+        if (state.userClosedAt && Date.now() - state.userClosedAt < 2500) return;
+        if (state.openId && state.openId !== id) return;                 // 사용자가 다른 곳을 열었음
+        var cur = map._popup && map._popup._source;
+        if (cur === marker) return;
+        marker.openPopup();
+        state.openId = id;
+      }, delay);
+    });
   }
 
   function markListItem(id) {
     var el = document.querySelector('.item[data-id="' + id.replace(/"/g, '\\"') + '"]');
     Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (n) { n.classList.remove('is-open'); });
     if (el) el.classList.add('is-open');
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (el && listOnScreen() && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
   function selectPlace(id, opts) {
@@ -363,7 +449,11 @@
     }
 
     var p = found.place;
-    var reveal = function () { found.marker.openPopup(); };
+    var reveal = function () {
+      state.userClosedAt = 0;
+      found.marker.openPopup();
+      ensurePopupOpen(found.marker, p.id);
+    };
     if (opts.fly !== false) {
       if (cluster && cluster.zoomToShowLayer) cluster.zoomToShowLayer(found.marker, reveal);
       else { map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 }); setTimeout(reveal, 700); }
@@ -427,11 +517,15 @@
       if (jb.length + nat.length < 50) throw new Error('too few rows');
       return jb.concat(nat);
     }).then(function (list) {
+      var before = JSON.stringify(places);
       places = list;
       $('dataStatus').textContent = '구글 시트 실시간 연동 (' +
         places.length + '곳, ' + new Date().toLocaleDateString('ko-KR') + ' 기준)';
       $('dataStatus').classList.add('live');
-      render();
+      // 내장 데이터와 같은 내용이면 다시 그리지 않습니다
+      // (불필요한 재렌더가 보고 있던 팝업을 닫는 일을 없앱니다)
+      if (before !== JSON.stringify(list)) render();
+      else renderCounts();
       return true;
     }).catch(function (e) {
       if (window.console && console.info) console.info('[지도] 시트 연동을 쓰지 않고 내장 데이터를 씁니다:', e.message);
@@ -480,7 +574,8 @@
       '연락처·운영시간: ' + (d.contact || '-'),
       '사유·메모: ' + (d.memo || '-'),
       '',
-      '— 전북 되살림·순환 지도 (' + location.href.split('#')[0] + ')'
+      '— 전북 되살림·순환 지도 (' + location.href.split('#')[0] + ')',
+      ORG_NAME + ' · 문의: 카카오 채팅 ' + KAKAO_CHAT
     ];
     return lines.join('\n');
   }
@@ -639,7 +734,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=11', { cache: 'no-store' })
+    fetch('data.json?v=12', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {

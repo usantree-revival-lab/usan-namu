@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>전북 되살림·순환 지도 | 되살림공유연구소</title>
-<meta name="description" content="전북의 수리·수선, 공유, 제로웨이스트 공간과 전국 업사이클링 시설·기업 123곳을 한눈에 보는 무료 지도. 되살림공유연구소.">
+<title>전북 되살림·순환 지도 | 우산나무(되살림공유연구소)</title>
+<meta name="description" content="전북의 수리·수선, 공유, 제로웨이스트 공간과 전국 업사이클링 시설·기업 123곳을 한눈에 보는 무료 지도. 우산나무(되살림공유연구소).">
 <meta property="og:title" content="🗺️ 전북 되살림·순환 지도">
-<meta property="og:description" content="수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링 — 되살림공유연구소">
+<meta property="og:description" content="수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링 — 우산나무(되살림공유연구소)">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f4037">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -24,7 +24,7 @@
       <p class="tagline">수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링</p>
     </div>
     <div class="hero-side">
-      <span class="org">되살림공유연구소</span>
+      <span class="org">우산나무(되살림공유연구소)</span>
       <button type="button" id="btnRequest" class="btn btn-request">
         <span aria-hidden="true">＋</span> 장소 추가·빼기 요청
       </button>
@@ -68,13 +68,14 @@
 </main>
 
 <footer class="foot">
-  <span class="foot-item">ⓒ 되살림공유연구소 · 이명주</span>
+  <span class="foot-item">ⓒ 우산나무(되살림공유연구소)</span>
   <span class="foot-sep">·</span>
   <span class="foot-item">데이터: <span id="dataStatus">내장 데이터</span></span>
   <span class="foot-sep">·</span>
   <span class="foot-item">지도: OpenStreetMap 기여자 · Esri</span>
   <span class="foot-sep">·</span>
   <button type="button" id="btnRequest2" class="link-btn">정보 수정·제보</button>
+  <a class="foot-kakao" href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카카오 채팅으로 문의</a>
 </footer>
 
 <!-- 장소 추가·빼기 요청 모달 -->
@@ -88,6 +89,7 @@
 
     <form id="reqForm" novalidate>
       <p class="modal-desc">지도에 없는 곳, 잘못된 정보, 문을 닫은 곳을 알려 주세요. 확인한 뒤 지도와 데이터에 반영합니다.</p>
+      <a class="modal-kakao" href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카카오 채팅으로 바로 문의하기</a>
 
       <fieldset class="seg">
         <legend>요청 구분 <span class="req">*</span></legend>
@@ -138,8 +140,9 @@
         <button type="submit" class="btn btn-primary" id="btnSend">요청 보내기</button>
         <button type="button" class="btn btn-ghost" id="btnMail">메일로 보내기</button>
         <button type="button" class="btn btn-ghost" id="btnCopy">내용 복사</button>
+        <a class="btn btn-kakao" id="btnKakao" href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카카오 채팅</a>
       </div>
-      <p class="form-note" id="formNote">보내신 내용은 되살림공유연구소(justicejeonju@gmail.com)로 접수됩니다.</p>
+      <p class="form-note" id="formNote">보내신 내용은 우산나무(되살림공유연구소)로 접수됩니다. 빠른 문의는 💬 카카오 채팅을 눌러 주세요.</p>
     </form>
 
     <div id="reqDone" class="done" hidden>
@@ -148,6 +151,7 @@
       <p>확인 후 지도와 데이터에 반영하겠습니다. 고맙습니다.</p>
       <div class="form-foot">
         <button type="button" class="btn btn-primary" data-close="1">닫기</button>
+        <a class="btn btn-kakao" href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카카오 채팅</a>
         <button type="button" class="btn btn-ghost" id="btnMailDone">접수가 안 됐다면 메일로 보내기</button>
       </div>
     </div>
@@ -158,6 +162,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=12"></script>
 </body>
 </html>

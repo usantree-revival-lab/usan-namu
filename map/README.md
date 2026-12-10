@@ -1,9 +1,10 @@
 # 🗺️ 전북 되살림·순환 지도
 
 수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링을 한 장의 지도에서 찾아보는 무료 웹 지도입니다.
-**되살림공유연구소**가 운영합니다.
+**우산나무(되살림공유연구소)**가 운영합니다.
 
-- 지도: https://usantree-revival-lab.github.io/jb-revival-map/
+- 지도: https://usantree-revival-lab.github.io/usan-namu/map/
+- 문의: 💬 카카오 채팅 https://pf.kakao.com/_lpxlWn/chat
 
 ## 무엇이 들어 있나
 

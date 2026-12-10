@@ -78,6 +78,8 @@ a{color:var(--green-600)}
 .btn-primary:hover{background:var(--green-800)}
 .btn-ghost{background:#fff;color:var(--green-800);border:1px solid var(--line)}
 .btn-ghost:hover{background:#f3f6f2}
+.btn-kakao{background:#fee500;color:#3a2a00;border:1px solid #f0d600;box-shadow:0 2px 0 #d9c200;text-decoration:none}
+.btn-kakao:hover{background:#ffd900}
 
 /* ── 탭 ─────────────────────────────── */
 .tabs{
@@ -226,6 +228,12 @@ a{color:var(--green-600)}
 }
 .foot-sep{color:#c9c3b4}
 .link-btn{border:0;background:none;padding:0;font-size:11.5px;color:var(--green-600);font-weight:700;text-decoration:underline}
+.foot-kakao{
+  border:1px solid #f0d600;background:#fee500;color:#3a2a00;
+  border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;
+  text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:3px;
+}
+.foot-kakao:hover{background:#ffd900}
 
 /* ── 모달 ───────────────────────────── */
 .modal{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;padding:16px}
@@ -246,6 +254,13 @@ a{color:var(--green-600)}
 }
 .icon-btn:hover{background:#e6e3d6}
 .modal-desc{margin:8px 0 14px;font-size:13px;color:var(--ink-2);line-height:1.55}
+.modal-kakao{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  background:#fffbe0;border:1px solid #f0e6a8;border-radius:12px;
+  padding:10px 12px;margin:0 0 14px;
+  font-size:13px;font-weight:800;color:#3a2a00;text-decoration:none;
+}
+.modal-kakao:hover{background:#fff6c0}
 .seg{border:0;padding:0;margin:0 0 12px}
 .seg legend{font-size:12.5px;font-weight:800;color:var(--ink-2);margin-bottom:6px}
 .seg label{
