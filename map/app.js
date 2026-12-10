@@ -5,11 +5,12 @@
 
   /* ── 설정 ───────────────────────────────────────────── */
   var SHEET_ID = '1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU';
+  /* headers=0 — gviz 기본 헤더 추론이 전국 탭에서 열을 뭉개므로 끕니다(첫 행은 parseCSV에서 헤더로 사용) */
   var SHEET_URLS = {
     jb: 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-        '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('전북_순환지도'),
+        '/gviz/tq?tqx=out:csv&headers=0&sheet=' + encodeURIComponent('전북_순환지도'),
     national: 'https://docs.google.com/spreadsheets/d/' + SHEET_ID +
-        '/gviz/tq?tqx=out:csv&sheet=' + encodeURIComponent('전국_업사이클링')
+        '/gviz/tq?tqx=out:csv&headers=0&sheet=' + encodeURIComponent('전국_업사이클링')
   };
   var REPORT_EMAIL = 'justicejeonju@gmail.com';
   /* 문의는 개인 전화번호 대신 카카오 채널 채팅으로 받습니다 */
@@ -30,20 +31,39 @@
   };
 
   var CATS = {
-    '수리·수선':            { color: '#e8590c' },
-    '공유':                 { color: '#1c7ed6' },
-    '제로웨이스트':         { color: '#2f9e44' },
-    '지속협·기관·단체':     { color: '#7048e8' },
-    '공공 새활용센터':      { color: '#0ca678' },
-    '협회·유관기관':        { color: '#5f3dc4' },
-    '업사이클링 기업·단체': { color: '#d6336c' }
+    '업사이클링·새활용':   { color: '#d6336c' },   /* 눈에 띄는 자주·핑크 — 새활용 기업·비영리·협동조합 */
+    '다회용기 대여':       { color: '#0b7285' },   /* 청록 — 다회용기 대여·세척 */
+    '수리·수선':           { color: '#e8590c' },
+    '공유':                { color: '#1c7ed6' },
+    '제로웨이스트':        { color: '#2f9e44' },
+    '지속협·기관·단체':    { color: '#7048e8' },
+    '공공 새활용센터':     { color: '#0ca678' },
+    '협회·유관기관':       { color: '#5f3dc4' }
   };
   var LAYERS = {
     jb:       { title: '전북 순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
-                cats: ['수리·수선', '공유', '제로웨이스트', '지속협·기관·단체'] },
+                cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '지속협·기관·단체'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
-                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링 기업·단체'] }
+                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용'] }
   };
+
+  /* 같은 뜻으로 묶어 검색합니다(예: '수리'로도 '수선' 항목이 걸림) */
+  var SYNONYMS = [
+    ['수리', '수선'],
+    ['새활용', '업사이클', '업사이클링', '리사이클', '리사이클링'],
+    ['다회용기', '다회용컵', '다회용', '용기', '컵']
+  ];
+  function searchHit(hay, t) {
+    var group = null;
+    for (var i = 0; i < SYNONYMS.length; i++) {
+      if (SYNONYMS[i].indexOf(t) !== -1) { group = SYNONYMS[i]; break; }
+    }
+    if (!group) return hay.indexOf(t) !== -1;
+    for (var j = 0; j < group.length; j++) {
+      if (hay.indexOf(group[j]) !== -1) return true;
+    }
+    return false;
+  }
 
   /* ── 상태 ───────────────────────────────────────────── */
   var state = {
@@ -393,12 +413,7 @@
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
       if (!tokens.length) return true;
       var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours].join(' '));
-      return tokens.every(function (t) {
-        if (t === '수리' || t === '수선') {
-          return hay.indexOf('수리') !== -1 || hay.indexOf('수선') !== -1;
-        }
-        return hay.indexOf(t) !== -1;
-      });
+      return tokens.every(function (t) { return searchHit(hay, t); });
     });
   }
 
@@ -899,7 +914,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=12', { cache: 'no-store' })
+    fetch('data.json?v=24', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {

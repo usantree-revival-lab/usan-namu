@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>전북 되살림·순환 지도 | 우산나무(되살림공유연구소)</title>
-<meta name="description" content="전북의 수리·수선, 공유, 제로웨이스트 공간과 전국 업사이클링 시설·기업 123곳을 한눈에 보는 무료 지도. 우산나무(되살림공유연구소).">
+<meta name="description" content="전북의 새활용(업사이클링) 기업·비영리, 다회용기 대여·세척, 수리·수선, 공유, 제로웨이스트 공간과 전국 업사이클링 시설·기업 145곳을 한눈에 보는 무료 지도. 우산나무(되살림공유연구소).">
 <meta property="og:title" content="🗺️ 전북 되살림·순환 지도">
-<meta property="og:description" content="수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링 — 우산나무(되살림공유연구소)">
+<meta property="og:description" content="업사이클링·새활용 · 다회용기 대여 · 수리·수선 · 공유 · 제로웨이스트 — 우산나무(되살림공유연구소)">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1f4037">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=23">
+<link rel="stylesheet" href="style.css?v=24">
 </head>
 <body>
 
@@ -21,7 +21,7 @@
   <div class="hero-in">
     <div class="brand">
       <h1><span class="emoji" aria-hidden="true">🗺️</span> 전북 되살림·순환 지도</h1>
-      <p class="tagline">수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링</p>
+      <p class="tagline">업사이클링·새활용 · 다회용기 대여 · 수리·수선 · 공유 · 제로웨이스트</p>
     </div>
     <div class="hero-side">
       <span class="org">우산나무(되살림공유연구소)</span>
@@ -45,7 +45,7 @@
   <div class="search-row">
     <div class="search-wrap">
       <svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-      <input id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="장소명·품목·지역 검색 (예: 옷, 우산 수리)" aria-label="장소 검색">
+      <input id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="장소명·품목·지역 검색 (예: 새활용, 다회용기, 우산 수리)" aria-label="장소 검색">
       <button type="button" id="clearSearch" class="clear-btn" hidden aria-label="검색어 지우기">✕</button>
     </div>
     <button type="button" id="btnSearch" class="search-go">🔍 검색</button>
@@ -53,7 +53,7 @@
       <option value="all">전체 지역</option>
     </select>
   </div>
-  <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+  <div class="chips" id="chips" role="group" aria-label="카테고리 필터" title="카테고리를 누르면 그 분류만 보입니다. 칩의 색 점이 지도 핀 색과 같습니다."></div>
   <div class="meta-row">
     <span id="resultCount" class="result-count">불러오는 중 …</span>
     <button type="button" id="btnFavCopy" class="btn btn-ghost btn-favcopy" hidden>📋 즐겨찾기 목록 복사</button>
@@ -114,6 +114,8 @@
           <select name="cat" id="catSelect">
             <option value="">선택 안 함</option>
             <optgroup label="전북 순환지도">
+              <option>업사이클링·새활용</option>
+              <option>다회용기 대여</option>
               <option>수리·수선</option>
               <option>공유</option>
               <option>제로웨이스트</option>
@@ -122,7 +124,7 @@
             <optgroup label="전국 업사이클링">
               <option>공공 새활용센터</option>
               <option>협회·유관기관</option>
-              <option>업사이클링 기업·단체</option>
+              <option>업사이클링·새활용</option>
             </optgroup>
             <option>기타</option>
           </select>
@@ -170,6 +172,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>
