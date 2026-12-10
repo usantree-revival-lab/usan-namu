@@ -80,10 +80,13 @@
   }
 
   function kakaoUrl(p) {
+    if (p.lat === null || p.lng === null) {
+      return 'https://map.kakao.com/link/search/' + encodeURIComponent(searchName(p));
+    }
     return 'https://map.kakao.com/link/map/' + encodeURIComponent(searchName(p)) + ',' + p.lat + ',' + p.lng;
   }
   function naverUrl(p) {
-    return 'https://map.naver.com/p/search/' + encodeURIComponent(searchName(p));
+    return 'https://map.naver.com/p/search/' + encodeURIComponent(searchName(p) + (p.region ? ' ' + p.region : ''));
   }
 
   /* ── CSV ────────────────────────────────────────────── */
@@ -278,6 +281,7 @@
           '<span class="item-name">' + esc(p.name) + '</span>' +
           '<p class="item-sub">' + esc([p.region, p.desc].filter(Boolean).join(' · ')) + '</p>' +
           '<span class="item-tag">' + esc(p.cat) + '</span>' +
+          (p.lat === null ? '<span class="item-tag warn">위치 미확인</span>' : '') +
         '</div></li>';
     });
     ul.innerHTML = html;
@@ -306,18 +310,38 @@
     el.classList.add('is-open');
   }
 
-  function selectPlace(id, opts) {
-    opts = opts || {};
-    var found = markers.filter(function (m) { return m.place.id === id; })[0];
-    if (!found) return;
-    var p = found.place;
-    if (opts.fly !== false) {
-      map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 14), { duration: 0.6 });
-    }
-    found.marker.openPopup();
+  function markListItem(id) {
     var el = document.querySelector('.item[data-id="' + id.replace(/"/g, '\\"') + '"]');
     Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (n) { n.classList.remove('is-open'); });
     if (el) el.classList.add('is-open');
+    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  function selectPlace(id, opts) {
+    opts = opts || {};
+    var found = markers.filter(function (m) { return m.place.id === id; })[0];
+    markListItem(id);
+
+    if (!found) {
+      // 좌표 미확인 장소: 지도 중앙에 안내 팝업으로 보여 줍니다
+      var p0 = places.filter(function (x) { return x.id === id; })[0];
+      if (p0) {
+        L.popup({ maxWidth: 300, minWidth: 260 })
+          .setLatLng(map.getCenter())
+          .setContent(popupHtml(p0) + '<p class="pop-note"><b>안내</b> 주소가 공개되지 않아 지도에 표시하지 못했습니다.</p>')
+          .openOn(map);
+      }
+      if (window.matchMedia('(max-width:900px)').matches) closePanel();
+      return;
+    }
+
+    var p = found.place;
+    var reveal = function () { found.marker.openPopup(); };
+    if (opts.fly !== false) {
+      if (cluster && cluster.zoomToShowLayer) cluster.zoomToShowLayer(found.marker, reveal);
+      else { map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 }); setTimeout(reveal, 700); }
+    } else { reveal(); }
+
     Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (n) { n.classList.remove('is-open'); });
     var icon = found.marker.getElement();
     if (icon) icon.classList.add('is-open');
