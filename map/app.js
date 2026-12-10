@@ -629,7 +629,7 @@
     initMap();
     bind();
 
-    fetch('data.json?v=4', { cache: 'no-store' })
+    fetch('data.json?v=5', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
