@@ -637,8 +637,9 @@
   function boot() {
     initMap();
     bind();
+    window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=10', { cache: 'no-store' })
+    fetch('data.json?v=11', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
@@ -647,8 +648,8 @@
         });
         $('dataStatus').textContent = '내장 데이터 ' + places.length + '곳 (' + (json.generated || '') + ')';
         render();
+        map.invalidateSize();   // 화면 크기를 먼저 확정한 뒤 권역에 맞춥니다
         fitLayer();
-        map.invalidateSize();
       })
       .catch(function () {
         $('dataStatus').textContent = '데이터를 불러오지 못했습니다';
