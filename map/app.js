@@ -225,13 +225,22 @@
     return rows;
   }
 
+  /* 시트 열 위치— 헤더 글자가 비어 오는 열이 있어(위도·경도·번호) 위치로도 읽습니다 */
+  var COLS = {
+    '번호': 0, '카테고리': 1, '권역/시군': 2, '이름': 3, '도로명주소': 4,
+    '위도': 5, '경도': 6, '전화번호': 7, '운영시간': 8, '주요내용/품목': 9,
+    '홈페이지/SNS': 10, '영업확인': 11, '비고': 12
+  };
+
   function sheetRowsToPlaces(rows, layer) {
     if (!rows || rows.length < 2) return [];
     var head = rows[0].map(function (h) { return String(h).trim(); });
     var idx = {};
-    head.forEach(function (h, i) { idx[h] = i; });
-    var need = ['이름', '위도', '경도'];
-    for (var k = 0; k < need.length; k++) if (!(need[k] in idx)) return [];
+    head.forEach(function (h, i) { if (h) idx[h] = i; });
+    /* headers=0으로 받으면 숫자 열의 머리글(번호·위도·경도)이 비어 옴 → 열 위치 방식으로 대체 */
+    if (idx['이름'] == null || idx['위도'] == null || idx['경도'] == null || idx['번호'] == null) {
+      idx = COLS;
+    }
 
     var out = [];
     for (var r = 1; r < rows.length; r++) {
