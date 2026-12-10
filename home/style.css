@@ -254,6 +254,9 @@ h1 em{font-style:normal;color:var(--green)}
   padding:10px 12px;background:#fff;border-top:1px solid var(--line);
 }
 .panel .shot{border-color:rgba(255,255,255,.16);box-shadow:0 22px 46px rgba(4,26,17,.35)}
+@media (min-width:900px){
+  .panel .shot img{height:300px;object-fit:cover;object-position:52% 50%}
+}
 .panel .shot figcaption{background:#0B3C28;color:rgba(255,255,255,.62);border-top:1px solid rgba(255,255,255,.12)}
 
 /* ── 박스・단계 ────────────────────────── */
@@ -358,13 +361,16 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 .linkrow > span:last-child{color:#B9CCC2;font-size:14px}
 
 .org{
-  display:flex;flex-wrap:wrap;gap:6px 16px;
+  display:grid;gap:2px;
   margin-top:26px;padding-top:18px;
   border-top:1px solid rgba(15,36,27,.08);
   font-size:12.5px;color:var(--dim);
 }
-.org span{position:relative}
-.org span + span::before{content:"";position:absolute;left:-9px;top:50%;width:2px;height:2px;border-radius:50%;background:#C3D3CA}
+@media (min-width:600px){
+  .org{display:flex;flex-wrap:wrap;gap:6px 16px}
+  .org span{position:relative}
+  .org span + span::before{content:"";position:absolute;left:-9px;top:50%;width:2px;height:2px;border-radius:50%;background:#C3D3CA}
+}
 
 /* ── 하단 ──────────────────────────────── */
 .foot{border-top:1px solid var(--line);padding:26px 0 40px}
