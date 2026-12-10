@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" as="image" href="assets/brand-usan.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -253,31 +253,49 @@
           <p>되살림공유연구소와 대표가 맡아 해 온 사업을 적었습니다. 연도는 공개 자료로 확인되는 것만 적고, 확인되지 않은 것은 비워 두었습니다.</p>
         </div>
         <div class="acts">
-          <div class="tabs" role="tablist" aria-label="맡아 해 온 일">
+          <div class="acts-nav" role="tablist" aria-label="맡아 해 온 일" aria-orientation="vertical">
             <button class="tab on" type="button" role="tab" id="tab-1" aria-controls="act-1" aria-selected="true">
-              <span class="n">01</span>다회용기 대여
+              <span class="n">01</span><span class="t">공유우산 운영</span>
             </button>
             <button class="tab" type="button" role="tab" id="tab-2" aria-controls="act-2" aria-selected="false" tabindex="-1">
-              <span class="n">02</span>공유우산 시범 <span class="yr">2024</span>
+              <span class="n">02</span><span class="t">우산 수리</span>
             </button>
             <button class="tab" type="button" role="tab" id="tab-3" aria-controls="act-3" aria-selected="false" tabindex="-1">
-              <span class="n">03</span>순환 지도 <span class="yr">2026</span>
+              <span class="n">03</span><span class="t">되살림·순환 지도</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-4" aria-controls="act-4" aria-selected="false" tabindex="-1">
+              <span class="n">04</span><span class="t">업사이클링 지도</span>
+            </button>
+            <button class="tab" type="button" role="tab" id="tab-5" aria-controls="act-5" aria-selected="false" tabindex="-1">
+              <span class="n">05</span><span class="t">다회용기 대여</span>
             </button>
           </div>
-          <div class="pane on" role="tabpanel" id="act-1" aria-labelledby="tab-1">
-            <h3>완주군 다회용기 대여 사업</h3>
-            <p class="desc">되살림공유연구소 대표가 공유마을사회적협동조합을 통해 진행한 사업입니다. 다회용기를 빌려 쓰고 돌려주는 흐름을 군 안에서 처음 만들어 본 일이었습니다.</p>
-            <p class="fine">공유마을사회적협동조합은 되살림공유연구소와 별개의 법인입니다.</p>
-          </div>
-          <div class="pane" role="tabpanel" id="act-2" aria-labelledby="tab-2" hidden>
-            <h3>고산고등학교 공유우산 대여·반납 시스템 시범 운영</h3>
-            <p class="desc">학교에 공유우산 대여·반납 시스템을 시범으로 설치해, 학생들이 우산을 빌려 쓰고 학교로 돌려놓는 흐름을 만들어 봤습니다.</p>
-            <p class="fine">지금도 고산고등학교는 공유우산 거점 세 곳 가운데 하나입니다.</p>
-          </div>
-          <div class="pane" role="tabpanel" id="act-3" aria-labelledby="tab-3" hidden>
-            <h3>전북 되살림·순환 지도 제작·운영</h3>
-            <p class="desc">지역의 새활용·수리·다회용기·공유·제로웨이스트 거점과 전국 업사이클링 시설을 모아 145곳을 한 장에 올렸습니다. 없어진 곳과 새로 생긴 곳을 계속 확인해 고칩니다.</p>
-            <p class="fine">방문 전에 여는지 확인하실 수 있도록 마지막 확인 날짜를 함께 적었습니다.</p>
+          <div class="acts-body">
+            <div class="pane on" role="tabpanel" id="act-1" aria-labelledby="tab-1">
+              <h3>공유우산 운영</h3>
+              <p class="desc">율소리카페, 청촌방앗간, 고산고등학교 세 곳에 우산을 두고 빌려 쓰고 돌려주는 흐름을 운영합니다. 우산마다 QR이 붙어 있어 휴대폰으로 빌리고, 비를 피한 곳에서 가까운 거점에 돌려놓습니다.</p>
+              <p class="fine">우산 번호 U-001 ~ U-060 · 2024년 고산고등학교 시범 운영에서 시작해 지금은 세 거점으로 이어가고 있습니다.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="act-2" aria-labelledby="tab-2" hidden>
+              <h3>우산 수리</h3>
+              <p class="desc">버려지는 우산을 살립니다. 거점에서 고장을 발견하면 QR로 수리를 접수하고, 고장 부위를 확인해 살릴 수 있는 우산은 고쳐서 다시 대여에 올립니다.</p>
+              <p class="fine">사진은 카카오톡 채널이나 당근 비즈프로필로 보내 주시면 확인이 빠릅니다.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="act-3" aria-labelledby="tab-3" hidden>
+              <h3>되살림·순환 지도</h3>
+              <p class="desc">지역의 다회용기 대여·세척, 수리·수선, 공유, 제로웨이스트 공간을 한 장에 145곳을 올려 두었습니다. 없어진 곳과 새로 생긴 곳을 계속 확인해 고칩니다.</p>
+              <p class="fine">방문 전에 여는지 확인하실 수 있도록 마지막으로 확인한 날짜를 함께 적었습니다.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="act-4" aria-labelledby="tab-4" hidden>
+              <h3>업사이클링·재활용 지도</h3>
+              <p class="desc">전북의 새활용(업사이클링) 기업과 비영리단체, 그리고 전국 업사이클링 시설을 따로 모아 지도에 올렸습니다. 폐자원을 무엇으로 다시 살리는 곳인지 찾아볼 수 있습니다.</p>
+              <p class="fine">지도에서 '업사이클링·새활용'을 고르면 바로 볼 수 있습니다.</p>
+            </div>
+            <div class="pane" role="tabpanel" id="act-5" aria-labelledby="tab-5" hidden>
+              <h3>완주군 다회용기 대여 사업</h3>
+              <p class="desc">되살림공유연구소 대표가 공유마을사회적협동조합을 통해 진행한 사업입니다. 다회용기를 빌려 쓰고 돌려주는 흐름을 군 안에서 만들어 본 일이었습니다.</p>
+              <p class="fine">공유마을사회적협동조합은 되살림공유연구소와 별개의 법인입니다.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -372,7 +390,7 @@
 })();
 
 (function(){
-  var tabs = [].slice.call(document.querySelectorAll('.tabs .tab'));
+  var tabs = [].slice.call(document.querySelectorAll('.acts-nav .tab'));
   if (!tabs.length) return;
   function pick(tab){
     tabs.forEach(function(t){
