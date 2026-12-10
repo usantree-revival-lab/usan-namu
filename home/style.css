@@ -61,8 +61,14 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
   border-bottom:1px solid rgba(226,236,230,.9);
 }
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:18px;height:62px}
-.brand img{height:26px;width:auto}
-@media (min-width:760px){.brand img{height:29px}}
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand .mark{height:30px;width:auto}
+.brand .word{height:22px;width:auto}
+@media (min-width:760px){
+  .brand{gap:11px}
+  .brand .mark{height:34px}
+  .brand .word{height:25px}
+}
 
 .nav{display:flex;align-items:center;gap:20px;font-size:14px;color:var(--dim);white-space:nowrap}
 .nav a{transition:color .18s}
