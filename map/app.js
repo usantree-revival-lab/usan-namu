@@ -140,6 +140,10 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function needsCheck(p) {
+    var txt = [p.verified, p.note, p.tel, p.hours].join(' ');
+    return /확인\s*필요|확인\s*안\s*됨|방문\s*전.*확인|운영\s*여부|거점\s*운영\s*확정은\s*미확인|운영시간\s*미확인/.test(txt);
+  }
   function norm(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
   function catColor(c) { return (CATS[c] && CATS[c].color) || '#6b7280'; }
   function searchName(p) { return String(p.name).replace(/\s*\([^)]*\)\s*$/, '').trim() || p.name; }
@@ -352,11 +356,15 @@
     var note = [];
     if (p.verified) note.push('확인: ' + esc(p.verified));
     if (p.note) note.push(esc(p.note));
+    var warnBox = needsCheck(p)
+      ? '<div class="pop-warn">📞 운영 여부나 위치가 바뀌었을 수 있어요. 방문 전 전화로 먼저 확인해 보세요.</div>'
+      : '';
 
     return '<div class="pop">' +
       '<div class="pop-top"><span class="badge" style="background:' + catColor(p.cat) + '">' + esc(p.cat) + '</span>' +
       (p.region ? '<span class="badge" style="background:#eef2ec;color:#2b5c4b">' + esc(p.region) + '</span>' : '') + '</div>' +
       '<h3>' + esc(p.name) + '</h3>' +
+      warnBox +
       (rows.length ? '<dl>' + rows.join('') + '</dl>' : '') +
       '<button type="button" class="fav-btn' + (isFav(p.id) ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (isFav(p.id) ? 'true' : 'false') + '" title="' + (isFav(p.id) ? '즐겨찾기에서 빼기' : '즐겨찾기에 저장') + '">' + favLabel(isFav(p.id)) + '</button>' +
       '<div class="pop-actions">' +
@@ -467,6 +475,7 @@
           '<span class="item-name">' + esc(p.name) + '</span>' +
           '<p class="item-sub">' + esc([p.region, p.desc].filter(Boolean).join(' · ')) + '</p>' +
           '<span class="item-tag">' + esc(p.cat) + '</span>' +
+          (needsCheck(p) ? '<span class="item-tag warn">방문 전 확인</span>' : '') +
           (p.lat === null ? '<span class="item-tag warn">위치 미확인</span>' : '') +
         '</div>' +
         '<button type="button" class="item-fav' + (isFav(p.id) ? ' is-on' : '') + '" data-fav="' + esc(p.id) + '" aria-pressed="' + (isFav(p.id) ? 'true' : 'false') + '" title="' + (isFav(p.id) ? '즐겨찾기에서 빼기' : '즐겨찾기에 저장') + '">' + (isFav(p.id) ? '★' : '☆') + '</button>' +
