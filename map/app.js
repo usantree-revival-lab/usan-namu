@@ -348,7 +348,12 @@
     var tel = telHref(p.tel);
     var rows = [];
     if (p.addr) rows.push('<dt>주소</dt><dd>' + esc(p.addr) + '</dd>');
-    if (p.tel) rows.push('<dt>전화</dt><dd>' + (tel ? '<a href="' + tel + '">' + esc(p.tel) + '</a>' : esc(p.tel)) + '</dd>');
+    if (p.tel) {
+      var telHtml = p.tel.indexOf('카카오') !== -1
+        ? '<a href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener">' + esc(p.tel) + '</a>'
+        : (tel ? '<a href="' + tel + '">' + esc(p.tel) + '</a>' : esc(p.tel));
+      rows.push('<dt>전화</dt><dd>' + telHtml + '</dd>');
+    }
     if (p.hours) rows.push('<dt>운영</dt><dd>' + esc(p.hours) + '</dd>');
     if (p.desc) rows.push('<dt>품목</dt><dd>' + esc(p.desc) + '</dd>');
     if (p.home) rows.push('<dt>홈피</dt><dd><a href="' + esc(p.home) + '" target="_blank" rel="noopener">' + esc(homeLabel(p)) + '</a></dd>');
@@ -388,7 +393,12 @@
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
       if (!tokens.length) return true;
       var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours].join(' '));
-      return tokens.every(function (t) { return hay.indexOf(t) !== -1; });
+      return tokens.every(function (t) {
+        if (t === '수리' || t === '수선') {
+          return hay.indexOf('수리') !== -1 || hay.indexOf('수선') !== -1;
+        }
+        return hay.indexOf(t) !== -1;
+      });
     });
   }
 
