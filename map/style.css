@@ -405,6 +405,16 @@ a{color:var(--green-600)}
   .grid2{grid-template-columns:1fr}
 }
 
+/* 아주 좁은 화면: 검색줄을 두 줄로 나누고, 칩 줄은 옆으로 넘기는 느낌을 줍니다 */
+@media (max-width:480px){
+  .search-row{flex-wrap:wrap}
+  .search-wrap{flex:1 1 100%}
+  .search-go{flex:1 1 auto;justify-content:center}
+  .region-select{flex:1 1 auto;max-width:none}
+  .chips{-webkit-mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.15));
+         mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.15))}
+}
+
 /* 접근성 */
 :focus-visible{outline:3px solid rgba(47,125,91,.45);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
