@@ -639,7 +639,7 @@
   /* ── 실시간 시트 연동 ─────────────────────────────────── */
   function fetchCsv(url, ms) {
     var ctl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 7000);
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, ms || 15000);
     return fetch(url, { cache: 'no-store', signal: ctl ? ctl.signal : undefined })
       .then(function (r) {
         if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -649,8 +649,7 @@
       .catch(function (e) { clearTimeout(timer); throw e; });
   }
 
-  function refreshFromSheet() {
-    return Promise.all([
+  function refreshFromSheet() {    return Promise.all([
       fetchCsv(SHEET_URLS.jb),
       fetchCsv(SHEET_URLS.national)
     ]).then(function (txt) {
