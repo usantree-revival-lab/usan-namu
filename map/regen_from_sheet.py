@@ -70,6 +70,7 @@ def norm(rows, layer):
         })
     return out
 
+os.makedirs(os.path.join(HERE, '..', 'tmp'), exist_ok=True)
 places = []
 for layer, tab in TABS:
     rows = fetch_csv(tab, os.path.join(HERE, '..', 'tmp', layer + '.csv'))
