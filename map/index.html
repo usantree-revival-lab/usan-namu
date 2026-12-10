@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>전북 되살림·순환 지도 | 되살림공유연구소</title>
+<meta name="description" content="전북의 수리·수선, 공유, 제로웨이스트 공간과 전국 업사이클링 시설·기업 123곳을 한눈에 보는 무료 지도. 되살림공유연구소.">
+<meta property="og:title" content="🗺️ 전북 되살림·순환 지도">
+<meta property="og:description" content="수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링 — 되살림공유연구소">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f4037">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="brand">
+      <h1><span class="emoji" aria-hidden="true">🗺️</span> 전북 되살림·순환 지도</h1>
+      <p class="tagline">수리·수선 · 공유 · 제로웨이스트 · 전국 업사이클링</p>
+    </div>
+    <div class="hero-side">
+      <span class="org">되살림공유연구소</span>
+      <button type="button" id="btnRequest" class="btn btn-request">
+        <span aria-hidden="true">＋</span> 장소 추가·빼기 요청
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" role="tablist" aria-label="권역 선택">
+  <button type="button" class="tab is-active" role="tab" aria-selected="true" data-layer="jb">
+    전북 순환지도 <span class="cnt" id="cnt-jb">–</span>
+  </button>
+  <button type="button" class="tab" role="tab" aria-selected="false" data-layer="national">
+    전국 업사이클링 <span class="cnt" id="cnt-national">–</span>
+  </button>
+</nav>
+
+<section class="tools">
+  <div class="search-wrap">
+    <svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+    <input id="search" type="search" autocomplete="off" placeholder="장소명·시군·품목 검색 (예: 우산, 구두, 가전, 악기, 전주)" aria-label="장소 검색">
+    <button type="button" id="clearSearch" class="clear-btn" hidden aria-label="검색어 지우기">✕</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="카테고리 필터"></div>
+  <div class="meta-row">
+    <span id="resultCount" class="result-count">불러오는 중 …</span>
+    <button type="button" id="btnList" class="btn btn-ghost only-mobile">목록 보기</button>
+  </div>
+</section>
+
+<main class="stage">
+  <aside id="panel" class="panel" aria-label="장소 목록">
+    <div class="panel-grab" id="panelGrab" aria-hidden="true"><span></span></div>
+    <div class="panel-head">
+      <strong id="panelTitle">전북 순환지도</strong>
+      <button type="button" id="btnPanelClose" class="icon-btn only-mobile" aria-label="목록 닫기">✕</button>
+    </div>
+    <ul id="list" class="list"></ul>
+    <p id="emptyMsg" class="empty" hidden>조건에 맞는 곳이 없습니다.<br>다른 검색어나 카테고리를 눌러 보세요.</p>
+  </aside>
+  <div id="map" class="map" aria-label="지도"></div>
+</main>
+
+<footer class="foot">
+  <span class="foot-item">ⓒ 되살림공유연구소 · 이명주</span>
+  <span class="foot-sep">·</span>
+  <span class="foot-item">데이터: <span id="dataStatus">내장 데이터</span></span>
+  <span class="foot-sep">·</span>
+  <span class="foot-item">지도: OpenStreetMap · CARTO</span>
+  <span class="foot-sep">·</span>
+  <button type="button" id="btnRequest2" class="link-btn">정보 수정·제보</button>
+</footer>
+
+<!-- 장소 추가·빼기 요청 모달 -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close="1"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h2 id="modalTitle">장소 추가·빼기 요청</h2>
+      <button type="button" class="icon-btn" data-close="1" aria-label="닫기">✕</button>
+    </div>
+
+    <form id="reqForm" novalidate>
+      <p class="modal-desc">지도에 없는 곳, 잘못된 정보, 문을 닫은 곳을 알려 주세요. 확인한 뒤 지도와 데이터에 반영합니다.</p>
+
+      <fieldset class="seg">
+        <legend>요청 구분 <span class="req">*</span></legend>
+        <label><input type="radio" name="type" value="새 장소 추가" checked><span>새 장소 추가</span></label>
+        <label><input type="radio" name="type" value="정보 수정"><span>정보 수정</span></label>
+        <label><input type="radio" name="type" value="폐업·제외(빼기) 요청"><span>폐업·빼기 요청</span></label>
+      </fieldset>
+
+      <div class="grid2">
+        <label class="fld">지역
+          <input name="region" type="text" placeholder="예: 전북 완주" autocomplete="off">
+        </label>
+        <label class="fld">카테고리
+          <select name="cat" id="catSelect">
+            <option value="">선택 안 함</option>
+            <optgroup label="전북 순환지도">
+              <option>수리·수선</option>
+              <option>공유</option>
+              <option>제로웨이스트</option>
+              <option>지속협·기관·단체</option>
+            </optgroup>
+            <optgroup label="전국 업사이클링">
+              <option>공공 새활용센터</option>
+              <option>협회·유관기관</option>
+              <option>업사이클링 기업·단체</option>
+            </optgroup>
+            <option>기타</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="fld">장소명 <span class="req">*</span>
+        <input name="name" type="text" placeholder="예: 우산수리수리마수리" autocomplete="off" required>
+      </label>
+      <label class="fld">주소
+        <input name="addr" type="text" placeholder="도로명주소를 알면 더 빠릅니다" autocomplete="off">
+      </label>
+      <label class="fld">연락처 · 운영시간
+        <input name="contact" type="text" placeholder="예: 063-000-0000 / 평일 10:00-18:00" autocomplete="off">
+      </label>
+      <label class="fld">사유 · 메모
+        <textarea name="memo" rows="3" placeholder="어떤 점을 고쳐야 하는지, 언제 문을 닫았는지 등"></textarea>
+      </label>
+
+      <p class="form-err" id="formErr" hidden></p>
+
+      <div class="form-foot">
+        <button type="submit" class="btn btn-primary" id="btnSend">요청 보내기</button>
+        <button type="button" class="btn btn-ghost" id="btnMail">메일로 보내기</button>
+        <button type="button" class="btn btn-ghost" id="btnCopy">내용 복사</button>
+      </div>
+      <p class="form-note" id="formNote">보내신 내용은 되살림공유연구소(justicejeonju@gmail.com)로 접수됩니다.</p>
+    </form>
+
+    <div id="reqDone" class="done" hidden>
+      <div class="done-icon" aria-hidden="true">✅</div>
+      <h3>요청이 접수되었습니다</h3>
+      <p>확인 후 지도와 데이터에 반영하겠습니다. 고맙습니다.</p>
+      <div class="form-foot">
+        <button type="button" class="btn btn-primary" data-close="1">닫기</button>
+        <button type="button" class="btn btn-ghost" id="btnMailDone">접수가 안 됐다면 메일로 보내기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<iframe name="gform-sink" id="gform-sink" title="요청 전송" style="display:none"></iframe>
+
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
