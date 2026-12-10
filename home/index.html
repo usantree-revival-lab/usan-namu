@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="assets/favicon.png">
 <link rel="preload" as="image" href="assets/brand-usan.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,6 +45,16 @@
     </nav>
   </div>
 </header>
+
+<nav class="toc" aria-label="섹션 목차">
+  <a href="#map"><span>01</span>지도</a>
+  <a href="#repair"><span>02</span>우산 수리</a>
+  <a href="#share"><span>03</span>공유우산</a>
+  <a href="#upcycle"><span>04</span>새활용</a>
+  <a href="#history"><span>05</span>해 온 일</a>
+  <a href="#places"><span>06</span>함께 하는 곳</a>
+  <a href="#contact"><span>07</span>문의</a>
+</nav>
 
 <main>
 
@@ -329,6 +339,23 @@
     <a href="https://usantree-revival-lab.github.io/usan-namu/">공유우산 대여·반납</a>
   </div>
 </footer>
+
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('.toc a'));
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  var map = {};
+  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (!e.isIntersecting) return;
+      links.forEach(function(a){ a.classList.remove('on'); });
+      if (map[e.target.id]) map[e.target.id].classList.add('on');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  [].slice.call(document.querySelectorAll('main section[id]')).forEach(function(s){ io.observe(s); });
+})();
+</script>
 
 </body>
 </html>
