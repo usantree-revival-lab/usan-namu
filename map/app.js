@@ -183,6 +183,7 @@
     osm.addTo(map);
     L.control.layers({ 'OpenStreetMap': osm, 'Esri 지도': esri }, null, { position: 'topright', collapsed: true }).addTo(map);
     map.attributionControl.setPrefix(false);
+    window.__map = map;
 
     cluster = L.markerClusterGroup({
       showCoverageOnHover: false,
@@ -375,14 +376,16 @@
   }
 
   function fitLayer() {
-    var pts = markers.map(function (m) { return [m.place.lat, m.place.lng]; });
     var cfg = LAYERS[state.layer];
+    var pts = markers.map(function (m) { return [m.place.lat, m.place.lng]; });
     if (!pts.length) { map.setView(cfg.center, cfg.zoom); return; }
-    map.fitBounds(L.latLngBounds(pts), { padding: [36, 36], maxZoom: 12 });
-    // 너무 넓게(해외까지) 보이면 권역 기본 화면으로 되돌립니다
-    if (map.getZoom() < cfg.minZoom) {
+    var bounds = L.latLngBounds(pts);
+    var fitZoom = Math.min(map.getBoundsZoom(bounds, false, L.point(72, 72)), 12);
+    if (fitZoom < cfg.minZoom) {
+      // 점이 성기게 흩어져 너무 넓게(해외까지) 보이면 권역 기본 화면으로
       map.setView(cfg.center, cfg.zoom);
-      map.setZoom(cfg.zoom);
+    } else {
+      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
     }
   }
 
@@ -635,7 +638,7 @@
     initMap();
     bind();
 
-    fetch('data.json?v=8', { cache: 'no-store' })
+    fetch('data.json?v=9', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
