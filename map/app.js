@@ -45,7 +45,8 @@
   /* ── 상태 ───────────────────────────────────────────── */
   var state = { layer: 'jb', cat: 'all', q: '' };
   var places = [];            // 현재 화면에 쓰는 전체 데이터
-  var markers = [];           // { place, marker }
+  var markers = [];           // { place, marker } (좌표 있는 장소만)
+  var cluster = null;
   var map = null;
   var ignoreHash = false;
 
@@ -126,7 +127,8 @@
       if (!row || !row.length) continue;
       var get = function (name) { var j = idx[name]; return (j == null || row[j] == null) ? '' : String(row[j]).trim(); };
       var lat = parseFloat(get('위도')), lng = parseFloat(get('경도'));
-      if (!isFinite(lat) || !isFinite(lng)) continue;
+      var hasCoord = isFinite(lat) && isFinite(lng);
+      if (!hasCoord && !get('이름')) continue;
       var rawHome = get('홈페이지/SNS');
       out.push({
         id: layer + '-' + (get('번호') || r),
@@ -136,7 +138,8 @@
         region: get('권역/시군'),
         name: get('이름'),
         addr: get('도로명주소'),
-        lat: lat, lng: lng,
+        lat: hasCoord ? lat : null,
+        lng: hasCoord ? lng : null,
         tel: get('전화번호'),
         hours: get('운영시간'),
         desc: get('주요내용/품목'),
@@ -169,12 +172,32 @@
       zoomControl: true,
       worldCopyJump: true
     });
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      subdomains: 'abcd',
+    var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>'
-    }).addTo(map);
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> 기여자'
+    });
+    var esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; Esri'
+    });
+    osm.addTo(map);
+    L.control.layers({ 'OpenStreetMap': osm, 'Esri 지도': esri }, null, { position: 'topright', collapsed: true }).addTo(map);
     map.attributionControl.setPrefix(false);
+
+    cluster = L.markerClusterGroup({
+      showCoverageOnHover: false,
+      spiderfyOnMaxZoom: true,
+      disableClusteringAtZoom: 15,
+      maxClusterRadius: 46,
+      iconCreateFunction: function (c) {
+        return L.divIcon({
+          html: '<div>' + c.getChildCount() + '</div>',
+          className: 'marker-cluster',
+          iconSize: L.point(38, 38)
+        });
+      }
+    });
+    map.addLayer(cluster);
 
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
 
@@ -261,13 +284,16 @@
   }
 
   function renderMarkers(list) {
-    markers.forEach(function (m) { map.removeLayer(m.marker); });
-    markers = list.map(function (p) {
+    if (!cluster) return;
+    cluster.clearLayers();
+    markers = [];
+    list.forEach(function (p) {
+      if (p.lat === null || p.lng === null) return;
       var marker = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.name, riseOnHover: true });
       marker.bindPopup(popupHtml(p), { maxWidth: 300, minWidth: 260, autoPanPadding: [24, 24] });
       marker.on('click', function () { highlightInList(p.id); });
-      marker.addTo(map);
-      return { place: p, marker: marker };
+      cluster.addLayer(marker);
+      markers.push({ place: p, marker: marker });
     });
   }
 
@@ -603,7 +629,7 @@
     initMap();
     bind();
 
-    fetch('data.json?v=3', { cache: 'no-store' })
+    fetch('data.json?v=4', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
