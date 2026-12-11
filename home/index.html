@@ -228,7 +228,6 @@
         <p class="cbook-d" id="bookDesc">분실 부담 때문에 일회용을 사게 되는 자리에서, 무엇이 갖춰지면 다회용으로 돌아오는지 담은 4컷 만화입니다. (2026년 12월)</p>
         <div class="cbook-bar" id="bookBar" hidden>
           <span class="bk-count" id="bkCount">1 / 5</span>
-          <button class="cbook-big" id="bookBig" type="button">크게 보기</button>
         </div>
       </div>
 
@@ -301,8 +300,7 @@
         imgEl.addEventListener('keydown', function(e){
           if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(1); }
         });
-        var bigBtn = document.getElementById('bookBig');
-        if (bigBtn) bigBtn.addEventListener('click', function(e){ e.preventDefault(); bigView(); });
+
         document.addEventListener('keydown', function(e){
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
           if (!frame) return;
