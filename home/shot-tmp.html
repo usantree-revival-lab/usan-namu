@@ -10,7 +10,7 @@
 </style>
 </head>
 <body>
-<iframe id="f" title="home preview"></iframe>
+<iframe id="f" title="home preview" aria-hidden="true" tabindex="-1"></iframe>
 <script>
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w') || '1440', 10);
