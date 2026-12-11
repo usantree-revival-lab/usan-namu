@@ -868,7 +868,7 @@
 
     /* 새 장소 4곳 추가 안내 팝업 */
     var pop = $('updatePop');
-    var popKey = 'usan_map_notice_20261211_4';
+    var popKey = 'usan_map_notice_20261211_v2';
     if (pop) {
       try {
         if (!localStorage.getItem(popKey)) pop.hidden = false;
