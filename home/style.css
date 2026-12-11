@@ -1184,3 +1184,6 @@ details[id]{scroll-margin-top:76px}
 /* 활동 만화 — 앞 섹션(이용 방법 만화)과 이어지는 종이 바탕이라 위 여백만 줄인다 */
 #comics-work{padding-top:46px}
 @media (min-width:900px){#comics-work{padding-top:72px}}
+
+/* hidden 속성이 붙은 요소는 확실히 감춘다 (.cbook-bar 등) */
+.cbook-bar[hidden]{display:none !important}
