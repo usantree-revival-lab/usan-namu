@@ -1102,21 +1102,21 @@ details[id]{scroll-margin-top:76px}
 .foot{background:var(--paper)}
 
 /* ── 활동 만화 — 한 편씩 넘기는 책자 ─────────── */
-.book{max-width:780px;margin:0 auto}
-.book-t{
+.cbook{max-width:780px;margin:0 auto}
+.cbook-t{
   margin:0 0 14px;font-size:clamp(1.08rem,4.6vw,1.42rem);line-height:1.4;
   letter-spacing:-.035em;font-weight:800;color:var(--ink);
 }
-.book-frame{
+.cbook-frame{
   display:flex;align-items:center;justify-content:center;
   border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;
 }
-.book-frame img{
+.cbook-frame img{
   display:block;width:100%;height:auto;
   max-height:min(74vh,640px);object-fit:contain;background:#fff;
 }
-.book-d{margin:13px 0 0;font-size:14px;line-height:1.78;color:var(--body);max-width:44em}
-.book-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.cbook-d{margin:13px 0 0;font-size:14px;line-height:1.78;color:var(--body);max-width:44em}
+.cbook-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
 .bk-btn{
   flex:none;display:inline-flex;align-items:center;justify-content:center;
   width:46px;height:46px;border-radius:99px;border:1px solid var(--line);
@@ -1134,8 +1134,8 @@ details[id]{scroll-margin-top:76px}
 }
 .bk-dot.on{width:18px;background:var(--brand)}
 @media (max-width:759px){
-  .book-frame{margin:0 -22px;border-radius:0;border-left:0;border-right:0}
-  .book-frame img{max-height:none}
+  .cbook-frame{margin:0 -22px;border-radius:0;border-left:0;border-right:0}
+  .cbook-frame img{max-height:none}
 }
 
 /* 활동 영상 클립 */
