@@ -1104,7 +1104,7 @@ details[id]{scroll-margin-top:76px}
 /* ── 활동 만화 — 한 편씩 넘기는 책자 ─────────── */
 .cbook{max-width:780px;margin:0 auto}
 .cbook-t{
-  margin:0 0 14px;font-size:clamp(1.08rem,4.6vw,1.42rem);line-height:1.4;
+  margin:0 0 14px;font-size:clamp(1.16rem,5vw,1.55rem);line-height:1.4;
   letter-spacing:-.035em;font-weight:800;color:var(--ink);
 }
 .cbook-frame{
@@ -1180,3 +1180,7 @@ details[id]{scroll-margin-top:76px}
 @media (max-width:959px){
   .gnav{max-height:calc(100dvh - 62px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
 }
+
+/* 활동 만화 — 앞 섹션(이용 방법 만화)과 이어지는 종이 바탕이라 위 여백만 줄인다 */
+#comics-work{padding-top:46px}
+@media (min-width:900px){#comics-work{padding-top:72px}}
