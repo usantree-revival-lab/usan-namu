@@ -1336,6 +1336,3 @@ details[id]{scroll-margin-top:76px}
 .clip-add .plus{font-size:30px;font-weight:300;line-height:1;color:var(--green)}
 .clip-add .t{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .clip-add .s{font-size:12px;line-height:1.5;color:var(--dim)}
-
-.clips-note{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
-.clips-note a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
