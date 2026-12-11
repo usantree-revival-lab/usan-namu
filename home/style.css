@@ -933,3 +933,17 @@ details[id]{scroll-margin-top:76px}
 .comic img{display:block;width:100%;height:auto}
 .comic figcaption{padding:11px 14px 13px;font-size:13px;line-height:1.6;color:var(--dim);border-top:1px solid var(--line);background:var(--tint)}
 .comic figcaption b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+
+/* 한눈에 네 갈래 */
+.glance{display:grid;gap:12px;margin-top:6px}
+@media (min-width:640px){.glance{grid-template-columns:1fr 1fr}}
+@media (min-width:1040px){.glance{grid-template-columns:repeat(4,1fr)}}
+.gcard{display:flex}
+.gcard-in{display:flex;flex-direction:column;gap:6px;width:100%;
+  border:1px solid var(--line);border-radius:18px;background:#fff;padding:14px 16px 16px;
+  transition:border-color .18s,box-shadow .18s,transform .18s}
+.gcard-in:hover{border-color:#BFDCCB;box-shadow:0 8px 20px rgba(15,107,63,.10);transform:translateY(-2px)}
+.gcard-in img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:var(--tint)}
+.gcard-in b{font-size:16px;letter-spacing:-.025em;color:var(--ink);margin-top:4px}
+.gcard-in span{font-size:13.5px;line-height:1.6;color:var(--dim)}
+.gcard-in .gmore{font-size:13px;font-weight:700;color:var(--green);margin-top:2px}
