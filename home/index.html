@@ -920,7 +920,6 @@
   <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
   <div class="lb-ft">
     <span class="lb-count" id="lbCount"></span>
-    <a class="lb-dl" id="lbDl" href="#" download>이미지 저장</a>
   </div>
 </div>
 <script>
@@ -932,8 +931,7 @@
   function paint(){
     var it=list[at]||{};
     img.src=it.src; img.alt=it.alt||it.title||'';
-    dl.href=it.src;
-    dl.setAttribute('download', (it.name||'우산나무-만화')+'.jpg');
+    if(dl){ dl.href=it.src; dl.setAttribute('download', (it.name||'우산나무-만화')+'.jpg'); }
     cnt.textContent = list.length>1 ? (at+1)+' / '+list.length : '';
     scr.scrollTop=0;
     document.getElementById('lbPrev').hidden = list.length<2;
