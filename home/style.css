@@ -952,7 +952,7 @@ details[id]{scroll-margin-top:76px}
 
 /* 만화 세 장 */
 .comic-grid{display:grid;gap:14px;margin-top:8px}
-@media (min-width:900px){.comic-grid{grid-template-columns:repeat(3,1fr);align-items:start}}
+@media (min-width:760px){.comic-grid{max-width:780px;margin:8px auto 0}}
 .comic{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
 .comic img{display:block;width:100%;height:auto}
 .comic figcaption{padding:11px 14px 13px;font-size:13px;line-height:1.6;color:var(--dim);border-top:1px solid var(--line);background:var(--tint)}
@@ -1045,7 +1045,7 @@ details[id]{scroll-margin-top:76px}
 
 /* 만화 세 장 */
 .comic-grid{gap:16px;margin-top:0}
-@media (min-width:900px){.comic-grid{gap:20px}}
+@media (min-width:760px){.comic-grid{gap:22px}}
 .comic{border:1px solid var(--line);border-radius:18px;background:#fff}
 .comic img{display:block;width:100%;height:auto;background:#fff}
 .comic figcaption{padding:14px 16px 16px;font-size:13px;background:#fff;border-top:1px solid var(--line)}
@@ -1118,7 +1118,7 @@ details[id]{scroll-margin-top:76px}
 }
 .cbook-frame img{
   display:block;width:100%;height:auto;
-  max-height:min(74vh,640px);object-fit:contain;background:#fff;
+  object-fit:contain;background:#fff;
 }
 .cbook-d{margin:13px 0 0;font-size:14px;line-height:1.78;color:var(--body);max-width:44em}
 .cbook-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
