@@ -251,7 +251,6 @@ footer{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line)}
 </section>
 
 <input id="file" type="file" accept="video/*" hidden>
-
 <script>
 /* 임시 시험용 — 이 파일은 곧 지웁니다. 미니앱 화면을 브라우저에서 확인하려고 백엔드 대신 흉내를 냅니다. */
 window.initialData = {items: [
@@ -295,7 +294,6 @@ window.initialData = {items: [
   };
 })();
 </script>
-
 
 <script>
 (function(){
@@ -351,7 +349,7 @@ window.initialData = {items: [
 
   function mmss(sec){
     if (!sec || !isFinite(sec)) return '';
-    var s = Math.round(sec);
+    var s = Math.floor(sec);
     var m = Math.floor(s / 60);
     s = s % 60;
     return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
@@ -534,10 +532,13 @@ window.initialData = {items: [
   /* ── 큰 영상: 줄일지 묻기 ─────────────── */
   function askBig(file, meta, itemId, label){
     S.big = { file: file, meta: meta, itemId: itemId, label: label };
+    clearJob();
+    render();
     sheetTitle.textContent = '영상 크기';
     titlePane.hidden = true;
     sizePane.hidden = false;
-    var est = meta.dur ? Math.max(1, Math.min(TARGET_BYTES, Math.round(meta.dur * 1200000 / 8))) : TARGET_BYTES;
+    var estBits = meta.dur ? Math.min(2200000, Math.max(700000, Math.round(TARGET_BYTES * 8 / Math.max(meta.dur, 1)))) : 2200000;
+    var est = meta.dur ? Math.round(meta.dur * (estBits + 96000) / 8) : TARGET_BYTES;
     sizeLead.innerHTML = '이 영상은 <b>' + mb(file.size) + '</b>' +
       (meta.dur ? ' (' + mmss(meta.dur) + ')' : '') + '이에요.';
     sizeBody.innerHTML = '그대로 보내면 오래 걸리고 중간에 끊길 수 있어요. 휴대폰에서 한 번 줄여 보내면(약 <b>' +
@@ -619,10 +620,13 @@ window.initialData = {items: [
         if (iv) clearInterval(iv);
         try { URL.revokeObjectURL(url); } catch (e) {}
         try { v.pause(); } catch (e) {}
+        try { if (v.parentNode) v.parentNode.removeChild(v); } catch (e) {}
       }
       v.playsInline = true;
       v.preload = 'auto';
       v.muted = true;
+      v.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none;z-index:-1';
+      try { document.body.appendChild(v); } catch (e) {}
 
       v.onerror = function(){ cleanup(); reject(new Error('영상을 읽지 못해 줄일 수 없어요.')); };
 
