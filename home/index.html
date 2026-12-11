@@ -583,12 +583,10 @@
           if (it.title) v.setAttribute('aria-label', it.alt || it.title);
           bindPlay(v);
           frame.appendChild(v);
-          if (!it.poster){
-            var pl = document.createElement('span');
-            pl.className = 'clip-play';
-            pl.setAttribute('aria-hidden', 'true');
-            frame.appendChild(pl);
-          }
+          var pl = document.createElement('span');
+          pl.className = 'clip-play';
+          pl.setAttribute('aria-hidden', 'true');
+          frame.appendChild(pl);
           if (it.dur){
             var len = document.createElement('span');
             len.className = 'clip-len';
