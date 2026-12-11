@@ -1175,3 +1175,8 @@ details[id]{scroll-margin-top:76px}
 
 /* 메뉴 — 활동 영상 앉은 자리로 바로 가기 */
 #clips{scroll-margin-top:86px}
+
+/* 메뉴(모바일) — 항목이 많아도 화면 안에서 스크롤 */
+@media (max-width:959px){
+  .gnav{max-height:calc(100dvh - 62px);overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+}
