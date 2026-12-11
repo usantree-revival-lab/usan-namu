@@ -187,6 +187,12 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 }
 @media (max-width:719px){
   .hero-media img{object-position:50% 38%}
+  .hero::after{
+    background:
+      linear-gradient(180deg,rgba(7,29,20,.32) 0%,rgba(7,29,20,.06) 16%,rgba(7,29,20,.24) 34%,rgba(7,29,20,.80) 62%,rgba(7,29,20,.93) 100%);
+  }
+  .hero .lead{font-size:15px;color:rgba(255,255,255,.92);margin-top:12px}
+  .hero h1{font-size:clamp(1.9rem,7.2vw,2.5rem)}
 }
 
 /* ── 한눈에 보기 띠 ─────────────────────── */
