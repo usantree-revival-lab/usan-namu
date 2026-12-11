@@ -529,6 +529,20 @@ window.initialData = {items: [
     });
   }
 
+  function blobDur(blob){
+    return new Promise(function(resolve){
+      var u = URL.createObjectURL(blob);
+      var v = document.createElement('video');
+      var done = false;
+      function fin(d){ if (done) return; done = true; try { URL.revokeObjectURL(u); } catch (e) {} resolve(d); }
+      v.preload = 'metadata';
+      v.onloadedmetadata = function(){ fin(isFinite(v.duration) && v.duration > 0 ? v.duration : null); };
+      v.onerror = function(){ fin(null); };
+      setTimeout(function(){ fin(isFinite(v.duration) && v.duration > 0 ? v.duration : null); }, 5000);
+      v.src = u;
+    });
+  }
+
   /* ── 큰 영상: 줄일지 묻기 ─────────────── */
   function askBig(file, meta, itemId, label){
     S.big = { file: file, meta: meta, itemId: itemId, label: label };
@@ -657,12 +671,14 @@ window.initialData = {items: [
           cleanup();
           var type = rec.mimeType || mime;
           var blob = new Blob(chunks, { type: type });
-          // 12초짜리 영상이 몇십 KB라면 담기지 않은 것이다 — 원본을 올리는 편이 낫다
-          var want = dur * (bits + 96000) / 8;
-          if (!blob.size || blob.size < Math.min(120000, want * 0.25)){
-            return reject(new Error('이 휴대폰에서는 영상을 줄여 담지 못했어요.'));
-          }
-          resolve({ blob: blob, ext: type.indexOf('mp4') >= 0 ? '.mp4' : '.webm' });
+          if (!blob.size) return reject(new Error('이 휴대폰에서는 영상을 줄여 담지 못했어요.'));
+          // 담긴 영상이 원본 길이만큼인지 확인한다 — 아닐면 원본을 올리는 편이 낫다
+          blobDur(blob).then(function(d2){
+            if (d2 && d2 < dur * 0.7){
+              return reject(new Error('영상을 줄이다 일부만 담겼어요.'));
+            }
+            resolve({ blob: blob, ext: type.indexOf('mp4') >= 0 ? '.mp4' : '.webm' });
+          });
         };
         v.onended = function(){ try { if (rec.state !== 'inactive') rec.stop(); } catch (e) {} };
         iv = setInterval(function(){
