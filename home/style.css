@@ -167,16 +167,16 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
   min-height:clamp(430px,66vh,560px);
   padding-top:54px;padding-bottom:24px;
 }
-.hero .eyebrow{color:rgba(255,255,255,.82)}
-.hero h1{color:#fff;font-size:clamp(2rem,7.4vw,2.9rem)}
-.hero h1 em{color:#9BE3BC}
-.hero .lead{color:rgba(255,255,255,.86);max-width:31em;margin-top:14px}
+.hero .eyebrow{color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(6,24,16,.6)}
+.hero h1{color:#fff;font-size:clamp(2rem,7.4vw,2.9rem);text-shadow:0 2px 22px rgba(6,24,16,.55)}
+.hero h1 em{color:#A6E8C4}
+.hero .lead{color:rgba(255,255,255,.9);max-width:31em;margin-top:14px;text-shadow:0 1px 14px rgba(6,24,16,.75)}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .btn-white{background:#fff;color:var(--deep)}
 .btn-white:hover{background:#E7F4EC}
 .btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
 .btn-ghost:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
-.hero-cap{margin-top:24px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.66)}
+.hero-cap{margin-top:24px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.7);text-shadow:0 1px 10px rgba(6,24,16,.7)}
 .hero-media img{object-position:50% 46%}
 @media (min-width:720px){
   .hero-in{min-height:clamp(500px,76vh,680px);justify-content:center;padding-bottom:34px}
