@@ -925,3 +925,11 @@ details.sec.fold[open] > .wrap{padding-bottom:54px}
   transform:rotate(45deg);transition:transform .2s}
 details[open] .fchev{transform:rotate(225deg)}
 details[id]{scroll-margin-top:76px}
+
+/* 만화 세 장 */
+.comic-grid{display:grid;gap:14px;margin-top:8px}
+@media (min-width:900px){.comic-grid{grid-template-columns:repeat(3,1fr);align-items:start}}
+.comic{margin:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.comic img{display:block;width:100%;height:auto}
+.comic figcaption{padding:11px 14px 13px;font-size:13px;line-height:1.6;color:var(--dim);border-top:1px solid var(--line);background:var(--tint)}
+.comic figcaption b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
