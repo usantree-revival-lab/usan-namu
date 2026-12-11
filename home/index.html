@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -532,10 +532,54 @@
           </a>
         </li>
       </ul>
+      <nav class="scene-pager" id="scenePager" aria-label="활동 사진 페이지"></nav>
       <script>
       (function(){
         var list = document.getElementById('sceneList');
-        if (!list || !window.fetch || !window.Promise) return;
+        var pager = document.getElementById('scenePager');
+        if (!list) return;
+        var PER = 4;
+        var curPage = 1;
+        function renderPage(p){
+          var kids = Array.prototype.slice.call(list.children);
+          var photoCount = list.querySelectorAll('.s-item').length;
+          var totalPages = Math.max(1, Math.ceil(kids.length / PER));
+          curPage = Math.max(1, Math.min(p, totalPages));
+          var start = (curPage - 1) * PER;
+          var end = start + PER;
+          kids.forEach(function(el, idx){
+            el.style.display = (idx >= start && idx < end) ? '' : 'none';
+          });
+          if (!pager) return;
+          pager.innerHTML = '';
+          if (totalPages <= 1){
+            pager.style.display = 'none';
+            return;
+          }
+          pager.style.display = '';
+          function mkBtn(label, target, dis, active){
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'sp-btn' + (active ? ' on' : '');
+            b.textContent = label;
+            b.disabled = !!dis;
+            if (!dis && !active){
+              b.addEventListener('click', function(){ renderPage(target); });
+            }
+            return b;
+          }
+          pager.appendChild(mkBtn('‹', curPage - 1, curPage <= 1, false));
+          for (var i = 1; i <= totalPages; i++){
+            pager.appendChild(mkBtn(String(i), i, false, i === curPage));
+          }
+          pager.appendChild(mkBtn('›', curPage + 1, curPage >= totalPages, false));
+          var info = document.createElement('span');
+          info.className = 'sp-info';
+          info.textContent = '총 ' + photoCount + '장';
+          pager.appendChild(info);
+        }
+        renderPage(1);
+        if (!window.fetch || !window.Promise) return;
         function sig(items){
           return items.map(function(it){ return (it.img||'') + '|' + (it.title||''); }).join('\n');
         }
@@ -573,11 +617,12 @@
           .then(function(r){ return r.ok ? r.json() : null; })
           .then(function(data){
             if (!data || !data.items || !data.items.length) return;
-            if (sig(data.items) === sig(current())) return;
+            if (sig(data.items) === sig(current())) { renderPage(curPage); return; }
             var add = list.querySelector('.s-add');
             while (list.firstChild) list.removeChild(list.firstChild);
             data.items.forEach(function(it, i){ list.appendChild(tile(it, i + 1)); });
             if (add) list.appendChild(add);
+            renderPage(curPage);
           })
           .catch(function(){});
       })();

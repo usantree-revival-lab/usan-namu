@@ -759,7 +759,7 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 }
 .s-add a{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
-  height:100%;min-height:150px;aspect-ratio:4/5;padding:14px 10px;
+  width:100%;height:auto;min-height:150px;aspect-ratio:4/5;padding:14px 10px;box-sizing:border-box;
   border:1.5px dashed #C6DBCF;border-radius:14px;background:var(--paper);
   color:var(--deep);text-align:center;text-decoration:none;
   transition:border-color .15s,background .15s;
@@ -767,6 +767,20 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 .s-add a:hover{border-color:var(--brand);background:var(--tint-2)}
 .s-add .plus{font-size:26px;font-weight:400;line-height:1;color:var(--green)}
 .s-add .t{font-size:12.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
+.scene-pager{
+  display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;
+  margin-top:20px;
+}
+.sp-btn{
+  min-width:34px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:99px;
+  background:#fff;color:var(--ink);font:inherit;font-size:13px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+  transition:background .15s,color .15s,border-color .15s;
+}
+.sp-btn:hover:not(:disabled){border-color:var(--brand);color:var(--deep)}
+.sp-btn.on{background:var(--deep);border-color:var(--deep);color:#fff}
+.sp-btn:disabled{opacity:.35;cursor:default}
+.sp-info{margin-left:6px;font-size:12px;color:var(--dim);font-variant-numeric:tabular-nums}
 
 /* ── 이용 방법 만화 ──────────────────── */
 .guide{
@@ -1289,7 +1303,7 @@ details[id]{scroll-margin-top:76px}
   letter-spacing:-.035em;font-weight:800;color:var(--ink);
 }
 #activity .act-t:first-of-type{margin-top:6px}
-.sec.act-sub{padding-top:6px}
+.sec.act-sub{padding-top:16px;padding-bottom:36px}
 .clips{margin-top:0;padding-top:0;border-top:0}
 
 .cbook-big{
