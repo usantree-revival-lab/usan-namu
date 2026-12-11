@@ -1251,3 +1251,7 @@ details[id]{scroll-margin-top:76px}
 .img-dl{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;
   color:var(--brand,#0E4A31);text-decoration:none;border-bottom:1.5px solid rgba(14,74,49,.3);padding-bottom:2px}
 .cbook-frame img, .comic img, .people-comic img{cursor:zoom-in}
+
+/* 큰 제목(이용 방법) */
+.sec-tit-big h2{font-size:clamp(1.6rem,7vw,2.5rem);line-height:1.28;letter-spacing:-.045em}
+.sec-tit-big p{margin-top:10px}
