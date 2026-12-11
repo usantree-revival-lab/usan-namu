@@ -1337,3 +1337,14 @@ details[id]{scroll-margin-top:76px}
 .clip-add .plus{font-size:30px;font-weight:300;line-height:1;color:var(--green)}
 .clip-add .t{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
 .clip-add .s{font-size:12px;line-height:1.5;color:var(--dim)}
+
+.partners-fold{border:1px solid var(--line);border-radius:16px;background:#fff;padding:4px 18px}
+.partners-sum{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  list-style:none;cursor:pointer;padding:14px 0;margin:0;
+  font-size:15.5px;font-weight:800;color:var(--ink);
+}
+.partners-sum::-webkit-details-marker{display:none}
+.partners-sum .pf-ico{font-size:14px;color:var(--green);transition:transform .2s}
+.partners-fold[open] .partners-sum .pf-ico{transform:rotate(180deg)}
+.partners-fold .places{padding-bottom:14px;margin-top:4px;border-top:1px solid var(--line);padding-top:12px}
