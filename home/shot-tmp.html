@@ -18,7 +18,7 @@
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
-  f.src = './?v=' + Date.now();
+  setTimeout(function(){ f.src = './?v=' + Date.now(); }, 900);
 </script>
 </body>
 </html>
