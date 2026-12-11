@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=22">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -204,6 +204,153 @@
     </div>
   </section>
 
+  <!-- ── 활동 만화 ─────────────────────────── -->
+  <section class="sec paper" id="comics-work">
+    <div class="wrap">
+      <div class="sec-tit">
+        <p class="kicker">만화</p>
+        <h2>활동 만화</h2>
+        <p>직접 해 본 일과 오래 묵은 이야기를 네 컷 만화로 남겼습니다. 한 편씩 넘겨 보세요. 만화는 계속 늘어납니다.</p>
+      </div>
+
+      <div class="book" id="comicBook">
+        <h3 class="book-t" id="bookTitle">중학교 축제 다회용컵, 왜 못 썼을까?</h3>
+        <div class="book-frame" id="bookFrame">
+          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy">
+        </div>
+        <p class="book-d" id="bookDesc">분실 부담 때문에 일회용을 사게 되는 자리에서, 무엇이 갖춰지면 다회용으로 돌아오는지 담은 4컷 만화입니다. (2026년 12월)</p>
+        <div class="book-bar">
+          <button class="bk-btn" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame">←</button>
+          <div class="bk-mid">
+            <span class="bk-count" id="bkCount">1 / 2</span>
+            <div class="bk-dots" id="bkDots"></div>
+          </div>
+          <button class="bk-btn" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame">→</button>
+        </div>
+      </div>
+
+      <div class="clips">
+        <div class="clips-head">
+          <h3>활동 영상</h3>
+          <p>현장에서 찍은 짧은 영상입니다. 클립도 계속 늘립니다.</p>
+        </div>
+        <ul class="clip-grid" id="clipList">
+          <li class="clip-card" data-id="v1">
+            <figure>
+              <div class="clip-frame">
+                <video class="clip-v" controls preload="none" playsinline
+                  poster="assets/umbrella-upcycling-poster.jpg"
+                  src="assets/umbrella-upcycling-hl-m.mp4"
+                  data-full="assets/umbrella-upcycling-hl.mp4"
+                  data-m="assets/umbrella-upcycling-hl-m.mp4"
+                  width="1280" height="720"></video>
+                <span class="clip-len" aria-hidden="true">00:16</span>
+              </div>
+              <figcaption>
+                <b>우산천에 우산나무 이름표를 다는 작업</b>
+                <span>재봉틀로 이름표를 달고 실밥을 다듬는 손작업을 16초로 담았습니다.</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+
+      <script>
+      (function(){
+        var titleEl = document.getElementById('bookTitle');
+        var imgEl = document.getElementById('bookImg');
+        var descEl = document.getElementById('bookDesc');
+        var countEl = document.getElementById('bkCount');
+        var dotsEl = document.getElementById('bkDots');
+        var prev = document.getElementById('bkPrev');
+        var next = document.getElementById('bkNext');
+        var frame = document.getElementById('bookFrame');
+        if (!titleEl || !imgEl || !prev || !next) return;
+
+        var items = [];
+        var at = 0;
+
+        function paint(){
+          var it = items[at];
+          if (!it) return;
+          titleEl.textContent = it.title || '';
+          imgEl.src = it.img;
+          imgEl.alt = it.alt || it.title || '';
+          if (it.w) imgEl.setAttribute('width', it.w);
+          if (it.h) imgEl.setAttribute('height', it.h);
+          descEl.textContent = it.desc || '';
+          countEl.textContent = (at + 1) + ' / ' + items.length;
+          dotsEl.innerHTML = '';
+          items.forEach(function(_, i){
+            var d = document.createElement('button');
+            d.type = 'button';
+            d.className = 'bk-dot' + (i === at ? ' on' : '');
+            d.setAttribute('aria-label', (i + 1) + '번째 만화');
+            d.addEventListener('click', function(){ at = i; paint(); });
+            dotsEl.appendChild(d);
+          });
+          var many = items.length > 1;
+          prev.disabled = !many;
+          next.disabled = !many;
+          if (many){
+            var nx = items[(at + 1) % items.length];
+            var pre = new Image();
+            pre.src = nx.img;
+          }
+        }
+
+        function go(step){
+          if (items.length < 2) return;
+          at = (at + step + items.length) % items.length;
+          paint();
+        }
+
+        prev.addEventListener('click', function(){ go(-1); });
+        next.addEventListener('click', function(){ go(1); });
+
+        var x0 = null;
+        frame.addEventListener('touchstart', function(e){
+          if (e.touches.length === 1) x0 = e.touches[0].clientX;
+        }, { passive: true });
+        frame.addEventListener('touchend', function(e){
+          if (x0 === null) return;
+          var dx = e.changedTouches[0].clientX - x0;
+          x0 = null;
+          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
+        });
+        frame.addEventListener('touchcancel', function(){ x0 = null; });
+
+        if (!window.fetch) return;
+        fetch('comics.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(d){
+            if (!d || !d.items || !d.items.length) return;
+            items = d.items;
+            at = 0;
+            paint();
+          })
+          .catch(function(){});
+      })();
+
+      (function(){
+        var v = document.querySelector('.clip-v');
+        if (!v || !window.matchMedia) return;
+        v.addEventListener('pointerdown', function(){
+          if (window.matchMedia('(min-width: 720px)').matches && !v.getAttribute('data-hd')){
+            var full = v.getAttribute('data-full');
+            if (full){
+              v.setAttribute('data-hd', '1');
+              v.setAttribute('src', full);
+            }
+          }
+        }, { once: true });
+      })();
+      </script>
+    </div>
+  </section>
+    </div>
+  </section>
+
   <!-- ── 이용 방법과 비용 ───────────────────── -->
   <section class="sec" id="guide">
     <div class="wrap">
@@ -359,6 +506,13 @@
               <span class="who-n">대표를 닮은 캐릭터로 그린 그림입니다.</span>
             </div>
           </div>
+          <figure class="people-comic" id="peopleComic">
+            <div class="pc-frame">
+              <img src="assets/people-intro-4cut.jpg" alt="이명주 대표를 소개하는 4컷 만화" width="1200" height="1800" loading="lazy" onerror="this.closest('.people-comic').classList.add('noimg')">
+              <span class="pc-ph">대표 소개 4컷 만화를 준비하고 있습니다</span>
+            </div>
+            <figcaption>대표 소개 4컷 만화</figcaption>
+          </figure>
           <p>버려지는 우산을 아까워해 우산 수리와 공유에서 시작했습니다. 우산을 고치는 일은 작지만, 물건을 다시 쓰는 습관은 그 자리에서 생긴다고 생각합니다.</p>
           <p>2024년 고산고등학교에서 공유우산 대여·반납 시스템을 시범 운영했고, 2026년에는 되살림지도에 지역의 되살림 공간 146곳을 올렸습니다. 거점의 우산을 살피고, 안내판을 붙이고, 지도의 확인 날짜를 새로 적는 일도 대표가 직접 합니다.</p>
           <p>정보 제공과 업사이클링 활동으로 수리와 되살림 문화를 확산합니다. 되살림과 업사이클링, 공유를 주제로 강의를 합니다. 강의와 그 경험으로 아이디어를 사업으로 다듬는 자문도 합니다.</p>
@@ -436,38 +590,106 @@
         <h2>우산나무의 풍경</h2>
         <p>거점과 작업 자리에서 직접 찍은 사진입니다. 우산을 꽂아 두고, 이름표를 달고, 천을 잘라 다시 쓰는 일이 이렇게 이어집니다.</p>
       </div>
-      <ul class="scenes">
-        <li>
+      <ul class="scenes" id="sceneList">
+        <li class="s-item" data-id="s1" data-img="assets/usan-stand.jpg" data-title="청촌방앗간 거점 — 우산 꽂이와 안내판">
           <figure>
             <img src="assets/usan-stand.jpg" alt="청촌방앗간 거점의 우산 꽂이와 ‘우리 동네 공유우산’ 안내판, 우산마다 번호표가 붙어 있음" width="1200" height="1600" loading="lazy">
-            <figcaption>청촌방앗간 거점 — 우산 꽂이와 ‘우리 동네 공유우산’ 안내판</figcaption>
+            <span class="s-num" aria-hidden="true">1</span>
+            <figcaption>청촌방앗간 거점 — 우산 꽂이와 안내판</figcaption>
           </figure>
         </li>
-        <li>
+        <li class="s-item" data-id="e1" data-img="assets/scene-ecobag-todak.jpg" data-title="토닥토닥에 보낸 우산천 에코백">
+          <figure>
+            <img src="assets/scene-ecobag-todak.jpg" alt="우산천으로 만든 패치를 붙인 에코백 여러 개 — 토닥토닥에 보낸 우산천 에코백" width="1200" height="1600" loading="lazy">
+            <span class="s-num" aria-hidden="true">2</span>
+            <figcaption>토닥토닥에 보낸 우산천 에코백</figcaption>
+          </figure>
+        </li>
+        <li class="s-item" data-id="s2" data-img="assets/usan-rack.jpg" data-title="거점 문 옆 우산 꽂이">
           <figure>
             <img src="assets/usan-rack.jpg" alt="거점 출입문 옆 우산 꽂이에 꽂힌 여러 우산 — 우산마다 번호표가 붙어 있음" width="1200" height="1600" loading="lazy">
-            <figcaption>거점 문 옆에 세워 둔 우산 꽂이</figcaption>
+            <span class="s-num" aria-hidden="true">3</span>
+            <figcaption>거점 문 옆 우산 꽂이</figcaption>
           </figure>
         </li>
-        <li>
+        <li class="s-item" data-id="s3" data-img="assets/scene-tags.jpg" data-title="우산나무 이름표를 단 우산">
           <figure>
             <img src="assets/scene-tags.jpg" alt="‘우산나무’ 이름표를 단 우산 여러 자루와 이름표 뭉치" width="520" height="650" loading="lazy">
+            <span class="s-num" aria-hidden="true">4</span>
             <figcaption>우산나무 이름표를 단 우산</figcaption>
           </figure>
         </li>
-        <li>
+        <li class="s-item" data-id="s4" data-img="assets/usan-cutting.jpg" data-title="우산천을 자르는 작업">
           <figure>
             <img src="assets/usan-cutting.jpg" alt="우산천을 가위로 자르는 작업 — 잘린 원단 조각과 ‘우산나무’ 라벨" width="1200" height="1600" loading="lazy">
+            <span class="s-num" aria-hidden="true">5</span>
             <figcaption>우산천을 자르는 작업</figcaption>
           </figure>
         </li>
-        <li>
+        <li class="s-item" data-id="s5" data-img="assets/usan-holder-cup.jpg" data-title="우산천으로 만든 컵홀더">
           <figure>
             <img src="assets/usan-holder-cup.jpg" alt="검정 우산천으로 만든 컵홀더 두 개 — 텀블러와 일회용 컵에 끼운 모습" width="1400" height="1050" loading="lazy">
+            <span class="s-num" aria-hidden="true">6</span>
             <figcaption>우산천으로 만든 컵홀더</figcaption>
           </figure>
         </li>
+        <li class="s-add">
+          <a href="scenes-edit/">
+            <span class="plus" aria-hidden="true">+</span>
+            <span class="t">사진 더하기</span>
+          </a>
+        </li>
       </ul>
+      <script>
+      (function(){
+        var list = document.getElementById('sceneList');
+        if (!list || !window.fetch || !window.Promise) return;
+        function sig(items){
+          return items.map(function(it){ return (it.img||'') + '|' + (it.title||''); }).join('\n');
+        }
+        function current(){
+          var out = [];
+          Array.prototype.forEach.call(list.querySelectorAll('.s-item'), function(li){
+            out.push({ img: li.getAttribute('data-img') || '', title: li.getAttribute('data-title') || '' });
+          });
+          return out;
+        }
+        function tile(it, n){
+          var li = document.createElement('li');
+          li.className = 's-item';
+          li.setAttribute('data-id', it.id || '');
+          li.setAttribute('data-img', it.img || '');
+          li.setAttribute('data-title', it.title || '');
+          var fig = document.createElement('figure');
+          var im = document.createElement('img');
+          im.src = it.img;
+          im.alt = it.alt || it.title || '';
+          im.loading = 'lazy';
+          var num = document.createElement('span');
+          num.className = 's-num';
+          num.setAttribute('aria-hidden', 'true');
+          num.textContent = String(n);
+          var cap = document.createElement('figcaption');
+          cap.textContent = it.title || '';
+          fig.appendChild(im);
+          fig.appendChild(num);
+          fig.appendChild(cap);
+          li.appendChild(fig);
+          return li;
+        }
+        fetch('scenes.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(data){
+            if (!data || !data.items || !data.items.length) return;
+            if (sig(data.items) === sig(current())) return;
+            var add = list.querySelector('.s-add');
+            while (list.firstChild) list.removeChild(list.firstChild);
+            data.items.forEach(function(it, i){ list.appendChild(tile(it, i + 1)); });
+            if (add) list.appendChild(add);
+          })
+          .catch(function(){});
+      })();
+      </script>
     </div>
   </section>
 

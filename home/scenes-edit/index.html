@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E4A31">
+<title>우산나무의 풍경 — 사진 올리기</title>
+<style>
+:root{
+  --ink:#0F241B;--body:#3C5247;--dim:#6C8177;;
+  --green:#1B7D4C;--brand:#1F955B;--deep:#0E4A31;
+  --paper:#FAF6EE;--tint:#F3F8F5;--line:#E2ECE6;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{
+  margin:0;background:#fff;color:var(--body);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.8;letter-spacing:-.012em;word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:640px;margin:0 auto;padding:0 22px 64px}
+.top{padding:26px 0 0}
+.back{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--dim);text-decoration:none}
+.back:hover{color:var(--deep)}
+.kicker{margin:34px 0 6px;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--brand)}
+h1{margin:0 0 18px;font-size:clamp(1.55rem,6vw,2rem);line-height:1.28;letter-spacing:-.04em;color:var(--ink);font-weight:800}
+p{margin:0 0 14px}
+h2{margin:38px 0 12px;font-size:16px;letter-spacing:-.03em;color:var(--ink);font-weight:800}
+.card{margin:22px 0 0;padding:22px 20px;border:1px solid var(--line);border-radius:18px;background:var(--tint)}
+.card b{color:var(--ink)}
+.plus-row{display:flex;align-items:center;gap:16px;margin:26px 0 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.plus-tile{
+  flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  width:86px;height:108px;border:1.5px dashed #C6DBCF;border-radius:12px;background:#fff;color:var(--deep);
+}
+.plus-tile .p{font-size:22px;line-height:1;color:var(--green)}
+.plus-tile .t{font-size:10.5px;font-weight:700}
+.plus-row p{margin:0;font-size:13.5px;line-height:1.65;color:var(--body)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  margin-top:8px;padding:13px 20px;border-radius:12px;background:var(--deep);color:#fff;
+  font-size:14.5px;font-weight:700;text-decoration:none;
+}
+.btn:hover{background:#0b3a26}
+.rules{margin:0;padding:0;list-style:none;font-size:14px;line-height:1.7}
+.rules li{position:relative;padding-left:15px;margin-bottom:4px}
+.rules li::before{content:"·";position:absolute;left:3px;color:var(--brand);font-weight:800}
+.fine{margin-top:34px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a class="back" href="../">← 우산나무 홈으로</a></div>
+
+  <p class="kicker">사진</p>
+  <h1>우산나무의 풍경에<br>사진을 더하는 곳</h1>
+  <p>‘우산나무의 풍경’은 거점과 작업 자리에서 직접 찍은 사진을 번호를 붙여 모아 두는 자리입니다. 사진과 제목은 아래 방법으로 바꿉니다.</p>
+
+  <h2>휴대폰에서 바꾸기</h2>
+  <p>휴대폰의 피클 앱에서 <b>‘우산나무 풍경’</b> 화면을 엽니다. 1번부터 5번까지 칸이 있고, 칸을 누르면 그 자리의 사진과 제목을 바꿀 수 있습니다.</p>
+  <div class="plus-row">
+    <div class="plus-tile"><span class="p" aria-hidden="true">+</span><span class="t">사진 더하기</span></div>
+    <p>맨 끝의 <b>+ 칸</b>을 누르면 사진을 새로 더할 수 있습니다. 사진을 고르고 제목을 한 줄 적은 뒤 저장을 누르면, 몇 분 안에 이 홈페이지에 그대로 올라갑니다.</p>
+  </div>
+
+  <h2>사진을 보내 주셔도 됩니다</h2>
+  <p>이웃이 찍은 우산나무 사진도 받습니다. 카카오톡 채널로 보내 주시면 확인한 뒤 올립니다.</p>
+  <a class="btn" href="http://pf.kakao.com/_lpxlWn/chat">카카오톡 채널로 보내기</a>
+
+  <h2>올리지 않는 사진</h2>
+  <ul class="rules">
+    <li>전화번호·주소가 보이는 사진</li>
+    <li>얼굴이 크게 나온 사진</li>
+    <li>다른 사람이 찍은 사진, 초상권·저작권 걱정이 되는 사진</li>
+  </ul>
+  <div class="card"><p style="margin:0">공개되는 자리입니다. 올리기 전에 사진에 남의 개인정보가 담겨 있지 않은지 한 번만 봐 주세요.</p></div>
+
+  <p class="fine">되살림공유연구소 · 우산나무</p>
+</div>
+</body>
+</html>

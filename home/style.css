@@ -740,9 +740,29 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 /* ── 우산나무의 풍경 ───────────────────── */
 .scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (min-width:720px){.scenes{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media (min-width:1000px){.scenes{grid-template-columns:repeat(4,1fr);gap:18px}}
 .scenes figure{margin:0}
 .scenes img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--tint)}
 .scenes figcaption{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.5}
+.s-item{position:relative}
+.s-num{
+  position:absolute;top:9px;left:9px;z-index:2;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:24px;height:24px;padding:0 7px;border-radius:99px;
+  background:rgba(250,246,238,.95);color:var(--deep);
+  font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  box-shadow:0 1px 4px rgba(15,36,27,.18);
+}
+.s-add a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  height:100%;min-height:150px;aspect-ratio:4/5;padding:14px 10px;
+  border:1.5px dashed #C6DBCF;border-radius:14px;background:var(--paper);
+  color:var(--deep);text-align:center;text-decoration:none;
+  transition:border-color .15s,background .15s;
+}
+.s-add a:hover{border-color:var(--brand);background:var(--tint-2)}
+.s-add .plus{font-size:26px;font-weight:400;line-height:1;color:var(--green)}
+.s-add .t{font-size:12.5px;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
 
 /* ── 이용 방법 만화 ──────────────────── */
 .guide{
@@ -1068,12 +1088,7 @@ details[id]{scroll-margin-top:76px}
 @media (min-width:720px){.scenes{gap:18px}}
 .scenes img{border-radius:14px}
 .scenes figcaption{margin-top:10px;font-size:12.5px}
-.scenes li:last-child{grid-column:1/-1}
-.scenes li:last-child img{aspect-ratio:4/3}
-@media (min-width:720px){
-  .scenes li:last-child{grid-column:span 2}
-  .scenes li:last-child img{aspect-ratio:16/10}
-}
+.s-add a{border-radius:14px}
 
 /* 자주 묻는 질문 — 여기만 접기 상자 */
 .faq summary{padding:22px 0;font-size:15.5px}
@@ -1085,3 +1100,75 @@ details[id]{scroll-margin-top:76px}
 
 /* 푸터 — 종이색으로 마무리 */
 .foot{background:var(--paper)}
+
+/* ── 활동 만화 — 한 편씩 넘기는 책자 ─────────── */
+.book{max-width:780px;margin:0 auto}
+.book-t{
+  margin:0 0 14px;font-size:clamp(1.08rem,4.6vw,1.42rem);line-height:1.4;
+  letter-spacing:-.035em;font-weight:800;color:var(--ink);
+}
+.book-frame{
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;
+}
+.book-frame img{
+  display:block;width:100%;height:auto;
+  max-height:min(74vh,640px);object-fit:contain;background:#fff;
+}
+.book-d{margin:13px 0 0;font-size:14px;line-height:1.78;color:var(--body);max-width:44em}
+.book-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.bk-btn{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border-radius:99px;border:1px solid var(--line);
+  background:#fff;color:var(--deep);font-size:17px;line-height:1;cursor:pointer;
+  transition:border-color .16s,background .16s,opacity .16s;
+}
+.bk-btn:hover{border-color:var(--brand);background:var(--tint)}
+.bk-btn:disabled{opacity:.32;cursor:default}
+.bk-mid{display:flex;flex-direction:column;align-items:center;gap:8px}
+.bk-count{font-size:12.5px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.bk-dots{display:flex;align-items:center;gap:6px}
+.bk-dot{
+  width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#CBDCD2;cursor:pointer;
+  transition:width .18s,background .18s;
+}
+.bk-dot.on{width:18px;background:var(--brand)}
+@media (max-width:759px){
+  .book-frame{margin:0 -22px;border-radius:0;border-left:0;border-right:0}
+  .book-frame img{max-height:none}
+}
+
+/* 활동 영상 클립 */
+.clips{margin-top:46px;padding-top:30px;border-top:1px solid rgba(15,36,27,.10)}
+.clips-head h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
+.clips-head p{margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--dim)}
+.clip-grid{display:grid;gap:16px;margin:16px 0 0;padding:0;list-style:none;max-width:640px}
+@media (min-width:820px){.clip-grid{grid-template-columns:repeat(2,1fr);max-width:none;gap:18px}}
+.clip-card{min-width:0}
+.clip-card figure{margin:0}
+.clip-frame{position:relative;border-radius:14px;overflow:hidden;background:#0E1B14;border:1px solid var(--line)}
+.clip-v{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#0E1B14}
+.clip-len{
+  position:absolute;top:8px;right:8px;z-index:2;padding:3px 7px;border-radius:6px;
+  background:rgba(6,18,12,.62);color:#fff;font-size:11px;font-weight:700;letter-spacing:.02em;
+  font-variant-numeric:tabular-nums;
+}
+.clip-card figcaption{margin-top:9px}
+.clip-card figcaption b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.45}
+.clip-card figcaption span{display:block;margin-top:3px;font-size:12.5px;line-height:1.62;color:var(--dim)}
+
+/* ── 대표 소개 4컷 만화 ─────────────────── */
+.people-comic{margin:18px 0 22px}
+.people-comic .pc-frame{
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden;
+}
+.people-comic .pc-frame img{display:block;width:100%;height:auto;object-fit:contain;background:#fff}
+.people-comic figcaption{margin-top:9px;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.people-comic.noimg .pc-frame{aspect-ratio:3/4;border:1.5px dashed #C6DBCF;background:var(--paper)}
+.people-comic.noimg .pc-frame img{display:none}
+.people-comic .pc-ph{display:none}
+.people-comic.noimg .pc-ph{
+  display:block;padding:0 24px;text-align:center;
+  font-size:13px;line-height:1.6;color:var(--dim);
+}
