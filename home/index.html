@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -375,7 +375,6 @@
           </div>
           <button class="bk-btn" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame">→</button>
         </div>
-        <div class="cbook-thumbs" id="bkThumbs" role="tablist" aria-label="만화 고르기"></div>
       </div>
 
       <div class="clips" id="clips">
@@ -410,7 +409,6 @@
         var imgEl = document.getElementById('bookImg');
         var descEl = document.getElementById('bookDesc');
         var countEl = document.getElementById('bkCount');
-        var thumbsEl = document.getElementById('bkThumbs');
         var prev = document.getElementById('bkPrev');
         var next = document.getElementById('bkNext');
         var frame = document.getElementById('bookFrame');
@@ -430,38 +428,6 @@
           if (it.h) imgEl.setAttribute('height', it.h);
           descEl.textContent = it.desc || '';
           countEl.textContent = (at + 1) + ' / ' + items.length;
-          var activeThumb = null;
-          thumbsEl.innerHTML = '';
-          items.forEach(function(it, i){
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'bk-thumb' + (i === at ? ' on' : '');
-            b.setAttribute('role', 'tab');
-            b.setAttribute('aria-selected', i === at ? 'true' : 'false');
-            b.setAttribute('aria-label', (i + 1) + '번째 만화: ' + (it.title || ''));
-            var pic = document.createElement('span');
-            pic.className = 'bk-thumb-pic';
-            var im = document.createElement('img');
-            im.src = it.img;
-            im.alt = '';
-            im.loading = 'lazy';
-            var num = document.createElement('span');
-            num.className = 'bk-thumb-n';
-            num.textContent = String(i + 1);
-            pic.appendChild(im);
-            pic.appendChild(num);
-            var t = document.createElement('span');
-            t.className = 'bk-thumb-t';
-            t.textContent = it.short || it.title || '';
-            b.appendChild(pic);
-            b.appendChild(t);
-            b.addEventListener('click', function(){ at = i; paint(); });
-            thumbsEl.appendChild(b);
-            if (i === at) activeThumb = b;
-          });
-          if (activeThumb && thumbsEl.scrollWidth > thumbsEl.clientWidth){
-            thumbsEl.scrollLeft = activeThumb.offsetLeft - thumbsEl.offsetLeft - 8;
-          }
           var many = items.length > 1;
           if (bar) bar.hidden = !many;
           prev.disabled = !many;
