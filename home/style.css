@@ -1306,3 +1306,36 @@ details[id]{scroll-margin-top:76px}
   #comics .comic-grid{margin-left:-22px;margin-right:-22px}
   #comics .comic{border-radius:0;border-left:0;border-right:0}
 }
+
+/* ── 활동 영상 — 재생 아이콘·영상 더하기 칸 (2026-12-11) ───────────── */
+.clip-v{object-fit:contain;max-height:min(72vh,560px)}
+.clip-play{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+  width:54px;height:54px;border-radius:99px;pointer-events:none;
+  background:rgba(250,246,238,.93);box-shadow:0 6px 18px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .18s ease;
+}
+.clip-play::before{
+  content:"";display:block;margin-left:4px;
+  width:0;height:0;border-style:solid;
+  border-width:10px 0 10px 17px;
+  border-color:transparent transparent transparent #0E4A31;
+}
+.clip-frame.is-playing .clip-play{opacity:0}
+
+.clip-add{min-width:0;display:flex}
+.clip-add a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:190px;padding:20px 16px;
+  border:1.5px dashed #C6DBCF;border-radius:14px;background:var(--tint);
+  color:var(--deep);text-align:center;
+  transition:border-color .15s,background .15s;
+}
+.clip-add a:hover{border-color:var(--brand);background:var(--tint-2)}
+.clip-add .plus{font-size:30px;font-weight:300;line-height:1;color:var(--green)}
+.clip-add .t{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.clip-add .s{font-size:12px;line-height:1.5;color:var(--dim)}
+
+.clips-note{margin:16px 0 0;font-size:12.5px;line-height:1.6;color:var(--dim)}
+.clips-note a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}

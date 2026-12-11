@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-11",
+  "items": [
+    {
+      "id": "v1",
+      "title": "우산천에 우산나무 이름표를 다는 작업",
+      "desc": "재봉틀로 이름표를 달고 실밥을 다듬는 손작업을 16초로 담았습니다.",
+      "src": "assets/umbrella-upcycling-hl-m.mp4",
+      "full": "assets/umbrella-upcycling-hl.mp4",
+      "poster": "assets/umbrella-upcycling-poster.jpg",
+      "dur": 16.6,
+      "w": 1280,
+      "h": 720,
+      "alt": "재봉틀로 우산천에 ‘우산나무’ 이름표를 달고 실밥을 다듬는 손작업 영상"
+    }
+  ]
+}

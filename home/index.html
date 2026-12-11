@@ -469,7 +469,13 @@
           <p>현장에서 찍은 짧은 영상입니다. 클립도 계속 늘립니다.</p>
         </div>
         <ul class="clip-grid" id="clipList">
-          <li class="clip-card" data-id="v1">
+          <li class="clip-card" data-id="v1"
+            data-src="assets/umbrella-upcycling-hl-m.mp4"
+            data-title="우산천에 우산나무 이름표를 다는 작업"
+            data-desc="재봉틀로 이름표를 달고 실밥을 다듬는 손작업을 16초로 담았습니다."
+            data-w="1280" data-h="720" data-dur="16.6"
+            data-poster="assets/umbrella-upcycling-poster.jpg"
+            data-full="assets/umbrella-upcycling-hl.mp4">
             <figure>
               <div class="clip-frame">
                 <video class="clip-v" controls preload="none" playsinline
@@ -478,6 +484,7 @@
                   data-full="assets/umbrella-upcycling-hl.mp4"
                   data-m="assets/umbrella-upcycling-hl-m.mp4"
                   width="1280" height="720"></video>
+                <span class="clip-play" aria-hidden="true"></span>
                 <span class="clip-len" aria-hidden="true">00:16</span>
               </div>
               <figcaption>
@@ -486,8 +493,140 @@
               </figcaption>
             </figure>
           </li>
+          <li class="clip-add">
+            <a href="clips-edit/">
+              <span class="plus" aria-hidden="true">+</span>
+              <span class="t">영상 더하기</span>
+              <span class="s">휴대폰 사진첩에서 영상을 고릅니다</span>
+            </a>
+          </li>
         </ul>
       </div>
+      <script>
+      (function(){
+        var list = document.getElementById('clipList');
+        if (!list || !window.fetch || !window.Promise) return;
+        function sig(items){
+          return items.map(function(it){
+            return [it.src || '', it.title || '', it.desc || '', it.w || '', it.h || '',
+                    it.poster || '', it.full || ''].join('|');
+          }).join('\n');
+        }
+        function current(){
+          var out = [];
+          Array.prototype.forEach.call(list.querySelectorAll('.clip-card'), function(li){
+            out.push({
+              src: li.getAttribute('data-src') || '',
+              title: li.getAttribute('data-title') || '',
+              desc: li.getAttribute('data-desc') || '',
+              w: li.getAttribute('data-w') || '',
+              h: li.getAttribute('data-h') || '',
+              poster: li.getAttribute('data-poster') || '',
+              full: li.getAttribute('data-full') || ''
+            });
+          });
+          return out;
+        }
+        function mmss(sec){
+          var s = Math.floor(Number(sec) || 0);
+          var m = Math.floor(s / 60);
+          s = s % 60;
+          return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
+        }
+        function hdSwap(v){
+          v.addEventListener('pointerdown', function(){
+            if (window.matchMedia && window.matchMedia('(min-width: 720px)').matches && !v.getAttribute('data-hd')){
+              var full = v.getAttribute('data-full');
+              if (full){
+                v.setAttribute('data-hd', '1');
+                v.setAttribute('src', full);
+              }
+            }
+          });
+        }
+        function bindPlay(v){
+          v.addEventListener('play', function(){ var f = v.closest('.clip-frame'); if (f) f.classList.add('is-playing'); });
+          v.addEventListener('ended', function(){ var f = v.closest('.clip-frame'); if (f) f.classList.remove('is-playing'); });
+        }
+        function tile(it, n){
+          var li = document.createElement('li');
+          li.className = 'clip-card';
+          li.setAttribute('data-id', it.id || '');
+          li.setAttribute('data-src', it.src || '');
+          li.setAttribute('data-title', it.title || '');
+          li.setAttribute('data-desc', it.desc || '');
+          li.setAttribute('data-w', it.w || '');
+          li.setAttribute('data-h', it.h || '');
+          li.setAttribute('data-dur', it.dur || '');
+          if (it.poster) li.setAttribute('data-poster', it.poster);
+          if (it.full) li.setAttribute('data-full', it.full);
+
+          var fig = document.createElement('figure');
+          var frame = document.createElement('div');
+          frame.className = 'clip-frame';
+          var v = document.createElement('video');
+          v.className = 'clip-v';
+          v.controls = true;
+          v.preload = 'none';
+          v.setAttribute('playsinline', '');
+          v.src = it.src;
+          if (it.poster) v.setAttribute('poster', it.poster);
+          if (it.full){
+            v.setAttribute('data-full', it.full);
+            hdSwap(v);
+          }
+          if (it.w && it.h){
+            v.setAttribute('width', it.w);
+            v.setAttribute('height', it.h);
+            v.style.aspectRatio = it.w + ' / ' + it.h;
+          }
+          if (it.title) v.setAttribute('aria-label', it.alt || it.title);
+          bindPlay(v);
+          frame.appendChild(v);
+          if (!it.poster){
+            var pl = document.createElement('span');
+            pl.className = 'clip-play';
+            pl.setAttribute('aria-hidden', 'true');
+            frame.appendChild(pl);
+          }
+          if (it.dur){
+            var len = document.createElement('span');
+            len.className = 'clip-len';
+            len.setAttribute('aria-hidden', 'true');
+            len.textContent = mmss(it.dur);
+            frame.appendChild(len);
+          }
+          fig.appendChild(frame);
+          var cap = document.createElement('figcaption');
+          var b = document.createElement('b');
+          b.textContent = it.title || '';
+          cap.appendChild(b);
+          if (it.desc){
+            var sp = document.createElement('span');
+            sp.textContent = it.desc;
+            cap.appendChild(sp);
+          }
+          fig.appendChild(cap);
+          li.appendChild(fig);
+          return li;
+        }
+        fetch('clips.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function(r){ return r.ok ? r.json() : null; })
+          .then(function(data){
+            if (!data || !data.items || !data.items.length) return;
+            if (sig(data.items) === sig(current())) return;
+            var add = list.querySelector('.clip-add');
+            while (list.firstChild) list.removeChild(list.firstChild);
+            data.items.forEach(function(it, i){ list.appendChild(tile(it, i + 1)); });
+            if (add) list.appendChild(add);
+          })
+          .catch(function(){});
+        Array.prototype.forEach.call(document.querySelectorAll('.clip-v[data-full]'), hdSwap);
+        Array.prototype.forEach.call(list.querySelectorAll('.clip-v'), bindPlay);
+      })();
+      </script>
+      <p class="clips-note">영상은 명주님이 휴대폰에서 직접 고쳐 올립니다. <a href="clips-edit/">올리는 방법</a></p>
+    </div>
     </div>
   </section>
 
