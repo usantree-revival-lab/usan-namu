@@ -1187,3 +1187,28 @@ details[id]{scroll-margin-top:76px}
 
 /* hidden 속성이 붙은 요소는 확실히 감춘다 (.cbook-bar 등) */
 .cbook-bar[hidden]{display:none !important}
+
+/* 활동 만화 — 그림 위 좌우 화살표, 그림을 누르면 다음 편 */
+.cbook-frame{position:relative}
+#bookImg{cursor:pointer}
+.bk-nav{
+  position:absolute;top:50%;transform:translateY(-50%);z-index:3;
+  display:flex;align-items:center;justify-content:center;
+  width:46px;height:46px;border:0;border-radius:99px;
+  background:rgba(250,246,238,.84);color:var(--deep);
+  font-size:17px;line-height:1;cursor:pointer;
+  box-shadow:0 2px 12px rgba(15,36,27,.18);
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:background .15s,transform .12s;
+}
+.bk-nav:hover{background:rgba(250,246,238,.98)}
+.bk-nav:active{transform:translateY(-50%) scale(.96)}
+.bk-nav[hidden]{display:none !important}
+.bk-prev{left:10px}
+.bk-next{right:10px}
+@media (max-width:759px){
+  .bk-nav{width:40px;height:40px;font-size:15px}
+  .bk-prev{left:6px}
+  .bk-next{right:6px}
+}
+.cbook-bar{justify-content:center}

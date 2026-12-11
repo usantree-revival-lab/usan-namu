@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=29">
+<link rel="stylesheet" href="style.css?v=30">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -365,15 +365,13 @@
       <div class="cbook" id="comicBook">
         <h3 class="cbook-t" id="bookTitle">중학교 축제 다회용컵, 왜 못 썼을까?</h3>
         <div class="cbook-frame" id="bookFrame">
-          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy">
+          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy" tabindex="0" role="button" aria-label="다음 만화 보기">
+          <button class="bk-nav bk-prev" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame" hidden>←</button>
+          <button class="bk-nav bk-next" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame" hidden>→</button>
         </div>
         <p class="cbook-d" id="bookDesc">분실 부담 때문에 일회용을 사게 되는 자리에서, 무엇이 갖춰지면 다회용으로 돌아오는지 담은 4컷 만화입니다. (2026년 12월)</p>
         <div class="cbook-bar" id="bookBar" hidden>
-          <button class="bk-btn" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame">←</button>
-          <div class="bk-mid">
-            <span class="bk-count" id="bkCount">1 / 4</span>
-          </div>
-          <button class="bk-btn" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame">→</button>
+          <span class="bk-count" id="bkCount">1 / 5</span>
         </div>
       </div>
 
@@ -430,6 +428,8 @@
           countEl.textContent = (at + 1) + ' / ' + items.length;
           var many = items.length > 1;
           if (bar) bar.hidden = !many;
+          prev.hidden = !many;
+          next.hidden = !many;
           prev.disabled = !many;
           next.disabled = !many;
           if (many){
@@ -447,6 +447,19 @@
 
         prev.addEventListener('click', function(){ go(-1); });
         next.addEventListener('click', function(){ go(1); });
+
+        imgEl.addEventListener('click', function(){ go(1); });
+        imgEl.addEventListener('keydown', function(e){
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(1); }
+        });
+        document.addEventListener('keydown', function(e){
+          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+          if (!frame) return;
+          var r = frame.getBoundingClientRect();
+          if (r.bottom < 0 || r.top > window.innerHeight) return;
+          e.preventDefault();
+          go(e.key === 'ArrowRight' ? 1 : -1);
+        });
 
         var x0 = null;
         frame.addEventListener('touchstart', function(e){
