@@ -150,16 +150,16 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
   .nav-phone{order:2}
 }
 
-/* ── 첫 화면 (사진 배너) ────────────────── */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#123528;color:#fff}
+/* ── 첫 화면 (그림 배너) ────────────────── */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#FFFCF4;color:var(--body)}
 .hero-media{position:absolute;inset:0;z-index:0}
 .hero-media picture{display:block;width:100%;height:100%}
 .hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(7,29,20,.46) 0%,rgba(7,29,20,.10) 24%,rgba(7,29,20,.10) 44%,rgba(7,29,20,.70) 100%),
-    linear-gradient(100deg,rgba(7,29,20,.64) 0%,rgba(7,29,20,.26) 44%,rgba(7,29,20,0) 78%);
+    linear-gradient(94deg,rgba(255,252,244,.97) 0%,rgba(255,252,244,.93) 25%,rgba(255,252,244,.66) 43%,rgba(255,252,244,.16) 62%,rgba(255,252,244,0) 76%),
+    linear-gradient(180deg,rgba(255,252,244,0) 66%,rgba(255,252,244,.45) 100%);
 }
 .hero-in{
   position:relative;z-index:2;
@@ -167,32 +167,30 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
   min-height:clamp(430px,66vh,560px);
   padding-top:54px;padding-bottom:24px;
 }
-.hero .eyebrow{color:rgba(255,255,255,.82);text-shadow:0 1px 10px rgba(6,24,16,.6)}
-.hero h1{color:#fff;font-size:clamp(2rem,7.4vw,2.9rem);text-shadow:0 2px 22px rgba(6,24,16,.55)}
-.hero h1 em{color:#A6E8C4}
-.hero .lead{color:rgba(255,255,255,.9);max-width:31em;margin-top:14px;text-shadow:0 1px 14px rgba(6,24,16,.75)}
+.hero .eyebrow{color:rgba(14,74,49,.72)}
+.hero h1{color:var(--deep);font-size:clamp(2rem,7.4vw,2.9rem);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.hero h1 em{color:var(--green)}
+.hero .lead{color:#33493E;max-width:31em;margin-top:14px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.btn-white{background:#fff;color:var(--deep)}
-.btn-white:hover{background:#E7F4EC}
-.btn-ghost{border:1px solid rgba(255,255,255,.6);color:#fff}
-.btn-ghost:hover{background:rgba(255,255,255,.16);border-color:#fff;color:#fff}
-.hero-cap{margin-top:24px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.7);text-shadow:0 1px 10px rgba(6,24,16,.7)}
-.hero-media img{object-position:50% 46%}
+.hero-cap{margin-top:24px;font-size:11.5px;line-height:1.5;color:rgba(14,74,49,.62)}
+.hero-media img{object-position:50% 50%}
 @media (min-width:720px){
   .hero-in{min-height:clamp(500px,76vh,680px);justify-content:center;padding-bottom:34px}
   .hero h1{font-size:clamp(2.5rem,5vw,3.5rem)}
   .hero .lead{font-size:16.5px;margin-top:18px}
   .hero-cta{margin-top:26px}
-  .hero-cap{position:absolute;right:34px;bottom:16px;margin:0}
+  .hero-cap{position:absolute;right:34px;bottom:16px;margin:0;padding:4px 11px;border-radius:999px;background:rgba(255,252,244,.74)}
 }
 @media (max-width:719px){
-  .hero-media img{object-position:50% 38%}
-  .hero::after{
-    background:
-      linear-gradient(180deg,rgba(7,29,20,.32) 0%,rgba(7,29,20,.06) 16%,rgba(7,29,20,.24) 34%,rgba(7,29,20,.80) 62%,rgba(7,29,20,.93) 100%);
-  }
-  .hero .lead{font-size:15px;color:rgba(255,255,255,.92);margin-top:12px}
+  .hero{display:flex;flex-direction:column;background:#FFFCF4}
+  .hero-media{position:relative;inset:auto;height:auto;flex:none}
+  .hero-media picture{height:auto}
+  .hero-media img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:52% 42%}
+  .hero::after{display:none}
+  .hero-in{min-height:0;justify-content:flex-start;padding-top:22px;padding-bottom:22px}
+  .hero .lead{font-size:15px;color:#33493E;margin-top:12px}
   .hero h1{font-size:clamp(1.9rem,7.2vw,2.5rem)}
+  .hero-cap{margin-top:16px}
 }
 
 /* ── 한눈에 보기 띠 ─────────────────────── */
@@ -310,6 +308,57 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .card .meta dt{font-size:12px;color:var(--faint);font-weight:700;letter-spacing:.02em}
 .card .meta dd{font-size:12.5px;color:var(--dim);line-height:1.5}
 .card .meta > div:last-child dd{color:var(--green);font-weight:700}
+
+/* ── 두 가지 큰 활동 ─────────────────── */
+.bigacts{display:grid;gap:14px}
+@media (min-width:900px){.bigacts{grid-template-columns:1fr 1fr;gap:18px}}
+.bigact{
+  display:flex;flex-direction:column;gap:12px;
+  padding:26px 22px 24px;
+  border:1px solid var(--line);border-radius:24px;
+  background:var(--tint);
+}
+@media (min-width:760px){.bigact{padding:30px 28px 26px}}
+.ba-no{font-size:11.5px;font-weight:800;letter-spacing:.2em;color:var(--brand)}
+.bigact h3{
+  font-size:clamp(1.22rem,4.6vw,1.5rem);line-height:1.32;letter-spacing:-.032em;
+}
+.ba-lead{font-size:14.5px;line-height:1.72;color:var(--body)}
+.ba-figure{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.ba-figure b{
+  font-size:clamp(2.2rem,8vw,2.7rem);line-height:.92;font-weight:800;
+  letter-spacing:-.05em;color:var(--green);font-variant-numeric:tabular-nums;
+}
+.ba-figure span{font-size:12.5px;line-height:1.5;color:var(--dim)}
+.ba-figure .ba-unit{font-size:.4em;font-weight:800;letter-spacing:-.02em;margin-left:3px;color:inherit}
+.ba-list{display:grid;gap:11px}
+.ba-list li{position:relative;display:grid;gap:2px;padding-left:15px}
+.ba-list li::before{
+  content:"";position:absolute;left:0;top:9px;
+  width:5px;height:5px;border-radius:50%;background:var(--brand);
+}
+.ba-list b{font-size:14px;letter-spacing:-.02em;line-height:1.4}
+.ba-list span{font-size:13px;line-height:1.65;color:var(--dim)}
+.ba-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.ba-act .btn{font-size:13.5px;padding:9px 15px}
+
+/* 02 되살림지도 — 진초록 카드 */
+.bigact-map{background:var(--deep);border-color:var(--deep)}
+.bigact-map .ba-no{color:#8FD9B0}
+.bigact-map h3{color:#fff}
+.bigact-map .ba-lead{color:rgba(255,255,255,.82)}
+.bigact-map .ba-figure b{color:#fff}
+.bigact-map .ba-figure span{color:rgba(255,255,255,.66)}
+.bigact-map .ba-list b{color:#fff}
+.bigact-map .ba-list span{color:rgba(255,255,255,.7)}
+.bigact-map .ba-list li::before{background:#8FD9B0}
+.bigact-map .btn-line{border-color:rgba(255,255,255,.32);color:#fff;background:transparent}
+.bigact-map .btn-line:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6);color:#fff}
+.bigact-map .btn-solid{background:#fff;color:var(--deep)}
+.bigact-map .btn-solid:hover{background:#E7F4EC}
+
+.sub-block{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+.sub-block .cards{margin-top:16px}
 
 /* ── 가격・이용 표 ──────────────────────── */
 .table-wrap{margin-top:6px}
@@ -446,6 +495,18 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 #share ol.steps li:last-child{border-bottom:0}
 
 .box .foot-note{margin-top:14px}
+
+/* 접수·수선처 */
+.pickup{
+  display:grid;gap:3px;
+  margin-top:18px;padding:16px 16px 14px;
+  border:1px solid var(--line);border-radius:14px;background:#fff;
+}
+.pickup-k{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--brand)}
+.pickup b{font-size:15px;letter-spacing:-.02em}
+.pickup-a{font-size:12.5px;line-height:1.55;color:var(--dim)}
+.pickup-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.pickup-act .btn{height:40px;padding:0 16px;font-size:13px}
 .box.quote{
   background:#fff;border:1px solid var(--line);
   border-left:3px solid var(--brand);
@@ -659,10 +720,22 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 
 /* ── 우산나무의 풍경 ───────────────────── */
 .scenes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-@media (min-width:720px){.scenes{grid-template-columns:repeat(4,1fr);gap:14px}}
+@media (min-width:720px){.scenes{grid-template-columns:repeat(3,1fr);gap:16px}}
 .scenes figure{margin:0}
 .scenes img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:var(--tint)}
 .scenes figcaption{margin-top:8px;font-size:12.5px;color:var(--dim);line-height:1.5}
+
+/* ── 이용 방법 만화 ──────────────────── */
+.guide{
+  margin:28px 0 0;
+  border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;
+}
+.guide img{display:block;width:100%;height:auto}
+.guide figcaption{
+  padding:13px 16px 15px;font-size:13px;line-height:1.62;color:var(--dim);
+  border-top:1px solid var(--line);background:var(--tint);
+}
+.guide figcaption b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
 
 a:focus-visible,.btn:focus-visible,summary:focus-visible,.tab:focus-visible{
   outline:2px solid rgba(31,149,91,.55);
