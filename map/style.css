@@ -362,21 +362,25 @@ a{color:var(--green-600)}
 
 /* ── 좁은 화면 ──────────────────────── */
 @media (max-width:900px){
-  .hero{padding:11px 14px 9px}
-  .tagline{font-size:11.5px}
+  .hero{padding:7px 12px}
+  .hero-in{flex-wrap:nowrap;align-items:center;gap:8px}
+  .brand h1{font-size:16px;white-space:nowrap}
+  .tagline{display:none}
   .org{display:none}
-  .btn-request{padding:8px 12px;font-size:13px}
-  .tabs{padding:6px 10px 0}
-  .tab{padding:9px 10px 10px;font-size:13.5px}
-  .tools{padding:8px 12px 6px}
-  .search-row{max-width:none;gap:6px}
-  #search{padding:9px 5px;font-size:16px}
-  .search-go{padding:0 12px;font-size:13.5px;min-height:40px}
-  .region-select{max-width:112px;padding:0 7px;font-size:12.5px;min-height:40px}
-  .chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:3px;scrollbar-width:none}
+  .btn-request{padding:6px 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}
+  .tabs{padding:0 10px}
+  .tab{padding:7px 8px;font-size:12.5px}
+  .tools{padding:6px 10px 5px}
+  .search-row{max-width:none;gap:5px;flex-wrap:nowrap}
+  .search-wrap{flex:1 1 auto;min-width:0}
+  #search{padding:7px 4px;font-size:14.5px}
+  .search-go{padding:0 10px;font-size:12.5px;min-height:36px;white-space:nowrap}
+  .region-select{max-width:98px;padding:0 6px;font-size:12px;min-height:36px;flex:0 0 auto}
+  .chips{flex-wrap:nowrap;overflow-x:auto;margin-top:5px;padding-bottom:2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
-  .chip{flex:0 0 auto}
-  .only-mobile{display:inline-flex}
+  .chip{flex:0 0 auto;padding:4px 9px;font-size:11.5px}
+  .meta-row{margin-top:4px;font-size:11.5px}
+  .only-mobile{display:inline-flex;padding:4px 9px;font-size:11.5px}
   .panel{
     position:fixed;left:0;right:0;bottom:0;width:auto;flex:none;
     height:min(62dvh,520px);border-right:0;border-radius:18px 18px 0 0;
@@ -388,7 +392,10 @@ a{color:var(--green-600)}
   .panel-grab{display:flex;justify-content:center;padding:8px 0 0;flex:0 0 auto;touch-action:none}
   .panel-grab span{width:44px;height:5px;border-radius:999px;background:#dcd8ca}
   .panel-head{padding:8px 14px 8px}
-  .foot{padding:5px 12px;font-size:10.5px;gap:4px}
+  .foot{padding:4px 10px;font-size:10.5px;gap:6px;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .foot::-webkit-scrollbar{display:none}
+  .foot-item:nth-of-type(2),.foot-item:nth-of-type(3),.foot-sep:nth-of-type(2),.foot-sep:nth-of-type(4){display:none}
+  .foot-kakao{padding:2px 8px;font-size:10.5px}
   .leaflet-popup-content{width:min(272px,72vw) !important}
   .detail-card{
     position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));
@@ -401,16 +408,12 @@ a{color:var(--green-600)}
 }
 
 @media (max-width:420px){
-  .brand h1{font-size:17.5px}
+  .brand h1{font-size:15px}
   .grid2{grid-template-columns:1fr}
 }
 
-/* 아주 좁은 화면: 검색줄을 두 줄로 나누고, 칩 줄은 옆으로 넘기는 느낌을 줍니다 */
+/* 아주 좁은 화면: 칩 줄만 옆으로 넘기는 느낌을 줍니다 */
 @media (max-width:480px){
-  .search-row{flex-wrap:wrap}
-  .search-wrap{flex:1 1 100%}
-  .search-go{flex:1 1 auto;justify-content:center}
-  .region-select{flex:1 1 auto;max-width:none}
   .chips{-webkit-mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.15));
          mask-image:linear-gradient(to right,#000 90%,rgba(0,0,0,.15))}
 }
