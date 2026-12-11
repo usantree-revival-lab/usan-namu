@@ -228,10 +228,10 @@
           <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy">
         </div>
         <p class="cbook-d" id="bookDesc">분실 부담 때문에 일회용을 사게 되는 자리에서, 무엇이 갖춰지면 다회용으로 돌아오는지 담은 4컷 만화입니다. (2026년 12월)</p>
-        <div class="cbook-bar">
+        <div class="cbook-bar" id="bookBar" hidden>
           <button class="bk-btn" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame">←</button>
           <div class="bk-mid">
-            <span class="bk-count" id="bkCount">1 / 2</span>
+            <span class="bk-count" id="bkCount">1 / 1</span>
             <div class="bk-dots" id="bkDots"></div>
           </div>
           <button class="bk-btn" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame">→</button>
@@ -274,6 +274,7 @@
         var prev = document.getElementById('bkPrev');
         var next = document.getElementById('bkNext');
         var frame = document.getElementById('bookFrame');
+        var bar = document.getElementById('bookBar');
         if (!titleEl || !imgEl || !prev || !next) return;
 
         var items = [];
@@ -299,6 +300,7 @@
             dotsEl.appendChild(d);
           });
           var many = items.length > 1;
+          if (bar) bar.hidden = !many;
           prev.disabled = !many;
           next.disabled = !many;
           if (many){
