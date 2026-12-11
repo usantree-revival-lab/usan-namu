@@ -899,6 +899,8 @@
       }
       $('reqForm').hidden = true;
       $('reqDone').hidden = false;
+      var mc = document.querySelector('#modal .modal-card');
+      if (mc) mc.scrollTop = 0;
     });
 
     $('btnMail').addEventListener('click', function () {
@@ -922,7 +924,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=25', { cache: 'no-store' })
+    fetch('data.json?v=29', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
