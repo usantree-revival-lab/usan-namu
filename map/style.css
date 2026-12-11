@@ -84,8 +84,12 @@ a{color:var(--green-600)}
 /* ── 탭 ─────────────────────────────── */
 .tabs{
   flex:0 0 auto;
-  display:flex;gap:6px;padding:8px 18px 0;background:#fff;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:6px;padding:8px 18px 0;background:#fff;border-bottom:1px solid var(--line);
   overflow-x:auto;scrollbar-width:none;
+}
+.tab-hint{
+  margin-left:auto;font-size:11.5px;color:var(--ink-3);white-space:nowrap;
+  padding-bottom:6px;flex:0 1 auto;overflow:hidden;text-overflow:ellipsis;
 }
 .tabs::-webkit-scrollbar{display:none}
 .tab{
@@ -368,8 +372,9 @@ a{color:var(--green-600)}
   .tagline{display:none}
   .org{display:none}
   .btn-request{padding:6px 10px;font-size:12px;white-space:nowrap;flex:0 0 auto}
-  .tabs{padding:0 10px}
-  .tab{padding:7px 8px;font-size:12.5px}
+  .tabs{padding:0 10px;gap:4px}
+  .tab{padding:7px 7px;font-size:12.5px}
+  .tab-hint{font-size:10.5px;padding-bottom:0}
   .tools{padding:6px 10px 5px}
   .search-row{max-width:none;gap:5px;flex-wrap:nowrap}
   .search-wrap{flex:1 1 auto;min-width:0}

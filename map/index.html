@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=25">
+<link rel="stylesheet" href="style.css?v=26">
 </head>
 <body>
 
@@ -25,8 +25,8 @@
     </div>
     <div class="hero-side">
       <span class="org">우산나무(되살림공유연구소)</span>
-      <button type="button" id="btnRequest" class="btn btn-request">
-        <span aria-hidden="true">＋</span> 정보 수정 요청
+      <button type="button" id="btnRequest" class="btn btn-request" title="지도에 없는 곳 추가, 바뀐 정보 수정, 폐업 제보">
+        <span aria-hidden="true">＋</span> 장소 제보·수정
       </button>
     </div>
   </div>
@@ -39,6 +39,7 @@
   <button type="button" class="tab" role="tab" aria-selected="false" data-layer="national">
     전국 업사이클링 <span class="cnt" id="cnt-national">–</span>
   </button>
+  <span class="tab-hint">빠진 곳 추가·바뀐 정보 제보 ↗</span>
 </nav>
 
 <section class="tools">

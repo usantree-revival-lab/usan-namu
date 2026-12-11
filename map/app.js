@@ -437,7 +437,7 @@
     var regions = Object.keys(counts).sort(function (a, b) {
       return counts[b] - counts[a] || a.localeCompare(b, 'ko');
     });
-    var html = '<option value="all">전체 지역 (' + pool.length + ')</option>';
+    var html = '<option value="all">전체 지역</option>';
     regions.forEach(function (r) {
       var label = r.replace(/^전북\s+/, '');
       html += '<option value="' + esc(r) + '">' + esc(label) + ' (' + counts[r] + ')</option>';
@@ -458,7 +458,7 @@
     var html = '<button type="button" class="chip chip-fav' + (state.favOnly ? ' is-active' : '') + '" data-favfilter="1" aria-pressed="' + (state.favOnly ? 'true' : 'false') + '">' +
                '<span class="dot" style="background:#f6c445"></span>⭐ 즐겨찾기 <span class="n">' + favCount() + '</span></button>';
     html += '<button type="button" class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" data-cat="all">' +
-            '<span class="dot" style="background:linear-gradient(135deg,#2f7d5b,#8cc63f)"></span>전체 <span class="n">' + pool.length + '</span></button>';
+            '<span class="dot" style="background:linear-gradient(135deg,#2f7d5b,#8cc63f)"></span>전체</button>';
     cats.forEach(function (c) {
       html += '<button type="button" class="chip' + (state.cat === c ? ' is-active' : '') + '" data-cat="' + esc(c) + '">' +
               '<span class="dot" style="background:' + catColor(c) + '"></span>' + esc(c) +
@@ -538,8 +538,8 @@
     var list = filtered();
     var total = layerPlaces().length;
     $('resultCount').textContent = list.length === total
-      ? total + '곳 모두 표시 중'
-      : total + '곳 중 ' + list.length + '곳 표시';
+      ? '핀을 누르면 상세 정보·길찾기가 열려요'
+      : list.length + '곳 표시 중 (전체 ' + total + '곳)';
     $('panelTitle').textContent = LAYERS[state.layer].title;
     $('cnt-jb').textContent = places.filter(function (p) { return p.layer === 'jb'; }).length || '–';
     $('cnt-national').textContent = places.filter(function (p) { return p.layer === 'national'; }).length || '–';
