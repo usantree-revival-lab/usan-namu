@@ -1230,3 +1230,24 @@ details[id]{scroll-margin-top:76px}
 .ask-box p{color:var(--body);font-size:14.5px;line-height:1.65;margin:0 0 16px}
 .ask-box .pickup-act{margin:0 0 12px}
 .ask-addr{margin:0;font-size:12.5px;color:var(--faint)}
+
+/* ── 만화 큰 화면 보기 ───────────────────── */
+.lb{position:fixed;inset:0;z-index:9999;display:none;background:rgba(9,20,15,.94)}
+.lb.on{display:block}
+.lb-scroll{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:56px 10px 96px}
+.lb img{display:block;margin:0 auto;width:100%;max-width:1100px;height:auto;border-radius:8px;background:#fff}
+.lb-x{position:fixed;top:12px;right:12px;z-index:2;width:42px;height:42px;border:0;border-radius:99px;
+  background:rgba(255,255,255,.92);color:#16241F;font-size:20px;line-height:1;cursor:pointer}
+.lb-ft{position:fixed;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:12px 14px;background:linear-gradient(rgba(9,20,15,0),rgba(9,20,15,.92) 40%)}
+.lb-count{color:#D6E6DC;font-size:13px;letter-spacing:.02em}
+.lb-dl{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:99px;
+  background:var(--brand,#0E4A31);color:#fff;font-size:14px;font-weight:700;text-decoration:none}
+.lb-dl:active{transform:scale(.98)}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:64px;border:0;
+  border-radius:10px;background:rgba(255,255,255,.16);color:#fff;font-size:22px;cursor:pointer}
+.lb-prev{left:8px;top:calc(50% - 32px)} .lb-next{right:8px;top:calc(50% - 32px)}
+@media (max-width:759px){ .lb-nav{display:none} .lb-scroll{padding:52px 0 92px} .lb img{border-radius:0} }
+.img-dl{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:13px;font-weight:700;
+  color:var(--brand,#0E4A31);text-decoration:none;border-bottom:1.5px solid rgba(14,74,49,.3);padding-bottom:2px}
+.cbook-frame img, .comic img, .people-comic img{cursor:zoom-in}

@@ -222,7 +222,7 @@
       <div class="cbook" id="comicBook">
         <h3 class="cbook-t" id="bookTitle">중학교 축제 다회용컵, 왜 못 썼을까?</h3>
         <div class="cbook-frame" id="bookFrame">
-          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy" tabindex="0" role="button" aria-label="다음 만화 보기">
+          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy" tabindex="0" role="button" aria-label="만화 크게 보기">
           <button class="bk-nav bk-prev" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame" hidden>←</button>
           <button class="bk-nav bk-next" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame" hidden>→</button>
         </div>
@@ -305,9 +305,17 @@
         prev.addEventListener('click', function(){ go(-1); });
         next.addEventListener('click', function(){ go(1); });
 
-        imgEl.addEventListener('click', function(){ go(1); });
+        function bigView(){
+          if (!window.__lbOpen) return;
+          var list = items.map(function(it, i){
+            return { src: it.img, alt: it.alt || it.title || '', title: it.title || '',
+                     name: '우산나무-활동만화-' + (i + 1) };
+          });
+          window.__lbOpen(list, at);
+        }
+        imgEl.addEventListener('click', bigView);
         imgEl.addEventListener('keydown', function(e){
-          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(1); }
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); bigView(); }
         });
         document.addEventListener('keydown', function(e){
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -892,5 +900,72 @@
 })();
 </script>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="만화 크게 보기">
+  <button class="lb-x" id="lbX" type="button" aria-label="닫기">✕</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="이전 그림">←</button>
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="다음 그림">→</button>
+  <div class="lb-scroll" id="lbScroll"><img id="lbImg" alt=""></div>
+  <div class="lb-ft">
+    <span class="lb-count" id="lbCount"></span>
+    <a class="lb-dl" id="lbDl" href="#" download>이미지 저장</a>
+  </div>
+</div>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=document.getElementById('lbImg'), scr=document.getElementById('lbScroll');
+  var cnt=document.getElementById('lbCount'), dl=document.getElementById('lbDl');
+  if(!lb||!img) return;
+  var list=[], at=0;
+  function paint(){
+    var it=list[at]||{};
+    img.src=it.src; img.alt=it.alt||it.title||'';
+    dl.href=it.src;
+    dl.setAttribute('download', (it.name||'우산나무-만화')+'.jpg');
+    cnt.textContent = list.length>1 ? (at+1)+' / '+list.length : '';
+    scr.scrollTop=0;
+    document.getElementById('lbPrev').hidden = list.length<2;
+    document.getElementById('lbNext').hidden = list.length<2;
+  }
+  function open(items,i){
+    list=items; at=i||0; paint(); lb.classList.add('on');
+    document.body.style.overflow='hidden';
+  }
+  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
+  function go(step){ if(list.length<2) return; at=(at+step+list.length)%list.length; paint(); }
+  window.__lbOpen=open;
+  document.getElementById('lbX').addEventListener('click',close);
+  document.getElementById('lbPrev').addEventListener('click',function(){go(-1);});
+  document.getElementById('lbNext').addEventListener('click',function(){go(1);});
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===scr) close(); });
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on')) return;
+    if(e.key==='Escape') close();
+    if(e.key==='ArrowRight') go(1);
+    if(e.key==='ArrowLeft') go(-1);
+  });
+  var x0=null;
+  scr.addEventListener('touchstart',function(e){ if(e.touches.length===1) x0=e.touches[0].clientX; },{passive:true});
+  scr.addEventListener('touchend',function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0; x0=null;
+    if(Math.abs(dx)>50) go(dx<0?1:-1);
+  },{passive:true});
+
+  // 이용 방법 만화·대표 소개 만화도 눌러서 크게
+  function bind(sel,getName){
+    var nodes=[].slice.call(document.querySelectorAll(sel));
+    if(!nodes.length) return;
+    var items=nodes.map(function(n,i){
+      var src=n.getAttribute('src');
+      return {src:src, alt:n.getAttribute('alt')||'', name:getName?getName(i,n):'우산나무-만화'};
+    });
+    nodes.forEach(function(n,i){
+      n.addEventListener('click',function(){ open(items,i); });
+    });
+  }
+  bind('#comics .comic img', function(i){ return i===0?'공유우산-이용방법':'우산수리-안내'; });
+  bind('#peopleComic img', function(){ return '되살림공유연구소-대표-소개'; });
+})();
+</script>
 </body>
 </html>
