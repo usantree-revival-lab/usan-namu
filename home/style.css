@@ -1255,3 +1255,12 @@ details[id]{scroll-margin-top:76px}
 /* 큰 제목(이용 방법) */
 .sec-tit-big h2{font-size:clamp(1.6rem,7vw,2.5rem);line-height:1.28;letter-spacing:-.045em}
 .sec-tit-big p{margin-top:10px}
+
+/* 메뉴 제목 옆 연한 안내 */
+.g-t .g-hint{
+  font-size:11.5px;font-weight:600;letter-spacing:-.01em;
+  color:var(--dim,#6C8177);opacity:.78;margin-left:2px;white-space:nowrap;
+}
+@media (max-width:759px){
+  .g-t .g-hint{display:none}
+}
