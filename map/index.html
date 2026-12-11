@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 
@@ -21,10 +21,11 @@
   <div class="hero-in">
     <div class="brand">
       <h1><span class="emoji" aria-hidden="true">🗺️</span> 전북 되살림·순환 지도</h1>
-      <p class="tagline">고치고·빌리고·다시 쓰는 146곳 지도 (수리·공유·다회용기·새활용)</p>
+      <p class="tagline">고치고·빌리고·다시 쓰는 150곳 지도 (수리·공유·다회용기·새활용)</p>
     </div>
     <div class="hero-side">
       <span class="org">우산나무(되살림공유연구소)</span>
+      <a href="../home/" class="btn btn-howto">🏠 홈</a>
       <a href="howto/" class="btn btn-howto">❓ 사용 방법</a>
       <button type="button" id="btnRequest" class="btn btn-request" title="지도에 없는 곳 추가, 바뀐 정보 수정, 폐업 제보">
         <span aria-hidden="true">＋</span> 장소 제보·수정
@@ -74,6 +75,7 @@
     <p id="emptyMsg" class="empty" hidden>조건에 맞는 곳이 없습니다.<br>다른 검색어나 카테고리를 눌러 보세요.</p>
   </aside>
   <div id="map" class="map" aria-label="지도"></div>
+  <button type="button" class="reset-filter-btn" id="btnResetFilter" hidden>🔄 전체 지도로 돌아가기</button>
   <div class="update-pop" id="updatePop" hidden role="status" aria-live="polite">
     <div class="update-pop-body">
       <span class="update-pop-badge">12.11 새 장소</span>
@@ -185,6 +187,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=30"></script></script>
+<script src="app.js?v=31"></script></script>
 </body>
 </html>

@@ -886,6 +886,20 @@
         if ($('regionSelect')) $('regionSelect').value = '전북 완주';
         render();
         fitLayer();
+        if ($('btnResetFilter')) $('btnResetFilter').hidden = false;
+      });
+    }
+    if ($('btnResetFilter')) {
+      $('btnResetFilter').addEventListener('click', function () {
+        $('btnResetFilter').hidden = true;
+        state.cat = '전체';
+        state.region = '전체';
+        state.q = '';
+        if ($('search')) $('search').value = '';
+        if ($('clearSearch')) $('clearSearch').hidden = true;
+        if ($('regionSelect')) $('regionSelect').value = '전체';
+        render();
+        fitLayer();
       });
     }
 
