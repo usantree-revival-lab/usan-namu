@@ -158,8 +158,8 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .hero::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
   background:
-    linear-gradient(180deg,rgba(7,29,20,.50) 0%,rgba(7,29,20,.14) 24%,rgba(7,29,20,.12) 44%,rgba(7,29,20,.74) 100%),
-    linear-gradient(100deg,rgba(7,29,20,.74) 0%,rgba(7,29,20,.34) 44%,rgba(7,29,20,0) 76%);
+    linear-gradient(180deg,rgba(7,29,20,.46) 0%,rgba(7,29,20,.10) 24%,rgba(7,29,20,.10) 44%,rgba(7,29,20,.70) 100%),
+    linear-gradient(100deg,rgba(7,29,20,.64) 0%,rgba(7,29,20,.26) 44%,rgba(7,29,20,0) 78%);
 }
 .hero-in{
   position:relative;z-index:2;
@@ -179,7 +179,7 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .hero-cap{margin-top:24px;font-size:11.5px;line-height:1.5;color:rgba(255,255,255,.66)}
 .hero-media img{object-position:50% 46%}
 @media (min-width:720px){
-  .hero-in{min-height:clamp(470px,72vh,640px);padding-bottom:32px}
+  .hero-in{min-height:clamp(500px,76vh,680px);padding-bottom:34px}
   .hero h1{font-size:clamp(2.5rem,5vw,3.5rem)}
   .hero .lead{font-size:16.5px;margin-top:18px}
   .hero-cta{margin-top:26px}
