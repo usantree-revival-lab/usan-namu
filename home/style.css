@@ -1279,3 +1279,12 @@ details[id]{scroll-margin-top:76px}
 @media (max-width:759px){
   .g-t .g-hint{display:none}
 }
+
+/* 활동 소개 하위 제목 */
+.act-t{
+  margin:34px 0 12px;font-size:clamp(1.12rem,4.6vw,1.35rem);line-height:1.35;
+  letter-spacing:-.035em;font-weight:800;color:var(--ink);
+}
+#activity .act-t:first-of-type{margin-top:6px}
+.sec.act-sub{padding-top:6px}
+.clips{margin-top:0;padding-top:0;border-top:0}
