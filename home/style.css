@@ -952,3 +952,130 @@ details[id]{scroll-margin-top:76px}
   height:36px;padding:0 14px;border-radius:999px;
   background:#B35C0E;color:#fff;font-size:12.5px;font-weight:700}
 .gask:hover{background:#9E4F0A}
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-11 재정비 — 토마스농장의 펼침 흐름 + 잘익은언어들의 여백
+   · 접기 상자는 FAQ에만 (details.sec.fold 는 더 쓰지 않음)
+   · 섹션은 흰색 / 종이색 두 바탕을 번갈아 써서 리듬을 준다
+   · 색은 진초록 하나를 기본으로, 주황은 '장소 수정 요청' 한 곳에만
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --paper:#FAF6EE;
+  --clay:#B2632F;
+  --clay-dark:#9B5426;
+}
+
+/* 섹션 여백 — 잘익은언어들처럼 넉넉하게 */
+.sec{padding:64px 0}
+@media (min-width:900px){.sec{padding:104px 0}}
+.sec.paper{background:var(--paper)}
+.sec-tit{margin-bottom:32px;max-width:46em}
+@media (min-width:900px){.sec-tit{margin-bottom:46px}}
+.sec-tit p{margin-top:14px;font-size:15px;line-height:1.8}
+@media (min-width:760px){.sec-tit p{font-size:15.5px}}
+.sec-tit h2{letter-spacing:-.04em}
+.kicker{
+  display:block;margin-bottom:12px;
+  font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--brand);
+}
+
+/* 상단 메뉴 — 한 층짜리 링크 */
+.gnav > a{
+  display:inline-flex;align-items:center;height:34px;padding:0 11px;border-radius:999px;
+  font-size:13.5px;font-weight:700;color:var(--body);letter-spacing:-.02em;
+  white-space:nowrap;transition:background .18s,color .18s;
+}
+.gnav > a:hover,.gnav > a:focus-visible{background:var(--tint);color:var(--deep)}
+@media (max-width:959px){
+  .gnav > a{
+    height:auto;padding:14px 2px;border-radius:0;border-bottom:1px solid var(--line);
+    font-size:15.5px;font-weight:700;color:var(--ink);
+  }
+  .gnav > a:hover{background:transparent;color:var(--green)}
+}
+
+/* 버튼 — 크기·모서리를 한 가지로 */
+.btn{height:46px;padding:0 21px;font-size:14px}
+.hero h1{line-height:1.24;letter-spacing:-.045em}
+.btn-ask{background:var(--clay);border:1px solid var(--clay);color:#fff}
+.btn-ask:hover{background:var(--clay-dark);border-color:var(--clay-dark)}
+.btn-ask:focus-visible{outline-color:rgba(178,99,47,.55)}
+.hero-cta .btn{height:50px;padding:0 24px;font-size:14.5px}
+
+/* 두 가지 일 — 평평한 색면 카드 */
+.bigacts{gap:16px}
+@media (min-width:900px){.bigacts{grid-template-columns:1fr 1fr;gap:20px}}
+.bigact{
+  gap:14px;padding:30px 24px 26px;
+  border:0;border-radius:22px;background:var(--tint);
+}
+@media (min-width:760px){.bigact{padding:40px 34px 34px}}
+.bigact h3{letter-spacing:-.035em}
+.ba-lead{font-size:14.5px;color:var(--body)}
+.ba-list{gap:14px;margin-top:2px}
+.ba-list li{gap:3px}
+.ba-act{gap:8px;margin-top:auto;padding-top:18px}
+.ba-act .btn{height:44px;padding:0 17px;font-size:13.5px}
+.bigact.bigact-map{background:var(--deep);border-color:var(--deep)}
+.bigact-map .ba-list li::before{background:#8FD9B0}
+
+/* 만화 세 장 */
+.comic-grid{gap:16px;margin-top:0}
+@media (min-width:900px){.comic-grid{gap:20px}}
+.comic{border:1px solid var(--line);border-radius:18px;background:#fff}
+.comic figcaption{padding:14px 16px 16px;font-size:13px;background:#fff;border-top:1px solid var(--line)}
+.comic figcaption b{font-size:13.5px;margin-bottom:3px}
+
+/* 이용 방법과 비용 */
+.table-wrap{margin-top:0}
+@media (min-width:720px){
+  .ptable thead th{padding:0 16px 12px;letter-spacing:.04em}
+  .ptable tbody th,.ptable tbody td{padding:18px 16px;font-size:14.5px}
+  .ptable tbody th[scope="row"]{font-size:15.5px}
+}
+.pickup{margin-top:24px;padding:22px 20px 20px;border:0;border-radius:18px;background:var(--tint);gap:4px;max-width:620px}
+.pickup-act{margin-top:12px}
+.pickup-act .btn{height:44px;padding:0 17px;font-size:13.5px}
+
+/* 되살림 마켓 */
+.marketcards{gap:14px}
+@media (min-width:700px){.marketcards{gap:16px}}
+@media (min-width:1040px){.marketcards{gap:18px}}
+.marketcard{border:1px solid var(--line);border-radius:18px;background:#fff;padding:16px 16px 18px;gap:7px}
+.marketcard p{font-size:13.5px;line-height:1.7}
+.mc-photo.fit img{background:var(--tint)}
+
+/* 대표 */
+.cols{gap:34px}
+@media (min-width:900px){.cols{gap:60px}}
+.creds-box{border-radius:18px}
+.who{margin-bottom:26px}
+
+/* 함께 하는 곳 */
+.pgroup{margin-top:44px}
+.places{margin-top:18px}
+.orgcards{gap:14px}
+@media (min-width:900px){.orgcards{grid-template-columns:repeat(3,1fr)}}
+.orgcard{border-radius:16px}
+@media (min-width:760px){
+  .place{padding:20px 0}
+  .place .note{grid-column:1;grid-row:2}
+  .place .place-map{grid-column:2;grid-row:2;justify-self:end;align-self:center}
+}
+
+/* 풍경 */
+.scenes{gap:12px}
+@media (min-width:720px){.scenes{gap:18px}}
+.scenes img{border-radius:14px}
+.scenes figcaption{margin-top:10px;font-size:12.5px}
+
+/* 자주 묻는 질문 — 여기만 접기 상자 */
+.faq summary{padding:22px 0;font-size:15.5px}
+.faq .a{padding:0 2px 24px 40px}
+
+/* 문의 */
+.contact{border-radius:22px;padding:30px 24px 26px}
+@media (min-width:760px){.contact{padding:44px 40px 34px;border-radius:24px}}
+
+/* 푸터 — 종이색으로 마무리 */
+.foot{background:var(--paper)}
