@@ -10,12 +10,14 @@
 <meta property="og:description" content="고치고, 나누고, 잇습니다. 우산 수리·수선, 공유우산, 전북 되살림·순환 지도(145곳).">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/home/">
-<meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/assets/usan-stand.jpg">
+<meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/assets/hero-usan.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
-<link rel="preload" as="image" href="assets/brand-usan.png">
+<link rel="preload" as="image" href="assets/hero-usan.jpg" media="(min-width:720px)">
+<link rel="preload" as="image" href="assets/hero-usan-m.jpg" media="(max-width:719px)">
+<link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -45,102 +47,121 @@
 }
 </script>
 </head>
-<body>
+<body id="top">
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./" aria-label="되살림공유연구소 홈">
-      <img class="mark" src="assets/brand-usan-mark.png" alt="우산나무 엠블럼" width="256" height="256">
-      <img class="word" src="assets/brand-revival.png" alt="되살림공유연구소 — 자원 되살림·순환·공유로 지속가능한 사회" width="1187" height="285">
-    </a>
-    <nav class="nav" aria-label="주요 메뉴">
-      <a href="#programs">프로그램</a>
-      <a href="#share">공유우산</a>
-      <a href="#map">지도</a>
-      <a href="#partners">함께 하는 곳</a>
-      <a href="#faq">묻고 답하기</a>
-      <a class="pill" href="#contact">문의</a>
+    <div class="brands">
+      <a class="brand" href="#top" aria-label="우산나무 — 페이지 맨 위로">
+        <img class="mark" src="assets/brand-usan-mark.png" alt="" width="256" height="256">
+        <img class="word" src="assets/brand-usan-word.png" alt="우산나무" width="563" height="191">
+      </a>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <a class="brand brand-revival" href="#top" aria-label="되살림공유연구소 — 페이지 맨 위로">
+        <img class="word2" src="assets/brand-revival.png" alt="되살림공유연구소 — 자원 되살림·순환·공유로 지속가능한 사회" width="1187" height="285">
+      </a>
+    </div>
+
+    <button class="burger" type="button" aria-expanded="false" aria-controls="gnav">
+      <span class="burger-i" aria-hidden="true"></span>
+      <span>메뉴</span>
+    </button>
+
+    <nav class="gnav" id="gnav" aria-label="주요 메뉴">
+      <div class="g">
+        <button class="g-t" type="button" aria-expanded="false">우산나무</button>
+        <div class="g-s">
+          <a href="#share">공유우산</a>
+          <a href="#repair">우산 수리</a>
+          <a href="#partners">거점</a>
+        </div>
+      </div>
+      <div class="g">
+        <button class="g-t" type="button" aria-expanded="false">되살림</button>
+        <div class="g-s">
+          <a href="#map">순환 지도</a>
+          <a href="#reuse">다회용기</a>
+          <a href="#market">되살림 마켓</a>
+        </div>
+      </div>
+      <a class="nav-blog" href="https://blog.naver.com/revival_umbrella" target="_blank" rel="noopener">블로그<span class="ext" aria-hidden="true">↗</span></a>
+      <a class="nav-phone" href="tel:01045517833">010-4551-7833</a>
     </nav>
   </div>
 </header>
-
-<nav class="toc" aria-label="섹션 목차">
-  <a href="#programs"><span>01</span>프로그램</a>
-  <a href="#guide"><span>02</span>이용 방법</a>
-  <a href="#history"><span>03</span>활동 이력</a>
-  <a href="#map"><span>04</span>지도</a>
-  <a href="#repair"><span>05</span>우산 수리</a>
-  <a href="#share"><span>06</span>공유우산</a>
-  <a href="#upcycle"><span>07</span>새활용</a>
-  <a href="#fabric"><span>08</span>우산천</a>
-  <a href="#reuse"><span>09</span>다회용기</a>
-  <a href="#story"><span>10</span>이야기</a>
-  <a href="#partners"><span>11</span>함께 하는 곳</a>
-  <a href="#market"><span>12</span>되살림 마켓</a>
-  <a href="#about"><span>13</span>대표</a>
-  <a href="#faq"><span>14</span>묻고 답하기</a>
-  <a href="#contact"><span>15</span>문의</a>
-</nav>
 
 <main>
 
   <!-- ── 첫 화면 ───────────────────────────── -->
   <section class="hero">
+    <div class="hero-media">
+      <picture>
+        <source media="(max-width:719px)" srcset="assets/hero-usan-m.jpg">
+        <img src="assets/hero-usan.jpg" alt="율소리카페 거점의 우산 꽂이와 ‘우리 동네 공유우산’ 안내판, 우산마다 번호표가 붙어 있음" width="1200" height="600" fetchpriority="high">
+      </picture>
+    </div>
     <div class="wrap hero-in">
       <div class="hero-copy">
         <p class="eyebrow">우산나무 · 되살림공유연구소</p>
         <h1>버리기 전에,<br><em>다시 쓸 방법</em>을 찾습니다</h1>
         <p class="lead">우산을 고쳐 다시 쓰게 하고, 이웃이 우산을 함께 쓰는 시스템을 만들고, 전북과 전국에서 되살림·순환을 하는 곳을 지도로 잇는 비영리단체 되살림공유연구소입니다.</p>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#share">공유우산 알아보기</a>
-          <a class="btn btn-line" href="#map">지도 보기</a>
+          <a class="btn btn-white" href="#share">공유우산 알아보기</a>
+          <a class="btn btn-ghost" href="#map">지도 보기</a>
         </div>
       </div>
-      <div class="emblem">
-        <img class="emblem-mark" src="assets/brand-usan-mark.png" alt="우산나무 로고" width="432" height="466">
-        <img class="emblem-logo" src="assets/brand-usan.png" alt="우산나무 로고" width="586" height="748">
+      <p class="hero-cap">율소리카페 거점 — 우산 꽂이와 ‘우리 동네 공유우산’ 안내판</p>
+    </div>
+  </section>
+
+  <!-- ── 한눈에 보기 (띠) ───────────────────── -->
+  <section class="band" aria-label="한눈에 보기">
+    <div class="wrap band-in">
+      <div class="band-i">
+        <span class="bk">거점</span>
+        <b>3곳</b>
+        <span class="bd">율소리카페 · 청촌방앗간 · 고산고등학교</span>
+      </div>
+      <div class="band-i">
+        <span class="bk">이용</span>
+        <b>무료</b>
+        <span class="bd">동네 주민·방문자 누구나 · 우산 수리는 2,000원부터</span>
+      </div>
+      <div class="band-i">
+        <span class="bk">전화</span>
+        <b><a href="tel:01045517833">010-4551-7833</a></b>
+        <span class="bd">카카오톡 채널 · 당근 비즈프로필</span>
       </div>
     </div>
+  </section>
 
+  <!-- ── 확인되는 숫자 ─────────────────────── -->
+  <section class="facts" aria-label="확인되는 숫자">
     <div class="wrap">
-      <ul class="vitals">
+      <ul class="badges">
         <li>
-          <span class="vk">거점</span>
-          <span class="vv"><b>3곳</b></span>
-          <span class="vd">율소리카페 · 청촌방앗간 · 고산고등학교</span>
-        </li>
-        <li>
-          <span class="vk">이용</span>
-          <span class="vv"><b>무료</b></span>
-          <span class="vd">동네 주민·방문자 누구나</span>
-        </li>
-        <li>
-          <span class="vk">문의</span>
-          <span class="vv"><a href="tel:+821045517833">010-4551-7833</a></span>
-          <span class="vd">카카오톡 채널 · 당근 비즈프로필</span>
-        </li>
-      </ul>
-
-      <ul class="trust">
-        <li>
+          <span class="bk">지도</span>
           <b>145</b>
-          <span class="t">지도에 올린 곳</span>
-          <span class="d">전북 107 · 전국 업사이클링 38</span>
+          <span class="bt">지도에 올린 곳</span>
+          <span class="bd">전북 107 · 전국 업사이클링 38</span>
         </li>
         <li>
+          <span class="bk">거점</span>
           <b>3</b>
-          <span class="t">공유우산 거점</span>
-          <span class="d">우산 번호 U-001 ~ U-060</span>
+          <span class="bt">공유우산 거점</span>
+          <span class="bd">우산 번호 U-001 ~ U-060</span>
         </li>
         <li>
+          <span class="bk">시범 운영</span>
           <b>2024</b>
-          <span class="t">고산고등학교 시범 운영</span>
-          <span class="d">공유우산 대여·반납 시스템</span>
+          <span class="bt">고산고등학교</span>
+          <span class="bd">공유우산 대여·반납 시스템</span>
         </li>
         <li>
-          <b>622-82-69955</b>
-          <span class="t">비영리단체 고유번호</span>
-          <span class="d">2022년 발급</span>
+          <span class="bk">고유번호</span>
+          <b class="num-long">622-82-69955</b>
+          <span class="bt">비영리단체 고유번호</span>
+          <span class="bd">2022년 발급</span>
         </li>
       </ul>
       <p class="trust-src">출처 — 지도 145곳은 2026-12-11 지도 데이터 기준(<a href="../map/">지도</a>), 거점과 우산 번호는 2026-12-09 배정, 고산고등학교 시범 운영은 2024-11-07 블로그 기록, 고유번호는 2022-10-18 발급 고유번호증.</p>
@@ -330,11 +351,77 @@
     </div>
   </section>
 
+  <!-- ── 예약·문의 ─────────────────────────── -->
+  <section class="sec" id="reserve">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">03</span>
+        <span class="lbl">예약·문의</span>
+      </div>
+      <div class="reserve">
+        <div class="reserve-t">
+          <h2>예약은 전화로 받습니다</h2>
+          <p>우산 수리, 거점 세팅, 다회용기와 강의는 전화로 이야기하고 날짜를 정합니다. 급하시면 전화가 가장 빠릅니다.</p>
+          <a class="reserve-tel" href="tel:01045517833">010-4551-7833</a>
+          <p class="fine">전화가 어려우시면 카카오톡 채널로 우산 사진과 함께 남겨 주세요.</p>
+        </div>
+        <div class="reserve-links links">
+          <a class="linkrow" href="http://pf.kakao.com/_lpxlWn/chat">
+            <span><b>카카오톡 채널</b><span>되살림공유연구소</span></span><span aria-hidden="true">→</span>
+          </a>
+          <a class="linkrow" href="https://www.daangn.com/kr/local-profile/8778tpx5mtye/">
+            <span><b>당근 비즈프로필</b><span>우산나무(되살림공유연구소)</span></span><span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 우산나무의 풍경 ───────────────────── -->
+  <section class="sec" id="scenes">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="no">04</span>
+        <span class="lbl">우산나무의 풍경</span>
+      </div>
+      <div class="sec-tit">
+        <h2>우산나무의 풍경</h2>
+        <p>거점과 작업 자리에서 직접 찍은 사진입니다. 우산을 꽂아 두고, 이름표를 달고, 천을 잘라 다시 쓰는 일이 이렇게 이어집니다.</p>
+      </div>
+      <ul class="scenes">
+        <li>
+          <figure>
+            <img src="assets/scene-rack.jpg" alt="가게 출입문 옆 회전식 우산 꽂이에 꽂힌 여러 우산" width="520" height="650" loading="lazy">
+            <figcaption>율소리카페 거점</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="assets/scene-tags.jpg" alt="‘우산나무’ 이름표를 단 우산 여러 자루와 이름표 뭉치" width="520" height="650" loading="lazy">
+            <figcaption>우산나무 이름표를 단 우산</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="assets/scene-cutting.jpg" alt="우산천을 가위로 자르는 작업 — 잘린 원단 조각과 ‘우산나무’ 라벨" width="480" height="600" loading="lazy">
+            <figcaption>우산천을 자르는 작업</figcaption>
+          </figure>
+        </li>
+        <li>
+          <figure>
+            <img src="assets/scene-holder.jpg" alt="검정 우산천으로 만든 컵홀더 두 개 — 텀블러와 일회용 컵에 끼운 모습" width="520" height="650" loading="lazy">
+            <figcaption>우산천 컵홀더</figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <!-- ── 03 활동 이력 ──────────────────────── -->
   <section class="sec" id="history">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">03</span>
+        <span class="no">05</span>
         <span class="lbl">활동 이력</span>
       </div>
       <div class="sec-tit">
@@ -410,7 +497,7 @@
   <section class="sec" id="map">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">04</span>
+        <span class="no">06</span>
         <span class="lbl">지도</span>
       </div>
       <div class="panel">
@@ -442,7 +529,7 @@
   <section class="sec" id="repair">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">05</span>
+        <span class="no">07</span>
         <span class="lbl">우산 수리</span>
       </div>
       <div class="cols">
@@ -469,7 +556,7 @@
   <section class="sec" id="share">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">06</span>
+        <span class="no">08</span>
         <span class="lbl">공유우산</span>
       </div>
       <div class="cols">
@@ -512,7 +599,7 @@
   <section class="sec" id="upcycle">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">07</span>
+        <span class="no">09</span>
         <span class="lbl">새활용</span>
       </div>
       <div class="cols">
@@ -546,7 +633,7 @@
   <section class="sec" id="fabric">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">08</span>
+        <span class="no">10</span>
         <span class="lbl">우산천</span>
       </div>
       <div class="sec-tit">
@@ -609,7 +696,7 @@
   <section class="sec" id="reuse">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">09</span>
+        <span class="no">11</span>
         <span class="lbl">다회용기</span>
       </div>
       <div class="cols">
@@ -633,7 +720,7 @@
   <section class="sec" id="story">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">10</span>
+        <span class="no">12</span>
         <span class="lbl">이야기</span>
       </div>
       <div class="sec-tit">
@@ -674,7 +761,7 @@
   <section class="sec" id="partners">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">11</span>
+        <span class="no">13</span>
         <span class="lbl">함께 하는 곳</span>
       </div>
       <div class="sec-tit">
@@ -731,7 +818,7 @@
   <section class="sec" id="market">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">12</span>
+        <span class="no">14</span>
         <span class="lbl">되살림 마켓</span>
       </div>
       <div class="sec-tit">
@@ -773,7 +860,7 @@
   <section class="sec" id="about">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">13</span>
+        <span class="no">15</span>
         <span class="lbl">대표</span>
       </div>
       <div class="cols">
@@ -810,7 +897,7 @@
   <section class="sec" id="faq">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">14</span>
+        <span class="no">16</span>
         <span class="lbl">묻고 답하기</span>
       </div>
       <div class="sec-tit">
@@ -874,7 +961,7 @@
   <section class="sec" id="contact">
     <div class="wrap">
       <div class="sec-head">
-        <span class="no">15</span>
+        <span class="no">17</span>
         <span class="lbl">문의</span>
       </div>
       <div class="contact">
@@ -921,6 +1008,14 @@
 </main>
 
 <footer class="foot">
+  <div class="wrap foot-contact">
+    <div class="fc-t">
+      <b>전화 한 통이면 됩니다</b>
+      <span>우산 수리, 거점, 다회용기 상담은 전화로 받습니다.</span>
+    </div>
+    <a class="fc-tel" href="tel:01045517833">010-4551-7833</a>
+    <a class="fc-kakao" href="http://pf.kakao.com/_lpxlWn/chat">카카오톡 채널 채팅</a>
+  </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
       <img src="assets/brand-usan-mark.png" alt="우산나무 엠블럼" width="256" height="256" loading="lazy">
@@ -944,18 +1039,57 @@
 
 <script>
 (function(){
-  var links = [].slice.call(document.querySelectorAll('.toc a'));
-  if (!links.length || !('IntersectionObserver' in window)) return;
-  var map = {};
-  links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (!e.isIntersecting) return;
-      links.forEach(function(a){ a.classList.remove('on'); });
-      if (map[e.target.id]) map[e.target.id].classList.add('on');
+  var gnav = document.getElementById('gnav');
+  var burger = document.querySelector('.burger');
+  var groups = [].slice.call(document.querySelectorAll('.g'));
+  function closeGroups(){
+    groups.forEach(function(g){
+      g.classList.remove('open');
+      var t = g.querySelector('.g-t');
+      if (t) t.setAttribute('aria-expanded', 'false');
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  [].slice.call(document.querySelectorAll('main section[id]')).forEach(function(s){ io.observe(s); });
+  }
+  if (burger && gnav){
+    burger.addEventListener('click', function(){
+      var open = gnav.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (!open) closeGroups();
+    });
+  }
+  groups.forEach(function(g){
+    var t = g.querySelector('.g-t');
+    if (!t) return;
+    t.addEventListener('click', function(e){
+      e.preventDefault();
+      var wasOpen = g.classList.contains('open');
+      closeGroups();
+      if (!wasOpen){
+        g.classList.add('open');
+        t.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+  document.addEventListener('click', function(e){
+    if (e.target && e.target.closest && e.target.closest('.g')) return;
+    closeGroups();
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key !== 'Escape') return;
+    closeGroups();
+    if (gnav && gnav.classList.contains('open')){
+      gnav.classList.remove('open');
+      if (burger) burger.setAttribute('aria-expanded', 'false');
+    }
+  });
+  // 메뉴 링크를 누르면 모바일 패널 닫기
+  if (gnav){
+    gnav.addEventListener('click', function(e){
+      if (!e.target.closest('a')) return;
+      closeGroups();
+      gnav.classList.remove('open');
+      if (burger) burger.setAttribute('aria-expanded', 'false');
+    });
+  }
 })();
 
 (function(){
