@@ -866,6 +866,29 @@
     $('btnPanelClose').addEventListener('click', closePanel);
     $('panelGrab').addEventListener('click', closePanel);
 
+    /* 새 장소 4곳 추가 안내 팝업 */
+    var pop = $('updatePop');
+    var popKey = 'usan_map_notice_20261211_4';
+    if (pop) {
+      try {
+        if (!localStorage.getItem(popKey)) pop.hidden = false;
+      } catch (e) { pop.hidden = false; }
+      $('btnCloseUpdate').addEventListener('click', function () {
+        pop.hidden = true;
+        try { localStorage.setItem(popKey, '1'); } catch (e) {}
+      });
+      $('btnShowAdded').addEventListener('click', function () {
+        pop.hidden = true;
+        try { localStorage.setItem(popKey, '1'); } catch (e) {}
+        setLayer('jb');
+        state.cat = '공유';
+        state.region = '전북 완주';
+        if ($('regionSelect')) $('regionSelect').value = '전북 완주';
+        render();
+        fitLayer();
+      });
+    }
+
     /* 모달 */
     $('btnRequest').addEventListener('click', openModal);
     $('btnRequest2').addEventListener('click', openModal);

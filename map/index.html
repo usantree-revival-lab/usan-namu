@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=30">
 </head>
 <body>
 
@@ -74,6 +74,17 @@
     <p id="emptyMsg" class="empty" hidden>조건에 맞는 곳이 없습니다.<br>다른 검색어나 카테고리를 눌러 보세요.</p>
   </aside>
   <div id="map" class="map" aria-label="지도"></div>
+  <div class="update-pop" id="updatePop" hidden role="status" aria-live="polite">
+    <div class="update-pop-body">
+      <span class="update-pop-badge">12.11 새 장소</span>
+      <strong class="update-pop-title">완주군 공유 공간 4곳이 추가되었어요!</strong>
+      <span class="update-pop-sub">완주 나눔곳간 · 봉동·이서 장난감도서관 · 완주예술곳간</span>
+    </div>
+    <div class="update-pop-actions">
+      <button type="button" class="update-pop-btn" id="btnShowAdded">지도에서 보기</button>
+      <button type="button" class="update-pop-close" id="btnCloseUpdate" aria-label="안내 닫기">×</button>
+    </div>
+  </div>
   <aside id="detailCard" class="detail-card" hidden aria-label="선택한 장소 정보"></aside>
 </main>
 
@@ -174,6 +185,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=29"></script>
+<script src="app.js?v=30"></script></script>
 </body>
 </html>
