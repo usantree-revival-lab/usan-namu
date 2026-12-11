@@ -68,12 +68,22 @@
     </button>
 
     <nav class="gnav" id="gnav" aria-label="주요 메뉴">
-      <a href="#programs">하는 일</a>
-      <a href="#comics">이용 방법</a>
-      <a href="#guide">비용</a>
-      <a href="#market">되살림 마켓</a>
-      <a href="#about">대표</a>
-      <a href="#partners">거점</a>
+      <div class="g">
+        <button class="g-t" type="button" aria-expanded="false">우산나무</button>
+        <div class="g-s">
+          <a href="#comics">공유우산 이용 방법</a>
+          <a href="#guide">우산 수리·비용</a>
+          <a href="#partners">공유 거점</a>
+        </div>
+      </div>
+      <div class="g">
+        <button class="g-t" type="button" aria-expanded="false">되살림</button>
+        <div class="g-s">
+          <a href="../map/">되살림지도</a>
+          <a href="#market">되살림 마켓</a>
+          <a href="#about">대표 소개</a>
+        </div>
+      </div>
       <div class="nav-actions">
         <a class="nav-blog" href="https://blog.naver.com/revival_umbrella" target="_blank" rel="noopener">블로그<span class="ext" aria-hidden="true">↗</span></a>
         <a class="nav-cta" href="http://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">채팅</a>
@@ -605,6 +615,28 @@
     if (!e.target.closest('a')) return;
     gnav.classList.remove('open');
     burger.setAttribute('aria-expanded', 'false');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.g-t'), function(btn){
+    btn.addEventListener('click', function(){
+      var g = btn.parentNode;
+      var open = g.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      Array.prototype.forEach.call(document.querySelectorAll('.g'), function(other){
+        if (other !== g){
+          other.classList.remove('open');
+          var b = other.querySelector('.g-t');
+          if (b) b.setAttribute('aria-expanded','false');
+        }
+      });
+    });
+  });
+  document.addEventListener('click', function(e){
+    if (e.target.closest('.g')) return;
+    Array.prototype.forEach.call(document.querySelectorAll('.g'), function(g){
+      g.classList.remove('open');
+      var b = g.querySelector('.g-t');
+      if (b) b.setAttribute('aria-expanded','false');
+    });
   });
   document.addEventListener('keydown', function(e){
     if (e.key !== 'Escape') return;
