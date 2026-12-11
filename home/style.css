@@ -1219,3 +1219,13 @@ details[id]{scroll-margin-top:76px}
   .bk-next{right:6px}
 }
 .cbook-bar{justify-content:center}
+
+/* ── 마지막 문의 ─────────────────────────── */
+.ask-box{
+  border:1px solid var(--line);border-radius:22px;background:#fff;
+  padding:26px 22px;text-align:center;
+}
+.ask-box h2{margin:6px 0 10px;font-size:clamp(20px,4.4vw,26px);line-height:1.35;letter-spacing:-.03em}
+.ask-box p{color:var(--body);font-size:14.5px;line-height:1.65;margin:0 0 16px}
+.ask-box .pickup-act{margin:0 0 12px}
+.ask-addr{margin:0;font-size:12.5px;color:var(--faint)}
