@@ -1288,3 +1288,10 @@ details[id]{scroll-margin-top:76px}
 #activity .act-t:first-of-type{margin-top:6px}
 .sec.act-sub{padding-top:6px}
 .clips{margin-top:0;padding-top:0;border-top:0}
+
+.cbook-big{
+  flex:none;padding:7px 13px;border:1px solid var(--line-2,#D7CDB8);border-radius:99px;
+  background:#fff;color:var(--deep,#0E4A31);font-family:inherit;font-size:12.5px;
+  font-weight:700;letter-spacing:-.01em;cursor:pointer;
+}
+.cbook-big:active{transform:scale(.98)}

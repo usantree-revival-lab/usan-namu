@@ -221,13 +221,14 @@
       <div class="cbook" id="comicBook">
         <h3 class="cbook-t" id="bookTitle">중학교 축제 다회용컵, 왜 못 썼을까?</h3>
         <div class="cbook-frame" id="bookFrame">
-          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy" tabindex="0" role="button" aria-label="만화 크게 보기">
+          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy" tabindex="0" role="button" aria-label="다음 만화 보기">
           <button class="bk-nav bk-prev" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame" hidden>←</button>
           <button class="bk-nav bk-next" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame" hidden>→</button>
         </div>
         <p class="cbook-d" id="bookDesc">분실 부담 때문에 일회용을 사게 되는 자리에서, 무엇이 갖춰지면 다회용으로 돌아오는지 담은 4컷 만화입니다. (2026년 12월)</p>
         <div class="cbook-bar" id="bookBar" hidden>
           <span class="bk-count" id="bkCount">1 / 5</span>
+          <button class="cbook-big" id="bookBig" type="button">크게 보기</button>
         </div>
       </div>
 
@@ -296,10 +297,12 @@
           });
           window.__lbOpen(list, at);
         }
-        imgEl.addEventListener('click', bigView);
+        imgEl.addEventListener('click', function(){ go(1); });
         imgEl.addEventListener('keydown', function(e){
-          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); bigView(); }
+          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(1); }
         });
+        var bigBtn = document.getElementById('bookBig');
+        if (bigBtn) bigBtn.addEventListener('click', function(e){ e.preventDefault(); bigView(); });
         document.addEventListener('keydown', function(e){
           if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
           if (!frame) return;
