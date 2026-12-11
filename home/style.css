@@ -1172,3 +1172,6 @@ details[id]{scroll-margin-top:76px}
   display:block;padding:0 24px;text-align:center;
   font-size:13px;line-height:1.6;color:var(--dim);
 }
+
+/* 메뉴 — 활동 영상 앉은 자리로 바로 가기 */
+#clips{scroll-margin-top:86px}
