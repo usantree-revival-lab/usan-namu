@@ -1143,6 +1143,20 @@ details[id]{scroll-margin-top:76px}
   .cbook-frame img{max-height:none}
 }
 
+/* 활동 만화 — 사진 더하기 칸 */
+.cbook-add{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  max-width:780px;margin:14px auto 0;padding:15px 18px;
+  border:1.5px dashed #C6DBCF;border-radius:16px;background:var(--paper);
+  color:var(--deep);text-decoration:none;
+  transition:border-color .15s,background .15s;
+}
+.cbook-add:hover{border-color:var(--brand);background:var(--tint-2)}
+.cbook-add .plus{font-size:25px;font-weight:300;line-height:1;color:var(--green)}
+.cbook-add-tx{display:flex;flex-direction:column;gap:1px}
+.cbook-add-tx b{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.cbook-add-tx span{font-size:12.5px;line-height:1.5;color:var(--dim)}
+
 /* 활동 영상 클립 */
 .clips{margin-top:46px;padding-top:30px;border-top:1px solid rgba(15,36,27,.10)}
 .clips-head h3{margin:0;font-size:15px;font-weight:800;color:var(--ink)}
@@ -1195,6 +1209,7 @@ details[id]{scroll-margin-top:76px}
 
 /* hidden 속성이 붙은 요소는 확실히 감춘다 (.cbook-bar 등) */
 .cbook-bar[hidden]{display:none !important}
+.cbook-d[hidden]{display:none !important}
 
 /* 활동 만화 — 그림 위 좌우 화살표, 그림을 누르면 다음 편 */
 .cbook-frame{position:relative}

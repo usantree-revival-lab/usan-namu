@@ -231,6 +231,14 @@
         </div>
       </div>
 
+      <a class="cbook-add" href="comics-edit/">
+        <span class="plus" aria-hidden="true">+</span>
+        <span class="cbook-add-tx">
+          <b>사진 더하기</b>
+          <span>휴대폰에서 만화 사진을 바꾸고 더합니다</span>
+        </span>
+      </a>
+
       <div class="clips" id="clips">
         <div class="clips-head">
           <h3>활동 영상</h3>
@@ -281,6 +289,7 @@
           if (it.w) imgEl.setAttribute('width', it.w);
           if (it.h) imgEl.setAttribute('height', it.h);
           descEl.textContent = it.desc || '';
+          descEl.hidden = !it.desc;
           countEl.textContent = (at + 1) + ' / ' + items.length;
           var many = items.length > 1;
           if (bar) bar.hidden = !many;
