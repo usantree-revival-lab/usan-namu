@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>되살림지도 사용 방법 | 우산나무(되살림공유연구소)</title>
+<meta name="theme-color" content="#1f4037">
+<style>
+  :root{
+    --bg:#faf6ee; --ink:#15281f; --dim:#51645a; --line:#e1dccf;
+    --deep:#0e4a31; --brand:#2f7d5b; --tint:#edf5f0; --gold:#f6c445;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  .top{
+    position:sticky; top:0; z-index:10;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:10px 16px; background:var(--deep); color:#fff;
+  }
+  .back{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:7px 12px; border-radius:999px;
+    background:rgba(255,255,255,.16); color:#fff; text-decoration:none;
+    font-size:13px; font-weight:700;
+  }
+  .back:hover{background:rgba(255,255,255,.26)}
+  .org{font-size:12px; opacity:.85}
+  .wrap{max-width:680px; margin:0 auto; padding:22px 16px 48px}
+  h1{margin:0 0 6px; font-size:22px; letter-spacing:-.03em; color:var(--deep)}
+  .sub{margin:0 0 18px; font-size:14.5px; color:var(--dim)}
+  .comic{
+    background:#fff; border:1px solid var(--line); border-radius:16px;
+    padding:10px; margin-bottom:20px; box-shadow:0 4px 16px rgba(15,36,27,.06);
+  }
+  .comic img{display:block; width:100%; height:auto; border-radius:10px}
+  .steps{display:grid; gap:12px; margin:0 0 24px; padding:0; list-style:none}
+  .step{
+    background:#fff; border:1px solid var(--line); border-radius:14px;
+    padding:14px 16px; display:flex; gap:12px; align-items:flex-start;
+  }
+  .num{
+    flex:0 0 auto; width:28px; height:28px; border-radius:50%;
+    background:var(--tint); color:var(--deep); font-weight:800; font-size:13px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .step b{display:block; font-size:15px; margin-bottom:3px; color:var(--ink)}
+  .step p{margin:0; font-size:13.5px; color:var(--dim)}
+  .go-wrap{text-align:center}
+  .go{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; max-width:340px; padding:14px 20px; border-radius:14px;
+    background:var(--deep); color:#fff; text-decoration:none;
+    font-size:15.5px; font-weight:800; box-shadow:0 6px 18px rgba(14,74,49,.22);
+  }
+  .go:hover{background:var(--brand)}
+</style>
+</head>
+<body>
+  <header class="top">
+    <a class="back" href="../">← 지도로 돌아가기</a>
+    <span class="org">우산나무 · 되살림공유연구소</span>
+  </header>
+  <main class="wrap">
+    <h1>🗺️ 되살림지도 사용 방법</h1>
+    <p class="sub">전북 108곳 · 전국 38곳, 고치고 빌리고 다시 쓰는 공간을 이렇게 찾아보세요.</p>
+
+    <div class="comic">
+      <img src="../../home/assets/comic-map-howto-4cut.jpg" alt="되살림지도 사용 방법 4컷 만화">
+    </div>
+
+    <ul class="steps">
+      <li class="step">
+        <span class="num">1</span>
+        <div>
+          <b>원하는 단어로 바로 검색</b>
+          <p>검색창에 <strong>우산</strong>, <strong>수선</strong>, <strong>다회용기</strong>, <strong>자전거</strong>처럼 필요한 단어를 입력하면 관련 장소가 바로 뜹니다.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">2</span>
+        <div>
+          <b>지역 · 분야 버튼으로 골라보기</b>
+          <p>위 탭에서 전북 순환지도와 전국 업사이클링을 오가고, 지역 선택과 분야 버튼으로 원하는 곳만 추려 볼 수 있어요.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">3</span>
+        <div>
+          <b>핀을 눌러 길찾기 · 전화 연결</b>
+          <p>지도 위 핀이나 목록을 누르면 주소·운영시간·전화번호와 함께 <strong>카카오맵 · 네이버지도 길찾기</strong> 버튼이 열립니다.</p>
+        </div>
+      </li>
+      <li class="step">
+        <span class="num">4</span>
+        <div>
+          <b>빠진 가게 · 바뀐 정보 알려주기</b>
+          <p>지도 오른쪽 위 <strong>+ 장소 제보·수정</strong> 버튼을 누르면 우리 동네 좋은 가게를 추가하거나 폐업 정보를 바로 제보할 수 있습니다.</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="go-wrap">
+      <a class="go" href="../">🗺️ 되살림지도로 돌아가서 써 보기 →</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=26">
+<link rel="stylesheet" href="style.css?v=27">
 </head>
 <body>
 
@@ -21,10 +21,11 @@
   <div class="hero-in">
     <div class="brand">
       <h1><span class="emoji" aria-hidden="true">🗺️</span> 전북 되살림·순환 지도</h1>
-      <p class="tagline">업사이클링·새활용 · 다회용기 대여 · 수리·수선 · 공유 · 제로웨이스트</p>
+      <p class="tagline">고치고·빌리고·다시 쓰는 146곳 지도 (수리·공유·다회용기·새활용)</p>
     </div>
     <div class="hero-side">
       <span class="org">우산나무(되살림공유연구소)</span>
+      <a href="howto/" class="btn btn-howto">❓ 사용 방법</a>
       <button type="button" id="btnRequest" class="btn btn-request" title="지도에 없는 곳 추가, 바뀐 정보 수정, 폐업 제보">
         <span aria-hidden="true">＋</span> 장소 제보·수정
       </button>
@@ -46,7 +47,7 @@
   <div class="search-row">
     <div class="search-wrap">
       <svg class="i-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-      <input id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="장소명·품목·지역 검색 (예: 새활용, 다회용기, 우산 수리)" aria-label="장소 검색">
+      <input id="search" type="search" enterkeyhint="search" autocomplete="off" placeholder="단어 검색 (예: 우산, 수선, 다회용기)" aria-label="장소 검색">
       <button type="button" id="clearSearch" class="clear-btn" hidden aria-label="검색어 지우기">✕</button>
     </div>
     <button type="button" id="btnSearch" class="search-go">🔍 검색</button>
@@ -173,6 +174,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=24b"></script>
+<script src="app.js?v=27"></script>
 </body>
 </html>
