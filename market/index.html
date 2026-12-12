@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../home/assets/favicon.png">
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -231,10 +231,12 @@
       <button type="button" class="cm-close" data-cm-close aria-label="만화 닫기">✕</button>
     </div>
     <div class="cm-body">
-      <img id="cmImg" src="" alt="" width="1200" height="1600" decoding="async">
+      <a class="cm-img-link" id="cmImgLink" href="#" target="_blank" rel="noopener" title="원본 크기로 열기">
+        <img id="cmImg" src="" alt="" width="1200" height="1600" decoding="async">
+      </a>
     </div>
     <div class="cm-foot">
-      <p class="cm-note">그림으로 소개한 만화입니다. 제품·가격·체험 안내는 공식 페이지에서 확인해 주세요.</p>
+      <p class="cm-note">그림으로 소개한 만화입니다. 만화를 누르면 원본 크기로 열립니다. 제품·가격·체험 안내는 공식 페이지에서 확인해 주세요.</p>
       <a class="link primary" id="cmLink" href="#" target="_blank" rel="noopener">공식 페이지 <span class="ar" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -418,6 +420,7 @@
     var subEl = document.getElementById('cmSub');
     var descEl = document.getElementById('cmDesc');
     var imgEl = document.getElementById('cmImg');
+    var imgLink = document.getElementById('cmImgLink');
     var linkEl = document.getElementById('cmLink');
     var closeBtn = modal.querySelector('.cm-close');
     var lastFocus = null;
@@ -431,6 +434,7 @@
       descEl.textContent = d.desc;
       imgEl.alt = d.alt;
       imgEl.src = d.img;
+      if(imgLink) imgLink.href = d.img;
       linkEl.href = d.link;
       linkEl.innerHTML = d.label + ' <span class="ar" aria-hidden="true">↗</span>';
       modal.hidden = false;
