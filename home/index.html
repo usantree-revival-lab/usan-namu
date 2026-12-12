@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=34">
+<link rel="stylesheet" href="style.css?v=35">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -221,6 +221,7 @@
           <p>우산나무·되살림공유연구소와 함께 자원 순환을 실천하고 협력하는 업사이클링·친환경 기업과 가게를 소개합니다. 우리가 만들거나 파는 것이 아니라, 각 협력사의 공식 페이지로 바로 연결하는 자리입니다.</p>
           <div class="mtea-b">
             <span class="mtea-n"><b>7</b>곳 · 업사이클링·친환경·제로웨이스트</span>
+            <button class="mtea-week" type="button" id="mteaWeek" hidden><span class="sp" aria-hidden="true">✨</span> 이번 주 새로 온 <b id="mteaWeekN">3</b>곳 보기</button>
             <a class="btn btn-solid mtea-go" href="../market/">되살림 마켓 열기 <span class="ar" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -1127,6 +1128,234 @@
   }
   bind('#comics .comic img', function(i){ return i===0?'공유우산-이용방법':'우산수리-안내'; });
   bind('#peopleComic img', function(){ return '되살림공유연구소-소개'; });
+})();
+</script>
+
+<!-- ── 이번 주 새로 함께한 곳 팝업 ───────────── -->
+<div class="wk" id="wkPopup" role="dialog" aria-modal="true" aria-labelledby="wkTitle" aria-describedby="wkSub" hidden>
+  <div class="wk-bg" data-wk-close></div>
+  <div class="wk-panel" tabindex="-1">
+    <div class="wk-top">
+      <p class="wk-badge"><span aria-hidden="true">✨</span> 이번 주 새로 함께한 곳</p>
+      <button class="wk-x" type="button" data-wk-close aria-label="팝업 닫기">✕</button>
+    </div>
+    <div class="wk-head">
+      <h2 id="wkTitle">되살림 마켓에<br><em>새 가족</em>이 왔어요</h2>
+      <p class="wk-sub" id="wkSub">되살림 큐레이터가 직접 살핀 <b>3곳</b>을 소개합니다 · 전체 7곳</p>
+    </div>
+    <ul class="wk-list" id="wkList"></ul>
+    <div class="wk-act">
+      <a class="wk-go" href="../market/">되살림 마켓 전체(<span id="wkTotal">7</span>곳) 보러 가기 <span aria-hidden="true">→</span></a>
+      <button class="wk-hide" type="button" data-wk-hide>오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  // 되살림 마켓에 새로 더한 곳. 새 가게가 들어오면 이 목록에 한 줄만 더하면 됩니다.
+  // added 날짜부터 7일 동안만 홈페이지 팝업에 자동으로 나오고, 그 뒤에는 저절로 빠집니다.
+  var MARKET_NEW = [
+    {
+      name: '착한공작소', sub: '착한공작소협동조합', cat: '업사이클링',
+      desc: '커피박으로 전주 한옥 풍경을 만들고, 공예작가 다섯이 작은 가게에서 손작업과 체험을 이어 갑니다.',
+      thumb: 'assets/market-7-goodhand-th.jpg',
+      alt: '착한공작소의 전주정원 친환경 화분 — 착한공작소 로고가 새겨진 나무 상자와 다육 식물을 심은 화분 세 개',
+      added: '2026-12-12'
+    },
+    {
+      name: '천년누리전주빵', sub: '전주비빔빵', cat: '친환경 브랜드',
+      desc: '어르신·이웃이 함께 일하는 사회적기업. 우리밀·우리쌀에 전주 비빔밥 재료를 넣어 빵을 굽습니다.',
+      thumb: 'assets/market-6-jeonjubibimbap-th.jpg',
+      alt: '천년누리전주빵의 전주비빔빵 — 반으로 잘라 속 재료가 보이는 빵과 커피, 포장된 빵이 담긴 나무 바구니',
+      added: '2026-12-12'
+    },
+    {
+      name: '프리데코', sub: '탄소중립 완산마을', cat: '제로웨이스트',
+      desc: '전주 완산동 ‘탄소중립 완산마을’을 운영하며 자원순환·제로웨이스트·환경교육을 펼치는 청년환경단체입니다.',
+      thumb: 'assets/market-5-prideco-th.jpg',
+      alt: '전주 완산동 ‘탄소중립 완산마을’ 건물에 붙은 간판',
+      added: '2026-12-12'
+    },
+    {
+      name: '캔차나유', sub: '화양연화 치유팜', cat: '업사이클링',
+      desc: '버려지는 알루미늄 캔을 씻어 캔카와 캔아트 작품으로 되살립니다.',
+      thumb: 'assets/market-4-cancarnayu-th.jpg',
+      alt: '캔차나유가 알루미늄 캔으로 만든 캔카를 아이들과 함께 달리며 노는 모습',
+      added: '2026-12-11'
+    },
+    {
+      name: '널장', sub: '사단법인 트루', cat: '업사이클링',
+      desc: '못 쓰게 된 장난감을 모아 분해하고, 재생 플라스틱 판재 ‘널’로 다시 만듭니다.',
+      thumb: 'assets/market-3-neoljang-th.jpg',
+      alt: '사단법인 트루 장난감학교 쓸모 — 못 쓰게 된 장난감을 모아 놓은 모습',
+      added: '2026-12-11'
+    },
+    {
+      name: '에이트린', sub: '8reen', cat: '업사이클링',
+      desc: '부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.',
+      thumb: 'assets/market-2-8reen-th.jpg',
+      alt: '에이트린 업사이클 장우산 그린 제품 사진',
+      added: '2026-12-11'
+    },
+    {
+      name: '닥터하스킨', sub: '미라클아토', cat: '친환경 브랜드',
+      desc: '예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.',
+      thumb: 'assets/market-1-drhaskin-th.jpg',
+      alt: '닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진',
+      added: '2026-12-11'
+    }
+  ];
+
+  var WEEK_DAYS = 7;                          // 팝업에 담을 기간(일)
+  var POP_KEY = 'usanMarketWeekHide';         // '오늘 하루 보지 않기' 기록
+  var CAT_CLASS = { '업사이클링':'up', '친환경 브랜드':'eco', '제로웨이스트':'zero' };
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+  function daysSince(ymd){
+    var p = String(ymd || '').split('-');
+    if(p.length !== 3) return -1;
+    var a = new Date(+p[0], +p[1] - 1, +p[2]);
+    if(isNaN(a.getTime())) return -1;
+    var n = new Date();
+    var b = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+    return Math.round((b - a) / 86400000);
+  }
+  function freshItems(){
+    return MARKET_NEW.filter(function(it){
+      var n = daysSince(it.added);
+      return n >= 0 && n < WEEK_DAYS;
+    });
+  }
+  function ready(fn){
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+
+  ready(function(){
+    var popup = document.getElementById('wkPopup');
+    if(!popup) return;
+    var panel = popup.querySelector('.wk-panel');
+    var listEl = document.getElementById('wkList');
+    var subEl = document.getElementById('wkSub');
+    var totalEl = document.getElementById('wkTotal');
+    var weekBtn = document.getElementById('mteaWeek');
+    var weekN = document.getElementById('mteaWeekN');
+    var items = freshItems();
+
+    if(totalEl) totalEl.textContent = MARKET_NEW.length;
+
+    // 7일 안에 새로 더한 곳이 없으면 팝업도, 다시 열기 단추도 숨깁니다.
+    if(!items.length){
+      if(weekBtn) weekBtn.hidden = true;
+      return;
+    }
+
+    if(weekN) weekN.textContent = items.length;
+    if(weekBtn) weekBtn.hidden = false;
+    if(subEl){
+      subEl.innerHTML = '되살림 큐레이터가 직접 살핀 <b>' + items.length + '곳</b>을 소개합니다 · 전체 ' + MARKET_NEW.length + '곳';
+    }
+
+    items.forEach(function(it){
+      var li = document.createElement('li');
+      var a = document.createElement('a');
+      a.className = 'wk-item';
+      a.href = '../market/';
+
+      var ph = document.createElement('span');
+      ph.className = 'wk-ph';
+      var img = document.createElement('img');
+      img.src = it.thumb;
+      img.alt = it.alt || (it.name + ' 대표 사진');
+      img.width = 58; img.height = 58;
+      img.loading = 'lazy';
+      ph.appendChild(img);
+
+      var body = document.createElement('span');
+      body.className = 'wk-b';
+      var cat = document.createElement('span');
+      cat.className = 'wk-cat ' + (CAT_CLASS[it.cat] || 'up');
+      cat.textContent = it.cat;
+      var nm = document.createElement('span');
+      nm.className = 'wk-nm';
+      nm.textContent = it.name;
+      if(it.sub){
+        var sm = document.createElement('small');
+        sm.textContent = it.sub;
+        nm.appendChild(sm);
+      }
+      var dc = document.createElement('span');
+      dc.className = 'wk-dc';
+      dc.textContent = it.desc;
+      body.appendChild(cat); body.appendChild(nm); body.appendChild(dc);
+
+      var ar = document.createElement('span');
+      ar.className = 'wk-ar';
+      ar.setAttribute('aria-hidden', 'true');
+      ar.textContent = '→';
+
+      a.appendChild(ph); a.appendChild(body); a.appendChild(ar);
+      li.appendChild(a);
+      listEl.appendChild(li);
+    });
+
+    var lastFocus = null;
+
+    function openPopup(){
+      if(!popup.hidden) return;
+      lastFocus = document.activeElement;
+      popup.hidden = false;
+      document.body.classList.add('wk-open');
+      if(window.requestAnimationFrame) requestAnimationFrame(function(){ popup.classList.add('on'); });
+      else popup.classList.add('on');
+      if(panel){
+        panel.scrollTop = 0;
+        try{ panel.focus({preventScroll:true}); }catch(e){ panel.focus(); }
+      }
+    }
+
+    function closePopup(remember){
+      if(popup.hidden) return;
+      popup.classList.remove('on');
+      document.body.classList.remove('wk-open');
+      if(remember){
+        try{ localStorage.setItem(POP_KEY, dayKey(new Date())); }catch(e){}
+      }
+      window.setTimeout(function(){ popup.hidden = true; }, 210);
+      if(lastFocus && lastFocus.focus){
+        try{ lastFocus.focus({preventScroll:true}); }catch(e){ lastFocus.focus(); }
+      }
+      lastFocus = null;
+    }
+
+    popup.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      if(t.closest('[data-wk-hide]')){ e.preventDefault(); closePopup(true); return; }
+      if(t.closest('[data-wk-close]')){ e.preventDefault(); closePopup(false); }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(popup.hidden) return;
+      if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); closePopup(false); return; }
+      if(e.key === 'Tab'){
+        var f = [].slice.call(popup.querySelectorAll('a[href],button')).filter(function(el){ return el.offsetParent !== null; });
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+
+    if(weekBtn) weekBtn.addEventListener('click', function(){ openPopup(); });
+
+    // 오늘 이미 '보지 않기'를 눌렀으면 띄우지 않습니다.
+    var hid = null;
+    try{ hid = localStorage.getItem(POP_KEY); }catch(e){}
+    if(hid !== dayKey(new Date())) window.setTimeout(openPopup, 700);
+  });
 })();
 </script>
 
