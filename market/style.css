@@ -191,7 +191,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   box-shadow:0 1px 0 rgba(15,36,27,.05);
 }
 .comic-btn:hover{border-color:var(--brand);background:var(--tint);color:var(--deep)}
-.comic-btn .e{font-size:12px;line-height:1}
+.comic-btn .e{font-size:12px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif}
 
 .empty{
   margin-top:6px;padding:34px 18px;border:1px dashed #CFE0D6;border-radius:18px;
