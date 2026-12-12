@@ -1,4 +1,4 @@
-/* 전북 되살림·순환 지도 — 되살림공유연구소
+/* 되살림순환지도 — 되살림공유연구소
    데이터: Google Sheets 지도 DB (내장 data.json + 실시간 시트 연동) */
 (function () {
   'use strict';
@@ -41,7 +41,7 @@
     '협회·유관기관':       { color: '#5f3dc4' }
   };
   var LAYERS = {
-    jb:       { title: '전북 순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
+    jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
                 cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '지속협·기관·단체'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
                 cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용'] }
@@ -143,7 +143,7 @@
       return (a.layer === b.layer) ? (a.no - b.no) : (a.layer === 'jb' ? -1 : 1);
     });
     if (!mine.length) return '';
-    var lines = ['⭐ 내 즐겨찾기 — 전북 되살림·순환 지도 (' + mine.length + '곳)', ''];
+    var lines = ['⭐ 내 즐겨찾기 — 되살림순환지도 (' + mine.length + '곳)', ''];
     mine.forEach(function (p, i) {
       lines.push((i + 1) + '. ' + p.name + (p.region ? ' [' + p.region + ']' : ''));
       if (p.addr) lines.push('   주소: ' + p.addr);
@@ -716,7 +716,7 @@
       '연락처·운영시간: ' + (d.contact || '-'),
       '사유·메모: ' + (d.memo || '-'),
       '',
-      '— 전북 되살림·순환 지도 (' + location.href.split('#')[0] + ')',
+      '— 되살림순환지도 (' + location.href.split('#')[0] + ')',
       ORG_NAME + ' · 문의: 카카오 채팅 ' + KAKAO_CHAT
     ];
     return lines.join('\n');
@@ -750,7 +750,7 @@
   }
 
   function mailtoHref(d) {
-    var subject = '[전북 되살림·순환 지도] ' + d.type + ' — ' + (d.name || '이름 없음');
+    var subject = '[되살림순환지도] ' + d.type + ' — ' + (d.name || '이름 없음');
     return 'mailto:' + REPORT_EMAIL + '?subject=' + encodeURIComponent(subject) +
            '&body=' + encodeURIComponent(payloadText(d));
   }

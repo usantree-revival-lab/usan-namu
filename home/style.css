@@ -276,7 +276,7 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .btn-light{background:#fff;color:var(--deep)}
 .btn-light:hover{background:#EAF3ED}
 
-/* 첫 화면 버튼 — 녹색 투톤. 두 번째(되살림지도)도 배경에서 떠 보이게 */
+/* 첫 화면 버튼 — 녹색 투톤. 두 번째(되살림순환지도)도 배경에서 떠 보이게 */
 .hero-cta .btn{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,transform .2s}
 .hero-cta .btn-solid{box-shadow:0 4px 12px rgba(15,107,63,.18),0 1px 2px rgba(15,107,63,.10)}
 .hero-cta .btn-solid:hover{box-shadow:0 7px 16px rgba(15,107,63,.24),0 1px 3px rgba(15,107,63,.12);transform:translateY(-2px)}
@@ -365,7 +365,7 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .ba-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
 .ba-act .btn{font-size:13.5px;padding:9px 15px}
 
-/* 02 되살림지도 — 진초록 카드 */
+/* 02 되살림순환지도 — 진초록 카드 */
 .bigact-map{background:var(--deep);border-color:var(--deep)}
 .bigact-map .ba-no{color:#8FD9B0}
 .bigact-map h3{color:#fff}
@@ -886,69 +886,37 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible,.tab:focus-visible{
 .orgcard .tlink{margin-top:8px;font-size:13.5px}
 
 /* ── 되살림 마켓 ──────────────────────── */
-/* 카테고리 탭 — 모바일에서는 옆으로 넘기고, 넓은 화면에서는 한 줄에 모두 */
-.mtabs{
-  display:flex;gap:8px;align-items:center;
-  margin:0 0 18px;padding:2px 2px 6px;
-  overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+/* 전용 페이지(/market/)로 이어지는 짧은 소개. 카드 4장은 전용 페이지에 있습니다. */
+.mtea{
+  display:grid;gap:22px;
+  padding:24px 20px;border:1px solid var(--line);border-radius:24px;background:#fff;
 }
-.mtabs::-webkit-scrollbar{display:none}
-@media (min-width:760px){.mtabs{flex-wrap:wrap;overflow:visible;margin-bottom:24px;padding:0}}
-.mtab{
-  flex:none;display:inline-flex;align-items:center;gap:6px;
-  height:38px;padding:0 15px;border-radius:999px;cursor:pointer;
-  border:1px solid var(--line);background:#fff;color:var(--ink);
-  font-family:inherit;font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1;
-  transition:background .18s,border-color .18s,color .18s;
+@media (min-width:820px){
+  .mtea{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:38px;padding:38px 36px}
 }
-.mtab .n{font-size:11.5px;font-weight:800;color:var(--faint);font-variant-numeric:tabular-nums}
-.mtab:hover{border-color:#BFDCCB;background:var(--tint)}
-.mtab.on{border-color:var(--deep);background:var(--deep);color:#fff}
-.mtab.on .n{color:rgba(255,255,255,.72)}
-.mtab:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.mtea-t h2{letter-spacing:-.04em}
+.mtea-t > p:not(.kicker){margin-top:14px;font-size:15px;line-height:1.8}
+@media (min-width:760px){.mtea-t > p:not(.kicker){font-size:15.5px}}
+.mtea-b{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:22px}
+.mtea-n{font-size:13px;font-weight:700;color:var(--dim);letter-spacing:-.01em}
+.mtea-n b{font-size:20px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums;margin-right:2px}
+.mtea-go{height:46px;padding:0 20px;font-size:14.5px}
+.mtea-go .ar{font-size:13px;opacity:.85;transition:transform .18s}
+.mtea-go:hover .ar{transform:translateX(3px)}
+.mtea-ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0}
+.mtea-ph img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line);background:var(--tint)}
+@media (min-width:820px){
+  .mtea-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .mtea-ph img{border-radius:16px}
+}
+/* 02 · 되살림 안에서 마켓으로 건너가는 글자 링크 */
+.bigact-map .ba-go{
+  color:#fff;border-bottom:1px solid rgba(143,217,176,.55);padding-bottom:1px;
+  transition:border-color .18s,color .18s;
+}
+.bigact-map .ba-go span{font-size:11px;opacity:.75}
+.bigact-map .ba-go:hover{color:#CFEBD9;border-color:#CFEBD9}
 
-/* 연결 카드 — 작은 사진 한 장 + 한 줄 설명 + 공식 링크 */
-.mcards{display:grid;gap:12px}
-@media (min-width:760px){.mcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-.mcard{
-  display:grid;grid-template-columns:84px minmax(0,1fr);
-  grid-template-rows:auto 1fr auto;grid-template-areas:"ph t" "ph ." "b b";
-  gap:10px 14px;
-  padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff;
-  transition:border-color .18s,box-shadow .18s,transform .18s;
-}
-.mcard[hidden]{display:none}
-.mcard:hover{border-color:#BFDCCB;box-shadow:0 8px 20px rgba(15,36,27,.06);transform:translateY(-1px)}
-.mcard-ph{grid-area:ph;margin:0;width:84px;height:84px;border-radius:12px;overflow:hidden;background:var(--tint)}
-.mcard-ph img{display:block;width:100%;height:100%;object-fit:cover}
-/* 사진이 흰 바탕 제품컷처럼 잘리면 안 될 때: <figure class="mcard-ph fit"> */
-.mcard-ph.fit img{object-fit:contain;background:#fff}
-.mcard-t{grid-area:t;display:grid;gap:3px;min-width:0}
-.mcard-cat{
-  justify-self:start;
-  padding:2px 9px;border-radius:999px;background:var(--tint);
-  font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.5;color:var(--green);
-}
-.mcard-t b{font-size:15px;letter-spacing:-.03em;line-height:1.35;margin-top:1px}
-.mcard-t p{margin:0;font-size:12.5px;line-height:1.6;color:var(--dim)}
-.mcard-b{grid-area:b;align-self:end;display:grid;gap:7px;margin-top:2px}
-.mcard-go{
-  display:flex;align-items:center;justify-content:center;gap:5px;
-  height:38px;border:1px solid var(--green);border-radius:11px;background:var(--paper);
-  font-size:13px;font-weight:700;color:var(--green);letter-spacing:-.02em;
-  transition:background .18s,color .18s;
-}
-.mcard-go span{font-size:11.5px;opacity:.65}
-.mcard-go:hover{background:var(--green);color:#fff}
-.mcard-go:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.mcard-more{display:flex;flex-wrap:wrap;gap:0 12px;min-height:0;margin:0;font-size:12px;color:var(--dim)}
-@media (min-width:760px){.mcard-more{min-height:18px}}
-.mcard-more a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
-.mcard-more a:hover{color:var(--green)}
-@media (min-width:1000px){
-  .mcard{grid-template-columns:92px minmax(0,1fr);padding:18px}
-  .mcard-ph{width:92px;height:92px}
-}
 .inline-link{color:var(--green);font-weight:700;border-bottom:1px solid rgba(27,125,76,.28)}
 .inline-link:hover{border-color:var(--green)}
 
@@ -975,7 +943,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible,.tab:focus-visible{
 .btn-ask:hover{background:#9E4F0A;border-color:#8A4508}
 .btn-ask:focus-visible{outline-color:rgba(179,92,14,.55)}
 
-/* 되살림지도 영역 버튼 줄 */
+/* 되살림순환지도 영역 버튼 줄 */
 .map-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .map-act .btn{height:44px;font-size:14px}
 
@@ -1112,11 +1080,6 @@ details[id]{scroll-margin-top:76px}
 .pickup{margin-top:24px;padding:22px 20px 20px;border:0;border-radius:18px;background:var(--tint);gap:4px;max-width:620px}
 .pickup-act{margin-top:12px}
 .pickup-act .btn{height:44px;padding:0 17px;font-size:13.5px}
-
-/* 되살림 마켓 */
-.mcards{gap:14px}
-@media (min-width:760px){.mcards{gap:16px}}
-@media (min-width:1040px){.mcards{gap:18px}}
 
 /* 대표 */
 .cols{gap:34px}

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>되살림 마켓 — 되살림과 연결된 가게·브랜드 | 우산나무(되살림공유연구소)</title>
+<meta name="description" content="버려지는 것을 다시 쓰는 업사이클링 가게와 친환경 브랜드를 골라 소개하는 되살림 마켓입니다. 캔차나유, 널장(사단법인 트루), 에이트린, 닥터하스킨네 곳의 공식 페이지로 연결합니다. 우산나무(되살림공유연구소).">
+<meta name="theme-color" content="#FAF6EE">
+<meta property="og:title" content="되살림 마켓 — 되살림과 연결된 가게·브랜드">
+<meta property="og:description" content="업사이클링 가게와 친환경 브랜드 네 곳. 우리가 만들거나 파는 것이 아니라, 좋은 곳을 골라 공식 페이지로 잇습니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/market/">
+<meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/assets/market-3-neoljang.jpg">
+<link rel="icon" href="../home/assets/favicon.png">
+<link rel="apple-touch-icon" href="../home/assets/favicon.png">
+<link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="style.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "되살림 마켓 — 되살림과 연결된 가게·브랜드",
+  "url": "https://usantree-revival-lab.github.io/usan-namu/market/",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "캔차나유 (화양연화 치유팜)", "url": "https://blog.naver.com/cancar88" },
+    { "@type": "ListItem", "position": 2, "name": "널장 (사단법인 트루)", "url": "http://www.tru.or.kr/" },
+    { "@type": "ListItem", "position": 3, "name": "에이트린 (8reen)", "url": "https://8reen.com" },
+    { "@type": "ListItem", "position": 4, "name": "닥터하스킨 (미라클아토)", "url": "https://drhaskin.co.kr" }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="../home/" aria-label="우산나무 홈페이지로">
+      <img class="mark" src="../home/assets/brand-usan-mark.png" alt="" width="256" height="256">
+      <img class="word" src="../home/assets/brand-usan-word.png" alt="우산나무" width="563" height="191">
+      <span class="brand-sep" aria-hidden="true"></span>
+      <img class="word2" src="../home/assets/brand-revival.png" alt="되살림공유연구소" width="1187" height="285">
+    </a>
+    <nav class="hnav" aria-label="바로가기">
+      <a class="hbtn" href="../home/"><span class="e" aria-hidden="true">🏠</span> 홈</a>
+      <a class="hbtn" href="../map/"><span class="e" aria-hidden="true">🗺️</span> 되살림순환지도</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── 머리말 ───────────────────────────── -->
+  <section class="intro">
+    <div class="wrap">
+      <p class="kicker">되살림 마켓 · REVIVAL MARKET</p>
+      <h1>되살림과 연결된<br><em>가게와 브랜드</em></h1>
+      <p class="lead">우산나무·되살림공유연구소와 함께 자원 순환을 실천하고 협력하는 업사이클링·친환경 기업과 가게를 소개합니다. 우리가 만들거나 파는 것이 아니라, 뜻을 같이하는 곳을 골라 각 협력사의 공식 페이지로 바로 연결하는 자리입니다. 제로웨이스트 가게도 함께하는 곳이 생기는 대로 하나씩 더합니다.</p>
+      <ul class="facts">
+        <li class="fact"><b id="factTotal">4</b> 곳 소개 중</li>
+        <li class="fact"><span class="bar" aria-hidden="true"></span><span id="factCats">업사이클링 · 친환경 제품</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── 가게·브랜드 목록 ─────────────────── -->
+  <section class="listing" aria-labelledby="listTitle">
+    <div class="wrap">
+      <h2 id="listTitle" class="kicker" style="margin-bottom:14px">가게·브랜드</h2>
+
+      <div class="tools">
+        <div class="tabs" id="tabs" role="group" aria-label="분야 선택"></div>
+        <div class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
+          <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="가게·브랜드 찾기" placeholder="가게 이름이나 하는 일로 찾기 (예: 우산, 장난감)">
+          <button type="button" class="clear" id="qClear" aria-label="검색어 지우기">✕</button>
+        </div>
+      </div>
+
+      <p class="resline"><b id="resCount">4</b>곳 <span id="resQ" hidden></span></p>
+
+      <!-- 새 가게를 더할 때: 아래 <li class="card" data-cat="…"> 한 벌을 복사해 넣으면 됩니다.
+           탭과 개수는 이 목록을 읽어 스크립트가 자동으로 만듭니다. -->
+      <ul class="cards" id="cards">
+
+        <li class="card" data-cat="업사이클링">
+          <div class="card-top">
+            <figure class="card-ph">
+              <img src="../home/assets/market-4-cancarnayu-th.jpg" alt="캔차나유가 알루미늄 캔으로 만든 캔카를 아이들과 함께 달리며 노는 모습" width="480" height="480" loading="lazy">
+            </figure>
+            <div class="card-id">
+              <span class="cat">업사이클링</span>
+              <h3>캔차나유 <small>화양연화 치유팜</small></h3>
+              <p class="desc">버려지는 알루미늄 캔으로 캔카와 캔아트 작품을 만듭니다.</p>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="link primary" href="https://blog.naver.com/cancar88" target="_blank" rel="noopener">블로그 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+
+        <li class="card" data-cat="업사이클링">
+          <div class="card-top">
+            <figure class="card-ph">
+              <img src="../home/assets/market-3-neoljang-th.jpg" alt="사단법인 트루 장난감학교 쓸모 — 못 쓰게 된 장난감을 모아 놓은 모습" width="480" height="480" loading="lazy">
+            </figure>
+            <div class="card-id">
+              <span class="cat">업사이클링</span>
+              <h3>널장 <small>사단법인 트루</small></h3>
+              <p class="desc">못 쓰게 된 장난감을 모아 분해하고, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="link primary" href="http://www.tru.or.kr/" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="link" href="https://smartstore.naver.com/neoljang" target="_blank" rel="noopener">공식 스토어</a>
+            <a class="link" href="https://blog.naver.com/revival_umbrella/224496056268" target="_blank" rel="noopener">블로그 글</a>
+          </div>
+        </li>
+
+        <li class="card" data-cat="업사이클링">
+          <div class="card-top">
+            <figure class="card-ph">
+              <img src="../home/assets/market-2-8reen-th.jpg" alt="에이트린 업사이클 장우산 그린 제품 사진" width="480" height="480" loading="lazy">
+            </figure>
+            <div class="card-id">
+              <span class="cat">업사이클링</span>
+              <h3>에이트린 <small>8reen</small></h3>
+              <p class="desc">부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="link primary" href="https://8reen.com" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="link" href="https://www.instagram.com/8reen_official/" target="_blank" rel="noopener">인스타그램</a>
+            <a class="link" href="https://blog.naver.com/revival_umbrella/224491054622" target="_blank" rel="noopener">블로그 글</a>
+          </div>
+        </li>
+
+        <li class="card" data-cat="친환경 제품">
+          <div class="card-top">
+            <figure class="card-ph">
+              <img src="../home/assets/market-1-drhaskin-th.jpg" alt="닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진" width="480" height="480" loading="lazy">
+            </figure>
+            <div class="card-id">
+              <span class="cat">친환경 제품</span>
+              <h3>닥터하스킨 <small>미라클아토</small></h3>
+              <p class="desc">예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
+            </div>
+          </div>
+          <div class="card-links">
+            <a class="link primary" href="https://drhaskin.co.kr" target="_blank" rel="noopener">공식몰 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="link" href="https://blog.naver.com/revival_umbrella/224491117557" target="_blank" rel="noopener">블로그 글</a>
+          </div>
+        </li>
+
+      </ul>
+
+      <p class="empty" id="empty" hidden>
+        <b>해당하는 가게가 없습니다.</b>
+        다른 낱말이나 「전체」로 다시 찾아보세요. 소개하고 싶은 곳이 있다면 아래로 내려 보내 주세요.
+      </p>
+
+      <p class="note">사진은 각 가게의 공식 페이지에서 받았습니다(닥터하스킨 공식몰 · 에이트린 공식 블로그 · 사단법인 트루 공식 사이트 · 캔차나유 블로그). 제품 사진과 가격은 각 공식 안내를 봐 주세요. 블로그 글은 네이버 로그인 상태에 따라 열리지 않을 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ── 제보 안내 ────────────────────────── -->
+  <section class="submit" id="submit" aria-labelledby="submitTitle">
+    <div class="wrap">
+      <div class="submit-in">
+        <div>
+          <p class="kicker">함께하기</p>
+          <h2 id="submitTitle">함께 협력하실<br>기업·가게를 기다립니다</h2>
+          <p>자원 순환과 되살림에 뜻을 같이하는 업사이클링·친환경 기업과 가게라면 편히 연락 주세요. 함께하는 곳은 확인한 뒤 이 페이지와 되살림순환지도에 소개합니다. 소개받고 싶은 곳을 알려 주셔도 좋습니다.</p>
+          <ul class="chk">
+            <li>가게·브랜드 이름</li>
+            <li>하는 일 한두 줄</li>
+            <li>공식 홈페이지·SNS 주소</li>
+            <li>사진(공식 페이지 주소)</li>
+          </ul>
+        </div>
+        <div class="submit-act">
+          <a class="sbtn form" href="https://docs.google.com/forms/d/e/1FAIpQLSc0KXo0djw4wkgPJXeRNmouBmPUXA06YrhwbipD315TBmHJYg/viewform" target="_blank" rel="noopener">📝 되살림 정보 수정 요청</a>
+          <a class="sbtn kakao" href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카카오톡 채널로 보내기</a>
+          <p class="tiny">폼이나 채팅에 ‘되살림 마켓 가게 소개’라고 적어 주시면 빠릅니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-brand">
+        <img src="../home/assets/brand-usan-mark.png" alt="우산나무 엠블럼" width="256" height="256" loading="lazy">
+        <span>우산나무<small>되살림공유연구소</small></span>
+      </div>
+      <div class="foot-info">
+        <b>되살림공유연구소</b> · 비영리단체 고유번호 622-82-69955<br>
+        전라북도 완주군 고산면<br>
+        카카오톡 채널 <a href="https://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">되살림공유연구소</a>
+      </div>
+    </div>
+    <nav class="foot-nav" aria-label="바로가기">
+      <a href="../home/">홈페이지</a>
+      <a href="../map/">되살림순환지도</a>
+      <a href="../">공유우산 대여·반납</a>
+      <a href="https://blog.naver.com/revival_umbrella" target="_blank" rel="noopener">블로그</a>
+    </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 되살림공유연구소 (우산나무)</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var ul = document.getElementById('cards');
+  var bar = document.getElementById('tabs');
+  var empty = document.getElementById('empty');
+  var resCount = document.getElementById('resCount');
+  var resQ = document.getElementById('resQ');
+  var factTotal = document.getElementById('factTotal');
+  var factCats = document.getElementById('factCats');
+  var input = document.getElementById('q');
+  var clear = document.getElementById('qClear');
+  if(!ul || !bar) return;
+
+  // 탭에 보일 분야와 순서. 카드에 없는 분야는 탭으로 만들지 않습니다.
+  var CATS = ['업사이클링','친환경 제품','제로웨이스트'];
+
+  var cards = [].slice.call(ul.querySelectorAll('.card'));
+  cards.forEach(function(c){
+    var key = [
+      c.getAttribute('data-cat')||'',
+      c.textContent||''
+    ].join(' ').replace(/\s+/g,' ').toLowerCase();
+    c.dataset.key = key;
+  });
+
+  var found = [];
+  cards.forEach(function(c){
+    var k = (c.getAttribute('data-cat')||'').trim();
+    if(k && found.indexOf(k) < 0) found.push(k);
+  });
+  var rank = function(k){ var i = CATS.indexOf(k); return i<0 ? CATS.length : i; };
+  found.sort(function(a,b){ return rank(a)-rank(b); });
+
+  function countOf(k){
+    return cards.filter(function(c){ return (c.getAttribute('data-cat')||'').trim() === k; }).length;
+  }
+  function activeCat(){
+    var on = bar.querySelector('.tab.on');
+    return on ? on.getAttribute('data-key') : 'all';
+  }
+
+  var btns = [];
+  function addTab(key, label, n){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tab';
+    b.setAttribute('data-key', key);
+    b.setAttribute('aria-pressed', 'false');
+    var t = document.createElement('span'); t.className = 't'; t.textContent = label;
+    var c = document.createElement('span'); c.className = 'n'; c.textContent = n;
+    b.appendChild(t); b.appendChild(c);
+    b.addEventListener('click', function(){
+      btns.forEach(function(o){
+        if(o !== b){ o.classList.remove('on'); o.setAttribute('aria-pressed','false'); }
+      });
+      b.classList.add('on');
+      b.setAttribute('aria-pressed','true');
+      apply();
+    });
+    bar.appendChild(b); btns.push(b);
+  }
+
+  var all = addTab('all', '전체', cards.length);
+  found.forEach(function(k){ addTab(k, k, countOf(k)); });
+  all.classList.add('on'); all.setAttribute('aria-pressed','true');
+
+  if(factTotal) factTotal.textContent = cards.length;
+  if(factCats) factCats.textContent = found.length ? found.join(' · ') : '—';
+
+  function apply(){
+    var cat = activeCat();
+    var q = (input && input.value || '').trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function(c){
+      var okCat = (cat === 'all') || ((c.getAttribute('data-cat')||'').trim() === cat);
+      var okQ = !q || (c.dataset.key||'').indexOf(q) > -1;
+      var show = okCat && okQ;
+      c.hidden = !show;
+      if(show) shown++;
+    });
+    if(resCount) resCount.textContent = shown;
+    if(empty) empty.hidden = shown > 0;
+    if(resQ){
+      resQ.hidden = !q;
+      resQ.textContent = q ? '· 「' + (input.value||'').trim() + '」 찾은 결과' : '';
+    }
+    if(clear) clear.classList.toggle('on', !!q);
+  }
+
+  if(input){
+    input.addEventListener('input', apply);
+    input.addEventListener('search', apply);
+  }
+  if(clear){
+    clear.addEventListener('click', function(){
+      if(input){ input.value = ''; input.focus(); }
+      apply();
+    });
+  }
+  apply();
+})();
+</script>
+</body>
+</html>
