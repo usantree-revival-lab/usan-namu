@@ -31,6 +31,15 @@
   push('mk', y);
   push('hm', 0);
   push('mp', 0);
+  // 화면이 다 그려진 뒤에도 한 번 더 맞춥니다.
+  setTimeout(function(){
+    try { document.getElementById('mk').contentWindow.scrollTo(0, y); } catch(e){}
+  }, 1200);
+  window.addEventListener('load', function(){
+    setTimeout(function(){
+      try { document.getElementById('mk').contentWindow.scrollTo(0, y); } catch(e){}
+    }, 600);
+  });
 </script>
 </body>
 </html>
