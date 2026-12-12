@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .search .clear.on{display:inline-flex}
 @media (min-width:820px){.search{flex:1;max-width:360px;order:2;height:44px}}
 
-.tabs{display:flex;gap:7px;align-items:center;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 1px 4px}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:2px 1px 4px}
 .tabs::-webkit-scrollbar{display:none}
 @media (min-width:820px){.tabs{flex-wrap:wrap;overflow:visible;padding:0;order:1}}
 .tab{
