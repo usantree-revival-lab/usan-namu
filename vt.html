@@ -15,9 +15,11 @@
   var p = new URLSearchParams(location.search);
   var w = parseInt(p.get('w') || '1440', 10);
   var h = parseInt(p.get('h') || '900', 10);
+  var y = parseInt(p.get('y') || '0', 10);
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
+  f.addEventListener('load', function(){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} });
 })();
 </script>
 </body>
