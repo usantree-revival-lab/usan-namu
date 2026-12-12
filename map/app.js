@@ -38,13 +38,14 @@
     '제로웨이스트':        { color: '#2f9e44' },
     '지속협·기관·단체':    { color: '#7048e8' },
     '공공 새활용센터':     { color: '#0ca678' },
-    '협회·유관기관':       { color: '#5f3dc4' }
+    '협회·유관기관':       { color: '#5f3dc4' },
+    '친환경 제품·브랜드':  { color: '#5c940d' }   /* 올리브 — 친환경 제품을 만드는 브랜드·기업 */
   };
   var LAYERS = {
     jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
                 cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '지속협·기관·단체'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
-                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용'] }
+                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드'] }
   };
 
   /* 같은 뜻으로 묶어 검색합니다(예: '수리'로도 '수선' 항목이 걸림) */
@@ -868,7 +869,7 @@
 
     /* 새 장소 4곳 추가 안내 팝업 */
     var pop = $('updatePop');
-    var popKey = 'usan_map_notice_20261211_v2';
+    var popKey = 'usan_map_notice_20261212_market';
     if (pop) {
       try {
         if (!localStorage.getItem(popKey)) pop.hidden = false;
@@ -880,12 +881,10 @@
       $('btnShowAdded').addEventListener('click', function () {
         pop.hidden = true;
         try { localStorage.setItem(popKey, '1'); } catch (e) {}
-        setLayer('jb');
-        state.cat = '공유';
-        state.region = '전북 완주';
-        if ($('regionSelect')) $('regionSelect').value = '전북 완주';
-        render();
-        fitLayer();
+        state.q = '';
+        if ($('search')) $('search').value = '';
+        if ($('clearSearch')) $('clearSearch').hidden = true;
+        setLayer('national');
         if ($('btnResetFilter')) $('btnResetFilter').hidden = false;
       });
     }
@@ -961,7 +960,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=30', { cache: 'no-store' })
+    fetch('data.json?v=31', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
