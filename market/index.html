@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../home/assets/favicon.png">
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -57,7 +57,7 @@
       <h1>되살림과 연결된<br><em>가게와 브랜드</em></h1>
       <p class="lead">우산나무·되살림공유연구소와 함께 자원 순환을 실천하고 협력하는 업사이클링·친환경 기업과 가게를 소개합니다. 우리가 만들거나 파는 것이 아니라, 뜻을 같이하는 곳을 골라 각 협력사의 공식 페이지로 바로 연결하는 자리입니다. 제로웨이스트 가게도 함께하는 곳이 생기는 대로 하나씩 더합니다.</p>
       <ul class="facts">
-        <li class="fact"><b id="factTotal">4</b> 곳 소개 중</li>
+        <li class="fact"><span class="factn"><b id="factTotal">4</b>곳 소개 중</span></li>
         <li class="fact"><span class="bar" aria-hidden="true"></span><span id="factCats">업사이클링 · 친환경 제품</span></li>
       </ul>
     </div>
@@ -216,104 +216,123 @@
 
 <script>
 (function(){
-  var ul = document.getElementById('cards');
-  var bar = document.getElementById('tabs');
-  var empty = document.getElementById('empty');
-  var resCount = document.getElementById('resCount');
-  var resQ = document.getElementById('resQ');
-  var factTotal = document.getElementById('factTotal');
-  var factCats = document.getElementById('factCats');
-  var input = document.getElementById('q');
-  var clear = document.getElementById('qClear');
-  if(!ul || !bar) return;
-
-  // 탭에 보일 분야와 순서. 카드에 없는 분야는 탭으로 만들지 않습니다.
-  var CATS = ['업사이클링','친환경 제품','제로웨이스트'];
-
-  var cards = [].slice.call(ul.querySelectorAll('.card'));
-  cards.forEach(function(c){
-    var key = [
-      c.getAttribute('data-cat')||'',
-      c.textContent||''
-    ].join(' ').replace(/\s+/g,' ').toLowerCase();
-    c.dataset.key = key;
-  });
-
-  var found = [];
-  cards.forEach(function(c){
-    var k = (c.getAttribute('data-cat')||'').trim();
-    if(k && found.indexOf(k) < 0) found.push(k);
-  });
-  var rank = function(k){ var i = CATS.indexOf(k); return i<0 ? CATS.length : i; };
-  found.sort(function(a,b){ return rank(a)-rank(b); });
-
-  function countOf(k){
-    return cards.filter(function(c){ return (c.getAttribute('data-cat')||'').trim() === k; }).length;
-  }
-  function activeCat(){
-    var on = bar.querySelector('.tab.on');
-    return on ? on.getAttribute('data-key') : 'all';
+  // 요소를 모두 읽은 뒤에 시작합니다. (검색창·카드가 아직 없을 때 실행되는 것을 막습니다)
+  function ready(fn){
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
   }
 
-  var btns = [];
-  function addTab(key, label, n){
-    var b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'tab';
-    b.setAttribute('data-key', key);
-    b.setAttribute('aria-pressed', 'false');
-    var t = document.createElement('span'); t.className = 't'; t.textContent = label;
-    var c = document.createElement('span'); c.className = 'n'; c.textContent = n;
-    b.appendChild(t); b.appendChild(c);
-    b.addEventListener('click', function(){
-      btns.forEach(function(o){
-        if(o !== b){ o.classList.remove('on'); o.setAttribute('aria-pressed','false'); }
-      });
-      b.classList.add('on');
-      b.setAttribute('aria-pressed','true');
-      apply();
-    });
-    bar.appendChild(b); btns.push(b);
-  }
+  ready(function(){
+    var ul = document.getElementById('cards');
+    var bar = document.getElementById('tabs');
+    var empty = document.getElementById('empty');
+    var resCount = document.getElementById('resCount');
+    var resQ = document.getElementById('resQ');
+    var factTotal = document.getElementById('factTotal');
+    var factCats = document.getElementById('factCats');
+    var input = document.getElementById('q');
+    var clear = document.getElementById('qClear');
+    if(!ul || !bar) return;
 
-  var all = addTab('all', '전체', cards.length);
-  found.forEach(function(k){ addTab(k, k, countOf(k)); });
-  all.classList.add('on'); all.setAttribute('aria-pressed','true');
+    // 탭에 보일 분야와 순서. 카드에 없는 분야는 탭으로 만들지 않습니다.
+    var CATS = ['업사이클링','친환경 제품','제로웨이스트'];
 
-  if(factTotal) factTotal.textContent = cards.length;
-  if(factCats) factCats.textContent = found.length ? found.join(' · ') : '—';
-
-  function apply(){
-    var cat = activeCat();
-    var q = (input && input.value || '').trim().toLowerCase();
-    var shown = 0;
+    var cards = [].slice.call(ul.querySelectorAll('.card'));
     cards.forEach(function(c){
-      var okCat = (cat === 'all') || ((c.getAttribute('data-cat')||'').trim() === cat);
-      var okQ = !q || (c.dataset.key||'').indexOf(q) > -1;
-      var show = okCat && okQ;
-      c.hidden = !show;
-      if(show) shown++;
+      var key = [
+        c.getAttribute('data-cat') || '',
+        c.querySelector('h3') ? c.querySelector('h3').textContent : '',
+        c.querySelector('.desc') ? c.querySelector('.desc').textContent : ''
+      ].join(' ').replace(/\s+/g, ' ').toLowerCase();
+      c.setAttribute('data-key', key);
     });
-    if(resCount) resCount.textContent = shown;
-    if(empty) empty.hidden = shown > 0;
-    if(resQ){
-      resQ.hidden = !q;
-      resQ.textContent = q ? '· 「' + (input.value||'').trim() + '」 찾은 결과' : '';
-    }
-    if(clear) clear.classList.toggle('on', !!q);
-  }
 
-  if(input){
-    input.addEventListener('input', apply);
-    input.addEventListener('search', apply);
-  }
-  if(clear){
-    clear.addEventListener('click', function(){
-      if(input){ input.value = ''; input.focus(); }
-      apply();
+    var found = [];
+    cards.forEach(function(c){
+      var k = (c.getAttribute('data-cat') || '').trim();
+      if(k && found.indexOf(k) < 0) found.push(k);
     });
-  }
-  apply();
+    var rank = function(k){ var i = CATS.indexOf(k); return i < 0 ? CATS.length : i; };
+    found.sort(function(a,b){ return rank(a) - rank(b); });
+
+    function countOf(k){
+      return cards.filter(function(c){ return (c.getAttribute('data-cat') || '').trim() === k; }).length;
+    }
+    function activeCat(){
+      var on = bar.querySelector('.tab.on');
+      return on ? on.getAttribute('data-key') : 'all';
+    }
+
+    var btns = [];
+    function addTab(key, label, n){
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab';
+      b.setAttribute('data-key', key);
+      b.setAttribute('aria-pressed', 'false');
+      var t = document.createElement('span'); t.className = 't'; t.textContent = label;
+      var c = document.createElement('span'); c.className = 'n'; c.textContent = n;
+      b.appendChild(t); b.appendChild(c);
+      b.addEventListener('click', function(){
+        btns.forEach(function(o){
+          if(o !== b){ o.classList.remove('on'); o.setAttribute('aria-pressed', 'false'); }
+        });
+        b.classList.add('on');
+        b.setAttribute('aria-pressed', 'true');
+        apply();
+      });
+      bar.appendChild(b); btns.push(b);
+    }
+
+    var all = addTab('all', '전체', cards.length);
+    found.forEach(function(k){ addTab(k, k, countOf(k)); });
+    all.classList.add('on');
+    all.setAttribute('aria-pressed', 'true');
+
+    if(factTotal) factTotal.textContent = cards.length;
+    if(factCats) factCats.textContent = found.length ? found.join(' · ') : '—';
+
+    function apply(){
+      var cat = activeCat();
+      var raw = input ? input.value : '';
+      var q = raw.trim().toLowerCase();
+      var shown = 0;
+      cards.forEach(function(c){
+        var okCat = (cat === 'all') || ((c.getAttribute('data-cat') || '').trim() === cat);
+        var okQ = !q || (c.getAttribute('data-key') || '').indexOf(q) > -1;
+        var show = okCat && okQ;
+        c.hidden = !show;
+        if(show) shown++;
+      });
+      if(resCount) resCount.textContent = shown;
+      if(empty) empty.hidden = shown > 0;
+      if(resQ){
+        resQ.hidden = !q;
+        resQ.textContent = q ? '· 「' + raw.trim() + '」 찾은 결과' : '';
+      }
+      if(clear) clear.classList.toggle('on', !!q);
+    }
+
+    // 검색창은 페이지 어디서 입력해도 잡히도록 문서에 한 번만 겁니다.
+    document.addEventListener('input', function(e){
+      if(e.target && e.target.id === 'q') apply();
+    });
+    document.addEventListener('change', function(e){
+      if(e.target && e.target.id === 'q') apply();
+    });
+    document.addEventListener('search', function(e){
+      if(e.target && e.target.id === 'q') apply();
+    }, true);
+    document.addEventListener('click', function(e){
+      var t = e.target;
+      if(t && t.id === 'qClear'){
+        if(input){ input.value = ''; input.focus(); }
+        apply();
+      }
+    });
+
+    apply();
+  });
 })();
 </script>
 </body>

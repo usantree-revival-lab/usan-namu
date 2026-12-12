@@ -95,7 +95,8 @@ button{font:inherit;color:inherit;cursor:pointer}
   padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;
   font-size:12.5px;font-weight:700;color:var(--body);letter-spacing:-.02em;
 }
-.fact b{font-size:14px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.fact b{font-size:14.5px;font-weight:800;color:var(--deep);font-variant-numeric:tabular-nums}
+.factn{display:inline-flex;align-items:baseline;gap:0}
 .fact .bar{width:1px;height:12px;background:var(--line)}
 
 /* ── 목록 ───────────────────────────── */
@@ -147,7 +148,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .cards{display:grid;gap:12px}
 @media (min-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 .card{
-  display:grid;gap:14px;align-content:start;
+  display:grid;gap:14px;align-content:space-between;
   padding:16px;border:1px solid var(--line);border-radius:20px;background:var(--paper);
   transition:border-color .18s,box-shadow .18s,transform .18s;
 }
