@@ -971,7 +971,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=32', { cache: 'no-store' })
+    fetch('data.json?v=33', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
