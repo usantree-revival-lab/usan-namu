@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../home/assets/favicon.png">
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -96,6 +96,7 @@
           </div>
           <div class="card-links">
             <a class="link primary" href="https://blog.naver.com/cancar88" target="_blank" rel="noopener">블로그 <span class="ar" aria-hidden="true">↗</span></a>
+            <button type="button" class="link comic-btn" data-comic="cancarnayu" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
           </div>
         </li>
 
@@ -114,6 +115,7 @@
             <a class="link primary" href="http://www.tru.or.kr/" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://smartstore.naver.com/neoljang" target="_blank" rel="noopener">공식 스토어</a>
             <a class="link" href="https://blog.naver.com/revival_umbrella/224496056268" target="_blank" rel="noopener">블로그 글</a>
+            <button type="button" class="link comic-btn" data-comic="neoljang" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
           </div>
         </li>
 
@@ -132,6 +134,7 @@
             <a class="link primary" href="https://8reen.com" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://www.instagram.com/8reen_official/" target="_blank" rel="noopener">인스타그램</a>
             <a class="link" href="https://blog.naver.com/revival_umbrella/224491054622" target="_blank" rel="noopener">블로그 글</a>
+            <button type="button" class="link comic-btn" data-comic="8reen" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
           </div>
         </li>
 
@@ -149,6 +152,7 @@
           <div class="card-links">
             <a class="link primary" href="https://drhaskin.co.kr" target="_blank" rel="noopener">공식몰 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://blog.naver.com/revival_umbrella/224491117557" target="_blank" rel="noopener">블로그 글</a>
+            <button type="button" class="link comic-btn" data-comic="drhaskin" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
           </div>
         </li>
 
@@ -213,6 +217,28 @@
     <span>© 2026 되살림공유연구소 (우산나무)</span>
   </div>
 </footer>
+
+<!-- ── 간단 소개 만화 팝업 ───────────────── -->
+<div class="comic-modal" id="comicModal" role="dialog" aria-modal="true" aria-labelledby="cmTitle" aria-describedby="cmDesc" hidden>
+  <div class="cm-backdrop" data-cm-close></div>
+  <div class="cm-panel" tabindex="-1">
+    <div class="cm-head">
+      <div class="cm-id">
+        <p class="cm-kicker">간단 소개 만화</p>
+        <h2 id="cmTitle"><span id="cmName">—</span><small id="cmSub">—</small></h2>
+        <p class="cm-desc" id="cmDesc"></p>
+      </div>
+      <button type="button" class="cm-close" data-cm-close aria-label="만화 닫기">✕</button>
+    </div>
+    <div class="cm-body">
+      <img id="cmImg" src="" alt="" width="1200" height="1600" decoding="async">
+    </div>
+    <div class="cm-foot">
+      <p class="cm-note">그림으로 소개한 만화입니다. 제품·가격·체험 안내는 공식 페이지에서 확인해 주세요.</p>
+      <a class="link primary" id="cmLink" href="#" target="_blank" rel="noopener">공식 페이지 <span class="ar" aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div>
 
 <script>
 (function(){
@@ -333,6 +359,115 @@
     });
 
     apply();
+  });
+})();
+</script>
+
+<script>
+(function(){
+  // 업체별 소개 만화. 버튼의 data-comic 값과 여기 키가 짝을 이룹니다.
+  var COMICS = {
+    cancarnayu: {
+      name: '캔차나유',
+      sub: '화양연화 치유팜',
+      desc: '버려지는 알루미늄 캔을 씻어 캔카·캔아트로 되살리는 곳입니다. “즐거움을 넘어 치유로”를 모토로 캔카 만들기와 경주대회, 다육이 캔 화분 체험을 합니다.',
+      img: 'assets/comic-cancarnayu.jpg',
+      alt: '캔차나유 4컷 만화 — 버려지는 캔을 씻어 캔카로 만들고 경주대회를 여는 이야기',
+      link: 'https://blog.naver.com/cancar88',
+      label: '캔차나유 블로그'
+    },
+    neoljang: {
+      name: '널장',
+      sub: '사단법인 트루',
+      desc: '못 쓰게 된 장난감을 분해해 100% 재생 플라스틱 낱알과 판재 ‘널’로 다시 만듭니다. 널은 감사패·가구·매장 집기로 쓰입니다.',
+      img: 'assets/comic-neoljang.jpg',
+      alt: '널장 4컷 만화 — 못 쓰는 장난감을 분해해 재생 플라스틱 낱알과 널 판재로 만드는 이야기',
+      link: 'http://www.tru.or.kr/',
+      label: '트루 공식 사이트'
+    },
+    '8reen': {
+      name: '에이트린',
+      sub: '8reen',
+      desc: '모든 부품을 재생 플라스틱으로 만든 업사이클 장우산입니다. 나사 없이 30초면 분리되고, 고장 난 부품만 갈아 끼울 수 있습니다.',
+      img: 'assets/comic-8reen.jpg',
+      alt: '에이트린 4컷 만화 — 부품을 손으로 분리하고 고장 난 부품만 교체하는 업사이클 우산 이야기',
+      link: 'https://8reen.com',
+      label: '에이트린 공식 사이트'
+    },
+    drhaskin: {
+      name: '닥터하스킨',
+      sub: '미라클아토',
+      desc: '직접 기른 허브와 허브 꽃수로 만든 보습 제품입니다. 건조하고 예민한 피부에 상비품처럼 두고 쓰는 극윤 크림과 힐링밤이 대표 제품입니다.',
+      img: 'assets/comic-drhaskin.jpg',
+      alt: '닥터하스킨 4컷 만화 — 피부 가정상비품으로 두고 쓰는 미라클아토 보습 크림 이야기',
+      link: 'https://drhaskin.co.kr',
+      label: '닥터하스킨 공식몰'
+    }
+  };
+
+  function ready(fn){
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
+    else fn();
+  }
+
+  ready(function(){
+    var modal = document.getElementById('comicModal');
+    if(!modal) return;
+    var panel = modal.querySelector('.cm-panel');
+    var nameEl = document.getElementById('cmName');
+    var subEl = document.getElementById('cmSub');
+    var descEl = document.getElementById('cmDesc');
+    var imgEl = document.getElementById('cmImg');
+    var linkEl = document.getElementById('cmLink');
+    var closeBtn = modal.querySelector('.cm-close');
+    var lastFocus = null;
+
+    function open(key, trigger){
+      var d = COMICS[key];
+      if(!d) return;
+      lastFocus = trigger || document.activeElement;
+      nameEl.textContent = d.name;
+      subEl.textContent = d.sub;
+      descEl.textContent = d.desc;
+      imgEl.alt = d.alt;
+      imgEl.src = d.img;
+      linkEl.href = d.link;
+      linkEl.innerHTML = d.label + ' <span class="ar" aria-hidden="true">↗</span>';
+      modal.hidden = false;
+      document.body.classList.add('cm-open');
+      if(panel) panel.scrollTop = 0;
+      var body = modal.querySelector('.cm-body');
+      if(body) body.scrollTop = 0;
+      if(closeBtn) closeBtn.focus();
+    }
+
+    function close(){
+      if(modal.hidden) return;
+      modal.hidden = true;
+      document.body.classList.remove('cm-open');
+      imgEl.removeAttribute('src');
+      if(lastFocus && lastFocus.focus) lastFocus.focus();
+      lastFocus = null;
+    }
+
+    document.addEventListener('click', function(e){
+      var btn = e.target.closest ? e.target.closest('[data-comic]') : null;
+      if(btn){ e.preventDefault(); open(btn.getAttribute('data-comic'), btn); return; }
+      if(e.target.closest && e.target.closest('[data-cm-close]')){ e.preventDefault(); close(); }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(modal.hidden) return;
+      if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); close(); return; }
+      if(e.key === 'Tab'){
+        // 팝업 안에서만 초점이 돌도록 합니다.
+        var f = [closeBtn, linkEl].filter(function(el){ return el && el.offsetParent !== null; });
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
   });
 })();
 </script>
