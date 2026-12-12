@@ -79,7 +79,7 @@ for layer, tab in TABS:
     places.append(got)
 
 places = places[0] + places[1]
-data = {'generated': '2026-12-11', 'source': '되살림공유연구소 지도 DB (Google Sheets)', 'places': places}
+data = {'generated': '2026-12-12', 'source': '되살림공유연구소 지도 DB (Google Sheets)', 'places': places}
 with open(os.path.join(HERE, 'data.json'), 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 
