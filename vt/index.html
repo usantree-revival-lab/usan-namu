@@ -13,9 +13,24 @@
 </head>
 <body>
 <div class="row">
-  <div><div class="ph">/market/ 390</div><iframe src="../market/" title="market mobile"></iframe></div>
-  <div><div class="ph">/home/ 390</div><iframe src="../home/" title="home mobile"></iframe></div>
-  <div><div class="ph">/map/ 390</div><iframe src="../map/" title="map mobile"></iframe></div>
+  <div><div class="ph">/market/ 390</div><iframe id="mk" src="../market/" title="market mobile"></iframe></div>
+  <div><div class="ph">/home/#market 390</div><iframe id="hm" src="../home/#market" title="home mobile"></iframe></div>
+  <div><div class="ph">/map/ 390</div><iframe id="mp" src="../map/" title="map mobile"></iframe></div>
 </div>
+<script>
+  // ?y=900 처럼 주면 마켓 화면을 그만큼 내려서 보여 줍니다(모바일 확인용).
+  var y = parseInt((location.search.match(/[?&]y=(\d+)/) || [])[1] || '0', 10);
+  function push(id, off){
+    var f = document.getElementById(id);
+    if(!f) return;
+    f.addEventListener('load', function(){
+      try { f.contentWindow.scrollTo(0, off); } catch(e){}
+    });
+    try { if(f.contentWindow) f.contentWindow.scrollTo(0, off); } catch(e){}
+  }
+  push('mk', y);
+  push('hm', 0);
+  push('mp', 0);
+</script>
 </body>
 </html>
