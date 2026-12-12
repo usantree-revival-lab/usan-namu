@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=31">
+<link rel="stylesheet" href="style.css?v=32">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,65 +216,82 @@
     <div class="wrap">
       <div class="sec-tit">
         <p class="kicker">되살림 마켓</p>
-        <h2>친환경, 업사이클링<br>제품을 소개합니다</h2>
-        <p>우리가 만들고 파는 것이 아니라, 좋은 제품과 가치를 골라 소개하는 곳입니다. 소개한 글은 카드의 링크에서 보실 수 있습니다.</p>
+        <h2>되살림과 연결된<br>가게·브랜드</h2>
+        <p>버려지는 것을 다시 쓰는 업사이클링 가게와 친환경 브랜드를 소개하고, 각자의 공식 페이지로 연결합니다. 우리가 만들거나 파는 것이 아니라, 좋은 곳을 골라 잇는 자리입니다.</p>
       </div>
-      <ul class="marketcards">
-        <li class="marketcard">
-          <figure class="mc-photo fit">
+
+      <!-- 되살림 마켓 카드
+           · 새 가게를 더할 때: 아래 <li class="mcard" data-cat="…"> 한 벌을 복사해 넣으면 됩니다.
+           · 탭과 개수는 이 목록을 읽어 스크립트가 자동으로 만듭니다. (처음 쓰는 data-cat 값이면 탭도 새로 생깁니다)
+           · 탭 순서는 페이지 아래 MARKET_CATS 배열에서 정합니다. -->
+      <div class="mtabs" role="group" aria-label="되살림 마켓 분류"></div>
+
+      <ul class="mcards">
+        <li class="mcard" data-cat="업사이클링">
+          <figure class="mcard-ph">
+            <img src="assets/market-4-cancarnayu-th.jpg" alt="캔차나유가 알루미늄 캔으로 만든 캔카를 아이들과 함께 달리며 노는 모습" width="480" height="480" loading="lazy">
+          </figure>
+          <div class="mcard-t">
+            <span class="mcard-cat">업사이클링</span>
+            <b>캔차나유 (화양연화 치유팜)</b>
+            <p>버려지는 알루미늄 캔으로 캔카와 캔아트 작품을 만듭니다.</p>
+          </div>
+          <div class="mcard-b">
+            <a class="mcard-go" href="https://blog.naver.com/cancar88" target="_blank" rel="noopener">블로그 <span aria-hidden="true">↗</span></a>
+          </div>
+        </li>
+        <li class="mcard" data-cat="업사이클링">
+          <figure class="mcard-ph">
+            <img src="assets/market-3-neoljang-th.jpg" alt="사단법인 트루 장난감학교 쓸모 — 못 쓰게 된 장난감을 모아 놓은 모습" width="480" height="480" loading="lazy">
+          </figure>
+          <div class="mcard-t">
+            <span class="mcard-cat">업사이클링</span>
+            <b>널장 (사단법인 트루)</b>
+            <p>못 쓰게 된 장난감을 모아 분해, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
+          </div>
+          <div class="mcard-b">
+            <a class="mcard-go" href="http://www.tru.or.kr/" target="_blank" rel="noopener">공식 사이트 <span aria-hidden="true">↗</span></a>
+            <p class="mcard-more">
+              <a href="https://smartstore.naver.com/neoljang" target="_blank" rel="noopener">공식 스토어</a>
+              <a href="https://blog.naver.com/revival_umbrella/224496056268" target="_blank" rel="noopener">블로그 글</a>
+            </p>
+          </div>
+        </li>
+        <li class="mcard" data-cat="업사이클링">
+          <figure class="mcard-ph">
+            <img src="assets/market-2-8reen-th.jpg" alt="에이트린 업사이클 장우산 그린 제품 사진" width="480" height="480" loading="lazy">
+          </figure>
+          <div class="mcard-t">
+            <span class="mcard-cat">업사이클링</span>
+            <b>에이트린 (8reen)</b>
+            <p>부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
+          </div>
+          <div class="mcard-b">
+            <a class="mcard-go" href="https://8reen.com" target="_blank" rel="noopener">공식 사이트 <span aria-hidden="true">↗</span></a>
+            <p class="mcard-more">
+              <a href="https://www.instagram.com/8reen_official/" target="_blank" rel="noopener">인스타그램</a>
+              <a href="https://blog.naver.com/revival_umbrella/224491054622" target="_blank" rel="noopener">블로그 글</a>
+            </p>
+          </div>
+        </li>
+        <li class="mcard" data-cat="친환경 제품">
+          <figure class="mcard-ph fit">
             <img src="assets/market-1-drhaskin.jpg" alt="닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진" width="800" height="800" loading="lazy">
           </figure>
-          <span class="brand-k">1호</span>
-          <b>닥터하스킨 (미라클아토)</b>
-          <p>예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
-          <div class="mc-links">
-            <a href="https://blog.naver.com/revival_umbrella/224491117557">블로그 글 <span aria-hidden="true">→</span></a>
-            <a href="https://drhaskin.co.kr">공식몰 <span aria-hidden="true">→</span></a>
+          <div class="mcard-t">
+            <span class="mcard-cat">친환경 제품</span>
+            <b>닥터하스킨 (미라클아토)</b>
+            <p>예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
           </div>
-          <span class="mc-credit">이미지: 닥터하스킨 공식몰</span>
-        </li>
-        <li class="marketcard">
-          <figure class="mc-photo">
-            <img src="assets/market-2-8reen.jpg" alt="에이트린 업사이클 장우산 그린 제품 사진" width="1000" height="585" loading="lazy">
-          </figure>
-          <span class="brand-k">2호</span>
-          <b>에이트린 (8reen)</b>
-          <p>부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
-          <div class="mc-links">
-            <a href="https://8reen.com">공식 사이트 <span aria-hidden="true">→</span></a>
-            <a href="https://www.instagram.com/8reen_official/">인스타그램 <span aria-hidden="true">→</span></a>
-            <a href="https://blog.naver.com/revival_umbrella/224491054622">블로그 글 <span aria-hidden="true">→</span></a>
+          <div class="mcard-b">
+            <a class="mcard-go" href="https://drhaskin.co.kr" target="_blank" rel="noopener">공식몰 <span aria-hidden="true">↗</span></a>
+            <p class="mcard-more">
+              <a href="https://blog.naver.com/revival_umbrella/224491117557" target="_blank" rel="noopener">블로그 글</a>
+            </p>
           </div>
-          <span class="mc-credit">이미지: 에이트린 공식 블로그</span>
-        </li>
-        <li class="marketcard">
-          <figure class="mc-photo fit">
-            <img src="assets/market-3-neoljang.jpg" alt="사단법인 트루 장난감학교 쓸모 — 장난감 업사이클링 환경체험교육" width="800" height="600" loading="lazy">
-          </figure>
-          <span class="brand-k">3호</span>
-          <b>널장 (사단법인 트루)</b>
-          <p>못 쓰게 된 장난감을 모아 분해, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
-          <div class="mc-links">
-            <a href="http://www.tru.or.kr/">공식 사이트 <span aria-hidden="true">→</span></a>
-            <a href="https://smartstore.naver.com/neoljang">공식 스토어 <span aria-hidden="true">→</span></a>
-            <a href="https://blog.naver.com/revival_umbrella/224496056268">블로그 글 <span aria-hidden="true">→</span></a>
-          </div>
-          <span class="mc-credit">이미지: 사단법인 트루 공식 사이트</span>
-        </li>
-        <li class="marketcard">
-          <figure class="mc-photo">
-            <img src="assets/market-4-cancarnayu.jpg" alt="캔차나유 야외 캔카 체험 활동 사진" width="800" height="515" loading="lazy">
-          </figure>
-          <span class="brand-k">4호</span>
-          <b>캔차나유 (화양연화 치유팜)</b>
-          <p>버려지는 알루미늄 캔으로 캔카와 캔아트 작품을 만듭니다.</p>
-          <div class="mc-links">
-            <a href="https://blog.naver.com/cancar88">블로그 <span aria-hidden="true">→</span></a>
-          </div>
-          <span class="mc-credit">이미지: 캔차나유 블로그</span>
         </li>
       </ul>
-      <p class="foot-note">블로그 글은 네이버 로그인 상태에 따라 열리지 않을 수 있습니다. 제품 사진과 가격은 각 브랜드의 공식 안내를 봐 주세요.</p>
+      <p class="foot-note">사진은 각 가게의 공식 페이지에서 받았습니다(닥터하스킨 공식몰 · 에이트린 공식 블로그 · 사단법인 트루 공식 사이트 · 캔차나유 블로그). 제품 사진과 가격은 각 공식 안내를 봐 주세요. 블로그 글은 네이버 로그인 상태에 따라 열리지 않을 수 있습니다.</p>
     </div>
   </section>
 
@@ -1171,6 +1188,54 @@
   }
   bind('#comics .comic img', function(i){ return i===0?'공유우산-이용방법':'우산수리-안내'; });
   bind('#peopleComic img', function(){ return '되살림공유연구소-대표-소개'; });
+})();
+</script>
+<script>
+(function(){
+  var ul=document.querySelector('#market .mcards');
+  var bar=document.querySelector('#market .mtabs');
+  if(!ul||!bar) return;
+
+  // 탭에 보일 분류와 순서. 카드에 없는 분류는 탭으로 만들지 않습니다.
+  var MARKET_CATS=['업사이클링','제로웨이스트','친환경 제품'];
+
+  var cards=[].slice.call(ul.querySelectorAll('.mcard'));
+  var found=[];
+  cards.forEach(function(c){
+    var k=(c.getAttribute('data-cat')||'').trim();
+    if(k && found.indexOf(k)<0) found.push(k);
+  });
+  var rank=function(k){ var i=MARKET_CATS.indexOf(k); return i<0?MARKET_CATS.length:i; };
+  found.sort(function(a,b){ return rank(a)-rank(b); });
+
+  function count(k){ return cards.filter(function(c){ return (c.getAttribute('data-cat')||'').trim()===k; }).length; }
+
+  var btns=[];
+  function addTab(key,label,n){
+    var b=document.createElement('button');
+    b.type='button'; b.className='mtab';
+    var t=document.createElement('span'); t.className='t'; t.textContent=label;
+    var c=document.createElement('span'); c.className='n'; c.textContent=n;
+    b.appendChild(t); b.appendChild(c);
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){ pick(key,b); });
+    bar.appendChild(b); btns.push(b);
+    return b;
+  }
+  function pick(key,btn){
+    btns.forEach(function(b){
+      var on=(b===btn);
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+    cards.forEach(function(c){
+      c.hidden = key!=='all' && (c.getAttribute('data-cat')||'').trim()!==key;
+    });
+  }
+
+  var all=addTab('all','전체',cards.length);
+  found.forEach(function(k){ addTab(k,k,count(k)); });
+  pick('all',all);
 })();
 </script>
 </body>
