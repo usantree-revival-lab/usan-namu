@@ -43,7 +43,7 @@
   };
   var LAYERS = {
     jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
-                cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '지속협·기관·단체'] },
+                cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '지속협·기관·단체', '친환경 제품·브랜드'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
                 cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드'] }
   };
@@ -960,7 +960,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=31', { cache: 'no-store' })
+    fetch('data.json?v=32', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
