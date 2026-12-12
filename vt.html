@@ -9,7 +9,7 @@
 </style>
 </head>
 <body>
-<iframe id="f" title="확인용 화면" src="market/"></iframe>
+<iframe id="f" title="확인용 화면"></iframe>
 <script>
 (function(){
   var p = new URLSearchParams(location.search);
@@ -19,6 +19,7 @@
   var f = document.getElementById('f');
   f.style.width = w + 'px';
   f.style.height = h + 'px';
+  f.src = 'market/?cb=' + Date.now();
   f.addEventListener('load', function(){ try{ f.contentWindow.scrollTo(0, y); }catch(e){} });
 })();
 </script>
