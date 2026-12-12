@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=35">
+<link rel="stylesheet" href="style.css?v=36">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -1140,8 +1140,8 @@
       <button class="wk-x" type="button" data-wk-close aria-label="팝업 닫기">✕</button>
     </div>
     <div class="wk-head">
-      <h2 id="wkTitle">되살림 마켓에<br><em>새 가족</em>이 왔어요</h2>
-      <p class="wk-sub" id="wkSub">되살림 큐레이터가 직접 살핀 <b>3곳</b>을 소개합니다 · 전체 7곳</p>
+      <h2 id="wkTitle">이번 주 <em>되살림 마켓</em>에<br>새로 모인 곳들</h2>
+      <p class="wk-sub" id="wkSub">되살림 큐레이터가 직접 살핀 7곳입니다.</p>
     </div>
     <ul class="wk-list" id="wkList"></ul>
     <div class="wk-act">
@@ -1254,14 +1254,27 @@
 
     if(weekN) weekN.textContent = items.length;
     if(weekBtn) weekBtn.hidden = false;
+
+    // 오늘 더한 곳이 위로 오도록 날짜 순으로 정렬합니다.
+    items.sort(function(a, b){
+      if(a.added === b.added) return 0;
+      return a.added < b.added ? 1 : -1;
+    });
+    var today = dayKey(new Date());
+    var newCount = 0;
+    items.forEach(function(it){ if(it.added === today) newCount++; });
+
     if(subEl){
-      subEl.innerHTML = '되살림 큐레이터가 직접 살핀 <b>' + items.length + '곳</b>을 소개합니다 · 전체 ' + MARKET_NEW.length + '곳';
+      var sub = '되살림 큐레이터가 직접 살핀 <b>' + items.length + '곳</b>입니다.';
+      if(newCount) sub += ' 오늘 새로 합류한 <b>' + newCount + '곳</b>부터 보세요.';
+      subEl.innerHTML = sub;
     }
 
     items.forEach(function(it){
+      var isNew = (it.added === today);
       var li = document.createElement('li');
       var a = document.createElement('a');
-      a.className = 'wk-item';
+      a.className = 'wk-item' + (isNew ? ' is-new' : '');
       a.href = '../market/';
 
       var ph = document.createElement('span');
@@ -1275,6 +1288,12 @@
 
       var body = document.createElement('span');
       body.className = 'wk-b';
+      if(isNew){
+        var nw = document.createElement('span');
+        nw.className = 'wk-new';
+        nw.textContent = 'NEW';
+        body.appendChild(nw);
+      }
       var cat = document.createElement('span');
       cat.className = 'wk-cat ' + (CAT_CLASS[it.cat] || 'up');
       cat.textContent = it.cat;

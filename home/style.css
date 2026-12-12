@@ -1426,12 +1426,20 @@ details[id]{scroll-margin-top:76px}
 }
 .wk-item:hover{border-color:#F0D488;box-shadow:0 6px 16px rgba(30,70,49,.09);transform:translateY(-1px)}
 .wk-item:active{transform:none}
+.wk-item.is-new{border-color:#F1DE9E;background:#FFFCF2}
+.wk-item.is-new:hover{border-color:#E8CC71}
 .wk-ph{flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EFE9DC}
 .wk-ph img{width:100%;height:100%;object-fit:cover}
 .wk-b{min-width:0;flex:1}
 .wk-cat{
   display:inline-block;padding:2px 8px;border-radius:99px;
   font-size:10px;font-weight:800;letter-spacing:.01em;line-height:1.75;
+}
+.wk-new{
+  display:inline-block;margin-right:5px;padding:2px 7px;border-radius:99px;
+  background:#F4C542;color:#2C2405;
+  font-size:9.5px;font-weight:900;letter-spacing:.07em;line-height:1.75;
+  vertical-align:1px;
 }
 .wk-cat.up{background:#E4F1E6;color:#1B5E3E}
 .wk-cat.eco{background:#FBEAD5;color:#8A4A12}
