@@ -39,14 +39,22 @@
     '지속협·기관·단체':    { color: '#7048e8' },
     '공공 새활용센터':     { color: '#0ca678' },
     '협회·유관기관':       { color: '#5f3dc4' },
-    '친환경 제품·브랜드':  { color: '#5c940d' }   /* 올리브 — 친환경 제품을 만드는 브랜드·기업 */
+    '친환경 제품·브랜드':  { color: '#5c940d' },   /* 올리브 — 친환경 제품을 만드는 브랜드·기업 */
+    '친환경 브랜드':       { color: '#5c940d' }    /* 올리브 — 위 분류의 짧은 이름(같은 색) */
   };
   var LAYERS = {
     jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
                 cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '지속협·기관·단체', '친환경 제품·브랜드'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
-                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드'] }
+                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드'] },
+    /* 세 번째 탭 — 전북·전국을 한 번에 보는 '친환경 브랜드' 모음 */
+    eco:      { title: '친환경 브랜드', center: [36.1, 127.45], zoom: 7, minZoom: 7,
+                cats: ['친환경 제품·브랜드'] }
   };
+
+  /* 친환경 브랜드로 묶는 분류 이름(시트에 두 이름이 섞여 있어도 한 탭에 모읍니다) */
+  var ECO_CATS = ['친환경 제품·브랜드', '친환경 브랜드'];
+  function isEco(p) { return ECO_CATS.indexOf(p.cat) !== -1; }
 
   /* 같은 뜻으로 묶어 검색합니다(예: '수리'로도 '수선' 항목이 걸림) */
   var SYNONYMS = [
@@ -412,6 +420,7 @@
 
   /* ── 필터 & 렌더 ─────────────────────────────────────── */
   function layerPlaces() {
+    if (state.layer === 'eco') return places.filter(isEco);
     return places.filter(function (p) { return p.layer === state.layer; });
   }
 
@@ -544,6 +553,8 @@
     $('panelTitle').textContent = LAYERS[state.layer].title;
     $('cnt-jb').textContent = places.filter(function (p) { return p.layer === 'jb'; }).length || '–';
     $('cnt-national').textContent = places.filter(function (p) { return p.layer === 'national'; }).length || '–';
+    var ecoN = $('cnt-eco');
+    if (ecoN) ecoN.textContent = places.filter(isEco).length || '–';
     updateFavChip();
   }
 
