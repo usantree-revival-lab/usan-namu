@@ -1630,3 +1630,9 @@ body.wk-open{overflow:hidden}
 #about .cols p:first-child{font-size:16px;color:var(--body)}
 #about .people-comic{margin:26px 0 0}
 @media (min-width:900px){#about .people-comic{max-width:640px}}
+
+/* 첫 화면 버튼 — 폰에서는 두 개를 한 줄에, 되살림 마켓은 한 줄 전체로 */
+@media (max-width:719px){
+  .hero-cta .btn-solid,.hero-cta .btn-leaf{flex:1 1 0;padding:0 12px}
+  .hero-cta .btn-warm{flex:1 0 100%;padding:0 12px}
+}
