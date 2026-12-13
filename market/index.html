@@ -87,7 +87,7 @@
            탭과 개수는 이 목록을 읽어 스크립트가 자동으로 만듭니다. -->
       <ul class="cards" id="cards">
 
-        <li class="card" data-cat="업사이클링">
+        <li class="card" data-cat="업사이클링" id="brand-cancarnayu">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-4-cancarnayu-th.jpg" alt="캔차나유가 알루미늄 캔으로 만든 캔카를 아이들과 함께 달리며 노는 모습" width="480" height="480" loading="lazy">
@@ -104,7 +104,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="업사이클링">
+        <li class="card" data-cat="업사이클링" id="brand-neoljang">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-3-neoljang-th.jpg" alt="사단법인 트루 장난감학교 쓸모 — 못 쓰게 된 장난감을 모아 놓은 모습" width="480" height="480" loading="lazy">
@@ -124,7 +124,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="업사이클링">
+        <li class="card" data-cat="업사이클링" id="brand-8reen">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-2-8reen-th.jpg" alt="에이트린 업사이클 장우산 그린 제품 사진" width="480" height="480" loading="lazy">
@@ -142,7 +142,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="친환경 브랜드">
+        <li class="card" data-cat="친환경 브랜드" id="brand-drhaskin">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-1-drhaskin-th.jpg" alt="닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진" width="480" height="480" loading="lazy">
@@ -160,7 +160,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="제로웨이스트">
+        <li class="card" data-cat="제로웨이스트" id="brand-prideco">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-5-prideco-th.jpg" alt="전주 완산동 '탄소중립 완산마을' 건물에 붙은 간판" width="480" height="480" loading="lazy">
@@ -178,7 +178,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="친환경 브랜드">
+        <li class="card" data-cat="친환경 브랜드" id="brand-jeonjubibimbap">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-6-jeonjubibimbap-th.jpg" alt="천년누리전주빵의 전주비빔빵 — 반으로 잘라 속 재료가 보이는 빵과 커피, 포장된 빵이 담긴 나무 바구니" width="480" height="480" loading="lazy">
@@ -196,7 +196,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="업사이클링">
+        <li class="card" data-cat="업사이클링" id="brand-goodhand">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-7-goodhand-th.jpg" alt="착한공작소의 전주정원 친환경 화분 — 착한공작소 로고가 새겨진 나무 상자와 다육 식물을 심은 화분 세 개" width="480" height="480" loading="lazy">
@@ -214,7 +214,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="생태관광">
+        <li class="card" data-cat="생태관광" id="brand-happylocaltour">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-8-happylocaltour-th.jpg" alt="해피로컬투어 도보여행 — 숲길을 함께 걷는 참가자들" width="480" height="480" loading="lazy">
@@ -436,6 +436,26 @@
     });
 
     apply();
+
+    // 홈페이지 팝업에서 '#brand-…'로 들어오면 그 카드가 보이도록 전체 탭으로 되돌리고 부드럽게 이동합니다.
+    function openHashCard(){
+      var h = location.hash || '';
+      if(h.indexOf('#brand-') !== 0) return;
+      var target = document.getElementById(h.slice(1));
+      if(!target) return;
+      if(input && input.value) input.value = '';
+      var allBtn = bar.querySelector('.tab[data-key="all"]');
+      if(activeCat() !== 'all' && allBtn) allBtn.click();
+      else apply();
+      window.setTimeout(function(){
+        try { target.scrollIntoView({behavior:'smooth', block:'start'}); }
+        catch(e){ target.scrollIntoView(); }
+        target.classList.add('is-target');
+        window.setTimeout(function(){ target.classList.remove('is-target'); }, 2600);
+      }, 80);
+    }
+    openHashCard();
+    window.addEventListener('hashchange', openHashCard);
   });
 })();
 </script>

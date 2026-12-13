@@ -1173,6 +1173,7 @@
   // added 날짜부터 7일 동안만 홈페이지 팝업에 자동으로 나오고, 그 뒤에는 저절로 빠집니다.
   var MARKET_NEW = [
     {
+      id: 'brand-happylocaltour',
       name: '해피로컬투어', sub: '여성기업 (유)로컬콘텐츠연구소', cat: '생태관광',
       desc: '여성기업 (유)로컬콘텐츠연구소가 운영하는 생태관광 여행사. 만경강을 걷는 도보여행과 무해한캠프, 자전거여행, 공정여행을 기획합니다.',
       thumb: 'assets/market-8-happylocaltour-th.jpg',
@@ -1180,6 +1181,7 @@
       added: '2026-12-13'
     },
     {
+      id: 'brand-goodhand',
       name: '착한공작소', sub: '착한공작소협동조합', cat: '업사이클링',
       desc: '커피박으로 전주 한옥 풍경을 만들고, 공예작가 다섯이 작은 가게에서 손작업과 체험을 이어 갑니다.',
       thumb: 'assets/market-7-goodhand-th.jpg',
@@ -1187,6 +1189,7 @@
       added: '2026-12-12'
     },
     {
+      id: 'brand-jeonjubibimbap',
       name: '천년누리전주빵', sub: '전주비빔빵', cat: '친환경 브랜드',
       desc: '어르신·이웃이 함께 일하는 사회적기업. 우리밀·우리쌀에 전주 비빔밥 재료를 넣어 빵을 굽습니다.',
       thumb: 'assets/market-6-jeonjubibimbap-th.jpg',
@@ -1194,6 +1197,7 @@
       added: '2026-12-12'
     },
     {
+      id: 'brand-prideco',
       name: '프리데코', sub: '탄소중립 완산마을', cat: '제로웨이스트',
       desc: '전주 완산동 ‘탄소중립 완산마을’을 운영하며 자원순환·제로웨이스트·환경교육을 펼치는 청년환경단체입니다.',
       thumb: 'assets/market-5-prideco-th.jpg',
@@ -1201,6 +1205,7 @@
       added: '2026-12-12'
     },
     {
+      id: 'brand-cancarnayu',
       name: '캔차나유', sub: '화양연화 치유팜', cat: '업사이클링',
       desc: '버려지는 알루미늄 캔을 씻어 캔카와 캔아트 작품으로 되살립니다.',
       thumb: 'assets/market-4-cancarnayu-th.jpg',
@@ -1208,6 +1213,7 @@
       added: '2026-12-11'
     },
     {
+      id: 'brand-neoljang',
       name: '널장', sub: '사단법인 트루', cat: '업사이클링',
       desc: '못 쓰게 된 장난감을 모아 분해하고, 재생 플라스틱 판재 ‘널’로 다시 만듭니다.',
       thumb: 'assets/market-3-neoljang-th.jpg',
@@ -1215,6 +1221,7 @@
       added: '2026-12-11'
     },
     {
+      id: 'brand-8reen',
       name: '에이트린', sub: '8reen', cat: '업사이클링',
       desc: '부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.',
       thumb: 'assets/market-2-8reen-th.jpg',
@@ -1222,6 +1229,7 @@
       added: '2026-12-11'
     },
     {
+      id: 'brand-drhaskin',
       name: '닥터하스킨', sub: '미라클아토', cat: '친환경 브랜드',
       desc: '예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.',
       thumb: 'assets/market-1-drhaskin-th.jpg',
@@ -1298,7 +1306,7 @@
       var li = document.createElement('li');
       var a = document.createElement('a');
       a.className = 'wk-item' + (isNew ? ' is-new' : '');
-      a.href = '../market/';
+      a.href = '../market/' + (it.id ? '#' + it.id : '');
 
       var ph = document.createElement('span');
       ph.className = 'wk-ph';

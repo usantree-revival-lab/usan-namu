@@ -263,12 +263,21 @@ button{font:inherit;color:inherit;cursor:pointer}
   transition:border-color .16s,color .16s,background .16s;
 }
 .cm-close:hover{border-color:var(--green);color:var(--green);background:var(--tint)}
-.cm-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#F5F1E7;display:flex;align-items:center;justify-content:center}
-.cm-img-link{display:block;line-height:0;max-width:100%}
+.card{
+  scroll-margin-top:96px;
+}
+.card.is-target{box-shadow:0 0 0 3px #A8D8BC}
+
+.cm-body{flex:1;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#F5F1E7;display:flex;align-items:flex-start;justify-content:center}
+.cm-img-link{display:block;line-height:0;max-width:100%;margin:auto}
 .cm-body img{
   display:block;width:auto;height:auto;margin:0 auto;
   max-width:100%;max-height:calc(100vh - 265px);
   border-radius:12px;background:#fff;
+}
+@media (max-width:719px){
+  /* 작은 화면에서는 높이를 줄이는 대신 잘리지 않게 그대로 두고 스크롤합니다 */
+  .cm-body img{max-height:none}
 }
 .cm-foot{
   display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
