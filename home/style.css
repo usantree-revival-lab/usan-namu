@@ -332,9 +332,10 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .card .meta dd{font-size:12.5px;color:var(--dim);line-height:1.5}
 .card .meta > div:last-child dd{color:var(--green);font-weight:700}
 
-/* ── 두 가지 일 ───────────────────────── */
+/* ── 세 가지 일 ───────────────────────── */
 .bigacts{display:grid;gap:14px}
-@media (min-width:900px){.bigacts{grid-template-columns:1fr 1fr;gap:18px}}
+@media (min-width:720px){.bigacts{grid-template-columns:1fr 1fr;gap:16px}}
+@media (min-width:1000px){.bigacts{grid-template-columns:repeat(3,1fr);gap:18px}}
 .bigact{
   display:flex;flex-direction:column;gap:12px;
   padding:26px 22px 24px;
@@ -379,6 +380,23 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .bigact-map .btn-line:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.6);color:#fff}
 .bigact-map .btn-solid{background:#fff;color:var(--deep)}
 .bigact-map .btn-solid:hover{background:#E7F4EC}
+
+/* 상단 메뉴 — 되살림 마켓 바로가기(펼침 없는 한 줄 메뉴) */
+.g-link{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:10px 13px;border-radius:10px;
+  font-size:14px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  white-space:nowrap;transition:background .16s,color .16s;
+}
+.g-link:hover,.g-link:focus-visible{background:var(--tint);color:var(--deep)}
+@media (max-width:959px){
+  .g-link{
+    width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:0;
+    padding:11px 2px;border-radius:0;border-bottom:1px solid var(--line);
+    font-size:15px;
+  }
+  .g-link .g-hint{display:block;width:100%;margin:1px 0 0;font-size:10.5px;opacity:.55}
+}
 
 .sub-block{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
 .sub-block .cards{margin-top:16px}
@@ -1045,9 +1063,14 @@ details[id]{scroll-margin-top:76px}
 .btn-ask:focus-visible{outline-color:rgba(178,99,47,.55)}
 .hero-cta .btn{height:50px;padding:0 24px;font-size:14.5px}
 
-/* 두 가지 일 — 평평한 색면 카드 */
+/* 세 가지 일 — 평평한 색면 카드 */
 .bigacts{gap:16px}
-@media (min-width:900px){.bigacts{grid-template-columns:1fr 1fr;gap:20px}}
+@media (min-width:720px){.bigacts{grid-template-columns:1fr 1fr;gap:18px}}
+@media (min-width:1000px){.bigacts{grid-template-columns:repeat(3,1fr);gap:20px}}
+/* 03 되살림 마켓 — 따뜻한 종이색 카드 */
+.bigact-market{background:var(--paper,#FBF4E6)}
+.bigact-market .ba-figure b{color:var(--clay-dark,#8C4A1E)}
+.bigact-market .ba-list li::before{background:var(--clay,#B2632F)}
 .bigact{
   gap:14px;padding:30px 24px 26px;
   border:0;border-radius:22px;background:var(--tint);
@@ -1444,6 +1467,7 @@ details[id]{scroll-margin-top:76px}
 .wk-cat.up{background:#E4F1E6;color:#1B5E3E}
 .wk-cat.eco{background:#FBEAD5;color:#8A4A12}
 .wk-cat.zero{background:#E5EFF7;color:#1F4E6B}
+.wk-cat.tour{background:#DDF1F4;color:#0C6371}
 .wk-nm{display:block;margin-top:3px;font-size:14.5px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#1E4631}
 .wk-nm small{margin-left:4px;font-size:11.5px;font-weight:600;letter-spacing:0;color:#7C8B82}
 .wk-dc{
