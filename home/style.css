@@ -1578,7 +1578,7 @@ body.wk-open{overflow:hidden}
 .q3-map b{color:#fff}
 .q3-market{background:linear-gradient(180deg,#FFD862 0%,var(--market,#F5BE32) 100%);color:var(--market-ink,#261E07);box-shadow:0 6px 16px rgba(176,131,8,.22)}
 .q3-market b{color:var(--market-ink,#261E07)}
-.q3-market .q3-sub{opacity:.72}
+.q3-market .q3-sub{opacity:.8}
 
 @media (min-width:760px){
   .q3 a{flex-direction:row;gap:12px;min-height:76px;padding:0 18px;border-radius:14px;justify-content:center}
@@ -1618,9 +1618,9 @@ body.wk-open{overflow:hidden}
 .bigact-market h3{color:var(--market-ink,#261E07)}
 .bigact-market .ba-lead{color:var(--market-ink-soft,#4A3A0C)}
 .bigact-market .ba-figure b{color:#5A3F00}
-.bigact-market .ba-figure span{color:rgba(38,30,7,.70)}
+.bigact-market .ba-figure span{color:rgba(38,30,7,.78)}
 .bigact-market .ba-list b{color:var(--market-ink,#261E07)}
-.bigact-market .ba-list span{color:rgba(38,30,7,.78)}
+.bigact-market .ba-list span{color:rgba(38,30,7,.82)}
 .bigact-market .ba-list li::before{background:var(--gold,#8A5B00)}
 .bigact-market .btn-solid{
   background:#33260A;color:var(--gold-ink,#FFF4CE);
