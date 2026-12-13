@@ -16,10 +16,18 @@
       var st = d.createElement('style');
       st.textContent = '#wkPopup{display:none!important}';
       d.head.appendChild(st);
+      var l = d.querySelector('link[href*="style.css"]');
+      if(l){ l.href = 'style.css?v=' + Date.now(); }
       f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px';
     }catch(e){ f.style.height = '900px'; }
   }
-  f.addEventListener('load', function(){ setTimeout(fit, 600); });
+  f.addEventListener('load', function(){ setTimeout(fit, 600); setTimeout(refit, 2000); });
+  function refit(){
+    try{
+      var d = f.contentDocument;
+      f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px';
+    }catch(e){}
+  }
 })();
 </script>
 </body></html>
