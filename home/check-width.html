@@ -27,6 +27,11 @@
       d.head.appendChild(st);
       var l = d.querySelector('link[href*="style.css"]');
       if(l){ l.href = 'style.css?v=' + Date.now(); }
+      var imgs = d.querySelectorAll('img[loading="lazy"]');
+      for(var i=0;i<imgs.length;i++){
+        imgs[i].setAttribute('loading','eager');
+        if(!imgs[i].complete){ imgs[i].src = imgs[i].src; }
+      }
       setH();
     }catch(e){ f.style.height = '900px'; }
   }
