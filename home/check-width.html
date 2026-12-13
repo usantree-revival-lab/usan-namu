@@ -8,8 +8,16 @@
 (function(){
   var q = new URLSearchParams(location.search);
   var w = parseInt(q.get('w')||'390',10);
+  var fixedH = parseInt(q.get('h')||'0',10);
   var f = document.getElementById('f');
   f.style.width = w + 'px';
+  function measure(){
+    try{
+      var d = f.contentDocument;
+      return Math.max(d.documentElement.scrollHeight, d.body.scrollHeight);
+    }catch(e){ return 900; }
+  }
+  function setH(){ f.style.height = (fixedH || measure()) + 'px'; }
   function fit(){
     try{
       var d = f.contentDocument;
@@ -18,16 +26,10 @@
       d.head.appendChild(st);
       var l = d.querySelector('link[href*="style.css"]');
       if(l){ l.href = 'style.css?v=' + Date.now(); }
-      f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px';
+      setH();
     }catch(e){ f.style.height = '900px'; }
   }
-  f.addEventListener('load', function(){ setTimeout(fit, 600); setTimeout(refit, 2000); });
-  function refit(){
-    try{
-      var d = f.contentDocument;
-      f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px';
-    }catch(e){}
-  }
+  f.addEventListener('load', function(){ setTimeout(fit, 600); setTimeout(setH, 2000); });
 })();
 </script>
 </body></html>
