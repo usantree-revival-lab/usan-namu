@@ -1067,10 +1067,10 @@ details[id]{scroll-margin-top:76px}
 .bigacts{gap:16px}
 @media (min-width:720px){.bigacts{grid-template-columns:1fr 1fr;gap:18px}}
 @media (min-width:1000px){.bigacts{grid-template-columns:repeat(3,1fr);gap:20px}}
-/* 03 되살림 마켓 — 따뜻한 종이색 카드 */
-.bigact-market{background:var(--paper,#FBF4E6)}
-.bigact-market .ba-figure b{color:var(--clay-dark,#8C4A1E)}
-.bigact-market .ba-list li::before{background:var(--clay,#B2632F)}
+/* 03 되살림 마켓 — 노란 계열 카드 (자세한 색은 아래 2026-12-13 블록에서) */
+.bigact-market{background:#FFE9A3}
+.bigact-market .ba-figure b{color:#5A3F00}
+.bigact-market .ba-list li::before{background:#8A5B00}
 .bigact{
   gap:14px;padding:30px 24px 26px;
   border:0;border-radius:22px;background:var(--tint);
@@ -1535,23 +1535,26 @@ body.wk-open{overflow:hidden}
 /* ════════════════════════════════════════════════════════════
    2026-12-13 세 가지 일 — 세 개를 나란히, 되살림 마켓을 또렷하게
    · #programs 제목 아래 3열 바로가기 카드 (폰에서도 한 줄에 셋)
-   · 03 되살림 마켓 = 따뜻한 테라코타 면 + 금색 아이콘·숫자·버튼
+   · 03 되살림 마켓 = 화사한 골드 옐로 면 + 짙은 잉크색 글씨 + 짙은 갈색 버튼
    · 01 우산나무 = 밝은 초록 면 + 또렷한 테두리로 1:1:1 균형
-   · 첫 화면 버튼 세 개를 각자의 색으로 (마켓은 테라코타 채움)
+   · 첫 화면 버튼 세 개를 각자의 색으로 (마켓은 노란 채움·짙은 글씨)
    ════════════════════════════════════════════════════════════ */
 :root{
-  --market:#9A4A1B;
-  --market-deep:#7E3A10;
-  --gold:#F2B45A;
-  --gold-soft:#FFD8A3;
-  --gold-ink:#351A04;
+  --market:#F5BE32;
+  --market-light:#FFD766;
+  --market-deep:#E0A81A;
+  --market-ink:#261E07;
+  --market-ink-soft:#4A3A0C;
+  --gold:#8A5B00;
+  --gold-soft:#6B4E06;
+  --gold-ink:#FFF4CE;
 }
 
-/* ── 첫 화면 버튼 — 초록 / 연초록 / 테라코타 ── */
-.btn-warm{border:2px solid var(--clay,#B2632F);background:var(--clay,#B2632F);color:#fff}
-.btn-warm:hover{border-color:var(--clay-dark,#9B5426);background:var(--clay-dark,#9B5426);color:#fff}
-.hero-cta .btn-warm{box-shadow:0 4px 12px rgba(178,99,47,.26),0 1px 2px rgba(178,99,47,.14)}
-.hero-cta .btn-warm:hover{box-shadow:0 7px 16px rgba(178,99,47,.32),0 1px 3px rgba(178,99,47,.16);transform:translateY(-2px)}
+/* ── 첫 화면 버튼 — 초록 / 연초록 / 골드 옐로 ── */
+.btn-warm{border:2px solid var(--market,#F5BE32);background:var(--market,#F5BE32);color:var(--market-ink,#261E07);font-weight:800}
+.btn-warm:hover{border-color:var(--market-deep,#E0A81A);background:#EDB41F;color:var(--market-ink,#261E07)}
+.hero-cta .btn-warm{box-shadow:0 4px 12px rgba(176,131,8,.24),0 1px 2px rgba(176,131,8,.12)}
+.hero-cta .btn-warm:hover{box-shadow:0 7px 16px rgba(176,131,8,.30),0 1px 3px rgba(176,131,8,.14);transform:translateY(-2px)}
 
 /* ── 세 가지 일 바로가기 — 폰에서도 3열 한 줄 ── */
 .q3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 20px}
@@ -1573,8 +1576,9 @@ body.wk-open{overflow:hidden}
 .q3-umbrella b{color:var(--deep)}
 .q3-map{background:var(--deep);color:#fff}
 .q3-map b{color:#fff}
-.q3-market{background:var(--market);color:#fff;box-shadow:0 6px 16px rgba(154,74,27,.22)}
-.q3-market b{color:#fff}
+.q3-market{background:linear-gradient(180deg,#FFD862 0%,var(--market,#F5BE32) 100%);color:var(--market-ink,#261E07);box-shadow:0 6px 16px rgba(176,131,8,.22)}
+.q3-market b{color:var(--market-ink,#261E07)}
+.q3-market .q3-sub{opacity:.72}
 
 @media (min-width:760px){
   .q3 a{flex-direction:row;gap:12px;min-height:76px;padding:0 18px;border-radius:14px;justify-content:center}
@@ -1603,38 +1607,42 @@ body.wk-open{overflow:hidden}
 .bigact-map .ba-ico{background:rgba(255,255,255,.16);box-shadow:none}
 .bigact-map .ba-top .ba-no{color:#8FD9B0}
 
-/* 03 되살림 마켓 — 짙은 진초록 옆에서도 밀리지 않는 따뜻한 면 */
+/* 03 되살림 마켓 — 짙은 진초록 옆에서도 화사하게 도드라지는 골드 옐로 면 */
 .bigact.bigact-market{
-  background:linear-gradient(180deg,#A9511E 0%,var(--market) 46%,#8C4214 100%);
-  border:1px solid #87400F;
-  color:#fff;
+  background:linear-gradient(180deg,#FFD766 0%,var(--market,#F5BE32) 52%,#EDB41F 100%);
+  border:1px solid #DFA518;
+  color:var(--market-ink,#261E07);
 }
-.bigact-market .ba-top .ba-no{color:var(--gold-soft)}
-.bigact-market .ba-ico{background:rgba(255,255,255,.20);box-shadow:none}
-.bigact-market h3{color:#fff}
-.bigact-market .ba-lead{color:rgba(255,255,255,.84)}
-.bigact-market .ba-figure b{color:var(--gold-soft)}
-.bigact-market .ba-figure span{color:rgba(255,255,255,.74)}
-.bigact-market .ba-list b{color:#fff}
-.bigact-market .ba-list span{color:rgba(255,255,255,.80)}
-.bigact-market .ba-list li::before{background:var(--gold)}
+.bigact-market .ba-top .ba-no{color:#6B4E06}
+.bigact-market .ba-ico{background:rgba(255,255,255,.62);box-shadow:0 2px 8px rgba(122,84,0,.10)}
+.bigact-market h3{color:var(--market-ink,#261E07)}
+.bigact-market .ba-lead{color:var(--market-ink-soft,#4A3A0C)}
+.bigact-market .ba-figure b{color:#5A3F00}
+.bigact-market .ba-figure span{color:rgba(38,30,7,.70)}
+.bigact-market .ba-list b{color:var(--market-ink,#261E07)}
+.bigact-market .ba-list span{color:rgba(38,30,7,.78)}
+.bigact-market .ba-list li::before{background:var(--gold,#8A5B00)}
 .bigact-market .btn-solid{
-  background:var(--gold);color:var(--gold-ink);
-  box-shadow:0 4px 12px rgba(53,26,4,.28);
+  background:#33260A;color:var(--gold-ink,#FFF4CE);
+  box-shadow:0 4px 12px rgba(60,42,4,.26);
 }
-.bigact-market .btn-solid:hover{background:#FFC772;box-shadow:0 7px 16px rgba(53,26,4,.34)}
-.bigact-market .btn-line{border-color:rgba(255,255,255,.44);background:transparent;color:#fff}
-.bigact-market .btn-line:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.72);color:#fff}
+.bigact-market .btn-solid:hover{background:#1F1704;box-shadow:0 7px 16px rgba(60,42,4,.32)}
+.bigact-market .btn-line{border-color:rgba(38,30,7,.34);background:rgba(255,255,255,.34);color:var(--market-ink,#261E07)}
+.bigact-market .btn-line:hover{background:rgba(255,255,255,.62);border-color:rgba(38,30,7,.55);color:var(--market-ink,#261E07)}
 
 /* ── 단체·플랫폼 소개 — 개인 캐릭터를 걷어낸 자리 ── */
 #about .cols p:first-child{font-size:16px;color:var(--body)}
 #about .people-comic{margin:26px 0 0}
 @media (min-width:900px){#about .people-comic{max-width:640px}}
 
-/* 첫 화면 버튼 — 폰에서는 두 개를 한 줄에, 되살림 마켓은 한 줄 전체로 */
+/* 첫 화면 버튼 — 폰에서도 세 개가 같은 폭으로, 가운데에 모이게 */
 @media (max-width:719px){
-  .hero-cta .btn-solid,.hero-cta .btn-leaf{flex:1 1 0;padding:0 12px}
-  .hero-cta .btn-warm{flex:1 0 100%;padding:0 12px}
+  .hero-cta{justify-content:center;gap:9px}
+  .hero-cta .btn{
+    flex:0 0 calc(50% - 6px);min-width:0;
+    height:48px;padding:0 10px;font-size:13.5px;letter-spacing:-.025em;
+  }
+  .hero-cta .btn .ar{font-size:12px}
 }
 
 /* 큰 화면 바로가기 카드 — 이름과 설명을 한 줄에 붙여 빈 느낌을 줄인다 */
