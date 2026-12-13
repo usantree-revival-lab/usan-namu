@@ -11,6 +11,7 @@
   var fixedH = parseInt(q.get('h')||'0',10);
   var f = document.getElementById('f');
   f.style.width = w + 'px';
+  f.src = 'index.html?check=' + (q.get('t') || Date.now());
   function measure(){
     try{
       var d = f.contentDocument;
