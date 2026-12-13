@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>확인용 (임시)</title>
+<style>html,body{margin:0;background:#e9ece9}iframe{display:block;border:0;background:#fff;margin:0 auto}</style>
+</head><body>
+<iframe id="f" src="index.html?check=1"></iframe>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var w = parseInt(q.get('w')||'390',10);
+  var f = document.getElementById('f');
+  f.style.width = w + 'px';
+  function fit(){
+    try{
+      var d = f.contentDocument;
+      var st = d.createElement('style');
+      st.textContent = '#wkPopup{display:none!important}';
+      d.head.appendChild(st);
+      f.style.height = Math.max(d.documentElement.scrollHeight, d.body.scrollHeight) + 'px';
+    }catch(e){ f.style.height = '900px'; }
+  }
+  f.addEventListener('load', function(){ setTimeout(fit, 600); });
+})();
+</script>
+</body></html>
