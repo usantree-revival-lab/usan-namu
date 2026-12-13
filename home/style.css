@@ -1531,3 +1531,97 @@ body.wk-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .wk,.wk-panel,.wk-item,.wk-go{transition:none}
 }
+
+/* ════════════════════════════════════════════════════════════
+   2026-12-13 세 가지 일 — 세 개를 나란히, 되살림 마켓을 또렷하게
+   · #programs 제목 아래 3열 바로가기 카드 (폰에서도 한 줄에 셋)
+   · 03 되살림 마켓 = 따뜻한 테라코타 면 + 금색 아이콘·숫자·버튼
+   · 01 우산나무 = 밝은 초록 면 + 또렷한 테두리로 1:1:1 균형
+   · 첫 화면 버튼 세 개를 각자의 색으로 (마켓은 테라코타 채움)
+   ════════════════════════════════════════════════════════════ */
+:root{
+  --market:#9A4A1B;
+  --market-deep:#7E3A10;
+  --gold:#F2B45A;
+  --gold-soft:#FFD8A3;
+  --gold-ink:#351A04;
+}
+
+/* ── 첫 화면 버튼 — 초록 / 연초록 / 테라코타 ── */
+.btn-warm{border:2px solid var(--clay,#B2632F);background:var(--clay,#B2632F);color:#fff}
+.btn-warm:hover{border-color:var(--clay-dark,#9B5426);background:var(--clay-dark,#9B5426);color:#fff}
+.hero-cta .btn-warm{box-shadow:0 4px 12px rgba(178,99,47,.26),0 1px 2px rgba(178,99,47,.14)}
+.hero-cta .btn-warm:hover{box-shadow:0 7px 16px rgba(178,99,47,.32),0 1px 3px rgba(178,99,47,.16);transform:translateY(-2px)}
+
+/* ── 세 가지 일 바로가기 — 폰에서도 3열 한 줄 ── */
+.q3{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:0 0 20px}
+@media (min-width:760px){.q3{gap:12px;margin:0 0 28px}}
+.q3 a{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  min-height:98px;padding:13px 6px;border-radius:16px;text-align:center;
+  border:1px solid transparent;
+  transition:transform .18s,box-shadow .18s,background .18s,border-color .18s;
+}
+.q3 a:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(15,36,27,.14)}
+.q3-ico{font-size:23px;line-height:1}
+.q3-t{display:flex;flex-direction:column;gap:1px;align-items:center;min-width:0}
+.q3 b{font-size:13.5px;font-weight:800;letter-spacing:-.035em;line-height:1.25;word-break:keep-all}
+.q3 .q3-sub{font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1.3;opacity:.85}
+@media (max-width:359px){.q3 b{font-size:12.5px}.q3 .q3-sub{font-size:11px}}
+
+.q3-umbrella{background:#EAF3ED;border-color:#D2E6DA;color:var(--deep)}
+.q3-umbrella b{color:var(--deep)}
+.q3-map{background:var(--deep);color:#fff}
+.q3-map b{color:#fff}
+.q3-market{background:var(--market);color:#fff;box-shadow:0 6px 16px rgba(154,74,27,.22)}
+.q3-market b{color:#fff}
+
+@media (min-width:760px){
+  .q3 a{flex-direction:row;gap:12px;min-height:76px;padding:0 18px;border-radius:14px;justify-content:center}
+  .q3-ico{font-size:24px}
+  .q3-t{align-items:flex-start}
+  .q3 b{font-size:15px}
+  .q3 .q3-sub{font-size:12.5px}
+}
+
+/* ── 세 카드 — 머리(아이콘·번호)를 같은 모양으로 ── */
+.bigact{scroll-margin-top:92px}
+.ba-top{display:flex;align-items:center;gap:10px;margin-bottom:-2px}
+.ba-ico{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:38px;height:38px;border-radius:13px;font-size:19px;line-height:1;
+  background:#fff;box-shadow:0 2px 8px rgba(15,36,27,.07);
+}
+.ba-top .ba-no{letter-spacing:.18em}
+
+/* 01 우산나무 — 밝은 초록 면, 테두리로 또렷하게 */
+.bigact.bigact-umbrella{
+  border:1px solid #D6E8DD;
+  background:linear-gradient(180deg,#F5FAF7 0%,#E7F2EC 100%);
+}
+/* 02 되살림순환지도 — 아이콘 칩만 살짝 밝게 */
+.bigact-map .ba-ico{background:rgba(255,255,255,.16);box-shadow:none}
+.bigact-map .ba-top .ba-no{color:#8FD9B0}
+
+/* 03 되살림 마켓 — 짙은 진초록 옆에서도 밀리지 않는 따뜻한 면 */
+.bigact.bigact-market{
+  background:linear-gradient(180deg,#A9511E 0%,var(--market) 46%,#8C4214 100%);
+  border:1px solid #87400F;
+  color:#fff;
+}
+.bigact-market .ba-top .ba-no{color:var(--gold-soft)}
+.bigact-market .ba-ico{background:rgba(255,255,255,.20);box-shadow:none}
+.bigact-market h3{color:#fff}
+.bigact-market .ba-lead{color:rgba(255,255,255,.84)}
+.bigact-market .ba-figure b{color:var(--gold-soft)}
+.bigact-market .ba-figure span{color:rgba(255,255,255,.74)}
+.bigact-market .ba-list b{color:#fff}
+.bigact-market .ba-list span{color:rgba(255,255,255,.80)}
+.bigact-market .ba-list li::before{background:var(--gold)}
+.bigact-market .btn-solid{
+  background:var(--gold);color:var(--gold-ink);
+  box-shadow:0 4px 12px rgba(53,26,4,.28);
+}
+.bigact-market .btn-solid:hover{background:#FFC772;box-shadow:0 7px 16px rgba(53,26,4,.34)}
+.bigact-market .btn-line{border-color:rgba(255,255,255,.44);background:transparent;color:#fff}
+.bigact-market .btn-line:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.72);color:#fff}
