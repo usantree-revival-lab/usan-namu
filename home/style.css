@@ -1636,3 +1636,9 @@ body.wk-open{overflow:hidden}
   .hero-cta .btn-solid,.hero-cta .btn-leaf{flex:1 1 0;padding:0 12px}
   .hero-cta .btn-warm{flex:1 0 100%;padding:0 12px}
 }
+
+/* 큰 화면 바로가기 카드 — 이름과 설명을 한 줄에 붙여 빈 느낌을 줄인다 */
+@media (min-width:760px){
+  .q3 a{min-height:66px}
+  .q3-t{flex-direction:row;align-items:baseline;gap:7px}
+}
