@@ -1625,3 +1625,8 @@ body.wk-open{overflow:hidden}
 .bigact-market .btn-solid:hover{background:#FFC772;box-shadow:0 7px 16px rgba(53,26,4,.34)}
 .bigact-market .btn-line{border-color:rgba(255,255,255,.44);background:transparent;color:#fff}
 .bigact-market .btn-line:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.72);color:#fff}
+
+/* ── 단체·플랫폼 소개 — 개인 캐릭터를 걷어낸 자리 ── */
+#about .cols p:first-child{font-size:16px;color:var(--body)}
+#about .people-comic{margin:26px 0 0}
+@media (min-width:900px){#about .people-comic{max-width:640px}}
