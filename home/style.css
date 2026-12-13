@@ -1640,5 +1640,5 @@ body.wk-open{overflow:hidden}
 /* 큰 화면 바로가기 카드 — 이름과 설명을 한 줄에 붙여 빈 느낌을 줄인다 */
 @media (min-width:760px){
   .q3 a{min-height:66px}
-  .q3-t{flex-direction:row;align-items:baseline;gap:7px}
+  .q3-t{flex-direction:row;align-items:center;gap:7px}
 }
