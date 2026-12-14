@@ -1710,3 +1710,15 @@ body.wk-open{overflow:hidden}
 .spot-map{align-self:flex-start;margin-top:22px;height:42px;padding:0 16px;font-size:13.5px}
 .spot-map span{font-size:11px;color:var(--faint)}
 #partners .foot-note{margin-top:18px}
+
+/* 좁은 폰에서 거점 이름이 두 줄로 갈라지지 않게 */
+@media (max-width:419px){
+  .spot-tab{padding:12px 12px 13px;gap:8px}
+  .spot-emoji{flex:0 0 30px;width:30px;height:30px;font-size:14px;border-radius:10px}
+  .spot-tx b{font-size:15px}
+  .spot-tx small{font-size:11px}
+}
+@media (max-width:359px){
+  .spots-names{grid-template-columns:1fr}
+  .spot-tx b{font-size:16px}
+}
