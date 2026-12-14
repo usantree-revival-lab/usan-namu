@@ -80,7 +80,7 @@
 }
 
 /* ── 우산나무 카드 하나만 놓을 때 ────────── */
-.pcard{max-width:840px}
+.pcard{max-width:none}
 
 /* ── 표 아래 문의 버튼 ─────────────────── */
 .pcta{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px;align-items:center}
@@ -110,3 +110,22 @@
 /* ── 앵커로 들어올 때 제목이 머리말에 가리지 않게 ── */
 #comics-work{scroll-margin-top:96px}
 #faq details{scroll-margin-top:96px}
+
+/* ── 우산나무 — 소개 카드 + 한눈에 보기 ────── */
+.psplit{display:grid;gap:14px;align-items:start}
+@media (min-width:900px){.psplit{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}}
+.pside{
+  padding:22px 20px 20px;border:1px solid var(--line);border-radius:20px;
+  background:var(--tint);
+}
+@media (min-width:900px){.pside{padding:26px 24px 22px}}
+.pside-k{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--brand)}
+.pside-list{margin:14px 0 0;display:grid;gap:10px}
+.pside-list li{
+  display:grid;gap:1px;padding-bottom:10px;border-bottom:1px solid #DDEAE2;
+}
+.pside-list li:last-child{border-bottom:0;padding-bottom:0}
+.pside-list b{font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.pside-list span{font-size:12.5px;font-weight:700;color:var(--green)}
+.pside-btn{margin-top:16px;height:44px;padding:0 16px;font-size:13.5px;width:100%}
+.pside-n{margin-top:12px;font-size:12px;line-height:1.65;color:var(--dim)}
