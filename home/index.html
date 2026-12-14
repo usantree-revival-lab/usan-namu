@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>되살림공유플랫폼 — 우산나무·되살림지도·되살림 마켓 | 되살림공유연구소</title>
-<meta name="description" content="우산을 고쳐 이웃과 함께 쓰게 하고, 전북과 전국의 되살림 활동을 한 지도에 모으는 비영리단체 되살림공유연구소의 공식 되살림공유플랫폼입니다. 공유우산 거점 4곳, 되살림순환지도 159곳, 협력 브랜드 8곳.">
+<meta name="description" content="우산을 고쳐 이웃과 함께 쓰게 하고, 전북과 전국의 되살림 활동을 한 지도에 모으는 비영리단체 되살림공유연구소의 공식 되살림공유플랫폼입니다. 지역 주민·가게·기관이 함께 쓰는 공유우산 거점 4곳, 되살림순환지도 160곳, 협력 브랜드 8곳.">
 <meta name="theme-color" content="#0E4A31">
 <meta property="og:title" content="되살림공유플랫폼 · 우산나무 — 되살림공유연구소">
-<meta property="og:description" content="고치고, 나누고, 잇습니다. 우산 수리·공유와 되살림순환지도(159곳), 되살림 마켓(8곳)을 한자리에 모은 되살림공유플랫폼.">
+<meta property="og:description" content="고치고, 나누고, 잇습니다. 우산 수리·공유와 되살림순환지도(160곳), 되살림 마켓(8곳)을 한자리에 모은 되살림공유플랫폼.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/home/">
 <meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/assets/hero-comic.jpg">
@@ -18,6 +18,18 @@
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="style.css?v=43">
+<style>
+/* 2026-12-14 1차 정비 — 세 카드에 행동 키워드 표시 */
+.ba-top{flex-wrap:wrap;row-gap:6px}
+.bigact .ba-key{
+  display:inline-flex;align-items:center;flex:none;
+  padding:4px 10px;border-radius:999px;
+  font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+  background:rgba(27,125,76,.12);color:var(--deep);
+}
+.bigact-map .ba-key{background:rgba(255,255,255,.18);color:#DFF3E7}
+.bigact-market .ba-key{background:rgba(90,63,0,.14);color:#5A3F00}
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -77,7 +89,7 @@
         </div>
       </div>
       <div class="g">
-        <button class="g-t" type="button" aria-expanded="false">되살림지도<span class="g-hint">전북·전국 159곳</span></button>
+        <button class="g-t" type="button" aria-expanded="false">되살림지도<span class="g-hint">전북·전국 160곳</span></button>
         <div class="g-s">
           <a href="../map/">되살림순환지도 열기</a>
           <a href="https://docs.google.com/forms/d/e/1FAIpQLSc0KXo0djw4wkgPJXeRNmouBmPUXA06YrhwbipD315TBmHJYg/viewform" target="_blank" rel="noopener">되살림 정보 수정 요청</a>
@@ -138,15 +150,15 @@
       <div class="q3" aria-label="세 가지 일 바로가기">
         <a class="q3-umbrella" href="#p-umbrella">
           <span class="q3-ico" aria-hidden="true">☂️</span>
-          <span class="q3-t"><b>우산나무</b><span class="q3-sub">수리·공유</span></span>
+          <span class="q3-t"><b>우산나무</b><span class="q3-sub">고치고 나누기</span></span>
         </a>
         <a class="q3-map" href="../map/">
           <span class="q3-ico" aria-hidden="true">🗺️</span>
-          <span class="q3-t"><b>되살림지도</b><span class="q3-sub">159곳</span></span>
+          <span class="q3-t"><b>되살림지도</b><span class="q3-sub">우리 동네 160곳</span></span>
         </a>
         <a class="q3-market" href="../market/">
           <span class="q3-ico" aria-hidden="true">🛍️</span>
-          <span class="q3-t"><b>되살림 마켓</b><span class="q3-sub">8곳</span></span>
+          <span class="q3-t"><b>되살림 마켓</b><span class="q3-sub">가치소비·연대</span></span>
         </a>
       </div>
 
@@ -155,10 +167,11 @@
           <div class="ba-top">
             <span class="ba-ico" aria-hidden="true">☂️</span>
             <span class="ba-no">01 · 우산나무</span>
+            <span class="ba-key">고치고 나누기</span>
           </div>
           <h3>우산을 고치고,<br>동네가 함께 씁니다</h3>
-          <p class="ba-lead">고장 난 우산을 살리고, 거점에 두어 함께 씁니다.</p>
-          <div class="ba-figure"><b>4</b><span>곳 · 공유우산 거점<br>고산 3 · 봉동 1</span></div>
+          <p class="ba-lead">고장 난 우산을 고쳐 다시 쓰고, 거점에 두어 함께 씁니다.</p>
+          <div class="ba-figure"><b>4</b><span>곳 · 공유우산 거점<br>우산 수리·대여 · 고산 3 · 봉동 1</span></div>
           <ul class="ba-list">
             <li><b>공유우산</b><span>거점 네 곳에서 빌리고, 가까운 거점에 돌려놓습니다.</span></li>
             <li><b>우산 수리·수선</b><span>2,000원부터. QR이나 카카오톡 사진으로 접수합니다.</span></li>
@@ -174,9 +187,11 @@
           <div class="ba-top">
             <span class="ba-ico" aria-hidden="true">🗺️</span>
             <span class="ba-no">02 · 되살림순환지도</span>
+            <span class="ba-key">우리 동네 찾기</span>
           </div>
           <h3>지역의 되살림을<br>찾아 잇습니다</h3>
-          <div class="ba-figure"><b>159</b><span>곳 · 2026년 12월 현재<br>전북 118 · 전국 41</span></div>
+          <p class="ba-lead">우리 동네의 수리·공유·새활용 공간을 지도에서 찾습니다.</p>
+          <div class="ba-figure"><b>160</b><span>곳 · 2026년 12월 현재<br>전북 119 · 전국 41</span></div>
           <ul class="ba-list">
             <li><b>되살림순환지도</b><span>전북·전국의 수리·공유·새활용 거점을 한 지도에 모읍니다.</span></li>
             <li><b>다회용기</b><span>축제·행사의 대여와 세척, 반납 동선을 잇습니다.</span></li>
@@ -192,8 +207,10 @@
           <div class="ba-top">
             <span class="ba-ico" aria-hidden="true">🛍️</span>
             <span class="ba-no">03 · 되살림 마켓</span>
+            <span class="ba-key">가치소비 · 연대</span>
           </div>
           <h3>좋은 가게와 브랜드를<br>골라 잇습니다</h3>
+          <p class="ba-lead">뜻을 같이하는 가게에서 사고, 서로의 활동을 함께 알리는 자리입니다.</p>
           <div class="ba-figure"><b>8</b><span>곳 · 협력 파트너<br>업사이클링 · 친환경 · 생태관광</span></div>
           <ul class="ba-list">
             <li><b>업사이클링</b><span>커피박·장난감·캔·우산을 다시 쓰는 가게와 브랜드.</span></li>
@@ -288,9 +305,10 @@
       <div class="cols">
         <div>
           <p>되살림공유연구소는 버려지는 우산 하나에서 시작했습니다. 고장 난 우산을 고쳐 다시 쓰고 이웃이 함께 빌려 쓰는 일에서 출발해, 지역의 수리·공유·새활용 자원을 잇는 활동으로 넓혀 왔습니다.</p>
-          <p>이 홈페이지는 연구소가 운영하는 <b>되살림공유플랫폼</b>입니다. 우산나무(수리·공유), 되살림순환지도, 되살림 마켓, 다회용기 순환을 한자리에 모아, 지역의 가게·기관·주민이 같은 정보를 보고 함께 쓰도록 열어 두었습니다.</p>
+          <p>이 홈페이지는 연구소가 운영하는 <b>되살림공유플랫폼</b>입니다. 우산나무(수리·공유), 되살림순환지도, 되살림 마켓, 다회용기 순환을 한자리에 모아, 지역의 가게·기관·주민이 같은 정보를 보고 함께 쓰는 공식 창구로 열어 두었습니다.</p>
+          <p>운영 원칙은 세 가지입니다. 지도·마켓·우산나무 안내는 누구나 무료로 보고 쓰고, 올리는 곳은 공개 자료로 확인한 곳만 근거와 확인 날짜를 붙여 싣고, 함께하는 가게·기관에는 입점료나 판매·정산 의무를 두지 않습니다.</p>
           <p>작은 수리 한 번이 지역의 자산이 되도록, 이 플랫폼은 한 개인이나 한 단체의 몫으로 닫아 두지 않고, 지역 사회가 함께 쓰고 가꾸는 열린 순환 플랫폼으로 열어 놓습니다.</p>
-          <p>2024년 고산고등학교에서 공유우산 대여·반납 시스템을 시범 운영했고, 2026년 12월 현재 되살림순환지도에 전국 159곳(전북 118곳)의 되살림 공간을 올려 두었습니다. 거점의 우산을 살피고 안내판을 붙이고 지도의 확인 날짜를 갱신하는 일, 수리·공유·업사이클링 강의와 자문, 협력할 가게·기관과의 역할·비용 협의를 연구소가 맡아 진행합니다.</p>
+          <p>2024년 고산고등학교에서 공유우산 대여·반납 시스템을 시범 운영했고, 2026년 12월 현재 되살림순환지도에 전국 160곳(전북 119곳)의 되살림 공간을 올려 두었습니다. 거점의 우산을 살피고 안내판을 붙이고 지도의 확인 날짜를 갱신하는 일, 수리·공유·업사이클링 강의와 자문, 협력할 가게·기관과의 역할·비용 협의를 연구소가 맡아 진행합니다.</p>
           <figure class="people-comic" id="peopleComic">
             <div class="pc-frame">
               <img src="assets/team-intro-4cut.jpg" alt="되살림공유연구소·되살림공유플랫폼 활동 4컷 만화 — 우산을 고치는 모습, 다회용기를 빌려 쓰고 돌려주는 모습, 학교에서 되살림을 이야기하는 강의, 아이디어를 사업으로 함께 다듬는 자문" width="1200" height="1448" loading="lazy" onerror="this.closest('.people-comic').classList.add('noimg')">
@@ -304,7 +322,7 @@
           <ul class="creds">
             <li><b>되살림공유연구소</b><span>비영리단체 · 고유번호 622-82-69955</span></li>
             <li><b>고산농협 · 고산고등학교 공유우산 시범 운영</b><span>2024년 · 대여·반납 시스템</span></li>
-            <li><b>되살림순환지도</b><span>2026년 12월 현재 · 159곳</span></li>
+            <li><b>되살림순환지도</b><span>2026년 12월 현재 · 160곳</span></li>
             <li><b>완주군 다회용기 대여 사업 (2023년부터)</b><span>공유마을사회적협동조합을 통해 진행 · 조합은 별개 법인</span></li>
             <li><b>우산천·헌 옷 업사이클링 (2014년부터)</b><span>우산천·데님 등 헌 옷을 활용한 활동</span></li>
             <li><b>되살림 · 업사이클링 · 수리수선 활동</b></li>
@@ -874,7 +892,7 @@
             </tr>
             <tr>
               <th scope="row">되살림순환지도</th>
-              <td data-th="내용">지역 되살림 공간 159곳 등재·안내, 확인 날짜 갱신</td>
+              <td data-th="내용">지역 되살림 공간 160곳 등재·안내, 확인 날짜 갱신</td>
               <td data-th="비용" class="cost">무료</td>
             </tr>
             <tr>
@@ -972,7 +990,7 @@
         <div class="contact-in">
           <div>
             <h2>거점이 되고 싶은 가게,<br>함께할 기관을 기다립니다</h2>
-            <p>우산을 둘 자리가 있거나, 되살림순환지도에 올릴 곳을 아시거나, 다회용기로 바꿔 볼 자리가 있다면 카카오톡 채널로 연락 주세요.</p>
+            <p>이 플랫폼은 지역 주민·가게·기관이 함께 쓰는 자리입니다. 우산을 둘 자리가 있거나, 되살림순환지도에 올릴 곳을 아시거나, 다회용기로 바꿔 볼 자리가 있다면 카카오톡 채널로 연락 주세요.</p>
           </div>
           <div class="links">
             <a class="linkrow" href="http://pf.kakao.com/_lpxlWn/chat">
@@ -982,7 +1000,7 @@
               <span><b>당근 비즈프로필</b><span>우산나무(되살림공유연구소)</span></span><span aria-hidden="true">→</span>
             </a>
             <a class="linkrow" href="../map/">
-              <span><b>되살림순환지도</b><span>2026년 12월 현재 159곳</span></span><span aria-hidden="true">→</span>
+              <span><b>되살림순환지도</b><span>2026년 12월 현재 160곳</span></span><span aria-hidden="true">→</span>
             </a>
             <a class="linkrow" href="https://usantree-revival-lab.github.io/usan-namu/">
               <span><b>공유우산 대여·반납</b><span>QR로 빌리고 돌려주기</span></span><span aria-hidden="true">→</span>
