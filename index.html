@@ -519,8 +519,7 @@
       var badge = document.getElementById('dueBadge');
       var doneDesc = document.getElementById('doneDesc');
       if (payload.mode === 'rent') {
-        var due = (res && res.dueDate) ? res.dueDate : '7일 이내';
-        badge.textContent = '📅 반납 예정일: ' + due + ' (가까운 거점에 반납)';
+        badge.textContent = '📅 반납 안내: 편한 날에 가까운 거점에 반납해 주세요';
         badge.style.display = 'inline-block';
         doneDesc.textContent = '대여가 기록되었어요. 쓰신 뒤 가까운 우산나무 거점에 반납해 주세요!';
       } else if (payload.mode === 'return') {
