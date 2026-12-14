@@ -1651,3 +1651,62 @@ body.wk-open{overflow:hidden}
   .q3 a{min-height:66px}
   .q3-t{flex-direction:row;align-items:center;gap:7px}
 }
+
+/* ── 우산 공유 거점 — 이름 카드 네 곳, 누르면 사진·주소 (2026-12-15) ── */
+.spots{margin-top:2px}
+.spots-names{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.spots-names{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+.spot-tab{
+  display:flex;align-items:center;gap:10px;width:100%;min-width:0;
+  padding:14px 14px 15px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;
+  border:1px solid var(--line);border-radius:16px;background:#fff;
+  transition:border-color .18s,background .18s,box-shadow .18s,transform .18s;
+}
+.spot-tab:hover{border-color:#C6E0D2;background:#FAFDFB;transform:translateY(-1px)}
+.spot-tab[aria-selected="true"]{border-color:var(--brand);background:var(--tint);box-shadow:inset 0 0 0 1px rgba(31,149,91,.28)}
+.spot-tab:focus-visible{outline:2px solid rgba(31,149,91,.55);outline-offset:2px}
+.spot-emoji{
+  display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;
+  border-radius:11px;background:var(--tint-2);font-size:16px;line-height:1;
+}
+.spot-tab[aria-selected="true"] .spot-emoji{background:#fff}
+.spot-tx{display:flex;flex-direction:column;gap:1px;min-width:0}
+.spot-tx b{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.32}
+.spot-tx small{font-size:11.5px;color:var(--dim);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.spot-panels{margin-top:12px}
+.spot-panel{
+  display:grid;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#fff;
+  animation:spotIn .26s ease both;
+}
+.spot-panel[hidden]{display:none}
+@keyframes spotIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.spot-panel{animation:none}}
+
+.spot-fig{position:relative;margin:0;background:var(--tint);overflow:hidden;min-height:240px}
+.spot-fig img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+@media (min-width:820px){
+  .spot-panel{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+  .spot-fig{aspect-ratio:4/3;min-height:0}
+  .spot-fig img{width:100%;height:100%;aspect-ratio:auto}
+}
+.spot-fig figcaption{
+  position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);
+  padding:4px 10px;border-radius:999px;
+  background:rgba(15,36,27,.56);color:#fff;
+  font-size:11px;letter-spacing:-.01em;line-height:1.5;
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+}
+
+.spot-body{padding:22px 22px 24px;display:flex;flex-direction:column}
+@media (min-width:820px){.spot-body{padding:28px 34px 30px;justify-content:center}}
+.spot-tag{font-size:11.5px;font-weight:800;letter-spacing:.1em;color:var(--brand)}
+.spot-body h3{margin-top:8px;font-size:clamp(1.25rem,4.4vw,1.55rem);font-weight:800;letter-spacing:-.035em;line-height:1.25}
+.spot-info{margin:16px 0 0;display:grid;gap:11px}
+.spot-info > div{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start}
+.spot-info dt{font-size:11.5px;font-weight:800;color:var(--faint);letter-spacing:.02em;padding-top:3px}
+.spot-info dd{margin:0;font-size:14.5px;line-height:1.7;color:var(--body)}
+.spot-info dd b{color:var(--ink);font-weight:800}
+.spot-map{align-self:flex-start;margin-top:22px;height:42px;padding:0 16px;font-size:13.5px}
+.spot-map span{font-size:11px;color:var(--faint)}
+#partners .foot-note{margin-top:18px}

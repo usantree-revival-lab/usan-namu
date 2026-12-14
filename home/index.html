@@ -624,18 +624,98 @@
       <div class="sec-tit">
         <p class="kicker">함께 하는 곳</p>
         <h2>함께 하는 곳</h2>
-        <p>우산을 함께 두는 거점 네 곳입니다.</p>
+        <p>우산을 함께 두는 거점 네 곳입니다. 이름을 누르면 사진과 주소가 열립니다.</p>
       </div>
 
-      <details class="pgroup partners-fold">
-        <summary class="sub-h partners-sum"><span>우산 공유 거점 (4곳)</span><span class="pf-ico" aria-hidden="true">▾</span></summary>
-        <ul class="places">
-          <li class="place"><b>율소리카페</b><span class="loc">완주군 봉동읍 봉담길 58</span><span class="note">카페</span><a class="place-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.951875,127.179922" target="_blank" rel="noopener">지도 <span aria-hidden="true">↗</span></a></li>
-          <li class="place"><b>청촌방앗간</b><span class="loc">완주군 고산면 고산로 100</span><span class="note">공유서재·공유주방</span><a class="place-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.974644,127.20772" target="_blank" rel="noopener">지도 <span aria-hidden="true">↗</span></a></li>
-          <li class="place"><b>고산고등학교 (학교내 운영)</b><span class="loc">완주군 고산면 고산천로 551-23</span><span class="note">학교 안에서 운영 · 학교로 반납</span><a class="place-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.98185,127.198406" target="_blank" rel="noopener">지도 <span aria-hidden="true">↗</span></a></li>
-          <li class="place"><b>고산농협</b><span class="loc">완주군 고산면 고산로 77</span><span class="note">하나로마트. 우산 꽂이 비치, 방문 시 재고 확인.</span><a class="place-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.975256,127.205479" target="_blank" rel="noopener">지도 <span aria-hidden="true">↗</span></a></li>
-        </ul>
-      </details>
+      <div class="spots" data-spots>
+        <div class="spots-names" role="tablist" aria-label="우산 공유 거점 네 곳">
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-yul" aria-controls="spot-yul" aria-selected="true">
+            <span class="spot-emoji" aria-hidden="true">☕</span>
+            <span class="spot-tx"><b>율소리카페</b><small>봉동 · 카페</small></span>
+          </button>
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-cheong" aria-controls="spot-cheong" aria-selected="false">
+            <span class="spot-emoji" aria-hidden="true">📚</span>
+            <span class="spot-tx"><b>청촌방앗간</b><small>고산 · 공유서재</small></span>
+          </button>
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-school" aria-controls="spot-school" aria-selected="false">
+            <span class="spot-emoji" aria-hidden="true">🏫</span>
+            <span class="spot-tx"><b>고산고등학교</b><small>고산 · 학교 안</small></span>
+          </button>
+          <button type="button" class="spot-tab" role="tab" id="spot-tab-nh" aria-controls="spot-nh" aria-selected="false">
+            <span class="spot-emoji" aria-hidden="true">🛒</span>
+            <span class="spot-tx"><b>고산농협</b><small>고산 · 하나로마트</small></span>
+          </button>
+        </div>
+
+        <div class="spot-panels">
+          <article class="spot-panel" id="spot-yul" role="tabpanel" aria-labelledby="spot-tab-yul">
+            <figure class="spot-fig">
+              <img src="assets/spot-yulsoori.jpg" alt="율소리카페 건물 앞에 놓인 우산나무 공유우산 거점과 카페 간판" width="1000" height="750" loading="lazy">
+              <figcaption>사진 · 되살림공유연구소 (2026. 10.)</figcaption>
+            </figure>
+            <div class="spot-body">
+              <p class="spot-tag">봉동 · 카페</p>
+              <h3>율소리카페</h3>
+              <dl class="spot-info">
+                <div><dt>주소</dt><dd>완주군 봉동읍 봉담길 58</dd></div>
+                <div><dt>운영</dt><dd>카페 마당에 공유우산 꽂이가 있습니다. 비를 피하신 뒤 편한 시간에 돌려주시면 됩니다.</dd></div>
+              </dl>
+              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.951875,127.179922" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="spot-panel" id="spot-cheong" role="tabpanel" aria-labelledby="spot-tab-cheong" hidden>
+            <figure class="spot-fig">
+              <img src="assets/spot-cheongchon.jpg" alt="고산로 100, 2층에 청촌방앗간 간판이 걸린 건물" width="1200" height="900" loading="lazy">
+              <figcaption>사진 · 완주군 공식 블로그</figcaption>
+            </figure>
+            <div class="spot-body">
+              <p class="spot-tag">고산 · 공유서재·공유주방</p>
+              <h3>청촌방앗간</h3>
+              <dl class="spot-info">
+                <div><dt>주소</dt><dd>완주군 고산면 고산로 100</dd></div>
+                <div><dt>운영</dt><dd>공유서재·공유주방이 있는 2층 공간입니다. 우산 꽂이와 안내판을 두고 함께 씁니다.</dd></div>
+              </dl>
+              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.974644,127.20772" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="spot-panel" id="spot-school" role="tabpanel" aria-labelledby="spot-tab-school" hidden>
+            <figure class="spot-fig">
+              <img src="assets/spot-gosanhs.jpg" alt="고산고등학교 교사 전경" width="960" height="720" loading="lazy">
+              <figcaption>사진 · 디지털완주문화대전</figcaption>
+            </figure>
+            <div class="spot-body">
+              <p class="spot-tag">고산 · 학교 안</p>
+              <h3>고산고등학교</h3>
+              <dl class="spot-info">
+                <div><dt>주소</dt><dd>완주군 고산면 고산천로 551-23</dd></div>
+                <div><dt>운영</dt><dd>학교 안에서 운영합니다. 2024년부터 학생들과 대여·반납을 시험 운영해 왔습니다.</dd></div>
+                <div><dt>반납</dt><dd>여기서 빌린 우산은 <b>학교로 돌려놓는</b> 규칙입니다.</dd></div>
+              </dl>
+              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.98185,127.198406" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="spot-panel" id="spot-nh" role="tabpanel" aria-labelledby="spot-tab-nh" hidden>
+            <figure class="spot-fig">
+              <img src="assets/spot-gosannh.jpg" alt="고산농협 농산물종합유통센터(웰컴센터) 건물과 간판" width="1100" height="825" loading="lazy">
+              <figcaption>사진 · 네이버 블로그</figcaption>
+            </figure>
+            <div class="spot-body">
+              <p class="spot-tag">고산 · 하나로마트</p>
+              <h3>고산농협</h3>
+              <dl class="spot-info">
+                <div><dt>주소</dt><dd>완주군 고산면 고산로 77</dd></div>
+                <div><dt>운영</dt><dd>하나로마트(웰컴센터)에 우산 꽂이를 두었습니다. 장 보러 오실 때 우산이 있는지 한 번 봐 주세요.</dd></div>
+              </dl>
+              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.975256,127.205479" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <p class="foot-note">빌린 우산은 가까운 거점 어디에나 돌려놓으실 수 있습니다. 고산고등학교에서 빌린 우산만 학교로 돌려놓습니다.</p>
 </div>
   </section>
 
@@ -1899,6 +1979,44 @@
     try{ hid = localStorage.getItem(POP_KEY); }catch(e){}
     if(hid !== dayKey(new Date())) window.setTimeout(openPopup, 700);
   });
+})();
+</script>
+
+<script>
+/* 우산 공유 거점 — 이름을 누르면 그 거점의 사진과 주소가 열립니다. */
+(function(){
+  var root = document.querySelector('[data-spots]');
+  if(!root) return;
+  var tabs = [].slice.call(root.querySelectorAll('.spot-tab'));
+  var panels = [].slice.call(root.querySelectorAll('.spot-panel'));
+  if(!tabs.length || !panels.length) return;
+
+  function select(tab, focus){
+    tabs.forEach(function(t){
+      var on = (t === tab);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){
+      p.hidden = (p.id !== tab.getAttribute('aria-controls'));
+    });
+    if(focus) tab.focus();
+  }
+
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ select(t, false); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
+      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if(e.key === 'Home') n = tabs[0];
+      else if(e.key === 'End') n = tabs[tabs.length - 1];
+      if(n){ e.preventDefault(); select(n, true); }
+    });
+  });
+
+  var current = tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+  select(current, false);
 })();
 </script>
 
