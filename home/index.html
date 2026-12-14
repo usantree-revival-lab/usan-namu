@@ -245,6 +245,24 @@
   .brand-sep{height:20px}
   .top .brand-revival .word2{height:21px}
 }
+/* ── 2026-12-14 3차 정비 — 첫 화면 아래 홈페이지 안내 4컷 ── */
+#guide4cut{padding-top:40px;padding-bottom:46px}
+@media (min-width:900px){#guide4cut{padding-top:58px;padding-bottom:66px}}
+#guide4cut .sec-tit{margin-bottom:22px}
+@media (min-width:900px){#guide4cut .sec-tit{margin-bottom:26px}}
+#guide4cut .g4{margin:0 auto;max-width:820px}
+#guide4cut .g4-frame{
+  padding:10px;border-radius:22px;background:#FAF6EE;border:1px solid #E4EEE5;
+  box-shadow:0 14px 34px rgba(23,72,49,.10);
+}
+#guide4cut .g4-frame img{display:block;width:100%;height:auto;border-radius:14px;cursor:zoom-in}
+#guide4cut .g4 figcaption{margin-top:11px;text-align:center;font-size:12.5px;line-height:1.6;color:var(--dim)}
+@media (max-width:719px){
+  #guide4cut{padding-top:34px;padding-bottom:40px}
+  #guide4cut .g4-frame{padding:7px;border-radius:18px}
+  #guide4cut .g4-frame img{border-radius:12px}
+  #guide4cut .g4 figcaption{font-size:12px}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -354,6 +372,24 @@
           <a class="btn btn-warm" href="../market/">되살림 마켓 <span class="ar" aria-hidden="true">→</span></a>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ── 홈페이지 안내 4컷 만화 ─────────────── -->
+  <section class="sec g4sec" id="guide4cut" aria-labelledby="guide4cutTitle">
+    <div class="wrap">
+      <div class="sec-tit">
+        <p class="kicker">처음 오셨다면</p>
+        <h2 id="guide4cutTitle">홈페이지 안내</h2>
+        <p>우산나무, 되살림순환지도, 되살림 마켓, 되살림 소식 — 네 가지만 기억하시면 됩니다.</p>
+      </div>
+      <figure class="g4">
+        <div class="g4-frame">
+          <img src="assets/guide-4cut.jpg" alt="되살림순환플랫폼 홈페이지 안내 4컷 만화. 1컷 비 오는 골목에서 망가진 우산을 든 사람이 동네 가게 앞 QR 공유우산 꽂이와 수선 안내판을 바라보고, 2컷 휴대폰 지도에서 수리·제로웨이스트 가게 171곳을 검색하고 장소를 제보하고, 3컷 협력 가게 8곳의 물건을 태블릿으로 살펴보고, 4컷 함께 쓰는 순환 플랫폼 이야기를 마무리하는 모습" width="1024" height="1024" loading="lazy">
+        </div>
+        <figcaption>만화를 누르시면 크게 볼 수 있습니다.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -1545,6 +1581,7 @@
   }
   bind('#comics .comic img', function(i){ return i===0?'공유우산-이용방법':'우산수리-안내'; });
   bind('#peopleComic img', function(){ return '되살림공유연구소-소개'; });
+  bind('#guide4cut .g4 img', function(){ return '되살림순환플랫폼-홈페이지-안내'; });
 })();
 </script>
 
