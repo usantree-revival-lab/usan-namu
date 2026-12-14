@@ -14,7 +14,7 @@
 <link rel="icon" href="../home/assets/favicon.png">
 <link rel="apple-touch-icon" href="../home/assets/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 
@@ -118,6 +118,26 @@
   var PAGE = 6;
   // 분야는 네 가지로 통일한다. 예전 값(다회용기·공유 등)은 normField 가 친환경으로 바꾼다.
   var CATS = ['전체', '수리·수선', '업사이클링', '친환경', '기타'];
+
+  // 되살림 마켓 입점처를 직접 다룬 기사 (2026-12-15 정리). 링크 조각으로 찾아 '되살림 마켓 · 상호' 배지를 단다.
+  var MARKET = [
+    { key: 'idxno=454959', name: '캔차나유' },
+    { key: '202507270621034446', name: '널장' },
+    { key: 'idxno=85817', name: '에이트린' },
+    { key: 'newsid=02276326645649656', name: '닥터하스킨' },
+    { key: 'idxno=33577', name: '프리데코' },
+    { key: 'idxno=15825', name: '천년누리전주빵' },
+    { key: 'webzine_code=4lcpu2hmq77v93qq', name: '착한공작소' },
+    { key: 'idxno=1489615', name: '해피로컬투어' },
+    { key: 'idx=171790380', name: '산내자전거작업장' }
+  ];
+  function marketOf(url) {
+    var u = normLink(url);
+    for (var i = 0; i < MARKET.length; i++) {
+      if (u.indexOf(MARKET[i].key.toLowerCase()) >= 0) return MARKET[i].name;
+    }
+    return '';
+  }
 
   // 시트를 못 불러올 때 보여 줄 기본 목록(2026-12-15 확인)
   var SEED = [
@@ -294,6 +314,13 @@
     sec.className = 'sec';
     sec.textContent = it.field || '기타';
     p.appendChild(sec);
+    var mkName = marketOf(it.url);
+    if (mkName) {
+      var mk = document.createElement('span');
+      mk.className = 'mk';
+      mk.textContent = '되살림 마켓 · ' + mkName;
+      p.appendChild(mk);
+    }
     if (it.source) {
       var src = document.createElement('span');
       src.textContent = it.source;

@@ -194,6 +194,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 .comic-btn:hover{border-color:var(--brand);background:var(--tint);color:var(--deep)}
 .comic-btn .e{font-size:12px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif}
 
+/* ── 관련 기사 버튼 ─────────────────── */
+.press-btn{border-color:#EADFC4;background:#FDF8EA;color:#6B5A2E}
+.press-btn:hover{border-color:#D9C68C;background:#FFFDF6;color:#4E421F}
+.press-btn .e{font-size:12px;line-height:1;font-family:"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji","Segoe UI Symbol",sans-serif}
+
 .empty{
   margin-top:6px;padding:34px 18px;border:1px dashed #CFE0D6;border-radius:18px;
   background:#fff;text-align:center;font-size:14px;color:var(--dim);line-height:1.8;
