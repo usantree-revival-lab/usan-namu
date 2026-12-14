@@ -13,23 +13,14 @@
 <meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/assets/hero-comic.jpg">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/favicon.png">
+<link rel="stylesheet" href="style.css?v=45">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<script src="site.js" defer></script>
 <link rel="preload" as="image" href="assets/hero-comic.jpg" media="(min-width:720px)">
 <link rel="preload" as="image" href="assets/hero-comic-m.jpg" media="(max-width:719px)">
 <link rel="preload" as="image" href="assets/brand-usan-mark.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=44">
 <style>
-/* 2026-12-14 1차 정비 — 세 카드에 행동 키워드 표시 */
-.ba-top{flex-wrap:wrap;row-gap:6px}
-.bigact .ba-key{
-  display:inline-flex;align-items:center;flex:none;
-  padding:4px 10px;border-radius:999px;
-  font-size:11px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
-  background:rgba(27,125,76,.12);color:var(--deep);
-}
-.bigact-map .ba-key{background:rgba(255,255,255,.18);color:#DFF3E7}
-.bigact-market .ba-key{background:rgba(90,63,0,.14);color:#5A3F00}
-
+/* 이 페이지에서만 쓰는 것 — 머리말·푸터·세 카드 공통 규칙은 style.css 로 옮겼습니다. */
 /* ── 2026-12-14 2차 정비 — 기후·순환 임팩트 전광판 ── */
 .impact{
   position:relative;overflow:hidden;color:#DCEBE2;
@@ -74,6 +65,7 @@
 @media (min-width:760px){.imp-note{margin-top:24px;font-size:13.5px}}
 .imp-note .imp-leaf{flex:none;font-size:14px;line-height:1.6}
 
+
 /* ── 2026-12-14 2차 정비 — 1초 가치소비 길잡이(목적별 4갈래) ── */
 .quick{background:var(--tint);border-bottom:1px solid var(--line);padding:24px 0 26px}
 @media (min-width:900px){.quick{padding:30px 0 34px}}
@@ -107,25 +99,6 @@
   .qb-t span{font-size:11px}
 }
 
-/* ── 2026-12-14 2차 정비 — 상단·푸터 문의 창구(개인 휴대폰 번호 없이) ── */
-.nav-mail{
-  display:inline-flex;align-items:center;justify-content:center;gap:5px;
-  height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
-  background:#fff;color:var(--ink);
-  font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
-  transition:background .18s,border-color .18s,color .18s;
-}
-.nav-mail:hover{border-color:#BFDCCB;background:#F7FBF8;color:var(--green)}
-.nav-mail .ico{width:14px;height:14px;flex:none}
-@media (max-width:959px){.nav-mail{margin:0;height:44px;padding:0 8px;font-size:13.5px}}
-.fc-mail{
-  display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;
-  border-radius:999px;background:var(--green);color:#fff;
-  font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
-  transition:background .18s;
-}
-.fc-mail:hover{background:var(--green-hover)}
-@media (max-width:819px){.fc-mail,.foot-contact .fc-kakao{height:46px;padding:0 18px;font-size:14px}}
 
 /* ── 2026-12-14 — 되살림 소식(수리·수선·다회용기·업사이클링 기사) ── */
 .news{
@@ -180,71 +153,7 @@
   .news-sum{font-size:13px}
 }
 
-/* ── 2026-12-14 2차 정비 ─────────────────────────────
-   PC 상단에서 로고가 눌려 사라지고, 작은 노트북(960~1119px)에서
-   오른쪽 이메일 버튼이 잘리던 문제 수정 */
-/* 1) 로고는 어떤 창 폭에서도 줄어들지 않게 */
-.top-in > .brands,
-.top .brand,
-.top .brand .mark,
-.top .brand .word,
-.top .brand .word2{flex:none;min-width:0}
-.top .brand .mark,.top .brand .word,.top .brand .word2{width:auto}
 
-/* 2) 데스크톱(1120px~)에서는 메뉴 옆 안내 문구를 숨겨 폭을 확보 */
-@media (min-width:1120px){
-  .gnav .g-hint{display:none}
-}
-
-/* 3) 1120px 미만은 서랍(햄버거) 메뉴 — 1024px 창에서도 오른쪽 버튼이 잘리지 않게 */
-@media (max-width:1119px){
-  .burger{
-    display:inline-flex;align-items:center;gap:8px;flex:none;margin-left:auto;
-    padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;
-    font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
-  }
-  .burger-i{width:14px;height:10px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor}
-  .gnav{
-    position:absolute;left:0;right:0;top:100%;
-    display:none;flex-direction:column;align-items:stretch;gap:0;
-    padding:6px 22px 18px;background:#fff;
-    border-bottom:1px solid var(--line);box-shadow:0 22px 40px rgba(14,74,49,.10);
-  }
-  .gnav.open{display:flex}
-  .g{border-bottom:1px solid var(--line)}
-  .g-t{
-    width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:0;
-    padding:14px 2px;font-size:15px;border-radius:0;pointer-events:auto;text-align:left;
-  }
-  .g-t::after{display:block;margin-left:auto;opacity:.5}
-  .g-t .g-hint{display:block;width:100%;margin:1px 0 0;font-size:10.5px;opacity:.55}
-  .g-s{
-    position:static;opacity:1;visibility:visible;transform:none;
-    min-width:0;padding:0 0 12px;border:0;box-shadow:none;border-radius:0;display:none;gap:6px;
-  }
-  .g.open .g-s{display:grid}
-  .g-s a{padding:11px 13px;font-size:14.5px;background:var(--tint);border-radius:10px;border-left:4px solid transparent}
-  .g:nth-of-type(1) .g-s a{background:#EAF3EA;color:#1C5B36;border-left-color:#4E9A6A}
-  .g:nth-of-type(2) .g-s a{background:#FDF2DE;color:#7A5312;border-left-color:#E0A93B}
-  .g:nth-of-type(3) .g-s a{background:#EAF1F7;color:#23506B;border-left-color:#5C8FB4}
-  .gnav > a,.g-link{
-    width:100%;height:auto;justify-content:flex-start;flex-wrap:wrap;row-gap:0;
-    padding:14px 2px;border-radius:0;border-bottom:1px solid var(--line);
-    font-size:15px;font-weight:700;color:var(--ink);
-  }
-  .gnav > a:hover,.g-link:hover{background:transparent;color:var(--green)}
-  .g-link .g-hint{display:block;width:100%;margin:1px 0 0;font-size:10.5px;opacity:.55}
-  .nav-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0}
-  .nav-blog,.nav-cta,.nav-call{margin:0;height:44px;padding:0 8px;font-size:13.5px}
-}
-
-/* 4) 아주 좁은 화면에서는 두 번째 로고를 줄여 한 줄에 담기 */
-@media (max-width:399px){
-  .top .brand .mark{height:26px}
-  .top .brand .word{height:19px}
-  .brand-sep{height:20px}
-  .top .brand-revival .word2{height:21px}
-}
 /* ── 2026-12-14 3차 정비 — 첫 화면 아래 홈페이지 안내 4컷 ── */
 #guide4cut{padding-top:40px;padding-bottom:46px}
 @media (min-width:900px){#guide4cut{padding-top:58px;padding-bottom:66px}}
@@ -291,6 +200,7 @@
   #guide4cut figcaption{font-size:12px}
   #guide4cut .g4-lab{font-size:12px;margin-bottom:9px}
 }
+
 /* ── 2026-12-14 — 되살림 소식: 별도 페이지(/news/)로 잇는 두 버튼 ── */
 .news-more{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 .news-more a{
@@ -307,6 +217,28 @@
   .news-more{display:grid;grid-template-columns:1fr}
   .news-more a{width:100%}
 }
+
+/* ── 2026-12-15 — 메인 간소화: 기둥 요약 카드 · 연구소 소개 요약 ── */
+.bigact .ba-lead + .ba-lead{margin-top:-6px}
+.bigact .ba-act{margin-top:12px}
+.bigact .ba-act .btn{font-size:13.5px}
+
+.abt{display:grid;gap:24px}
+@media (min-width:900px){.abt{grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:48px;align-items:start}}
+.abt-t .kicker{margin-bottom:10px}
+.abt-t p{margin-top:12px;font-size:15px;line-height:1.8}
+.abt-act{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+.abt-facts{display:grid;gap:9px;margin:0}
+.abt-facts li{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;align-items:baseline;
+  padding:13px 16px;border:1px solid #DDEAE2;border-radius:14px;background:#fff;
+}
+.abt-facts b{grid-row:1 / span 2;font-size:19px;font-weight:800;letter-spacing:-.04em;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1.2}
+.abt-facts span{font-size:12.5px;line-height:1.5;color:var(--dim)}
+.abt-facts li b + span{grid-column:2}
+@media (max-width:899px){.abt-facts{grid-template-columns:1fr 1fr;display:grid}}
+@media (max-width:479px){.abt-facts{grid-template-columns:1fr}}
+
 </style>
 <script type="application/ld+json">
 {
@@ -321,34 +253,18 @@
   "address": { "@type": "PostalAddress", "addressRegion": "전라북도", "addressLocality": "완주군 고산면", "addressCountry": "KR" }
 }
 </script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    { "@type": "Question", "name": "완주에서 공유우산은 어디서 빌릴 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "거점은 ‘함께 하는 곳’에 적어 두었습니다. 율소리카페, 청촌방앗간, 고산고등학교(학교내 운영), 고산농협 네 곳입니다. 우산 손잡이 택에 적힌 번호와 연락처를 넣으면 빌리실 수 있습니다. 고산농협은 방문하실 때 우산 꽂이를 확인해 주세요." } },
-    { "@type": "Question", "name": "빌린 우산은 꼭 빌린 곳에 돌려줘야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "가까운 거점 어디에나 반납하실 수 있습니다. 다만 고산고등학교(학교내 운영)에서 빌린 우산은 학교로 돌려놓는 규칙입니다." } },
-    { "@type": "Question", "name": "공유우산은 돈을 내야 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "동네 주민과 방문자 누구나 무료로 이용하실 수 있습니다. 우산 수리는 우산 상태에 따라 2,000원부터입니다." } },
-    { "@type": "Question", "name": "고장 난 우산은 어떻게 맡기나요?", "acceptedAnswer": { "@type": "Answer", "text": "거점 안내판의 우산수선 QR로 고장 부위를 체크해 접수하시거나, 카카오톡 채널 되살림공유연구소로 우산 사진을 보내 주세요. 고칠 수 있는 범위와 걸리는 기간은 우산 상태에 따라 다릅니다." } },
-    { "@type": "Question", "name": "되살림순환지도에 없는 가게를 알려 주려면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "되살림순환지도 카드의 ‘되살림 정보 수정 요청’으로 알려 주세요. 확인한 뒤 반영합니다." } },
-    { "@type": "Question", "name": "다회용기 도입 상담도 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "학교 축제나 기관 행사처럼 다회용기가 필요한 자리라면 규모에 맞는 대여처와 세척처, 반납 동선을 함께 정리해 드립니다. 날짜와 인원, 대상만 알려 주세요." } },
-    { "@type": "Question", "name": "아이디어나 사업 상담도 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "공유경제·지역순환 쪽 아이디어라면 카카오톡 채널이나 메일로 1차 상담을 하고, 필요하면 실행 순서와 이해관계자, 예산 구조를 서면으로 정리해 드립니다." } },
-    { "@type": "Question", "name": "뜻을 같이할 가게·기관은 어떻게 참여하나요?", "acceptedAnswer": { "@type": "Answer", "text": "거점으로 우산을 두고 싶은 가게, 안내판과 부착택, QR 기록을 함께 쓰실 기관은 카카오톡 채널로 연락 주세요. 역할과 비용은 상의해서 정합니다." } }
-  ]
-}
-</script>
 </head>
-<body id="top">
+<body id="top" data-moved="1">
 
 <header class="top">
   <div class="wrap top-in">
     <div class="brands">
-      <a class="brand" href="#top" aria-label="우산나무 — 페이지 맨 위로">
+      <a class="brand" href="#top" aria-label="우산나무 — 첫 화면으로">
         <img class="mark" src="assets/brand-usan-mark.png" alt="" width="256" height="256">
         <img class="word" src="assets/brand-usan-word.png" alt="우산나무" width="563" height="191">
       </a>
       <span class="brand-sep" aria-hidden="true"></span>
-      <a class="brand brand-revival" href="#top" aria-label="되살림공유연구소 — 페이지 맨 위로">
+      <a class="brand brand-revival" href="#top" aria-label="되살림공유연구소 — 첫 화면으로">
         <img class="word2" src="assets/brand-revival.png" alt="되살림공유연구소 — 자원 되살림·순환·공유로 지속가능한 사회" width="1187" height="285">
       </a>
     </div>
@@ -362,9 +278,10 @@
       <div class="g">
         <button class="g-t" type="button" aria-expanded="false">우산나무<span class="g-hint">우산 수리 · 우산 공유</span></button>
         <div class="g-s">
-          <a href="#comics">이용 방법 만화</a>
-          <a href="#guide">우산 수리·비용</a>
-          <a href="#partners">공유 거점</a>
+          <a href="umbrella/">우산나무 전체 보기</a>
+          <a href="umbrella/#comics">이용 방법 만화</a>
+          <a href="umbrella/#guide">우산 수리·비용</a>
+          <a href="umbrella/#partners">공유 거점</a>
         </div>
       </div>
       <div class="g">
@@ -378,8 +295,8 @@
       <div class="g">
         <button class="g-t" type="button" aria-expanded="false">되살림공유연구소<span class="g-hint">플랫폼 · 활동 소개</span></button>
         <div class="g-s">
-          <a href="#about">단체·플랫폼 소개</a>
-          <a href="#activity">활동 소개</a>
+          <a href="about/">연구소 소개</a>
+          <a href="umbrella/#activity">활동 소개</a>
           <a href="../news/">되살림 소식</a>
         </div>
       </div>
@@ -411,7 +328,7 @@
         <p class="eyebrow">되살림공유플랫폼</p>
         <h1>버리기 전에,<br><em>다시 쓸 방법</em>을 찾습니다</h1>
         <div class="hero-cta">
-          <a class="btn btn-solid" href="#programs">우산 수리·공유</a>
+          <a class="btn btn-solid" href="umbrella/">우산 수리·공유</a>
           <a class="btn btn-leaf" href="../map/">되살림순환지도 <span class="ar" aria-hidden="true">→</span></a>
           <a class="btn btn-warm" href="../market/">되살림 마켓 <span class="ar" aria-hidden="true">→</span></a>
         </div>
@@ -444,7 +361,7 @@
         <figure class="g4">
           <p class="g4-lab"><span class="tag">4컷 만화</span>한 장으로 다시 보기</p>
           <div class="g4-frame">
-            <img src="assets/guide-4cut.jpg" alt="되살림순환플랫폼 홈페이지 안내 4컷 만화. 1컷 비 오는 골목에서 망가진 우산을 든 사람이 동네 가게 앞 QR 공유우산 꽂이와 수선 안내판을 바라보고, 2컷 휴대폰 지도에서 수리·제로웨이스트 가게 173곳을 검색하고 장소를 제보하고, 3컷 협력 가게 9곳의 물건을 태블릿으로 살펴보고, 4컷 함께 쓰는 순환 플랫폼 이야기를 마무리하는 모습" width="1024" height="1024" loading="lazy">
+            <img data-lb="guide4cut" data-lb-name="되살림순환플랫폼-홈페이지-안내" src="assets/guide-4cut.jpg" alt="되살림순환플랫폼 홈페이지 안내 4컷 만화. 1컷 비 오는 골목에서 망가진 우산을 든 사람이 동네 가게 앞 QR 공유우산 꽂이와 수선 안내판을 바라보고, 2컷 휴대폰 지도에서 수리·제로웨이스트 가게 173곳을 검색하고 장소를 제보하고, 3컷 협력 가게 9곳의 물건을 태블릿으로 살펴보고, 4컷 함께 쓰는 순환 플랫폼 이야기를 마무리하는 모습" width="1024" height="1024" loading="lazy">
           </div>
           <figcaption>만화를 누르시면 크게 볼 수 있습니다.</figcaption>
         </figure>
@@ -499,7 +416,7 @@
           <span class="qb-ico qb-ico-local" aria-hidden="true">🥖</span>
           <span class="qb-t"><b>로컬 먹거리·생태여행</b><span>빵과 만경강 여행 2곳</span></span>
         </a>
-        <a class="qb" href="#programs">
+        <a class="qb" href="umbrella/">
           <span class="qb-ico qb-ico-umbrella" aria-hidden="true">☂️</span>
           <span class="qb-t"><b>공유우산·수리 접수</b><span>거점 4곳 · 수리 2,000원부터</span></span>
         </a>
@@ -508,31 +425,17 @@
   </section>
 
 
-  <!-- ── 세 가지 일 ────────────────────────── -->
+  <!-- ── 세 가지 일 — 요약 카드 ───────────────── -->
   <section class="sec" id="programs">
     <div class="wrap">
       <div class="sec-tit">
         <p class="kicker">되살림공유연구소는</p>
         <h2>우산나무 · 되살림지도 · 되살림 마켓,<br>세 가지 일을 합니다</h2>
-      </div>
-
-      <div class="q3" aria-label="세 가지 일 바로가기">
-        <a class="q3-umbrella" href="#p-umbrella">
-          <span class="q3-ico" aria-hidden="true">☂️</span>
-          <span class="q3-t"><b>우산나무</b><span class="q3-sub">고치고 나누기</span></span>
-        </a>
-        <a class="q3-map" href="../map/">
-          <span class="q3-ico" aria-hidden="true">🗺️</span>
-          <span class="q3-t"><b>되살림지도</b><span class="q3-sub">우리 동네 173곳</span></span>
-        </a>
-        <a class="q3-market" href="../market/">
-          <span class="q3-ico" aria-hidden="true">🛍️</span>
-          <span class="q3-t"><b>되살림 마켓</b><span class="q3-sub">가치소비·연대</span></span>
-        </a>
+        <p>기둥마다 자세한 안내를 따로 두었습니다. 여기서는 무엇이 있는지만 짧게 보세요.</p>
       </div>
 
       <div class="bigacts">
-        <article class="bigact bigact-umbrella" id="p-umbrella">
+        <article class="bigact bigact-umbrella">
           <div class="ba-top">
             <span class="ba-ico" aria-hidden="true">☂️</span>
             <span class="ba-no">01 · 우산나무</span>
@@ -540,15 +443,10 @@
           </div>
           <h3>우산을 고치고,<br>동네가 함께 씁니다</h3>
           <p class="ba-lead">고장 난 우산을 고쳐 다시 쓰고, 거점에 두어 함께 씁니다.</p>
-          <div class="ba-figure"><b>4</b><span>곳 · 공유우산 거점<br>우산 수리·대여 · 고산 3 · 봉동 1</span></div>
-          <ul class="ba-list">
-            <li><b>공유우산</b><span>거점 네 곳에서 빌리고, 가까운 거점에 돌려놓습니다.</span></li>
-            <li><b>우산 수리·수선</b><span>2,000원부터. QR이나 카카오톡 사진으로 접수합니다.</span></li>
-            <li><b>우산천 새활용</b><span>버린 우산천으로 컵홀더와 병 커버를 만듭니다.</span></li>
-          </ul>
+          <p class="ba-lead">공유우산 거점 4곳 · 대여·반납 무료 · 수리 2,000원부터 · 우산천은 컵홀더로.</p>
+          <div class="ba-figure"><b>4</b><span>곳 · 공유우산 거점<br>고산 3 · 봉동 1</span></div>
           <div class="ba-act">
-            <a class="btn btn-solid" href="#comics">우산 수리·공유</a>
-            <a class="btn btn-line" href="#guide">수리 접수·비용</a>
+            <a class="btn btn-solid" href="umbrella/">우산나무 보기 <span class="ar" aria-hidden="true">→</span></a>
           </div>
         </article>
 
@@ -560,14 +458,10 @@
           </div>
           <h3>지역의 되살림을<br>찾아 잇습니다</h3>
           <p class="ba-lead">우리 동네의 수리·공유·새활용 공간을 지도에서 찾습니다.</p>
+          <p class="ba-lead">전북 132곳·전국 41곳. 공개 자료로 확인한 곳만 근거와 확인 날짜와 함께 올립니다.</p>
           <div class="ba-figure"><b>173</b><span>곳 · 2026년 12월 현재<br>전북 132 · 전국 41</span></div>
-          <ul class="ba-list">
-            <li><b>되살림순환지도</b><span>전북·전국의 수리·공유·새활용 거점을 한 지도에 모읍니다.</span></li>
-            <li><b>다회용기</b><span>축제·행사의 대여와 세척, 반납 동선을 잇습니다.</span></li>
-            <li><b>확인해서 올립니다</b><span>공개 자료로 확인한 곳만, 근거와 확인 날짜와 함께.</span></li>
-          </ul>
           <div class="ba-act">
-            <a class="btn btn-solid" href="../map/">지도 열기</a>
+            <a class="btn btn-solid" href="../map/">지도 열기 <span class="ar" aria-hidden="true">→</span></a>
             <a class="btn btn-line" href="https://docs.google.com/forms/d/e/1FAIpQLSc0KXo0djw4wkgPJXeRNmouBmPUXA06YrhwbipD315TBmHJYg/viewform" target="_blank" rel="noopener">정보 수정 요청</a>
           </div>
         </article>
@@ -580,16 +474,11 @@
           </div>
           <h3>좋은 가게와 브랜드를<br>골라 잇습니다</h3>
           <p class="ba-lead">뜻을 같이하는 가게에서 사고, 서로의 활동을 함께 알리는 자리입니다.</p>
-          <div class="ba-figure"><b>9</b><span>곳 · 협력 파트너<br>업사이클링 · 친환경 · 수리·공유 · 생태관광</span></div>
-          <ul class="ba-list">
-            <li><b>업사이클링</b><span>커피박·장난감·캔·우산을 다시 쓰는 가게와 브랜드.</span></li>
-            <li><b>친환경 제품</b><span>예민한 피부와 생활을 챙기는 제품을 만드는 곳.</span></li>
-            <li><b>수리·공유</b><span>자전거를 고치고 공구를 빌려 주는 남원 산내자전거작업장.</span></li>
-            <li><b>생태관광</b><span>만경강을 걷고 지역을 잇는 해피로컬투어.</span></li>
-          </ul>
+          <p class="ba-lead">업사이클링 · 친환경 · 제로웨이스트 · 수리·공유 · 생태관광 9곳.</p>
+          <div class="ba-figure"><b>9</b><span>곳 · 협력 파트너<br>각 가게의 공식 페이지로 연결</span></div>
           <div class="ba-act">
-            <a class="btn btn-solid" href="../market/">마켓 열기</a>
-            <a class="btn btn-line" href="../market/#submit">협력 문의</a>
+            <a class="btn btn-solid" href="../market/">마켓 열기 <span class="ar" aria-hidden="true">→</span></a>
+            <button class="mtea-week" type="button" id="mteaWeek" hidden><span class="sp" aria-hidden="true">✨</span> <span>이번 주 새로 온 <b id="mteaWeekN">3</b>곳 보기</span></button>
           </div>
         </article>
       </div>
@@ -597,150 +486,27 @@
   </section>
 
 
-  <!-- ── 만화로 보는 이용 방법 ──────────────── -->
-  <section class="sec paper" id="comics">
+  <!-- ── 연구소 소개 (요약) ─────────────────── -->
+  <section class="sec paper" id="about-teaser" aria-labelledby="aboutTeaserTitle">
     <div class="wrap">
-      <div class="sec-tit sec-tit-big">
-        <h2>우리 동네 공유우산<br>4컷으로 알아보는 사용법</h2>
-        <p>빌리고, 고치고, 찾아갑니다.</p>
-      </div>
-      <div class="comic-grid">
-        <figure class="comic">
-          <img src="assets/comic-share-usage-4cut.jpg" alt="공유우산 사용법 4컷 만화 — QR로 빌리기, 편한 날에 반납, 반납 QR 완료, 고장 시 사진 접수" width="1200" height="1600" loading="lazy">
-          <figcaption><b>① 공유우산 이용</b>거점 QR로 빌리고, 가까운 거점에 돌려놓습니다.</figcaption>
-        </figure>
-        <figure class="comic">
-          <img src="assets/comic-umbrella-repair-4cut.jpg" alt="고장난 우산 수리해서 다시 쓰기 4컷 만화 — 수리 문의, 우산나무에 접수, QR로 말기기, 새로 사지 않아 돈도 쓰레기도 아낌" width="1200" height="1600" loading="lazy">
-          <figcaption><b>② 우산 수리·수선</b>고장 부위를 사진으로 접수하면 수리해서 드립니다.</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ── 함께 하는 곳 ──────────────────────── -->
-  <section class="sec" id="partners">
-    <div class="wrap">
-      <div class="sec-tit">
-        <p class="kicker">함께 하는 곳</p>
-        <h2>함께 하는 곳</h2>
-        <p>우산을 함께 두는 거점 네 곳입니다. 이름을 누르면 사진과 주소가 열립니다.</p>
-      </div>
-
-      <div class="spots" data-spots>
-        <div class="spots-names" role="tablist" aria-label="우산 공유 거점 네 곳">
-          <button type="button" class="spot-tab" role="tab" id="spot-tab-yul" aria-controls="spot-yul" aria-selected="true">
-            <span class="spot-emoji" aria-hidden="true">☕</span>
-            <span class="spot-tx"><b>율소리카페</b><small>봉동 · 카페</small></span>
-          </button>
-          <button type="button" class="spot-tab" role="tab" id="spot-tab-cheong" aria-controls="spot-cheong" aria-selected="false">
-            <span class="spot-emoji" aria-hidden="true">📚</span>
-            <span class="spot-tx"><b>청촌방앗간</b><small>고산 · 공유서재</small></span>
-          </button>
-          <button type="button" class="spot-tab" role="tab" id="spot-tab-school" aria-controls="spot-school" aria-selected="false">
-            <span class="spot-emoji" aria-hidden="true">🏫</span>
-            <span class="spot-tx"><b>고산고등학교</b><small>고산 · 학교 안</small></span>
-          </button>
-          <button type="button" class="spot-tab" role="tab" id="spot-tab-nh" aria-controls="spot-nh" aria-selected="false">
-            <span class="spot-emoji" aria-hidden="true">🛒</span>
-            <span class="spot-tx"><b>고산농협</b><small>고산 · 하나로마트</small></span>
-          </button>
-        </div>
-
-        <div class="spot-panels">
-          <article class="spot-panel" id="spot-yul" role="tabpanel" aria-labelledby="spot-tab-yul">
-            <figure class="spot-fig">
-              <img src="assets/spot-yulsoori.jpg" alt="율소리카페 건물 앞에 놓인 우산나무 공유우산 거점과 카페 간판" width="1000" height="750" loading="lazy">
-              <figcaption>사진 · 되살림공유연구소 (2026. 10.)</figcaption>
-            </figure>
-            <div class="spot-body">
-              <p class="spot-tag">봉동 · 카페</p>
-              <h3>율소리카페</h3>
-              <dl class="spot-info">
-                <div><dt>주소</dt><dd>완주군 봉동읍 봉담길 58</dd></div>
-                <div><dt>운영</dt><dd>카페 마당에 공유우산 꽂이가 있습니다. 비를 피하신 뒤 편한 시간에 돌려주시면 됩니다.</dd></div>
-              </dl>
-              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.951875,127.179922" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="spot-panel" id="spot-cheong" role="tabpanel" aria-labelledby="spot-tab-cheong" hidden>
-            <figure class="spot-fig">
-              <img src="assets/spot-cheongchon.jpg" alt="고산로 100, 2층에 청촌방앗간 간판이 걸린 건물" width="1200" height="900" loading="lazy">
-              <figcaption>사진 · 완주군 공식 블로그</figcaption>
-            </figure>
-            <div class="spot-body">
-              <p class="spot-tag">고산 · 공유서재·공유주방</p>
-              <h3>청촌방앗간</h3>
-              <dl class="spot-info">
-                <div><dt>주소</dt><dd>완주군 고산면 고산로 100</dd></div>
-                <div><dt>운영</dt><dd>공유서재·공유주방이 있는 2층 공간입니다. 우산 꽂이와 안내판을 두고 함께 씁니다.</dd></div>
-              </dl>
-              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.974644,127.20772" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="spot-panel" id="spot-school" role="tabpanel" aria-labelledby="spot-tab-school" hidden>
-            <figure class="spot-fig">
-              <img src="assets/spot-gosanhs.jpg" alt="고산고등학교 교사 전경" width="960" height="720" loading="lazy">
-              <figcaption>사진 · 디지털완주문화대전</figcaption>
-            </figure>
-            <div class="spot-body">
-              <p class="spot-tag">고산 · 학교 안</p>
-              <h3>고산고등학교</h3>
-              <dl class="spot-info">
-                <div><dt>주소</dt><dd>완주군 고산면 고산천로 551-23</dd></div>
-                <div><dt>운영</dt><dd>학교 안에서 운영합니다. 2024년부터 학생들과 대여·반납을 시험 운영해 왔습니다.</dd></div>
-                <div><dt>반납</dt><dd>여기서 빌린 우산은 <b>학교로 돌려놓는</b> 규칙입니다.</dd></div>
-              </dl>
-              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.98185,127.198406" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-
-          <article class="spot-panel" id="spot-nh" role="tabpanel" aria-labelledby="spot-tab-nh" hidden>
-            <figure class="spot-fig">
-              <img src="assets/spot-gosannh.jpg" alt="고산농협 농산물종합유통센터(웰컴센터) 건물과 간판" width="1100" height="825" loading="lazy">
-              <figcaption>사진 · 네이버 블로그 (2026. 5.)</figcaption>
-            </figure>
-            <div class="spot-body">
-              <p class="spot-tag">고산 · 하나로마트</p>
-              <h3>고산농협</h3>
-              <dl class="spot-info">
-                <div><dt>주소</dt><dd>완주군 고산면 고산로 77</dd></div>
-                <div><dt>운영</dt><dd>하나로마트(웰컴센터)에 우산 꽂이를 두었습니다. 장 보러 오실 때 우산이 있는지 한 번 봐 주세요.</dd></div>
-              </dl>
-              <a class="btn btn-line spot-map" href="https://www.google.com/maps/search/?api=1&amp;query=35.975256,127.205479" target="_blank" rel="noopener">지도에서 보기 <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <p class="foot-note">빌린 우산은 가까운 거점 어디에나 돌려놓으실 수 있습니다. 고산고등학교에서 빌린 우산만 학교로 돌려놓습니다.</p>
-</div>
-  </section>
-
-
-<section class="sec paper" id="market">
-    <div class="wrap">
-      <div class="mtea">
-        <div class="mtea-t">
-          <p class="kicker">되살림 마켓</p>
-          <h2>되살림과 연결된<br>가게·브랜드</h2>
-          <p>우산나무·되살림공유연구소와 함께 자원 순환을 실천하고 협력하는 업사이클링·친환경 기업과 가게, 고쳐 쓰고 나누는 수리·공유 작업장, 생태관광 여행사를 소개합니다. 우리가 만들거나 파는 것이 아니라, 각 협력사의 공식 페이지로 바로 연결하는 자리입니다.</p>
-          <div class="mtea-b">
-            <span class="mtea-n"><b>9</b>곳 · 업사이클링·친환경·제로웨이스트·수리·공유·생태관광</span>
-            <a class="btn btn-solid mtea-go" href="../market/">되살림 마켓 열기 <span class="ar" aria-hidden="true">→</span></a>
-            <button class="mtea-week" type="button" id="mteaWeek" hidden><span class="sp" aria-hidden="true">✨</span> <span>이번 주 새로 온 <b id="mteaWeekN">3</b>곳 보기</span></button>
+      <div class="abt">
+        <div class="abt-t">
+          <p class="kicker">단체·플랫폼 소개</p>
+          <h2 id="aboutTeaserTitle">작은 수리에서 시작해,<br>지역이 함께 쓰는 플랫폼</h2>
+          <p>되살림공유연구소는 버려지는 우산 하나에서 시작한 비영리단체입니다. 고장 난 우산을 고쳐 다시 쓰는 일에서 출발해, 지역의 수리·공유·새활용 자원을 잇는 활동으로 넓혀 왔습니다.</p>
+          <p>이 홈페이지는 연구소가 운영하는 <b>되살림공유플랫폼</b>입니다. 지도·마켓·우산나무 안내는 누구나 무료로 보고 쓰고, 올리는 곳은 공개 자료로 확인한 곳만 근거와 확인 날짜를 붙여 싣습니다.</p>
+          <div class="abt-act">
+            <a class="btn btn-solid" href="about/">연구소 소개 자세히 보기 <span class="ar" aria-hidden="true">→</span></a>
+            <a class="btn btn-line" href="http://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">카카오톡 채널</a>
           </div>
         </div>
-        <ul class="mtea-ph" aria-hidden="true">
-          <li><img src="assets/market-4-cancarnayu-th.jpg" alt="" width="480" height="480" loading="lazy"></li>
-          <li><img src="assets/market-3-neoljang-th.jpg" alt="" width="480" height="480" loading="lazy"></li>
-          <li><img src="assets/market-2-8reen-th.jpg" alt="" width="480" height="480" loading="lazy"></li>
-          <li><img src="assets/market-1-drhaskin-th.jpg" alt="" width="480" height="480" loading="lazy"></li>
+        <ul class="abt-facts">
+          <li><b>비영리</b><span>되살림공유연구소 · 고유번호 622-82-69955</span></li>
+          <li><b>2024</b><span>고산고등학교 공유우산 시범 운영</span></li>
+          <li><b>173곳</b><span>되살림순환지도 (2026년 12월 현재)</span></li>
+          <li><b>2014</b><span>우산천·헌 옷 업사이클링 시작</span></li>
         </ul>
       </div>
-      <p class="foot-note">사진은 각 가게의 공식 페이지에서 받았습니다. 가게마다 공식 홈페이지·스토어·블로그로 연결하며, 함께 협력하실 기업·가게는 <a class="inline-link" href="../market/#submit">되살림 마켓</a>에서 편히 연락 주세요.</p>
     </div>
   </section>
 
@@ -793,743 +559,6 @@
     </div>
   </section>
 
-
-  <!-- ── 단체·플랫폼 소개 ────────────────── -->
-  <section class="sec" id="about">
-    <div class="wrap">
-      <div class="sec-tit">
-        <p class="kicker">단체·플랫폼 소개</p>
-        <h2>작은 수리에서 시작해,<br>지역이 함께 쓰고 가꾸는 플랫폼</h2>
-      </div>
-      <div class="cols">
-        <div>
-          <p>되살림공유연구소는 버려지는 우산 하나에서 시작했습니다. 고장 난 우산을 고쳐 다시 쓰고 이웃이 함께 빌려 쓰는 일에서 출발해, 지역의 수리·공유·새활용 자원을 잇는 활동으로 넓혀 왔습니다.</p>
-          <p>이 홈페이지는 연구소가 운영하는 <b>되살림공유플랫폼</b>입니다. 우산나무(수리·공유), 되살림순환지도, 되살림 마켓, 다회용기 순환을 한자리에 모아, 지역의 가게·기관·주민이 같은 정보를 보고 함께 쓰는 공식 창구로 열어 두었습니다.</p>
-          <p>운영 원칙은 세 가지입니다. 지도·마켓·우산나무 안내는 누구나 무료로 보고 쓰고, 올리는 곳은 공개 자료로 확인한 곳만 근거와 확인 날짜를 붙여 싣고, 함께하는 가게·기관에는 입점료나 판매·정산 의무를 두지 않습니다.</p>
-          <p>작은 수리 한 번이 지역의 자산이 되도록, 이 플랫폼은 한 개인이나 한 단체의 몫으로 닫아 두지 않고, 지역 사회가 함께 쓰고 가꾸는 열린 순환 플랫폼으로 열어 놓습니다.</p>
-          <p>2024년 고산고등학교에서 공유우산 대여·반납 시스템을 시범 운영했고, 2026년 12월 현재 되살림순환지도에 전국 173곳(전북 132곳)의 되살림 공간을 올려 두었습니다. 거점의 우산을 살피고 안내판을 붙이고 지도의 확인 날짜를 갱신하는 일, 수리·공유·업사이클링 강의와 자문, 협력할 가게·기관과의 역할·비용 협의를 연구소가 맡아 진행합니다.</p>
-          <figure class="people-comic" id="peopleComic">
-            <div class="pc-frame">
-              <img src="assets/team-intro-4cut.jpg" alt="되살림공유연구소·되살림공유플랫폼 활동 4컷 만화 — 우산을 고치는 모습, 다회용기를 빌려 쓰고 돌려주는 모습, 학교에서 되살림을 이야기하는 강의, 아이디어를 사업으로 함께 다듬는 자문" width="1200" height="1448" loading="lazy" onerror="this.closest('.people-comic').classList.add('noimg')">
-              <span class="pc-ph">단체 활동 4컷 만화를 준비하고 있습니다</span>
-            </div>
-            <figcaption>되살림공유연구소·되살림공유플랫폼 활동 4컷 만화</figcaption>
-          </figure>
-        </div>
-        <div class="creds-box">
-          <h3>활동 프로필</h3>
-          <ul class="creds">
-            <li><b>되살림공유연구소</b><span>비영리단체 · 고유번호 622-82-69955</span></li>
-            <li><b>고산농협 · 고산고등학교 공유우산 시범 운영</b><span>2024년 · 대여·반납 시스템</span></li>
-            <li><b>되살림순환지도</b><span>2026년 12월 현재 · 173곳</span></li>
-            <li><b>완주군 다회용기 대여 사업 (2023년부터)</b><span>공유마을사회적협동조합을 통해 진행 · 조합은 별개 법인</span></li>
-            <li><b>우산천·헌 옷 업사이클링 (2014년부터)</b><span>우산천·데님 등 헌 옷을 활용한 활동</span></li>
-            <li><b>되살림 · 업사이클링 · 수리수선 활동</b></li>
-            <li><b>자전거 발전 솜사탕 체험교육</b></li>
-            <li><b>업사이클링 · 되살림 · 공유 강의 및 컨설팅</b></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ── 활동 만화 ─────────────────────────── -->
-  <section class="sec paper" id="activity">
-    <div class="wrap">
-      <div class="sec-tit">
-        <p class="kicker">되살림공유연구소</p>
-        <h2>활동 소개</h2>
-        <p>직접 해 본 일을 만화와 영상, 사진으로 남겼습니다. 계속 늘어납니다.</p>
-      </div>
-
-      <h3 class="act-t">활동 만화</h3>
-
-      <div class="cbook" id="comicBook">
-        <h3 class="cbook-t" id="bookTitle">중학교 축제 다회용컵, 왜 못 썼을까?</h3>
-        <div class="cbook-frame" id="bookFrame">
-          <img id="bookImg" src="assets/comic-festival-cup-4cut.jpg" alt="중학교 축제 다회용컵 4컷 만화. 1컷 축제 때 다회용컵을 빌릴 수 있느냐고 묻는 아이, 2컷 다회용컵을 빌릴 수 있다는 걸 알게 된 어머니, 3컷 분실 부담 때문에 어쩔 수 없이 일회용컵을 쓰는 축제 부스, 4컷 교육청이 대여비를 지원하고 학교가 반납 훈련을 하면 다회용컵을 돌려 쓸 수 있다는 마무리" width="1024" height="1024" loading="lazy" tabindex="0" role="button" aria-label="다음 만화 보기">
-          <button class="bk-nav bk-prev" id="bkPrev" type="button" aria-label="이전 만화" aria-controls="bookFrame" hidden>←</button>
-          <button class="bk-nav bk-next" id="bkNext" type="button" aria-label="다음 만화" aria-controls="bookFrame" hidden>→</button>
-        </div>
-        <p class="cbook-d" id="bookDesc">분실 부담 때문에 일회용을 사게 되는 자리에서, 무엇이 갖춰지면 다회용으로 돌아오는지 담은 4컷 만화입니다. (2026년 12월)</p>
-        <div class="cbook-bar" id="bookBar" hidden>
-          <span class="bk-count" id="bkCount">1 / 5</span>
-        </div>
-      </div>
-
-      <a class="cbook-add" href="add/?t=comic" target="_blank" rel="noopener">
-        <span class="plus" aria-hidden="true">+</span>
-        <span class="cbook-add-tx">
-          <b>사진 더하기</b>
-          <span>웹에서 바로 만화 사진을 첨부해 올립니다</span>
-        </span>
-      </a>
-
-
-      <script>
-      (function(){
-        var titleEl = document.getElementById('bookTitle');
-        var imgEl = document.getElementById('bookImg');
-        var descEl = document.getElementById('bookDesc');
-        var countEl = document.getElementById('bkCount');
-        var prev = document.getElementById('bkPrev');
-        var next = document.getElementById('bkNext');
-        var frame = document.getElementById('bookFrame');
-        var bar = document.getElementById('bookBar');
-        if (!titleEl || !imgEl || !prev || !next) return;
-
-        var items = [];
-        var at = 0;
-
-        function paint(){
-          var it = items[at];
-          if (!it) return;
-          titleEl.textContent = it.title || '';
-          imgEl.src = it.img;
-          imgEl.alt = it.alt || it.title || '';
-          if (it.w) imgEl.setAttribute('width', it.w);
-          if (it.h) imgEl.setAttribute('height', it.h);
-          descEl.textContent = it.desc || '';
-          descEl.hidden = !it.desc;
-          countEl.textContent = (at + 1) + ' / ' + items.length;
-          var many = items.length > 1;
-          if (bar) bar.hidden = !many;
-          prev.hidden = !many;
-          next.hidden = !many;
-          prev.disabled = !many;
-          next.disabled = !many;
-          if (many){
-            var nx = items[(at + 1) % items.length];
-            var pre = new Image();
-            pre.src = nx.img;
-          }
-        }
-
-        function go(step){
-          if (items.length < 2) return;
-          at = (at + step + items.length) % items.length;
-          paint();
-        }
-
-        prev.addEventListener('click', function(){ go(-1); });
-        next.addEventListener('click', function(){ go(1); });
-
-        function bigView(){
-          if (!window.__lbOpen) return;
-          var list = items.map(function(it, i){
-            return { src: it.img, alt: it.alt || it.title || '', title: it.title || '',
-                     name: '우산나무-활동만화-' + (i + 1) };
-          });
-          window.__lbOpen(list, at);
-        }
-        imgEl.addEventListener('click', function(){ go(1); });
-        imgEl.addEventListener('keydown', function(e){
-          if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); go(1); }
-        });
-
-        document.addEventListener('keydown', function(e){
-          if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-          if (!frame) return;
-          var r = frame.getBoundingClientRect();
-          if (r.bottom < 0 || r.top > window.innerHeight) return;
-          e.preventDefault();
-          go(e.key === 'ArrowRight' ? 1 : -1);
-        });
-
-        var x0 = null;
-        frame.addEventListener('touchstart', function(e){
-          if (e.touches.length === 1) x0 = e.touches[0].clientX;
-        }, { passive: true });
-        frame.addEventListener('touchend', function(e){
-          if (x0 === null) return;
-          var dx = e.changedTouches[0].clientX - x0;
-          x0 = null;
-          if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1);
-        });
-        frame.addEventListener('touchcancel', function(){ x0 = null; });
-
-        if (!window.fetch) return;
-        fetch('comics.json?t=' + Date.now(), { cache: 'no-store' })
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(d){
-            if (!d || !d.items || !d.items.length) return;
-            items = d.items;
-            at = 0;
-            paint();
-          })
-          .catch(function(){});
-      })();
-
-      (function(){
-        var v = document.querySelector('.clip-v');
-        if (!v || !window.matchMedia) return;
-        v.addEventListener('pointerdown', function(){
-          if (window.matchMedia('(min-width: 720px)').matches && !v.getAttribute('data-hd')){
-            var full = v.getAttribute('data-full');
-            if (full){
-              v.setAttribute('data-hd', '1');
-              v.setAttribute('src', full);
-            }
-          }
-        }, { once: true });
-      })();
-      </script>
-    </div>
-  </section>
-
-
-  <!-- ── 되살림 마켓 ───────────────────────── -->
-
-  <section class="sec paper act-sub" id="scenes">
-    <div class="wrap">
-      <div class="sec-tit">
-        <h3 class="act-t">활동 사진</h3>
-        <p>거점과 작업 자리에서 직접 찍은 사진입니다. 우산을 꽂아 두고, 이름표를 달고, 천을 잘라 다시 쓰는 일이 이렇게 이어집니다.</p>
-      </div>
-      <ul class="scenes" id="sceneList">
-        <li class="s-item" data-id="s1" data-img="assets/usan-stand.jpg" data-title="청촌방앗간 거점 — 우산 꽂이와 안내판">
-          <figure>
-            <img src="assets/usan-stand.jpg" alt="청촌방앗간 거점의 우산 꽂이와 ‘우리 동네 공유우산’ 안내판, 우산마다 번호표가 붙어 있음" width="1200" height="1600" loading="lazy">
-            <span class="s-num" aria-hidden="true">1</span>
-            <figcaption>청촌방앗간 거점 — 우산 꽂이와 안내판</figcaption>
-          </figure>
-        </li>
-        <li class="s-item" data-id="e1" data-img="assets/scene-ecobag-todak.jpg" data-title="토닥토닥에 보낸 우산천 에코백">
-          <figure>
-            <img src="assets/scene-ecobag-todak.jpg" alt="우산천으로 만든 패치를 붙인 에코백 여러 개 — 토닥토닥에 보낸 우산천 에코백" width="1200" height="1600" loading="lazy">
-            <span class="s-num" aria-hidden="true">2</span>
-            <figcaption>토닥토닥에 보낸 우산천 에코백</figcaption>
-          </figure>
-        </li>
-        <li class="s-item" data-id="s2" data-img="assets/usan-rack.jpg" data-title="거점 문 옆 우산 꽂이">
-          <figure>
-            <img src="assets/usan-rack.jpg" alt="거점 출입문 옆 우산 꽂이에 꽂힌 여러 우산 — 우산마다 번호표가 붙어 있음" width="1200" height="1600" loading="lazy">
-            <span class="s-num" aria-hidden="true">3</span>
-            <figcaption>거점 문 옆 우산 꽂이</figcaption>
-          </figure>
-        </li>
-        <li class="s-item" data-id="s3" data-img="assets/scene-tags.jpg" data-title="우산나무 이름표를 단 우산">
-          <figure>
-            <img src="assets/scene-tags.jpg" alt="‘우산나무’ 이름표를 단 우산 여러 자루와 이름표 뭉치" width="520" height="650" loading="lazy">
-            <span class="s-num" aria-hidden="true">4</span>
-            <figcaption>우산나무 이름표를 단 우산</figcaption>
-          </figure>
-        </li>
-        <li class="s-item" data-id="s4" data-img="assets/usan-cutting.jpg" data-title="우산천을 자르는 작업">
-          <figure>
-            <img src="assets/usan-cutting.jpg" alt="우산천을 가위로 자르는 작업 — 잘린 원단 조각과 ‘우산나무’ 라벨" width="1200" height="1600" loading="lazy">
-            <span class="s-num" aria-hidden="true">5</span>
-            <figcaption>우산천을 자르는 작업</figcaption>
-          </figure>
-        </li>
-        <li class="s-item" data-id="s5" data-img="assets/usan-holder-cup.jpg" data-title="우산천으로 만든 컵홀더">
-          <figure>
-            <img src="assets/usan-holder-cup.jpg" alt="검정 우산천으로 만든 컵홀더 두 개 — 텀블러와 일회용 컵에 끼운 모습" width="1400" height="1050" loading="lazy">
-            <span class="s-num" aria-hidden="true">6</span>
-            <figcaption>우산천으로 만든 컵홀더</figcaption>
-          </figure>
-        </li>
-        <li class="s-add">
-          <a href="add/?t=scene" target="_blank" rel="noopener">
-            <span class="plus" aria-hidden="true">+</span>
-            <span class="t">사진 더하기</span>
-          </a>
-        </li>
-      </ul>
-      <nav class="scene-pager" id="scenePager" aria-label="활동 사진 페이지"></nav>
-      <script>
-      (function(){
-        var list = document.getElementById('sceneList');
-        var pager = document.getElementById('scenePager');
-        if (!list) return;
-        var PER = 4;
-        var curPage = 1;
-        function renderPage(p){
-          var kids = Array.prototype.slice.call(list.children);
-          var photoCount = list.querySelectorAll('.s-item').length;
-          var totalPages = Math.max(1, Math.ceil(kids.length / PER));
-          curPage = Math.max(1, Math.min(p, totalPages));
-          var start = (curPage - 1) * PER;
-          var end = start + PER;
-          kids.forEach(function(el, idx){
-            el.style.display = (idx >= start && idx < end) ? '' : 'none';
-          });
-          if (!pager) return;
-          pager.innerHTML = '';
-          if (totalPages <= 1){
-            pager.style.display = 'none';
-            return;
-          }
-          pager.style.display = '';
-          function mkBtn(label, target, dis, active){
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'sp-btn' + (active ? ' on' : '');
-            b.textContent = label;
-            b.disabled = !!dis;
-            if (!dis && !active){
-              b.addEventListener('click', function(){ renderPage(target); });
-            }
-            return b;
-          }
-          pager.appendChild(mkBtn('‹', curPage - 1, curPage <= 1, false));
-          for (var i = 1; i <= totalPages; i++){
-            pager.appendChild(mkBtn(String(i), i, false, i === curPage));
-          }
-          pager.appendChild(mkBtn('›', curPage + 1, curPage >= totalPages, false));
-          var info = document.createElement('span');
-          info.className = 'sp-info';
-          info.textContent = '총 ' + photoCount + '장';
-          pager.appendChild(info);
-        }
-        renderPage(1);
-        if (!window.fetch || !window.Promise) return;
-        function sig(items){
-          return items.map(function(it){ return (it.img||'') + '|' + (it.title||''); }).join('\n');
-        }
-        function current(){
-          var out = [];
-          Array.prototype.forEach.call(list.querySelectorAll('.s-item'), function(li){
-            out.push({ img: li.getAttribute('data-img') || '', title: li.getAttribute('data-title') || '' });
-          });
-          return out;
-        }
-        function tile(it, n){
-          var li = document.createElement('li');
-          li.className = 's-item';
-          li.setAttribute('data-id', it.id || '');
-          li.setAttribute('data-img', it.img || '');
-          li.setAttribute('data-title', it.title || '');
-          var fig = document.createElement('figure');
-          var im = document.createElement('img');
-          im.src = it.img;
-          im.alt = it.alt || it.title || '';
-          im.loading = 'lazy';
-          var num = document.createElement('span');
-          num.className = 's-num';
-          num.setAttribute('aria-hidden', 'true');
-          num.textContent = String(n);
-          var cap = document.createElement('figcaption');
-          cap.textContent = it.title || '';
-          fig.appendChild(im);
-          fig.appendChild(num);
-          fig.appendChild(cap);
-          li.appendChild(fig);
-          return li;
-        }
-        fetch('scenes.json?t=' + Date.now(), { cache: 'no-store' })
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(data){
-            if (!data || !data.items || !data.items.length) return;
-            if (sig(data.items) === sig(current())) { renderPage(curPage); return; }
-            var add = list.querySelector('.s-add');
-            while (list.firstChild) list.removeChild(list.firstChild);
-            data.items.forEach(function(it, i){ list.appendChild(tile(it, i + 1)); });
-            if (add) list.appendChild(add);
-            renderPage(curPage);
-          })
-          .catch(function(){});
-      })();
-      </script>
-    </div>
-  </section>
-
-
-<section class="sec paper act-sub" id="activity-video">
-    <div class="wrap">
-      <div class="clips" id="clips">
-        <div class="clips-head">
-          <h3 class="act-t">활동 영상</h3>
-          <p>현장에서 찍은 짧은 영상입니다. 클립도 계속 늘립니다.</p>
-        </div>
-        <ul class="clip-grid" id="clipList">
-          <li class="clip-card" data-id="v1"
-            data-src="assets/umbrella-upcycling-hl-m.mp4"
-            data-title="우산천에 우산나무 이름표를 다는 작업"
-            data-desc="재봉틀로 이름표를 달고 실밥을 다듬는 손작업을 16초로 담았습니다."
-            data-w="1280" data-h="720" data-dur="16.6"
-            data-poster="assets/umbrella-upcycling-poster.jpg"
-            data-full="assets/umbrella-upcycling-hl.mp4">
-            <figure>
-              <div class="clip-frame">
-                <video class="clip-v" controls preload="none" playsinline
-                  poster="assets/umbrella-upcycling-poster.jpg"
-                  src="assets/umbrella-upcycling-hl-m.mp4"
-                  data-full="assets/umbrella-upcycling-hl.mp4"
-                  data-m="assets/umbrella-upcycling-hl-m.mp4"
-                  width="1280" height="720"></video>
-                <span class="s-num" aria-hidden="true">1</span>
-                <span class="clip-play" aria-hidden="true"></span>
-                <span class="clip-len" aria-hidden="true">00:16</span>
-              </div>
-              <figcaption>
-                <b>우산천에 우산나무 이름표를 다는 작업</b>
-                <span>재봉틀로 이름표를 달고 실밥을 다듬는 손작업을 16초로 담았습니다.</span>
-              </figcaption>
-            </figure>
-          </li>
-          <li class="clip-add">
-            <a href="add/?t=video" target="_blank" rel="noopener">
-              <span class="plus" aria-hidden="true">+</span>
-              <span class="t">영상 더하기</span>
-              <span class="s">휴대폰 사진첩에서 영상을 바로 첨부합니다</span>
-            </a>
-          </li>
-        </ul>
-        <nav class="scene-pager" id="clipPager" aria-label="활동 영상 페이지"></nav>
-      </div>
-      <script>
-      (function(){
-        var list = document.getElementById('clipList');
-        var pager = document.getElementById('clipPager');
-        if (!list) return;
-        var PER = 2;
-        var curPage = 1;
-        function renderPage(p){
-          var kids = Array.prototype.slice.call(list.children);
-          var clipCount = list.querySelectorAll('.clip-card').length;
-          var totalPages = Math.max(1, Math.ceil(kids.length / PER));
-          curPage = Math.max(1, Math.min(p, totalPages));
-          var start = (curPage - 1) * PER;
-          var end = start + PER;
-          kids.forEach(function(el, idx){
-            el.style.display = (idx >= start && idx < end) ? '' : 'none';
-          });
-          if (!pager) return;
-          pager.innerHTML = '';
-          if (totalPages <= 1){
-            pager.style.display = 'none';
-            return;
-          }
-          pager.style.display = '';
-          function mkBtn(label, target, dis, active){
-            var b = document.createElement('button');
-            b.type = 'button';
-            b.className = 'sp-btn' + (active ? ' on' : '');
-            b.textContent = label;
-            b.disabled = !!dis;
-            if (!dis && !active){
-              b.addEventListener('click', function(){ renderPage(target); });
-            }
-            return b;
-          }
-          pager.appendChild(mkBtn('‹', curPage - 1, curPage <= 1, false));
-          for (var i = 1; i <= totalPages; i++){
-            pager.appendChild(mkBtn(String(i), i, false, i === curPage));
-          }
-          pager.appendChild(mkBtn('›', curPage + 1, curPage >= totalPages, false));
-          var info = document.createElement('span');
-          info.className = 'sp-info';
-          info.textContent = '총 ' + clipCount + '편';
-          pager.appendChild(info);
-        }
-        renderPage(1);
-        if (!window.fetch || !window.Promise) return;
-        function sig(items){
-          return items.map(function(it){
-            return [it.src || '', it.title || '', it.desc || '', it.w || '', it.h || '',
-                    it.poster || '', it.full || ''].join('|');
-          }).join('\n');
-        }
-        function current(){
-          var out = [];
-          Array.prototype.forEach.call(list.querySelectorAll('.clip-card'), function(li){
-            out.push({
-              src: li.getAttribute('data-src') || '',
-              title: li.getAttribute('data-title') || '',
-              desc: li.getAttribute('data-desc') || '',
-              w: li.getAttribute('data-w') || '',
-              h: li.getAttribute('data-h') || '',
-              poster: li.getAttribute('data-poster') || '',
-              full: li.getAttribute('data-full') || ''
-            });
-          });
-          return out;
-        }
-        function mmss(sec){
-          var s = Math.floor(Number(sec) || 0);
-          var m = Math.floor(s / 60);
-          s = s % 60;
-          return (m < 10 ? '0' + m : m) + ':' + (s < 10 ? '0' + s : s);
-        }
-        function hdSwap(v){
-          v.addEventListener('pointerdown', function(){
-            if (window.matchMedia && window.matchMedia('(min-width: 720px)').matches && !v.getAttribute('data-hd')){
-              var full = v.getAttribute('data-full');
-              if (full){
-                v.setAttribute('data-hd', '1');
-                v.setAttribute('src', full);
-              }
-            }
-          });
-        }
-        function bindPlay(v){
-          v.addEventListener('play', function(){ var f = v.closest('.clip-frame'); if (f) f.classList.add('is-playing'); });
-          v.addEventListener('ended', function(){ var f = v.closest('.clip-frame'); if (f) f.classList.remove('is-playing'); });
-        }
-        function tile(it, n){
-          var li = document.createElement('li');
-          li.className = 'clip-card';
-          li.setAttribute('data-id', it.id || '');
-          li.setAttribute('data-src', it.src || '');
-          li.setAttribute('data-title', it.title || '');
-          li.setAttribute('data-desc', it.desc || '');
-          li.setAttribute('data-w', it.w || '');
-          li.setAttribute('data-h', it.h || '');
-          li.setAttribute('data-dur', it.dur || '');
-          if (it.poster) li.setAttribute('data-poster', it.poster);
-          if (it.full) li.setAttribute('data-full', it.full);
-
-          var fig = document.createElement('figure');
-          var frame = document.createElement('div');
-          frame.className = 'clip-frame';
-          var v = document.createElement('video');
-          v.className = 'clip-v';
-          v.controls = true;
-          v.preload = 'none';
-          v.setAttribute('playsinline', '');
-          v.src = it.src;
-          if (it.poster) v.setAttribute('poster', it.poster);
-          if (it.full){
-            v.setAttribute('data-full', it.full);
-            hdSwap(v);
-          }
-          if (it.w && it.h){
-            v.setAttribute('width', it.w);
-            v.setAttribute('height', it.h);
-            v.style.aspectRatio = it.w + ' / ' + it.h;
-          }
-          if (it.title) v.setAttribute('aria-label', it.alt || it.title);
-          bindPlay(v);
-          frame.appendChild(v);
-          var pl = document.createElement('span');
-          pl.className = 'clip-play';
-          pl.setAttribute('aria-hidden', 'true');
-          frame.appendChild(pl);
-          var num = document.createElement('span');
-          num.className = 's-num';
-          num.setAttribute('aria-hidden', 'true');
-          num.textContent = String(n);
-          frame.appendChild(num);
-          if (it.dur){
-            var len = document.createElement('span');
-            len.className = 'clip-len';
-            len.setAttribute('aria-hidden', 'true');
-            len.textContent = mmss(it.dur);
-            frame.appendChild(len);
-          }
-          fig.appendChild(frame);
-          var cap = document.createElement('figcaption');
-          var b = document.createElement('b');
-          b.textContent = it.title || '';
-          cap.appendChild(b);
-          if (it.desc){
-            var sp = document.createElement('span');
-            sp.textContent = it.desc;
-            cap.appendChild(sp);
-          }
-          fig.appendChild(cap);
-          li.appendChild(fig);
-          return li;
-        }
-        fetch('clips.json?t=' + Date.now(), { cache: 'no-store' })
-          .then(function(r){ return r.ok ? r.json() : null; })
-          .then(function(data){
-            if (!data || !data.items || !data.items.length) return;
-            if (sig(data.items) === sig(current())) { renderPage(curPage); return; }
-            var add = list.querySelector('.clip-add');
-            while (list.firstChild) list.removeChild(list.firstChild);
-            data.items.forEach(function(it, i){ list.appendChild(tile(it, i + 1)); });
-            if (add) list.appendChild(add);
-            renderPage(curPage);
-          })
-          .catch(function(){});
-        Array.prototype.forEach.call(document.querySelectorAll('.clip-v[data-full]'), hdSwap);
-        Array.prototype.forEach.call(list.querySelectorAll('.clip-v'), bindPlay);
-      })();
-      </script>
-    </div>
-    </div>
-  </section>
-
-
-  <!-- ── 이용 방법과 비용 ───────────────────── -->
-  <section class="sec" id="guide">
-    <div class="wrap">
-      <div class="sec-tit">
-        <p class="kicker">비용</p>
-        <h2>이용 방법과 비용</h2>
-        <p>2026년 12월 거점 안내판에 적어 둔 기준입니다. 인원과 기간, 준비물에 따라 달라지는 일은 상의해서 정합니다.</p>
-      </div>
-
-      <div class="table-wrap">
-        <table class="ptable">
-          <caption>프로그램별 내용과 비용</caption>
-          <thead>
-            <tr>
-              <th scope="col">프로그램</th>
-              <th scope="col">내용</th>
-              <th scope="col">비용</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row">공유우산 대여·반납</th>
-              <td data-th="내용">거점에서 빌리고 가까운 거점에 반납. 회원가입·앱 설치 없이</td>
-              <td data-th="비용" class="cost">무료</td>
-            </tr>
-            <tr>
-              <th scope="row">우산 수리·수선</th>
-              <td data-th="내용">QR·카카오톡 사진으로 접수, 고장 부위 확인 뒤 수리</td>
-              <td data-th="비용" class="cost">2,000원부터</td>
-            </tr>
-            <tr>
-              <th scope="row">우산천 업사이클링</th>
-              <td data-th="내용">버린 우산천으로 컵홀더, 안 입는 꽃무늬 옷 천으로 병 커버 제작 (판매 계획 없음)</td>
-              <td data-th="비용" class="cost">문의</td>
-            </tr>
-            <tr>
-              <th scope="row">되살림순환지도</th>
-              <td data-th="내용">지역 되살림 공간 173곳 등재·안내, 확인 날짜 갱신</td>
-              <td data-th="비용" class="cost">무료</td>
-            </tr>
-            <tr>
-              <th scope="row">다회용기</th>
-              <td data-th="내용">학교 축제·기관 행사 대여·세척 연결, 반납 동선 설계</td>
-              <td data-th="비용" class="cost">문의</td>
-            </tr>
-            <tr>
-              <th scope="row">강의</th>
-              <td data-th="내용">되살림·업사이클링·공유 주제, 학교·기관 대상</td>
-              <td data-th="비용" class="cost">문의</td>
-            </tr>
-            <tr>
-              <th scope="row">자문</th>
-              <td data-th="내용">아이디어를 사업으로 다듬는 자문</td>
-              <td data-th="비용" class="cost">문의</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-
-      </div>
-      <p class="foot-note">고칠 수 있는 범위와 걸리는 기간은 우산 상태에 따라 다릅니다.</p>
-    </div>
-  </section>
-
-
-  <!-- ── 자주 묻는 질문 ────────────────────── -->
-  <section class="sec paper" id="faq">
-    <div class="wrap">
-      <div class="sec-tit">
-        <p class="kicker">묻고 답하기</p>
-        <h2>자주 묻는 질문</h2>
-        <p>거점과 수리, 되살림순환지도에 대해 가장 많이 받는 질문입니다.</p>
-      </div>
-      <div class="faq">
-        <details>
-          <summary><span class="q">Q</span>완주에서 공유우산은 어디서 빌릴 수 있나요?</summary>
-          <div class="a">
-            <p>거점은 <a class="inline-link" href="#partners">‘함께 하는 곳’</a>에 적어 두었습니다. 율소리카페, 청촌방앗간, 고산고등학교(학교내 운영), 고산농협 네 곳입니다. 우산 손잡이 택에 적힌 번호와 연락처를 넣으면 빌리실 수 있습니다. 고산농협은 방문하실 때 우산 꽂이를 확인해 주세요.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>빌린 우산은 꼭 빌린 곳에 돌려줘야 하나요?</summary>
-          <div class="a">
-            <p>가까운 거점 어디에나 반납하실 수 있습니다. 다만 고산고등학교(학교내 운영)에서 빌린 우산은 학교로 돌려놓는 규칙입니다.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>공유우산은 돈을 내야 하나요?</summary>
-          <div class="a">
-            <p>동네 주민과 방문자 누구나 무료로 이용하실 수 있습니다. 우산 수리는 우산 상태에 따라 2,000원부터입니다.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>고장 난 우산은 어떻게 맡기나요?</summary>
-          <div class="a">
-            <p>거점 안내판의 ‘우산수선’ QR로 고장 부위를 체크해 접수하시거나, 카카오톡 채널 ‘되살림공유연구소’로 우산 사진을 보내 주세요. 고칠 수 있는 범위와 걸리는 기간은 우산 상태에 따라 다릅니다.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>되살림순환지도에 없는 가게를 알려 주려면 어떻게 하나요?</summary>
-          <div class="a">
-            <p>되살림순환지도 카드의 <a class="inline-link" href="https://docs.google.com/forms/d/e/1FAIpQLSc0KXo0djw4wkgPJXeRNmouBmPUXA06YrhwbipD315TBmHJYg/viewform" target="_blank" rel="noopener">‘되살림 정보 수정 요청’</a>으로 알려 주세요. 확인한 뒤 반영합니다. 방문해 보시고 없어진 곳을 알려 주시는 것도 큰 도움이 됩니다.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>다회용기 도입 상담도 받을 수 있나요?</summary>
-          <div class="a">
-            <p>학교 축제나 기관 행사처럼 다회용기가 필요한 자리라면 규모에 맞는 대여처와 세척처, 반납 동선을 함께 정리해 드립니다. 날짜와 인원, 대상만 알려 주세요.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>아이디어나 사업 상담도 받을 수 있나요?</summary>
-          <div class="a">
-            <p>공유경제·지역순환 쪽 아이디어라면 카카오톡 채널이나 메일로 1차 상담을 하고, 필요하면 실행 순서와 이해관계자, 예산 구조를 서면으로 정리해 드립니다.</p>
-          </div>
-        </details>
-        <details>
-          <summary><span class="q">Q</span>뜻을 같이할 가게·기관은 어떻게 참여하나요?</summary>
-          <div class="a">
-            <p>거점으로 우산을 두고 싶은 가게, 안내판과 부착택, QR 기록을 함께 쓰실 기관은 카카오톡 채널로 연락 주세요. 역할과 비용은 상의해서 정합니다.</p>
-          </div>
-        </details>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ── 문의 ──────────────────────────────── -->
-  <section class="sec" id="contact">
-    <div class="wrap">
-      <div class="contact">
-        <div class="contact-in">
-          <div>
-            <h2>거점이 되고 싶은 가게,<br>함께할 기관을 기다립니다</h2>
-            <p>이 플랫폼은 지역 주민·가게·기관이 함께 쓰는 자리입니다. 우산을 둘 자리가 있거나, 되살림순환지도에 올릴 곳을 아시거나, 다회용기로 바꿔 볼 자리가 있다면 카카오톡 채널로 연락 주세요.</p>
-          </div>
-          <div class="links">
-            <a class="linkrow" href="http://pf.kakao.com/_lpxlWn/chat">
-              <span><b>카카오톡 채널</b><span>되살림공유연구소</span></span><span aria-hidden="true">→</span>
-            </a>
-            <a class="linkrow" href="https://www.daangn.com/kr/local-profile/8778tpx5mtye/">
-              <span><b>당근 비즈프로필</b><span>우산나무(되살림공유연구소)</span></span><span aria-hidden="true">→</span>
-            </a>
-            <a class="linkrow" href="../map/">
-              <span><b>되살림순환지도</b><span>2026년 12월 현재 173곳</span></span><span aria-hidden="true">→</span>
-            </a>
-            <a class="linkrow" href="https://usantree-revival-lab.github.io/usan-namu/">
-              <span><b>공유우산 대여·반납</b><span>QR로 빌리고 돌려주기</span></span><span aria-hidden="true">→</span>
-            </a>
-          </div>
-        </div>
-        <div class="org">
-          <span>되살림공유연구소</span>
-          <span>전라북도 완주군 고산면</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ── 마지막 문의 ──────────────────────── -->
-  <section class="sec paper" id="ask">
-    <div class="wrap">
-      <div class="ask-box">
-        <p class="kicker">문의</p>
-        <h2>우산 수리도, 거점도, 강의도<br>여기로 물어보세요</h2>
-        <p>방문 전에 카카오톡 채널로 먼저 이야기해 주시면 준비해 두겠습니다.</p>
-        <div class="pickup-act">
-          <a class="btn btn-solid" href="http://pf.kakao.com/_lpxlWn/chat">카카오톡 채널로 문의</a>
-        </div>
-        <p class="ask-addr">되살림공유연구소 · 전북 완주군 고산면 고산로 <span style="white-space:nowrap">147-9</span></p>
-      </div>
-    </div>
-  </section>
-
 </main>
 
 <script>
@@ -1565,6 +594,7 @@
   }catch(e){}
 })();
 </script>
+
 <!-- 비영리단체 고유번호와 문의 창구는 이 푸터 한 곳에 모읍니다. 개인 휴대폰 번호는 싣지 않습니다.
      0507 스마트콜 번호가 나오면 아래 .fc-mail 버튼을 <a class="fc-tel" href="tel:0507-0000-0000">로 바꿔 넣습니다. -->
 <footer class="foot">
@@ -1584,66 +614,24 @@
     <div class="foot-info">
       <p><b>되살림공유플랫폼</b> · 되살림공유연구소가 운영합니다</p>
       <p><b>되살림공유연구소</b> · 비영리단체 고유번호 622-82-69955</p>
-      <p>전라북도 완주군 고산면</p>
+      <p>전라북도 완주군 고산면 고산로 147-9</p>
       <p>카카오톡 채널 <a href="http://pf.kakao.com/_lpxlWn/chat">되살림공유연구소</a> · 당근 비즈프로필 <a href="https://www.daangn.com/kr/local-profile/8778tpx5mtye/">우산나무</a></p>
     </div>
     <nav class="foot-nav" aria-label="바로가기">
+      <a href="umbrella/">우산나무</a>
       <a href="../map/">되살림순환지도</a>
-      <a href="https://usantree-revival-lab.github.io/usan-namu/">공유우산 대여·반납</a>
-      <a href="https://blog.naver.com/revival_umbrella">블로그</a>
+      <a href="../market/">되살림 마켓</a>
+      <a href="about/">연구소 소개</a>
       <a href="../news/">되살림 소식</a>
+      <a href="https://usantree-revival-lab.github.io/usan-namu/">공유우산 대여·반납</a>
+      <a href="add/" target="_blank" rel="noopener">자료 올리기<span class="ar" aria-hidden="true"> ↗</span></a>
+      <a href="https://blog.naver.com/revival_umbrella">블로그</a>
     </nav>
   </div>
   <div class="wrap foot-bottom">
     <span>© 2026 되살림공유연구소 · 되살림공유플랫폼 (우산나무)</span>
   </div>
 </footer>
-
-<script>
-(function(){
-  var gnav = document.getElementById('gnav');
-  var burger = document.querySelector('.burger');
-  if (!burger || !gnav) return;
-  burger.addEventListener('click', function(){
-    var open = gnav.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-  });
-  gnav.addEventListener('click', function(e){
-    if (!e.target.closest('a')) return;
-    gnav.classList.remove('open');
-    burger.setAttribute('aria-expanded', 'false');
-  });
-  Array.prototype.forEach.call(document.querySelectorAll('.g-t'), function(btn){
-    btn.addEventListener('click', function(){
-      var g = btn.parentNode;
-      var open = g.classList.toggle('open');
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-      Array.prototype.forEach.call(document.querySelectorAll('.g'), function(other){
-        if (other !== g){
-          other.classList.remove('open');
-          var b = other.querySelector('.g-t');
-          if (b) b.setAttribute('aria-expanded','false');
-        }
-      });
-    });
-  });
-  document.addEventListener('click', function(e){
-    if (e.target.closest('.g')) return;
-    Array.prototype.forEach.call(document.querySelectorAll('.g'), function(g){
-      g.classList.remove('open');
-      var b = g.querySelector('.g-t');
-      if (b) b.setAttribute('aria-expanded','false');
-    });
-  });
-  document.addEventListener('keydown', function(e){
-    if (e.key !== 'Escape') return;
-    if (gnav.classList.contains('open')){
-      gnav.classList.remove('open');
-      burger.setAttribute('aria-expanded', 'false');
-    }
-  });
-})();
-</script>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="만화 크게 보기">
   <button class="lb-x" id="lbX" type="button" aria-label="닫기">✕</button>
@@ -1654,63 +642,6 @@
     <span class="lb-count" id="lbCount"></span>
   </div>
 </div>
-<script>
-(function(){
-  var lb=document.getElementById('lb'), img=document.getElementById('lbImg'), scr=document.getElementById('lbScroll');
-  var cnt=document.getElementById('lbCount'), dl=document.getElementById('lbDl');
-  if(!lb||!img) return;
-  var list=[], at=0;
-  function paint(){
-    var it=list[at]||{};
-    img.src=it.src; img.alt=it.alt||it.title||'';
-    if(dl){ dl.href=it.src; dl.setAttribute('download', (it.name||'우산나무-만화')+'.jpg'); }
-    cnt.textContent = list.length>1 ? (at+1)+' / '+list.length : '';
-    scr.scrollTop=0;
-    document.getElementById('lbPrev').hidden = list.length<2;
-    document.getElementById('lbNext').hidden = list.length<2;
-  }
-  function open(items,i){
-    list=items; at=i||0; paint(); lb.classList.add('on');
-    document.body.style.overflow='hidden';
-  }
-  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; }
-  function go(step){ if(list.length<2) return; at=(at+step+list.length)%list.length; paint(); }
-  window.__lbOpen=open;
-  document.getElementById('lbX').addEventListener('click',close);
-  document.getElementById('lbPrev').addEventListener('click',function(){go(-1);});
-  document.getElementById('lbNext').addEventListener('click',function(){go(1);});
-  lb.addEventListener('click',function(e){ if(e.target===lb||e.target===scr) close(); });
-  document.addEventListener('keydown',function(e){
-    if(!lb.classList.contains('on')) return;
-    if(e.key==='Escape') close();
-    if(e.key==='ArrowRight') go(1);
-    if(e.key==='ArrowLeft') go(-1);
-  });
-  var x0=null;
-  scr.addEventListener('touchstart',function(e){ if(e.touches.length===1) x0=e.touches[0].clientX; },{passive:true});
-  scr.addEventListener('touchend',function(e){
-    if(x0===null) return;
-    var dx=e.changedTouches[0].clientX-x0; x0=null;
-    if(Math.abs(dx)>50) go(dx<0?1:-1);
-  },{passive:true});
-
-  // 이용 방법 만화·연구소 소개 만화도 눌러서 크게
-  function bind(sel,getName){
-    var nodes=[].slice.call(document.querySelectorAll(sel));
-    if(!nodes.length) return;
-    var items=nodes.map(function(n,i){
-      var src=n.getAttribute('src');
-      return {src:src, alt:n.getAttribute('alt')||'', name:getName?getName(i,n):'우산나무-만화'};
-    });
-    nodes.forEach(function(n,i){
-      n.addEventListener('click',function(){ open(items,i); });
-    });
-  }
-  bind('#comics .comic img', function(i){ return i===0?'공유우산-이용방법':'우산수리-안내'; });
-  bind('#peopleComic img', function(){ return '되살림공유연구소-소개'; });
-  bind('#guide4cut .g4 img', function(){ return '되살림순환플랫폼-홈페이지-안내'; });
-})();
-</script>
 
 <!-- ── 이번 주 새로 함께한 곳 팝업 ───────────── -->
 <div class="wk" id="wkPopup" role="dialog" aria-modal="true" aria-labelledby="wkTitle" aria-describedby="wkSub" hidden>
@@ -1979,44 +910,6 @@
     try{ hid = localStorage.getItem(POP_KEY); }catch(e){}
     if(hid !== dayKey(new Date())) window.setTimeout(openPopup, 700);
   });
-})();
-</script>
-
-<script>
-/* 우산 공유 거점 — 이름을 누르면 그 거점의 사진과 주소가 열립니다. */
-(function(){
-  var root = document.querySelector('[data-spots]');
-  if(!root) return;
-  var tabs = [].slice.call(root.querySelectorAll('.spot-tab'));
-  var panels = [].slice.call(root.querySelectorAll('.spot-panel'));
-  if(!tabs.length || !panels.length) return;
-
-  function select(tab, focus){
-    tabs.forEach(function(t){
-      var on = (t === tab);
-      t.setAttribute('aria-selected', on ? 'true' : 'false');
-      t.tabIndex = on ? 0 : -1;
-    });
-    panels.forEach(function(p){
-      p.hidden = (p.id !== tab.getAttribute('aria-controls'));
-    });
-    if(focus) tab.focus();
-  }
-
-  tabs.forEach(function(t, i){
-    t.addEventListener('click', function(){ select(t, false); });
-    t.addEventListener('keydown', function(e){
-      var n = null;
-      if(e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
-      else if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
-      else if(e.key === 'Home') n = tabs[0];
-      else if(e.key === 'End') n = tabs[tabs.length - 1];
-      if(n){ e.preventDefault(); select(n, true); }
-    });
-  });
-
-  var current = tabs.filter(function(t){ return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
-  select(current, false);
 })();
 </script>
 
