@@ -22,7 +22,17 @@ import urllib.request
 ACCOUNT = "justicejeonju@gmail.com"
 SHEET_ID = "1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU"
 TAB = "되살림_소식"
-FIELDS = ["수리·수선", "다회용기", "업사이클링", "공유", "기타"]
+FIELDS = ["수리·수선", "업사이클링", "친환경", "기타"]
+LEGACY = {  # 예전 분야 이름 → 지금 네 가지
+    "다회용기": "친환경",
+    "다회용": "친환경",
+    "공유": "친환경",
+    "제로웨이스트": "친환경",
+    "기후": "친환경",
+    "새활용": "업사이클링",
+    "수리": "수리·수선",
+    "수선": "수리·수선",
+}
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -81,12 +91,28 @@ def norm_date(s, fallback):
     return fallback
 
 
+def norm_field(value):
+    """폼·시트에서 온 분야를 네 가지 중 하나로 맞춘다."""
+    v = (value or "").strip()
+    if v in FIELDS:
+        return v
+    squashed = "".join(v.split())
+    for name in FIELDS:
+        if "".join(name.split()) == squashed:
+            return name
+    if v in LEGACY:
+        return LEGACY[v]
+    if squashed in LEGACY:
+        return LEGACY[squashed]
+    return "기타"
+
+
 def row_from(item):
     """check.sh 가 모아 둔 항목 → 시트 한 줄. 쓸 수 없으면 (None, 이유)."""
     link = norm_url(item.get("url"))
     if not link:
         return None, "링크 주소가 올바르지 않음"
-    field = item.get("field") if item.get("field") in FIELDS else "기타"
+    field = norm_field(item.get("field"))
     title = (item.get("title") or "").strip()[:200]
     if not title:
         title = (item.get("source") or "").strip()[:120] or urllib.parse.urlsplit(link).netloc

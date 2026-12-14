@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>되살림 소식 — 수리·수선·다회용기·업사이클링 소식 | 되살림공유연구소</title>
-<meta name="description" content="수리·수선, 다회용기, 업사이클링, 공유에 관한 기사·블로그·SNS 소식을 신문 지면처럼 모은 되살림공유연구소의 소식 페이지입니다. 주소만 붙여넣으면 제목과 내용이 그대로 실립니다.">
+<title>되살림 소식 — 수리·수선·업사이클링·친환경 소식 | 되살림공유연구소</title>
+<meta name="description" content="수리·수선, 업사이클링, 친환경(다회용기·공유), 기타 분야의 기사·블로그·SNS 소식을 신문 지면처럼 모은 되살림공유연구소의 소식 페이지입니다. 주소만 붙여넣으면 제목과 내용이 그대로 실립니다.">
 <meta name="theme-color" content="#0E4A31">
 <meta property="og:title" content="되살림 소식 — 되살림공유연구소">
 <meta property="og:description" content="고쳐 쓰고 다시 쓰는 이야기를 신문처럼 모읍니다. 기사·블로그 주소만 붙여넣으면 그대로 실리는 열린 소식판.">
@@ -108,7 +108,7 @@
       title: 'entry.367266335',
       summary: 'entry.896526244',
       source: 'entry.1569530146',
-      field: 'entry.560894551',
+      field: 'entry.420920199',
       thumb: 'entry.2080213144',
       poster: 'entry.58539853',
       date: 'entry.366541041'
@@ -116,11 +116,12 @@
   };
 
   var PAGE = 6;
-  var CATS = ['전체', '수리·수선', '다회용기', '업사이클링', '공유', '기타'];
+  // 분야는 네 가지로 통일한다. 예전 값(다회용기·공유 등)은 normField 가 친환경으로 바꾼다.
+  var CATS = ['전체', '수리·수선', '업사이클링', '친환경', '기타'];
 
   // 시트를 못 불러올 때 보여 줄 기본 목록(2026-12-15 확인)
   var SEED = [
-    {date:'2026-12-15', field:'공유', title:"내 동네 수리점·친환경 마켓·새활용 소식 한곳에…'되살림공유플랫폼' 문 열어",
+    {date:'2026-12-15', field:'친환경', title:"내 동네 수리점·친환경 마켓·새활용 소식 한곳에…'되살림공유플랫폼' 문 열어",
      sum:"되살림공유연구소가 동네 수리·수선 거점과 공유우산(우산나무), 친환경·업사이클링 가게를 한자리에서 잇는 '되살림공유플랫폼'을 열었습니다. 지도에서 전북 132곳을 포함한 전국 173곳의 순환 거점을 찾고, 협력 마켓 9곳을 만날 수 있습니다. 새로 연 '되살림 소식'에서는 누구나 수리·새활용 기사 주소를 붙여 넣어 소식을 함께 올릴 수 있고, 오픈을 기념한 소식 나누기 참여도 받고 있습니다.",
      source:'되살림공유연구소', url:'https://is.gd/usannamu',
      thumb:'https://usantree-revival-lab.github.io/usan-namu/home/assets/hero-comic.jpg', by:'되살림공유연구소'},
@@ -137,7 +138,7 @@
     {date:'2026-11-10', field:'업사이클링', title:'1평 공방서 네 사람 모여 바느질…로레알·유니클로서 러브콜',
      sum:"헤진 자리를 감추지 않고 드러내 고치는 '보이는 수선'을 알리는 재니들 이야기입니다. 1평 남짓 공방에서 시작해 유니클로 매장 수선 워크숍을 열고, 로레알 같은 회사의 러브콜을 받으며 동네 수선 공간을 넓혀 갑니다.",
      source:'한국경제', url:'https://www.hankyung.com/article/202611107105i', thumb:'', by:'되살림공유연구소'},
-    {date:'2026-11-07', field:'다회용기', title:"그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'",
+    {date:'2026-11-07', field:'친환경', title:"그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'",
      sum:'광주 동구 친환경자원순환센터는 3층 수리·수선실에서 옷·가구·우산 고치기를 돕고, 지난해 다회용기를 7만 4,047개 빌려 줬습니다. 세대당 생활쓰레기는 2019년 대비 23.9% 줄었고, 동구의회는 주민 수리비와 수리업체 지원 조례안을 통과시켰습니다.',
      source:'머니투데이', url:'https://www.mt.co.kr/industry/2026/11/07/2026110607565073124',
      thumb:'https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026110607565073124_3.jpg', by:'되살림공유연구소'}
@@ -178,12 +179,21 @@
     var w = (it.when || '').replace(/[^0-9]/g, '');
     return d + '|' + w;
   }
+  // 화면에 쓰는 분야는 네 가지뿐이다. 시트·폼에 예전 값이 남아 있어도 여기서 맞춘다.
+  function normField(f) {
+    var v = (f || '').replace(/\s+/g, '');
+    if (!v) return '기타';
+    if (/^수리[·‧∙\-\.]?수선$/.test(v) || v === '수리' || v === '수선') return '수리·수선';
+    if (/^업사이클링?$/.test(v) || v === '새활용') return '업사이클링';
+    if (/^(친환경|다회용기|다회용|공유|제로웨이스트|기후)$/.test(v)) return '친환경';
+    return '기타';
+  }
+
   function guessCat(text) {
     var t = (text || '').toLowerCase();
-    if (/다회용기|다회용|용기|컵|그릇|텀블러/.test(t)) return '다회용기';
     if (/업사이클|새활용|재활용|리사이클|upcycl/.test(t)) return '업사이클링';
     if (/수리|수선|고치|고쳐|repair|리페어|재사용/.test(t)) return '수리·수선';
-    if (/공유|나눔|빌려|대여|share/.test(t)) return '공유';
+    if (/다회용기|다회용|용기|컵|그릇|텀블러|제로웨이스트|공유|친환경|기후|탄소|로컬|생태/.test(t)) return '친환경';
     return '기타';
   }
   function normLink(u) {
@@ -255,7 +265,7 @@
       out.push({
         when: get('접수일시', 0),
         date: get('게시일', 1) || get('접수일시', 0),
-        field: get('분야', 2) || '기타',
+        field: normField(get('분야', 2)),
         title: title || hostOf(url),
         sum: get('요약', 4),
         source: get('출처', 5) || hostOf(url),
@@ -753,7 +763,7 @@
 
   function showPv(res, u) {
     var d = isoDate(res.date);
-    var meta = [res.field || guessCat((res.title || '') + ' ' + (u || '')), res.source || sourceOf(u || '')];
+    var meta = [res.field ? normField(res.field) : guessCat((res.title || '') + ' ' + (u || '')), res.source || sourceOf(u || '')];
     if (d) meta.push(fmtDate(d));
     $('pvM').textContent = meta.filter(Boolean).join(' · ');
     $('pvT').textContent = res.title || '';
@@ -837,7 +847,7 @@
       title: (res.title || '').slice(0, 200),
       summary: (res.desc || '').slice(0, 600),
       source: (res.source || sourceOf(u)).slice(0, 60),
-      field: res.field || guessCat((res.title || '') + ' ' + u),
+      field: res.field ? normField(res.field) : guessCat((res.title || '') + ' ' + u),
       thumb: safeUrl(res.image),
       poster: '',
       date: isoDate(res.date)
