@@ -40,6 +40,12 @@ section[id]{scroll-margin-top:118px}
 /* 목록 머리 — 제목과 태그 안내 */
 .list-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin-bottom:14px}
 .list-head .kicker{margin:0}
+#listTitle{scroll-margin-top:118px}
+@media (min-width:641px){#listTitle{scroll-margin-top:86px}}
+
+/* 카드는 내용을 위에 모으고, 링크만 바닥에 붙임 */
+.card{align-content:start}
+.card-links{margin-top:auto}
 .list-hint{font-size:12px;line-height:1.6;color:var(--faint);letter-spacing:-.01em}
 .list-hint b{color:var(--green);font-weight:800}
 
