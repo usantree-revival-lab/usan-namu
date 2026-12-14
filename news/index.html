@@ -715,7 +715,6 @@
         cat = '전체';
         renderChips();
         renderCards();
-        try { localStorage.setItem('usan_news_poster', data.poster); } catch (err) {}
         setMsg('올렸습니다. 5분 안에 모두에게 보입니다. 감사합니다!', 'ok');
         $('url').value = ''; $('title').value = ''; $('summary').value = '';
         $('source').value = ''; $('thumb').value = '';
@@ -732,10 +731,6 @@
   /* ── 시작 ───────────────────────────── */
   function init() {
     $('formAlt').href = CFG.formView;
-    try {
-      var saved = localStorage.getItem('usan_news_poster');
-      if (saved) $('poster').value = saved;
-    } catch (e) {}
 
     $('fetchBtn').addEventListener('click', function () {
       var u = withScheme($('url').value);
