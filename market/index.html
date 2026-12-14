@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="../home/assets/favicon.png">
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 <style>
 /* 2026-12-14 1차 정비 — 협력 3대 원칙 카드 */
 .submit .prin{display:grid;gap:8px;margin-top:16px}
@@ -118,11 +118,12 @@ section[id]{scroll-margin-top:118px}
     <div class="wrap">
       <p class="kicker">되살림 마켓 · REVIVAL MARKET</p>
       <h1>되살림과 연결된<br><em>가게와 브랜드</em></h1>
-      <p class="lead">우산나무·되살림공유연구소가 운영하는 되살림공유플랫폼의 마켓입니다. 자원 순환을 실천하는 업사이클링·친환경 기업과 가게, 제로웨이스트 단체, 물건을 고쳐 쓰고 나누는 수리·공유 작업장, 자연과 지역을 잇는 생태관광 여행사를 소개합니다. 우리가 만들거나 파는 것이 아니라, 공개 자료로 확인한 곳을 골라 각 협력사의 공식 페이지로 바로 연결하는 자리이며, 지역 주민·가게·기관이 같은 정보를 보고 함께 쓰도록 열어 두었습니다.</p>
+      <p class="lead">자원을 다시 쓰는 업사이클링·친환경 가게, 제로웨이스트 단체, 수리·공유 작업장, 생태관광 여행사를 골라 <b>공식 페이지로 잇습니다.</b></p>
       <ul class="facts">
         <li class="fact"><span class="factn"><b id="factTotal">9</b>곳 소개 중</span></li>
         <li class="fact"><span id="factCats">업사이클링 · 친환경 브랜드 · 제로웨이스트 · 생태관광 · 수리·공유</span></li>
       </ul>
+      <p class="intro-link"><a href="#about" id="aboutLink">되살림 마켓은 어떤 곳인가요? <span aria-hidden="true">↓</span></a></p>
     </div>
   </section>
 
@@ -131,7 +132,7 @@ section[id]{scroll-margin-top:118px}
     <div class="wrap">
       <div class="list-head">
         <h2 id="listTitle" class="kicker">가게·브랜드</h2>
-        <p class="list-hint">카드의 <b>#태그</b>는 그 소비가 만드는 가치입니다.</p>
+        <p class="list-hint">카드의 <b>#태그</b>는 그 소비가 만드는 가치입니다. 5곳씩 페이지를 넘겨 보세요.</p>
       </div>
 
       <div class="tools">
@@ -157,7 +158,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">업사이클링</span>
               <h3>캔차나유 <small>화양연화 치유팜</small></h3>
-              <p class="desc">버려지는 알루미늄 캔으로 캔카와 캔아트 작품을 만듭니다.</p>
+              <p class="desc" data-more="캔카 만들기와 경주대회, 다육이 캔 화분 체험도 합니다. ‘즐거움을 넘어 치유로’를 모토로 합니다.">버려지는 알루미늄 캔으로 캔카와 캔아트 작품을 만듭니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -178,7 +179,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">업사이클링</span>
               <h3>널장 <small>사단법인 트루</small></h3>
-              <p class="desc">못 쓰게 된 장난감을 모아 분해하고, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
+              <p class="desc" data-more="‘널’은 감사패·가구·매장 집기로 쓰이고, 학교·기관으로 찾아가는 장난감 분해 수업도 합니다.">못 쓰게 된 장난감을 모아 분해하고, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -202,7 +203,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">업사이클링</span>
               <h3>에이트린 <small>8reen</small></h3>
-              <p class="desc">부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
+              <p class="desc" data-more="모든 부품을 재생 플라스틱으로 만들어 나사 없이 30초면 분리되고, 고장 난 부품만 갈아 끼울 수 있습니다.">부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -224,7 +225,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">친환경 브랜드</span>
               <h3>닥터하스킨 <small>미라클아토</small></h3>
-              <p class="desc">예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
+              <p class="desc" data-more="직접 기른 허브와 허브 꽃수로 만든 극윤 크림과 힐링밤이 대표 제품입니다.">예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -246,7 +247,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">제로웨이스트</span>
               <h3>프리데코 <small>탄소중립 완산마을</small></h3>
-              <p class="desc">전주 완산동 ‘탄소중립 완산마을’을 운영하며 자원순환·제로웨이스트·환경교육을 펼치는 청년환경단체입니다.</p>
+              <p class="desc" data-more="나무젓가락·크레파스·즉석밥 용기 같은 것을 나눠 버리는 자원순환 존과 안 쓰는 물건을 나누는 아나바다 존을 두고, 폐우산 새활용·비건 요리 같은 환경교육도 함께 합니다.">전주 완산동 ‘탄소중립 완산마을’을 운영하며 자원순환·제로웨이스트·환경교육을 펼치는 청년환경단체입니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -268,7 +269,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">친환경 브랜드</span>
               <h3>천년누리전주빵 <small>전주비빔빵</small></h3>
-              <p class="desc">어르신·이웃이 함께 일하는 사회적기업이 우리밀·우리쌀과 전주 비빔밥 재료로 전주비빔빵을 굽습니다.</p>
+              <p class="desc" data-more="전주시청 옆 본점과 한옥마을점에서 만날 수 있습니다.">어르신·이웃이 함께 일하는 사회적기업이 우리밀·우리쌀과 전주 비빔밥 재료로 전주비빔빵을 굽습니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -290,7 +291,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">업사이클링</span>
               <h3>착한공작소 <small>착한공작소협동조합</small></h3>
-              <p class="desc">버려지는 커피박으로 전주 한옥 풍경을 만들고, 공예작가 넷과 요리작가 하나가 전라감영로의 작은 가게에서 손작업과 체험을 이어 갑니다.</p>
+              <p class="desc" data-more="공예작가 넷과 요리작가 하나가 2015년부터 모여 전라감영로 36의 작은 가게에서 핸드메이드 상점과 공예·요리 체험, 위탁판매와 플리마켓을 함께 꾸립니다.">버려지는 커피박으로 전주 한옥 풍경을 만드는 업사이클링 공예 체험을 합니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -312,7 +313,7 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <span class="cat">생태관광</span>
               <h3>해피로컬투어 <small>여성기업 (유)로컬콘텐츠연구소</small></h3>
-              <p class="desc">여성기업 (유)로컬콘텐츠연구소가 운영하는 생태관광 여행사입니다. 만경강을 걷는 도보여행과 무해한캠프, 자전거여행, 공정여행을 기획합니다.</p>
+              <p class="desc" data-more="여성기업 (유)로컬콘텐츠연구소가 운영하며, 만경강 걷기 좋은 8개 코스를 발굴해 안내하고 소도시의 사람과 이야기를 만나는 테마여행도 함께 합니다.">만경강을 걷는 도보여행과 무해한캠프, 자전거여행, 공정여행을 기획하는 생태관광 여행사입니다.</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -334,7 +335,8 @@ section[id]{scroll-margin-top:118px}
             <div class="card-id">
               <div class="catrow"><span class="cat">수리·공유</span><span class="new" data-added="2026-12-14">NEW</span></div>
               <h3>산내자전거작업장 <small>남원 산내면</small></h3>
-              <p class="desc">자전거를 고치고 자가정비를 가르치며, 공유자전거와 연장도서관(공구 대여)을 함께 씁니다. 폐전선 수거 캠페인 거점으로도 참여합니다. 주말에 문을 열고, 방문 전에 연락해 주세요.</p>
+              <p class="desc" data-more="지리산 기슭 남원 산내면의 작업장으로, 서울도시금속회수센터의 폐전선 수거 캠페인 지역 거점으로도 참여했고 장날 살래장에서 자전거·우산 수리를 맡습니다.">자전거를 고치고 자가정비를 가르치며, 공유자전거와 연장도서관(공구 대여)을 함께 씁니다.</p>
+              <p class="desc-note">주말 운영 · 방문 전 연락</p>
             </div>
           </div>
           <ul class="vtags" aria-label="이 소비가 만드는 가치">
@@ -352,11 +354,24 @@ section[id]{scroll-margin-top:118px}
 
       </ul>
 
+      <nav class="pager" id="pager" aria-label="가게 목록 페이지" hidden></nav>
+
       <p class="empty" id="empty" hidden>        <b>해당하는 가게가 없습니다.</b>
         다른 갈래나 「전체」로 다시 찾아보세요. 소개하고 싶은 곳이 있다면 아래로 내려 보내 주세요.
       </p>
+    </div>
+  </section>
 
-      <p class="note">사진은 각 가게의 공식 페이지에서 받았습니다(닥터하스킨 공식몰 · 에이트린 공식 블로그 · 사단법인 트루 공식 사이트 · 캔차나유 블로그 · 프리데코 공식 사이트 · 착한공작소 공식 사이트 · 해피로컬투어 공식 사이트(happylocaltour.com) · 산내자전거작업장 카카오톡 채널 · 천년누리전주빵 사진은 전주시 공식 웹진 「전주다움」 2019년 11월호에서 받았습니다). 제품 사진과 가격은 각 공식 안내를 봐 주세요. 링크는 모두 각 가게가 직접 운영하는 공식 사이트·스토어·SNS이며, 착한공작소는 공식 사이트(goodhand5.com)와 공식 블로그(blog.naver.com/goodhandwork)를 확인해 적었습니다.</p>
+  <!-- ── 마켓 소개 (목록 아래로 내린 긴 설명) ── -->
+  <section class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <h2 id="aboutTitle" class="about-t">되살림 마켓은</h2>
+      <p>우산나무·되살림공유연구소가 운영하는 되살림공유플랫폼의 마켓입니다. 자원 순환을 실천하는 업사이클링·친환경 기업과 가게, 제로웨이스트 단체, 물건을 고쳐 쓰고 나누는 수리·공유 작업장, 자연과 지역을 잇는 생태관광 여행사를 소개합니다.</p>
+      <p>우리가 만들거나 파는 것이 아니라, 공개 자료로 확인한 곳을 골라 각 협력사의 공식 페이지로 바로 연결하는 자리이며, 지역 주민·가게·기관이 같은 정보를 보고 함께 쓰도록 열어 두었습니다. 카드의 <b>#태그</b>는 그 소비가 만드는 가치입니다.</p>
+      <details class="note-fold">
+        <summary>사진 출처와 링크 안내</summary>
+        <p class="note">사진은 각 가게의 공식 페이지에서 받았습니다(닥터하스킨 공식몰 · 에이트린 공식 블로그 · 사단법인 트루 공식 사이트 · 캔차나유 블로그 · 프리데코 공식 사이트 · 착한공작소 공식 사이트 · 해피로컬투어 공식 사이트(happylocaltour.com) · 산내자전거작업장 카카오톡 채널 · 천년누리전주빵 사진은 전주시 공식 웹진 「전주다움」 2019년 11월호에서 받았습니다). 제품 사진과 가격은 각 공식 안내를 봐 주세요. 링크는 모두 각 가게가 직접 운영하는 공식 사이트·스토어·SNS이며, 착한공작소는 공식 사이트(goodhand5.com)와 공식 블로그(blog.naver.com/goodhandwork)를 확인해 적었습니다.</p>
+      </details>
     </div>
   </section>
 
@@ -459,6 +474,7 @@ section[id]{scroll-margin-top:118px}
     var factCats = document.getElementById('factCats');
     var input = document.getElementById('q');
     var clear = document.getElementById('qClear');
+    var pager = document.getElementById('pager');
     if(!ul || !bar) return;
 
     // 목적별 갈래 — 카드의 data-purpose 값과 짝을 이룹니다. 새 카드는 data-purpose만 적으면 됩니다.
@@ -470,11 +486,15 @@ section[id]{scroll-margin-top:118px}
 
     var cards = [].slice.call(ul.querySelectorAll('.card'));
     cards.forEach(function(c){
+      var d = c.querySelector('.desc');
+      var note = c.querySelector('.desc-note');
       var key = [
         c.getAttribute('data-cat') || '',
         c.getAttribute('data-purpose') || '',
         c.querySelector('h3') ? c.querySelector('h3').textContent : '',
-        c.querySelector('.desc') ? c.querySelector('.desc').textContent : '',
+        d ? d.textContent : '',
+        d && d.getAttribute('data-more') ? d.getAttribute('data-more') : '',
+        note ? note.textContent : '',
         c.querySelector('.vtags') ? c.querySelector('.vtags').textContent.replace(/[#\s]+/g, ' ') : ''
       ].join(' ').replace(/\s+/g, ' ').toLowerCase();
       c.setAttribute('data-key', key);
@@ -519,7 +539,7 @@ section[id]{scroll-margin-top:118px}
         });
         b.classList.add('on');
         b.setAttribute('aria-pressed', 'true');
-        apply();
+        apply(true);
         try{
           history.replaceState(null, '', key === 'all' ? location.pathname + location.search : '#cat-' + key);
         }catch(e){}
@@ -556,46 +576,127 @@ section[id]{scroll-margin-top:118px}
       if(!(n >= 0 && n < NEW_DAYS)) el.hidden = true;
     });
 
-    function apply(){
+    // 카드 소개는 두어 줄만 보이고, 「더보기」를 누르면 data-more의 설명까지 펼칩니다.
+    [].slice.call(ul.querySelectorAll('.desc[data-more]')).forEach(function(p){
+      var shortText = p.textContent.trim();
+      var moreText = (p.getAttribute('data-more') || '').trim();
+      if(!moreText) return;
+      p.textContent = '';
+      var s = document.createElement('span'); s.className = 'd1'; s.textContent = shortText;
+      var f = document.createElement('span'); f.className = 'd2'; f.textContent = moreText; f.hidden = true;
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'more';
+      b.setAttribute('aria-expanded', 'false');
+      b.textContent = '더보기 +';
+      b.addEventListener('click', function(e){
+        e.preventDefault(); e.stopPropagation();
+        var open = b.getAttribute('aria-expanded') === 'true';
+        s.hidden = !open;
+        f.hidden = open;
+        b.setAttribute('aria-expanded', open ? 'false' : 'true');
+        b.textContent = open ? '더보기 +' : '접기 −';
+      });
+      p.appendChild(s); p.appendChild(f); p.appendChild(b);
+    });
+
+    // ── 5곳씩 페이지 나누기 ──
+    var PER_PAGE = 5;
+    var pageNo = 1;
+    var matched = [];
+
+    function paint(){
+      var pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+      if(pageNo < 1) pageNo = 1;
+      if(pageNo > pages) pageNo = pages;
+      var start = (pageNo - 1) * PER_PAGE;
+      cards.forEach(function(c){ c.hidden = true; });
+      matched.slice(start, start + PER_PAGE).forEach(function(c){ c.hidden = false; });
+      renderPager();
+    }
+
+    function apply(reset){
+      if(reset) pageNo = 1;
       var cat = activeGroup();
       var raw = input ? input.value : '';
       var q = raw.trim().toLowerCase();
-      var shown = 0;
-      cards.forEach(function(c){
+      matched = cards.filter(function(c){
         var okCat = (cat === 'all') || (purposeOf(c) === cat);
         var okQ = !q || (c.getAttribute('data-key') || '').indexOf(q) > -1;
-        var show = okCat && okQ;
-        c.hidden = !show;
-        if(show) shown++;
+        return okCat && okQ;
       });
-      if(resCount) resCount.textContent = shown;
-      if(empty) empty.hidden = shown > 0;
+      if(resCount) resCount.textContent = matched.length;
+      if(empty) empty.hidden = matched.length > 0;
       if(resQ){
         resQ.hidden = !q;
         resQ.textContent = q ? '· 「' + raw.trim() + '」 찾은 결과' : '';
       }
       if(clear) clear.classList.toggle('on', !!q);
+      paint();
+    }
+
+    function renderPager(){
+      if(!pager) return;
+      var pages = Math.max(1, Math.ceil(matched.length / PER_PAGE));
+      while(pager.firstChild) pager.removeChild(pager.firstChild);
+      if(pages <= 1){ pager.hidden = true; return; }
+      pager.hidden = false;
+      function add(label, target, aria, cls){
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'pg' + (cls ? ' ' + cls : '');
+        b.textContent = label;
+        if(aria) b.setAttribute('aria-label', aria);
+        if(target === pageNo){
+          b.setAttribute('aria-current', 'page');
+          b.classList.add('on');
+        }
+        if(target < 1 || target > pages){
+          b.disabled = true;
+        }else if(target !== pageNo){
+          b.addEventListener('click', function(){ goPage(target); });
+        }else{
+          b.setAttribute('aria-disabled', 'true');
+        }
+        pager.appendChild(b);
+      }
+      add('‹', pageNo - 1, '이전 페이지', 'ar');
+      for(var i = 1; i <= pages; i++) add(String(i), i, i + '페이지');
+      add('›', pageNo + 1, '다음 페이지', 'ar');
+    }
+
+    function goPage(n){
+      pageNo = n;
+      paint();
+      scrollToList();
+    }
+
+    function scrollToList(){
+      var anchor = document.getElementById('listTitle') || ul;
+      var offset = window.innerWidth <= 640 ? 122 : 92;
+      var top = anchor.getBoundingClientRect().top + window.pageYOffset - offset;
+      try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+      catch(e){ window.scrollTo(0, top); }
     }
 
     // 검색창은 페이지 어디서 입력해도 잡히도록 문서에 한 번만 겁니다.
     document.addEventListener('input', function(e){
-      if(e.target && e.target.id === 'q') apply();
+      if(e.target && e.target.id === 'q') apply(true);
     });
     document.addEventListener('change', function(e){
-      if(e.target && e.target.id === 'q') apply();
+      if(e.target && e.target.id === 'q') apply(true);
     });
     document.addEventListener('search', function(e){
-      if(e.target && e.target.id === 'q') apply();
+      if(e.target && e.target.id === 'q') apply(true);
     }, true);
     document.addEventListener('click', function(e){
       var t = e.target;
       if(t && t.id === 'qClear'){
         if(input){ input.value = ''; input.focus(); }
-        apply();
+        apply(true);
       }
     });
 
-    apply();
+    apply(true);
 
     // 홈페이지 팝업에서 '#brand-…'로 들어오면 그 카드가 보이도록 전체 탭으로 되돌리고 부드럽게 이동합니다.
     function openHashCard(){
@@ -606,7 +707,12 @@ section[id]{scroll-margin-top:118px}
       if(input && input.value) input.value = '';
       var allBtn = bar.querySelector('.tab[data-key="all"]');
       if(activeGroup() !== 'all' && allBtn) allBtn.click();
-      else apply();
+      apply(true);
+      var idx = matched.indexOf(target);
+      if(idx > -1){
+        var p = Math.floor(idx / PER_PAGE) + 1;
+        if(p !== pageNo){ pageNo = p; paint(); }
+      }
       window.setTimeout(function(){
         try { target.scrollIntoView({behavior:'smooth', block:'start'}); }
         catch(e){ target.scrollIntoView(); }
@@ -626,7 +732,7 @@ section[id]{scroll-margin-top:118px}
       if(!target) return false;
       if(input && input.value){ input.value = ''; }
       if(activeGroup() !== k) target.click();
-      else apply();
+      else apply(true);
       var anchor = document.getElementById('listTitle') || bar;
       window.setTimeout(function(){
         var offset = window.innerWidth <= 640 ? 122 : 92;
