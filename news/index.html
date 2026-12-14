@@ -745,6 +745,9 @@
     var dlg = $('addDlg');
     if (dlg.open) dlg.close();
     else dlg.removeAttribute('open');
+    if (/^#(post|add|write)$/.test(location.hash) && window.history && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
   }
 
   function showPv(res, u) {
@@ -765,7 +768,6 @@
     ex.manual = true;
     $('manual').hidden = false;
     setMsg('이 사이트는 자동으로 불러오지 못했습니다. 제목을 적고 한 번 더 눌러 주세요.', 'err');
-    window.setTimeout(function () { $('title').focus(); }, 40);
   }
 
   function startExtract(u) {
