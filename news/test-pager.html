@@ -1,0 +1,998 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>시험: 되살림 소식 — 수리·수선·다회용기·업사이클링 소식 | 되살림공유연구소</title>
+<meta name="description" content="수리·수선, 다회용기, 업사이클링, 공유에 관한 기사·블로그·SNS 소식을 신문 지면처럼 모은 되살림공유연구소의 소식 페이지입니다. 주소만 붙여넣으면 제목과 내용이 그대로 실립니다.">
+<meta name="theme-color" content="#0E4A31">
+<meta property="og:title" content="되살림 소식 — 되살림공유연구소">
+<meta property="og:description" content="고쳐 쓰고 다시 쓰는 이야기를 신문처럼 모읍니다. 기사·블로그 주소만 붙여넣으면 그대로 실리는 열린 소식판.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/news/">
+<meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/assets/hero-comic.jpg">
+<link rel="icon" href="../home/assets/favicon.png">
+<link rel="apple-touch-icon" href="../home/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top">
+      <a class="pub" href="../home/">되살림공유플랫폼</a>
+      <button type="button" class="add" id="openAdd" aria-label="소식 올리기" title="소식 올리기"><span aria-hidden="true">+</span></button>
+    </div>
+    <p class="name"><a href="./">되살림 소식</a></p>
+    <p class="issue"><span id="issueDate"></span><span class="sep" aria-hidden="true">·</span><span id="issueCount"></span></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="tabs" id="tabs" aria-label="분야 고르기"></nav>
+</div>
+
+<main class="wrap">
+  <p class="notice" id="notice" role="status" aria-live="polite" hidden></p>
+  <article class="lead" id="lead" hidden></article>
+  <div class="cols" id="rest"></div>
+  <p class="empty" id="empty" hidden>이 분야에는 아직 실린 소식이 없습니다.</p>
+  <nav class="pager" id="pager" aria-label="지면 넘기기" hidden></nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="fw">
+      <b>되살림공유연구소</b>
+      <span>비영리단체 · 고유번호 622-82-69955</span>
+      <a href="../home/">홈페이지</a>
+      <a href="../map/">되살림순환지도</a>
+      <a href="../market/">되살림 마켓</a>
+      <a href="https://blog.naver.com/revival_umbrella" target="_blank" rel="noopener">블로그 ↗</a>
+      <a href="../home/#ask">문의</a>
+    </div>
+    <p class="fine">소식의 제목·요약·사진은 원문 페이지에서 자동으로 불러오거나 올린 분이 적은 것입니다. 저작권은 각 원문에 있습니다. <span id="upd"></span></p>
+  </div>
+</footer>
+
+<!-- ── 소식 올리기 ───────────────────────── -->
+<dialog id="addDlg" aria-labelledby="addT">
+  <div class="dlg">
+    <h2 id="addT">소식 올리기</h2>
+    <p class="dlg-h">기사·블로그·유튜브 주소를 붙여넣고 <b>올리기</b>를 누르면 제목과 내용이 그대로 실립니다.</p>
+    <form id="addForm" novalidate>
+      <div class="dlg-row">
+        <label class="sr" for="url">링크 주소</label>
+        <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https:// 주소를 붙여넣으세요">
+        <button class="go" type="submit" id="submitBtn">올리기</button>
+      </div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+
+      <div class="pv" id="pv" hidden>
+        <img class="pv-i" id="pvI" alt="" referrerpolicy="no-referrer">
+        <div class="pv-b">
+          <p class="pv-m" id="pvM"></p>
+          <p class="pv-t" id="pvT"></p>
+          <p class="pv-s" id="pvS"></p>
+        </div>
+      </div>
+
+      <div class="manual" id="manual" hidden>
+        <label for="title">제목</label>
+        <input id="title" type="text" maxlength="200" placeholder="기사·글 제목">
+        <label for="summary">요약 <span class="opt">(선택)</span></label>
+        <textarea id="summary" maxlength="600" placeholder="비워 두어도 됩니다."></textarea>
+      </div>
+
+      <div class="dlg-f">
+        <a id="formAlt" href="#" target="_blank" rel="noopener">구글 폼으로 직접 올리기 ↗</a>
+        <button class="plain" type="button" id="closeDlg">닫기</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<button type="button" class="fab" id="fab" aria-label="소식 올리기" hidden><span aria-hidden="true">+</span></button>
+
+<script>
+(function () {
+  'use strict';
+
+  var CFG = {
+    csv: './__test_none__.csv?https://docs.google.com/spreadsheets/d/1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent('되살림_소식'),
+    formResponse: 'https://docs.google.com/forms/d/e/1FAIpQLSeWVx1r7wgdVFH7rrRWmQIlHA0ffBgXDIDAPJf5gUpTZO-7QA/formResponse',
+    formView: 'https://docs.google.com/forms/d/e/1FAIpQLSeWVx1r7wgdVFH7rrRWmQIlHA0ffBgXDIDAPJf5gUpTZO-7QA/viewform',
+    entry: {
+      url: 'entry.1964793842',
+      title: 'entry.367266335',
+      summary: 'entry.896526244',
+      source: 'entry.1569530146',
+      field: 'entry.560894551',
+      thumb: 'entry.2080213144',
+      poster: 'entry.58539853',
+      date: 'entry.366541041'
+    }
+  };
+
+  var PAGE = 6;
+  var CATS = ['전체', '수리·수선', '다회용기', '업사이클링', '공유', '기타'];
+
+  // 시트를 못 불러올 때 보여 줄 기본 목록(2026-12-14 확인)
+  var SEED = [
+    {date:"2026-12-28", field:"수리·수선", title:"[시험 1] '자원순환도시 천안' 본격 시동…업사이클센터 문 열어", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"연합뉴스", url:"https://www.yna.co.kr/view/AKR20261208139000063", thumb:"https://img2.yna.co.kr/etc/inner/KR/2026/12/08/AKR20261208139000063_01_i_P4.jpg", by:"시험"},
+    {date:"2026-12-27", field:"다회용기", title:"[시험 2] 고장 나면 새로 사야 했던 가전…수리 쉽도록 제품기준 만든다", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"뉴시스", url:"https://www.newsis.com/view/NISX20261208_0003900366", thumb:"", by:"시험"},
+    {date:"2026-12-26", field:"업사이클링", title:"[시험 3] 고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"쿠키뉴스", url:"https://www.kukinews.com/article/view/kuk202611300227", thumb:"", by:"시험"},
+    {date:"2026-12-25", field:"공유", title:"[시험 4] 1평 공방서 네 사람 모여 바느질…로레알·유니클로서 러브콜", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"한국경제", url:"https://www.hankyung.com/article/202611107105i", thumb:"", by:"시험"},
+    {date:"2026-12-24", field:"기타", title:"[시험 5] 그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"머니투데이", url:"https://www.mt.co.kr/industry/2026/11/07/2026110607565073124", thumb:"https://thumb.mt.co.kr/cdn-cgi/image=f/21/2026/11/2026110607565073124_3.jpg", by:"시험"},
+    {date:"2026-12-23", field:"수리·수선", title:"[시험 6] '자원순환도시 천안' 본격 시동…업사이클센터 문 열어", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"연합뉴스", url:"https://www.yna.co.kr/view/AKR20261208139000063", thumb:"https://img2.yna.co.kr/etc/inner/KR/2026/12/08/AKR20261208139000063_01_i_P4.jpg", by:"시험"},
+    {date:"2026-12-22", field:"다회용기", title:"[시험 7] 고장 나면 새로 사야 했던 가전…수리 쉽도록 제품기준 만든다", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"뉴시스", url:"https://www.newsis.com/view/NISX20261208_0003900366", thumb:"", by:"시험"},
+    {date:"2026-12-21", field:"업사이클링", title:"[시험 8] 고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"쿠키뉴스", url:"https://www.kukinews.com/article/view/kuk202611300227", thumb:"", by:"시험"},
+    {date:"2026-12-20", field:"공유", title:"[시험 9] 1평 공방서 네 사람 모여 바느질…로레알·유니클로서 러브콜", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"한국경제", url:"https://www.hankyung.com/article/202611107105i", thumb:"", by:"시험"},
+    {date:"2026-12-19", field:"기타", title:"[시험 10] 그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"머니투데이", url:"https://www.mt.co.kr/industry/2026/11/07/2026110607565073124", thumb:"https://thumb.mt.co.kr/cdn-cgi/image=f/21/2026/11/2026110607565073124_3.jpg", by:"시험"},
+    {date:"2026-12-18", field:"수리·수선", title:"[시험 11] '자원순환도시 천안' 본격 시동…업사이클센터 문 열어", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"연합뉴스", url:"https://www.yna.co.kr/view/AKR20261208139000063", thumb:"https://img2.yna.co.kr/etc/inner/KR/2026/12/08/AKR20261208139000063_01_i_P4.jpg", by:"시험"},
+    {date:"2026-12-17", field:"다회용기", title:"[시험 12] 고장 나면 새로 사야 했던 가전…수리 쉽도록 제품기준 만든다", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"뉴시스", url:"https://www.newsis.com/view/NISX20261208_0003900366", thumb:"", by:"시험"},
+    {date:"2026-12-16", field:"업사이클링", title:"[시험 13] 고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"쿠키뉴스", url:"https://www.kukinews.com/article/view/kuk202611300227", thumb:"", by:"시험"},
+    {date:"2026-12-15", field:"공유", title:"[시험 14] 1평 공방서 네 사람 모여 바느질…로레알·유니클로서 러브콜", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"한국경제", url:"https://www.hankyung.com/article/202611107105i", thumb:"", by:"시험"},
+    {date:"2026-12-14", field:"기타", title:"[시험 15] 그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"머니투데이", url:"https://www.mt.co.kr/industry/2026/11/07/2026110607565073124", thumb:"https://thumb.mt.co.kr/cdn-cgi/image=f/21/2026/11/2026110607565073124_3.jpg", by:"시험"},
+    {date:"2026-12-13", field:"수리·수선", title:"[시험 16] '자원순환도시 천안' 본격 시동…업사이클센터 문 열어", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"연합뉴스", url:"https://www.yna.co.kr/view/AKR20261208139000063", thumb:"https://img2.yna.co.kr/etc/inner/KR/2026/12/08/AKR20261208139000063_01_i_P4.jpg", by:"시험"},
+    {date:"2026-12-12", field:"다회용기", title:"[시험 17] 고장 나면 새로 사야 했던 가전…수리 쉽도록 제품기준 만든다", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"뉴시스", url:"https://www.newsis.com/view/NISX20261208_0003900366", thumb:"", by:"시험"},
+    {date:"2026-12-11", field:"업사이클링", title:"[시험 18] 고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"쿠키뉴스", url:"https://www.kukinews.com/article/view/kuk202611300227", thumb:"", by:"시험"},
+    {date:"2026-12-10", field:"공유", title:"[시험 19] 1평 공방서 네 사람 모여 바느질…로레알·유니클로서 러브콜", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"한국경제", url:"https://www.hankyung.com/article/202611107105i", thumb:"", by:"시험"},
+    {date:"2026-12-09", field:"기타", title:"[시험 20] 그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'", sum:"시험용 요약입니다. 지면 번호와 2단 칼럼이 어떻게 갈라지는지 보려고 채운 긴 요약입니다. 기사 목록이 많아졌을 때 아래 번호로 넘기는지 확인합니다.", source:"머니투데이", url:"https://www.mt.co.kr/industry/2026/11/07/2026110607565073124", thumb:"https://thumb.mt.co.kr/cdn-cgi/image=f/21/2026/11/2026110607565073124_3.jpg", by:"시험"}
+  ];
+
+  var $ = function (id) { return document.getElementById(id); };
+  var items = [];
+  var cat = '전체';
+  var page = 1;
+  var live = false;
+  var busy = false;
+  var noticeTimer = null;
+
+  /* ── 작은 도구 ─────────────────────────── */
+  function hostOf(u) {
+    try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+  }
+  function withScheme(u) {
+    u = (u || '').trim();
+    if (!u) return '';
+    if (!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+    try {
+      var p = new URL(u);
+      if (!p.hostname || p.hostname.indexOf('.') < 0) return '';
+      return p.href;
+    } catch (e) { return ''; }
+  }
+  function safeUrl(u) {
+    u = (u || '').trim();
+    return /^https?:\/\//i.test(u) ? u : '';
+  }
+  function fmtDate(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec((s || '').trim());
+    return m ? (m[1] + '.' + m[2] + '.' + m[3]) : '';
+  }
+  function sortKey(it) {
+    var d = (it.date || '').replace(/[^0-9]/g, '');
+    var w = (it.when || '').replace(/[^0-9]/g, '');
+    return d + '|' + w;
+  }
+  function guessCat(text) {
+    var t = (text || '').toLowerCase();
+    if (/다회용기|다회용|용기|컵|그릇|텀블러/.test(t)) return '다회용기';
+    if (/업사이클|새활용|재활용|리사이클|upcycl/.test(t)) return '업사이클링';
+    if (/수리|수선|고치|고쳐|repair|리페어|재사용/.test(t)) return '수리·수선';
+    if (/공유|나눔|빌려|대여|share/.test(t)) return '공유';
+    return '기타';
+  }
+  function normLink(u) {
+    u = (u || '').trim().toLowerCase();
+    u = u.replace(/^https?:\/\//, '').replace(/^www\./, '');
+    return u.replace(/\/+$/, '');
+  }
+  function setMsg(text, kind) {
+    var el = $('msg');
+    el.className = 'msg' + (kind ? ' ' + kind : '');
+    el.textContent = text || '';
+  }
+  function notice(text) {
+    var el = $('notice');
+    el.textContent = text;
+    el.hidden = !text;
+    window.clearTimeout(noticeTimer);
+    if (text) noticeTimer = window.setTimeout(function () { el.hidden = true; }, 7000);
+  }
+  function scrollToList() {
+    var tabs = $('tabs');
+    if (!tabs) return;
+    var y = tabs.getBoundingClientRect().top + window.pageYOffset - 8;
+    window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+  }
+
+  /* ── CSV ───────────────────────────── */
+  function parseCSV(text) {
+    var rows = [], row = [], cur = '', q = false, i = 0, c;
+    text = text.replace(/^\uFEFF/, '');
+    while (i < text.length) {
+      c = text[i];
+      if (q) {
+        if (c === '"') {
+          if (text[i + 1] === '"') { cur += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        cur += c; i++; continue;
+      }
+      if (c === '"') { q = true; i++; continue; }
+      if (c === ',') { row.push(cur); cur = ''; i++; continue; }
+      if (c === '\r') { i++; continue; }
+      if (c === '\n') { row.push(cur); rows.push(row); row = []; cur = ''; i++; continue; }
+      cur += c; i++;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function rowsToItems(rows) {
+    if (!rows.length) return [];
+    var head = rows[0].map(function (h) { return (h || '').trim(); });
+    var idx = {};
+    ['접수일시', '게시일', '분야', '제목', '요약', '출처', '링크', '썸네일', '올린사람'].forEach(function (k) {
+      idx[k] = head.indexOf(k);
+    });
+    var fixed = idx['제목'] < 0;
+    var out = [];
+    for (var i = 1; i < rows.length; i++) {
+      var r = rows[i];
+      if (!r || !r.length) continue;
+      var get = function (k, fallbackPos) {
+        var p = fixed ? fallbackPos : idx[k];
+        return (p >= 0 && r[p] != null) ? String(r[p]).trim() : '';
+      };
+      var url = safeUrl(get('링크', 6));
+      var title = get('제목', 3);
+      if (!url && !title) continue;
+      out.push({
+        when: get('접수일시', 0),
+        date: get('게시일', 1) || get('접수일시', 0),
+        field: get('분야', 2) || '기타',
+        title: title || hostOf(url),
+        sum: get('요약', 4),
+        source: get('출처', 5) || hostOf(url),
+        url: url,
+        thumb: safeUrl(get('썸네일', 7)),
+        by: get('올린사람', 8)
+      });
+    }
+    return out;
+  }
+
+  /* ── 그리기 ─────────────────────────── */
+  function sortedItems() {
+    var list = items.slice().sort(function (a, b) {
+      var ka = sortKey(a), kb = sortKey(b);
+      return ka < kb ? 1 : ka > kb ? -1 : 0;
+    });
+    if (cat !== '전체') list = list.filter(function (it) { return it.field === cat; });
+    return list;
+  }
+
+  function metaNode(it) {
+    var p = document.createElement('p');
+    p.className = 'meta';
+    var sec = document.createElement('span');
+    sec.className = 'sec';
+    sec.textContent = it.field || '기타';
+    p.appendChild(sec);
+    if (it.source) {
+      var src = document.createElement('span');
+      src.textContent = it.source;
+      p.appendChild(src);
+    }
+    var d = fmtDate(it.date);
+    if (d) {
+      var t = document.createElement('time');
+      t.textContent = d;
+      p.appendChild(t);
+    }
+    if (it.isNew) {
+      var n = document.createElement('span');
+      n.className = 'fresh';
+      n.textContent = '방금';
+      p.appendChild(n);
+    }
+    return p;
+  }
+
+  function titleNode(it, big) {
+    var h = document.createElement(big ? 'h2' : 'h3');
+    if (it.url) {
+      var a = document.createElement('a');
+      a.href = it.url;
+      a.target = '_blank';
+      a.rel = 'noopener nofollow';
+      a.textContent = it.title;
+      h.appendChild(a);
+    } else {
+      h.textContent = it.title;
+    }
+    return h;
+  }
+
+  function leadNode(it) {
+    var box = document.createElement('div');
+    box.className = 'lead-in';
+
+    var txt = document.createElement('div');
+    txt.className = 'lead-t';
+    txt.appendChild(metaNode(it));
+    txt.appendChild(titleNode(it, true));
+    if (it.sum) {
+      var s = document.createElement('p');
+      s.className = 'lead-s';
+      s.textContent = it.sum;
+      txt.appendChild(s);
+    }
+    if (it.url) {
+      var more = document.createElement('a');
+      more.className = 'more';
+      more.href = it.url;
+      more.target = '_blank';
+      more.rel = 'noopener nofollow';
+      more.textContent = '원문 보기 ↗';
+      txt.appendChild(more);
+    }
+    box.appendChild(txt);
+
+    if (it.thumb) {
+      var fig = document.createElement('figure');
+      fig.className = 'lead-f';
+      var img = document.createElement('img');
+      img.src = it.thumb;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', function () {
+        fig.remove();
+        box.className = 'lead-in noimg';
+      });
+      fig.appendChild(img);
+      box.appendChild(fig);
+    } else {
+      box.className = 'lead-in noimg';
+    }
+    return box;
+  }
+
+  function itemNode(it) {
+    var a = document.createElement('article');
+    a.className = 'item';
+    if (it.thumb) {
+      var fig = document.createElement('figure');
+      fig.className = 'th';
+      var img = document.createElement('img');
+      img.src = it.thumb;
+      img.alt = '';
+      img.loading = 'lazy';
+      img.referrerPolicy = 'no-referrer';
+      img.addEventListener('error', function () { fig.remove(); });
+      fig.appendChild(img);
+      a.appendChild(fig);
+    }
+    a.appendChild(metaNode(it));
+    a.appendChild(titleNode(it, false));
+    if (it.sum) {
+      var p = document.createElement('p');
+      p.className = 'sum';
+      p.textContent = it.sum;
+      a.appendChild(p);
+    }
+    return a;
+  }
+
+  function renderTabs() {
+    var box = $('tabs');
+    box.textContent = '';
+    CATS.forEach(function (name) {
+      var n = name === '전체' ? items.length : items.filter(function (it) { return it.field === name; }).length;
+      if (name !== '전체' && !n) return;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tab';
+      b.setAttribute('aria-pressed', name === cat ? 'true' : 'false');
+      b.textContent = name;
+      b.addEventListener('click', function () {
+        if (cat === name) return;
+        cat = name;
+        page = 1;
+        render();
+        scrollToList();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function pagerNumbers(pages, cur) {
+    var out = [], i;
+    if (pages <= 7) {
+      for (i = 1; i <= pages; i++) out.push(i);
+      return out;
+    }
+    out.push(1);
+    var start = Math.max(2, cur - 2);
+    var end = Math.min(pages - 1, cur + 2);
+    if (start > 2) out.push('…');
+    for (i = start; i <= end; i++) out.push(i);
+    if (end < pages - 1) out.push('…');
+    out.push(pages);
+    return out;
+  }
+
+  function renderPager(pages, total) {
+    var box = $('pager');
+    box.textContent = '';
+    if (!total) { box.hidden = true; return; }
+    box.hidden = false;
+
+    var prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'arrow';
+    prev.textContent = '‹ 이전';
+    prev.disabled = page <= 1;
+    prev.addEventListener('click', function () { goPage(page - 1); });
+    box.appendChild(prev);
+
+    pagerNumbers(pages, page).forEach(function (n) {
+      if (n === '…') {
+        var g = document.createElement('span');
+        g.className = 'gap';
+        g.textContent = '…';
+        box.appendChild(g);
+        return;
+      }
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = n;
+      if (n === page) b.setAttribute('aria-current', 'page');
+      b.setAttribute('aria-label', n + '면');
+      b.addEventListener('click', function () { goPage(n); });
+      box.appendChild(b);
+    });
+
+    var next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'arrow';
+    next.textContent = '다음 ›';
+    next.disabled = page >= pages;
+    next.addEventListener('click', function () { goPage(page + 1); });
+    box.appendChild(next);
+  }
+
+  function goPage(n) {
+    var pages = Math.max(1, Math.ceil(sortedItems().length / PAGE));
+    if (n < 1 || n > pages || n === page) return;
+    page = n;
+    render();
+    scrollToList();
+  }
+
+  function render() {
+    if (cat !== '전체' && !items.some(function (it) { return it.field === cat; })) cat = '전체';
+    var list = sortedItems();
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (page > pages) page = pages;
+    var slice = list.slice((page - 1) * PAGE, (page - 1) * PAGE + PAGE);
+
+    $('issueCount').textContent = '실린 소식 ' + list.length + '건';
+
+    var lead = $('lead');
+    var rest = $('rest');
+    lead.textContent = '';
+    rest.textContent = '';
+
+    if (slice.length) {
+      lead.hidden = false;
+      lead.appendChild(leadNode(slice[0]));
+      slice.slice(1).forEach(function (it) { rest.appendChild(itemNode(it)); });
+    } else {
+      lead.hidden = true;
+    }
+
+    $('empty').hidden = list.length > 0;
+    $('empty').textContent = cat === '전체'
+      ? '아직 실린 소식이 없습니다. 오른쪽 위 + 로 첫 소식을 올려 주세요.'
+      : '이 분야에는 아직 실린 소식이 없습니다.';
+    renderTabs();
+    renderPager(pages, list.length);
+  }
+
+  /* ── 시트에서 목록 불러오기 ─────────────── */
+  function loadList() {
+    fetch(CFG.csv, { cache: 'no-store' })
+      .then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.text();
+      })
+      .then(function (text) {
+        var got = rowsToItems(parseCSV(text));
+        if (!got.length) throw new Error('empty');
+        items = got;
+        live = true;
+      })
+      .catch(function () {
+        if (!items.length) items = SEED.slice();
+        live = false;
+      })
+      .then(function () {
+        render();
+        var now = new Date();
+        var hh = ('0' + now.getHours()).slice(-2), mm = ('0' + now.getMinutes()).slice(-2);
+        $('upd').textContent = (live ? '목록 갱신 ' : '기본 목록 · 갱신 ') + hh + ':' + mm;
+      });
+  }
+
+  /* ── 링크에서 내용 불러오기 ─────────────── */
+  function fetchJSON(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); reject(new Error('timeout')); }, ms || 9000);
+      fetch(url, ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) { clearTimeout(timer); resolve(j); })
+        .catch(function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+  function fetchText(url, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); reject(new Error('timeout')); }, ms || 9000);
+      fetch(url, ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+        .then(function (t) { clearTimeout(timer); resolve(t); })
+        .catch(function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  function cleanText(s) {
+    return (s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  var HOSTS = [
+    ['yna.co.kr', '연합뉴스'], ['mt.co.kr', '머니투데이'], ['hankyung.com', '한국경제'],
+    ['kukinews.com', '쿠키뉴스'], ['newsis.com', '뉴시스'], ['news1.kr', '뉴스1'],
+    ['joongang.co.kr', '중앙일보'], ['joins.com', '중앙일보'], ['chosun.com', '조선일보'],
+    ['donga.com', '동아일보'], ['hani.co.kr', '한겨레'], ['khan.co.kr', '경향신문'],
+    ['seoul.co.kr', '서울신문'], ['kmib.co.kr', '국민일보'], ['hankookilbo.com', '한국일보'],
+    ['ohmynews.com', '오마이뉴스'], ['pressian.com', '프레시안'], ['sisajournal.com', '시사저널'],
+    ['sisain.co.kr', '시사IN'], ['weekly.khan.co.kr', '주간경향'], ['mediatoday.co.kr', '미디어오늘'],
+    ['korea.kr', '정책브리핑'], ['gov.kr', '공공기관'], ['go.kr', '공공기관'],
+    ['blog.naver.com', '네이버 블로그'], ['naver.com', '네이버'], ['tistory.com', '티스토리'],
+    ['brunch.co.kr', '브런치'], ['velog.io', '벨로그'], ['medium.com', '미디엄'],
+    ['youtube.com', '유튜브'], ['youtu.be', '유튜브'], ['instagram.com', '인스타그램'],
+    ['facebook.com', '페이스북'], ['x.com', 'X'], ['twitter.com', 'X'],
+    ['threads.net', '스레드'], ['band.us', '밴드'], ['cafe.daum.net', '다음 카페'],
+    ['news.nate.com', '네이트뉴스'], ['v.daum.net', '다음뉴스'], ['n.news.naver.com', '네이버뉴스'],
+    ['thegear.co.kr', '더기어'], ['edaily.co.kr', '이데일리'], ['etnews.com', '전자신문'],
+    ['ecoletimes.com', '에코타임스'], ['greenpostkorea.co.kr', '그린포스트코리아'],
+    ['environmentdaily.co.kr', '환경일보'], ['ecotiger.co.kr', '에코타이거']
+  ];
+  function sourceOf(u, hint) {
+    var h = hostOf(u);
+    if (hint) return hint;
+    for (var i = 0; i < HOSTS.length; i++) {
+      if (h === HOSTS[i][0] || h.slice(-(HOSTS[i][0].length + 1)) === '.' + HOSTS[i][0]) return HOSTS[i][1];
+    }
+    return h;
+  }
+
+  function stripMd(line) {
+    return line
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`>#]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // r.jina.ai 본문에서 첫 문단을 요약으로 뽑는다
+  function descFromJina(body) {
+    var lines = (body || '').split('\n');
+    var picked = [];
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].trim();
+      if (!raw) continue;
+      if (/^(Title|URL Source|Published Time|Markdown Content|Warning|Image|\|)/i.test(raw)) continue;
+      if (/^[*\->#\d\s.\[\]]+$/.test(raw)) continue;
+      var t = stripMd(raw);
+      if (t.length < 40) continue;
+      if (/^(광고|구독|로그인|회원가입|댓글|공유|프린트|북마크|기사\s*제보|무단\s*전재)/.test(t)) continue;
+      if (/광고|쿠키|이용약관|개인정보\s*처리방침/.test(t) && t.length < 70) continue;
+      if (/^(Copyright|ⓒ|©)/.test(t)) continue;
+      if (/제공\s*=|무단\s*전재|재배포\s*금지|저작권자|전체\s*내용을\s*이해하기|기사\s*본문과\s*함께|연합뉴스\s*API/.test(t)) continue;
+      // 통신사 바이라인은 뺀다: "(천안=연합뉴스) 유의주 기자 = ..."
+      t = t.replace(/^\([^)]{1,25}=[^)]{1,25}\)\s*[가-힣]{2,5}\s*(기자|특파원)\s*=\s*/, '').trim();
+      picked.push(t);
+      if (picked.join(' ').length > 220) break;
+    }
+    var out = picked.join(' ');
+    if (!out) return '';
+    if (out.length > 260) {
+      var cut = out.slice(0, 260);
+      var dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('다. '), cut.lastIndexOf('요. '));
+      out = dot > 80 ? cut.slice(0, dot + 1) : cut + '…';
+    }
+    return out;
+  }
+
+  function cleanTitle(t) {
+    t = cleanText(t);
+    var m = /\s+[|:·]\s*([^|:·]{1,20})$/.exec(t);
+    if (m && m[1].length <= 18 && t.length - m[0].length > 8) t = t.slice(0, m.index).trim();
+    return t;
+  }
+
+  function fromJina(u) {
+    return fetchText('https://r.jina.ai/' + u, 15000).then(function (txt) {
+      var titleM = /^Title:\s*(.+)$/m.exec(txt);
+      var dateM = /^Published Time:\s*(\S+)/m.exec(txt);
+      var idx = txt.indexOf('Markdown Content:');
+      var body = idx >= 0 ? txt.slice(idx + 17) : txt;
+      var title = titleM ? cleanTitle(titleM[1]) : '';
+      if (!title) throw new Error('no title');
+      return {
+        title: title,
+        desc: descFromJina(body),
+        source: '',
+        image: '',
+        date: dateM ? dateM[1] : '',
+        via: 'jina'
+      };
+    });
+  }
+
+  function fromMicrolink(u) {
+    return fetchJSON('https://api.microlink.io/?meta=true&url=' + encodeURIComponent(u), 12000).then(function (j) {
+      if (!j || j.status !== 'success' || !j.data) throw new Error('no data');
+      var d = j.data;
+      var src = (d.publisher && (d.publisher.name || d.publisher)) || '';
+      if (typeof src !== 'string') src = '';
+      return {
+        title: cleanTitle(d.title || ''),
+        desc: cleanText(d.description || ''),
+        source: cleanText(src),
+        image: (d.image && (d.image.url || d.image)) || '',
+        date: d.date || '',
+        via: 'microlink'
+      };
+    });
+  }
+
+  function fromYoutube(u) {
+    return fetchJSON('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(u), 9000).then(function (j) {
+      if (!j || !j.title) throw new Error('no data');
+      return {
+        title: cleanTitle(j.title),
+        desc: '',
+        source: j.author_name ? ('유튜브 · ' + j.author_name) : '유튜브',
+        image: j.thumbnail_url || '',
+        date: '',
+        via: 'youtube'
+      };
+    });
+  }
+
+  function safe(p) { return p.then(function (v) { return v; }).catch(function () { return null; }); }
+
+  function extract(u) {
+    var host = hostOf(u);
+    var tasks = [safe(fromJina(u)), safe(fromMicrolink(u))];
+    if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(host)) tasks.push(safe(fromYoutube(u)));
+    return Promise.all(tasks).then(function (r) {
+      var jina = r[0], micro = r[1], yt = r[2];
+      var out = { title: '', desc: '', source: '', image: '', date: '' };
+      var list = [jina, micro, yt];
+      list.forEach(function (x) {
+        if (!x) return;
+        if (!out.title && x.title) out.title = x.title;
+        if (!out.desc && x.desc) out.desc = x.desc;
+        if (!out.source && x.source) out.source = x.source;
+        if (!out.image && x.image) out.image = x.image;
+        if (!out.date && x.date) out.date = x.date;
+      });
+      if (!out.title) throw new Error('all failed');
+      out.title = cleanTitle(out.title).slice(0, 200);
+      out.desc = cleanText(out.desc).slice(0, 600);
+      out.source = cleanText(out.source) || sourceOf(u);
+      out.image = safeUrl(out.image);
+      return out;
+    });
+  }
+
+  function isoDate(s) {
+    var m = /(\d{4})[-.\/]?(\d{2})[-.\/]?(\d{2})/.exec((s || '').trim());
+    if (!m) return '';
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+
+  /* ── 올리기 창 ─────────────────────────── */
+  var ex = { url: '', res: null, p: null, manual: false, partial: null };
+  var debounceTimer = null;
+
+  function resetDialog() {
+    ex = { url: '', res: null, p: null, manual: false, partial: null };
+    $('url').value = '';
+    $('title').value = '';
+    $('summary').value = '';
+    $('manual').hidden = true;
+    $('pv').hidden = true;
+    $('pvI').removeAttribute('src');
+    $('submitBtn').disabled = false;
+    $('submitBtn').textContent = '올리기';
+    busy = false;
+    setMsg('');
+    window.clearTimeout(debounceTimer);
+  }
+
+  function openDialog() {
+    var dlg = $('addDlg');
+    resetDialog();
+    if (typeof dlg.showModal === 'function') dlg.showModal();
+    else dlg.setAttribute('open', '');
+    document.body.classList.add('dlg-open');
+    window.setTimeout(function () { $('url').focus(); }, 60);
+  }
+
+  function closeDialog() {
+    var dlg = $('addDlg');
+    if (dlg.open) dlg.close();
+    else dlg.removeAttribute('open');
+  }
+
+  function showPv(res, u) {
+    var d = isoDate(res.date);
+    var meta = [res.field || guessCat((res.title || '') + ' ' + (u || '')), res.source || sourceOf(u || '')];
+    if (d) meta.push(fmtDate(d));
+    $('pvM').textContent = meta.filter(Boolean).join(' · ');
+    $('pvT').textContent = res.title || '';
+    $('pvS').textContent = res.desc || '';
+    var img = $('pvI');
+    var src = safeUrl(res.image);
+    if (src) { img.src = src; $('pv').className = 'pv'; }
+    else { img.removeAttribute('src'); $('pv').className = 'pv noimg'; }
+    $('pv').hidden = false;
+  }
+
+  function setManual() {
+    ex.manual = true;
+    $('manual').hidden = false;
+    setMsg('이 사이트는 자동으로 불러오지 못했습니다. 제목을 적고 한 번 더 눌러 주세요.', 'err');
+    window.setTimeout(function () { $('title').focus(); }, 40);
+  }
+
+  function startExtract(u) {
+    ex.url = u;
+    ex.res = null;
+    ex.partial = null;
+    ex.manual = false;
+    $('manual').hidden = true;
+    $('pv').hidden = true;
+    setMsg('주소에서 제목과 내용을 불러오는 중입니다…', 'load');
+
+    // 빠른 쪽(마이크로링크)만 먼저 받아 미리보기를 바로 띄운다
+    safe(fromMicrolink(u)).then(function (m) {
+      if (ex.url !== u || ex.res || !m || !m.title) return;
+      ex.partial = {
+        title: m.title,
+        desc: m.desc,
+        source: m.source || sourceOf(u),
+        image: m.image,
+        date: m.date,
+        field: guessCat((m.title || '') + ' ' + (m.desc || '') + ' ' + u)
+      };
+      showPv(ex.partial, u);
+      setMsg('불러왔습니다. 올리기를 누르면 바로 실립니다.', 'ok');
+    });
+
+    var p = extract(u).then(function (res) {
+      if (ex.url !== u) return null;
+      ex.res = res;
+      showPv(res, u);
+      setMsg('불러왔습니다. 올리기를 누르면 바로 실립니다.', 'ok');
+      return res;
+    }).catch(function () {
+      if (ex.url !== u) return null;
+      if (ex.partial) {
+        ex.res = ex.partial;
+        setMsg('불러왔습니다. 올리기를 누르면 바로 실립니다.', 'ok');
+        return ex.partial;
+      }
+      setManual();
+      return null;
+    });
+    ex.p = p;
+    return p;
+  }
+
+  function manualResult(u, title) {
+    return {
+      title: title.slice(0, 200),
+      desc: $('summary').value.trim().slice(0, 600),
+      source: sourceOf(u),
+      image: '',
+      date: '',
+      field: guessCat(title + ' ' + u)
+    };
+  }
+
+  function post(u, res) {
+    busy = true;
+    $('submitBtn').disabled = true;
+    $('submitBtn').textContent = '올리는 중…';
+    setMsg('올리는 중입니다…', 'load');
+
+    var data = {
+      url: u,
+      title: (res.title || '').slice(0, 200),
+      summary: (res.desc || '').slice(0, 600),
+      source: (res.source || sourceOf(u)).slice(0, 60),
+      field: res.field || guessCat((res.title || '') + ' ' + u),
+      thumb: safeUrl(res.image),
+      poster: '',
+      date: isoDate(res.date)
+    };
+
+    var body = new URLSearchParams();
+    Object.keys(CFG.entry).forEach(function (k) { body.set(CFG.entry[k], data[k] || ''); });
+
+    fetch(CFG.formResponse, { method: 'POST', mode: 'no-cors', body: body })
+      .then(function () {
+        var now = new Date();
+        var pad = function (n) { return ('0' + n).slice(-2); };
+        var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+        items.unshift({
+          when: today + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()),
+          date: data.date || today,
+          field: data.field,
+          title: data.title,
+          sum: data.summary,
+          source: data.source,
+          url: u,
+          thumb: data.thumb,
+          by: '',
+          isNew: true
+        });
+        cat = '전체';
+        page = 1;
+        render();
+        setMsg('올렸습니다. 5분 안에 모두에게 보입니다.', 'ok');
+        $('submitBtn').textContent = '올림';
+        busy = false;
+        window.setTimeout(function () {
+          if ($('addDlg').open) closeDialog();
+          notice('새 소식을 실었습니다. 5분 안에 모두에게 보입니다.');
+        }, 900);
+      })
+      .catch(function () {
+        setMsg('바로 올리지 못했습니다. 아래 「구글 폼으로 직접 올리기」로 올려 주세요.', 'err');
+        $('submitBtn').disabled = false;
+        $('submitBtn').textContent = '올리기';
+        busy = false;
+      });
+  }
+
+  function onSubmit(e) {
+    if (e) e.preventDefault();
+    if (busy) return;
+
+    var u = withScheme($('url').value);
+    if (!u) {
+      setMsg('주소를 확인해 주세요. https:// 로 시작하는 주소여야 합니다.', 'err');
+      $('url').focus();
+      return;
+    }
+    var dup = items.some(function (it) { return it.url && normLink(it.url) === normLink(u); });
+    if (dup) {
+      setMsg('이미 실린 소식입니다.', 'err');
+      return;
+    }
+    $('url').value = u;
+
+    if (ex.res && ex.url === u) { post(u, ex.res); return; }
+
+    if (ex.manual) {
+      var t = $('title').value.trim();
+      if (!t) {
+        setMsg('제목을 적어 주세요.', 'err');
+        $('title').focus();
+        return;
+      }
+      post(u, manualResult(u, t));
+      return;
+    }
+
+    busy = true;
+    $('submitBtn').disabled = true;
+    var p = (ex.url === u && ex.p) ? ex.p : startExtract(u);
+    p.then(function () {
+      busy = false;
+      if (ex.res && ex.url === u) {
+        post(u, ex.res);
+      } else {
+        $('submitBtn').disabled = false;
+      }
+    });
+  }
+
+  /* ── 시작 ───────────────────────────── */
+  function issueLine() {
+    var d = new Date();
+    var wk = ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+    $('issueDate').textContent = d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + wk + '요일';
+  }
+
+  function init() {
+    issueLine();
+    $('formAlt').href = CFG.formView;
+    $('openAdd').addEventListener('click', openDialog);
+    $('fab').addEventListener('click', openDialog);
+    $('closeDlg').addEventListener('click', closeDialog);
+    $('addForm').addEventListener('submit', onSubmit);
+
+    var dlg = $('addDlg');
+    dlg.addEventListener('close', function () {
+      document.body.classList.remove('dlg-open');
+      resetDialog();
+    });
+    dlg.addEventListener('click', function (e) {
+      var r = dlg.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog();
+    });
+
+    $('url').addEventListener('input', function () {
+      window.clearTimeout(debounceTimer);
+      var u = withScheme($('url').value);
+      if (!u) {
+        if (ex.res || ex.manual) {
+          ex = { url: '', res: null, p: null, manual: false, partial: null };
+          $('pv').hidden = true;
+          $('manual').hidden = true;
+          setMsg('');
+        }
+        return;
+      }
+      if (u === ex.url) return;
+      debounceTimer = window.setTimeout(function () { startExtract(u); }, 450);
+    });
+
+    $('url').addEventListener('paste', function (ev) {
+      var t = ev.clipboardData && ev.clipboardData.getData('text');
+      if (!t) return;
+      var m = /https?:\/\/[^\s]+/.exec(t);
+      if (m && m[0] !== t.trim()) {
+        ev.preventDefault();
+        $('url').value = m[0];
+        window.clearTimeout(debounceTimer);
+        startExtract(withScheme(m[0]));
+      }
+    });
+
+    window.addEventListener('scroll', function () {
+      var fab = $('fab');
+      var show = window.pageYOffset > 240 && !$('addDlg').open;
+      fab.hidden = !show;
+    }, { passive: true });
+
+    $('issueCount').textContent = '소식을 불러오는 중';
+    $('empty').hidden = false;
+    $('empty').textContent = '소식을 불러오는 중입니다…';
+    loadList();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

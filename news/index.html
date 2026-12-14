@@ -714,11 +714,11 @@
   }
 
   /* ── 올리기 창 ─────────────────────────── */
-  var ex = { url: '', res: null, p: null, manual: false };
+  var ex = { url: '', res: null, p: null, manual: false, partial: null };
   var debounceTimer = null;
 
   function resetDialog() {
-    ex = { url: '', res: null, p: null, manual: false };
+    ex = { url: '', res: null, p: null, manual: false, partial: null };
     $('url').value = '';
     $('title').value = '';
     $('summary').value = '';
@@ -771,10 +771,26 @@
   function startExtract(u) {
     ex.url = u;
     ex.res = null;
+    ex.partial = null;
     ex.manual = false;
     $('manual').hidden = true;
     $('pv').hidden = true;
     setMsg('주소에서 제목과 내용을 불러오는 중입니다…', 'load');
+
+    // 빠른 쪽(마이크로링크)만 먼저 받아 미리보기를 바로 띄운다
+    safe(fromMicrolink(u)).then(function (m) {
+      if (ex.url !== u || ex.res || !m || !m.title) return;
+      ex.partial = {
+        title: m.title,
+        desc: m.desc,
+        source: m.source || sourceOf(u),
+        image: m.image,
+        date: m.date,
+        field: guessCat((m.title || '') + ' ' + (m.desc || '') + ' ' + u)
+      };
+      showPv(ex.partial, u);
+      setMsg('불러왔습니다. 올리기를 누르면 바로 실립니다.', 'ok');
+    });
 
     var p = extract(u).then(function (res) {
       if (ex.url !== u) return null;
@@ -784,6 +800,11 @@
       return res;
     }).catch(function () {
       if (ex.url !== u) return null;
+      if (ex.partial) {
+        ex.res = ex.partial;
+        setMsg('불러왔습니다. 올리기를 누르면 바로 실립니다.', 'ok');
+        return ex.partial;
+      }
       setManual();
       return null;
     });
@@ -931,7 +952,7 @@
       var u = withScheme($('url').value);
       if (!u) {
         if (ex.res || ex.manual) {
-          ex = { url: '', res: null, p: null, manual: false };
+          ex = { url: '', res: null, p: null, manual: false, partial: null };
           $('pv').hidden = true;
           $('manual').hidden = true;
           setMsg('');
