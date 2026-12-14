@@ -72,6 +72,15 @@ def existing_links():
         return set()
 
 
+def norm_date(s, fallback):
+    """게시일은 YYYY-MM-DD 만 받아들인다."""
+    import re
+    m = re.search(r"(\d{4})[-./]?(\d{2})[-./]?(\d{2})", (s or "").strip())
+    if m:
+        return "%s-%s-%s" % m.groups()
+    return fallback
+
+
 def row_from(item):
     """check.sh 가 모아 둔 항목 → 시트 한 줄. 쓸 수 없으면 (None, 이유)."""
     link = norm_url(item.get("url"))
@@ -83,7 +92,7 @@ def row_from(item):
         title = (item.get("source") or "").strip()[:120] or urllib.parse.urlsplit(link).netloc
     return [
         (item.get("when") or "")[:16],                      # 접수일시
-        (item.get("date") or (item.get("when") or "")[:10]),  # 게시일
+        norm_date(item.get("date"), (item.get("when") or "")[:10]),  # 게시일
         field,
         title,
         (item.get("summary") or "").strip()[:600],

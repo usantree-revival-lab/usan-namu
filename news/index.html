@@ -155,7 +155,8 @@
       source: 'entry.1569530146',
       field: 'entry.560894551',
       thumb: 'entry.2080213144',
-      poster: 'entry.58539853'
+      poster: 'entry.58539853',
+      date: 'entry.366541041'
     }
   };
 
@@ -186,6 +187,7 @@
   var items = [];
   var cat = '전체';
   var lastFetchOk = false;
+  var articleDate = '';
 
   /* ── 작은 도구 ─────────────────────────── */
   function hostOf(u) {
@@ -528,6 +530,9 @@
       if (/^(광고|구독|로그인|회원가입|댓글|공유|프린트|북마크|기사\s*제보|무단\s*전재)/.test(t)) continue;
       if (/광고|쿠키|이용약관|개인정보\s*처리방침/.test(t) && t.length < 70) continue;
       if (/^(Copyright|ⓒ|©)/.test(t)) continue;
+      if (/제공\s*=|무단\s*전재|재배포\s*금지|저작권자|전체\s*내용을\s*이해하기|기사\s*본문과\s*함께|연합뉴스\s*API/.test(t)) continue;
+      // 통신사 바이라인은 뺀다: "(천안=연합뉴스) 유의주 기자 = ..."
+      t = t.replace(/^\([^)]{1,25}=[^)]{1,25}\)\s*[가-힣]{2,5}\s*(기자|특파원)\s*=\s*/, '').trim();
       picked.push(t);
       if (picked.join(' ').length > 220) break;
     }
@@ -625,7 +630,15 @@
     });
   }
 
+  function isoDate(s) {
+    var m = /(\d{4})[-.\/]?(\d{2})[-.\/]?(\d{2})/.exec((s || '').trim());
+    if (!m) return '';
+    return m[1] + '-' + m[2] + '-' + m[3];
+  }
+
   function fillFrom(u, res) {
+    var d = isoDate(res.date);
+    if (d) articleDate = d;
     if (res.title && !$('title').value.trim()) $('title').value = res.title;
     if (res.desc && !$('summary').value.trim()) $('summary').value = res.desc;
     if (res.source && !$('source').value.trim()) $('source').value = res.source;
@@ -649,7 +662,7 @@
     var img = $('pvTh');
     if (thumb) { img.src = thumb; img.alt = ''; } else { img.removeAttribute('src'); }
     $('pvT').textContent = title || '제목';
-    $('pvM').textContent = [src || sh, fmtDate(new Date().toISOString().slice(0, 10)), $('field').value]
+    $('pvM').textContent = [src || sh, fmtDate(articleDate || new Date().toISOString().slice(0, 10)), $('field').value]
       .filter(Boolean).join(' · ');
     $('pvS').textContent = sum;
   }
@@ -670,7 +683,8 @@
       source: $('source').value.trim(),
       field: $('field').value,
       thumb: safeUrl($('thumb').value.trim()),
-      poster: $('poster').value.trim()
+      poster: $('poster').value.trim(),
+      date: articleDate
     };
 
     var body = new URLSearchParams();
@@ -684,9 +698,10 @@
       .then(function () {
         var now = new Date();
         var pad = function (n) { return ('0' + n).slice(-2); };
+        var today = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
         var row = {
-          when: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()) + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()),
-          date: now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate()),
+          when: today + ' ' + pad(now.getHours()) + ':' + pad(now.getMinutes()),
+          date: data.date || today,
           field: data.field,
           title: data.title,
           sum: data.summary,
@@ -704,6 +719,7 @@
         setMsg('올렸습니다. 5분 안에 모두에게 보입니다. 감사합니다!', 'ok');
         $('url').value = ''; $('title').value = ''; $('summary').value = '';
         $('source').value = ''; $('thumb').value = '';
+        articleDate = '';
         updatePreview();
         window.setTimeout(function () { btn.disabled = false; }, 1500);
       })
