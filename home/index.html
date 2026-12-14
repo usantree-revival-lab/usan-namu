@@ -291,6 +291,22 @@
   #guide4cut figcaption{font-size:12px}
   #guide4cut .g4-lab{font-size:12px;margin-bottom:9px}
 }
+/* ── 2026-12-14 — 되살림 소식: 별도 페이지(/news/)로 잇는 두 버튼 ── */
+.news-more{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.news-more a{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  min-height:46px;padding:11px 20px;border-radius:13px;
+  font-size:14.5px;font-weight:800;letter-spacing:-.02em;transition:background .16s,border-color .16s,color .16s;
+}
+.news-more .nm-main{background:var(--deep);color:#fff}
+.news-more .nm-main:hover{background:#0B3D28}
+.news-more .nm-sub{background:#fff;border:1px solid #CFE1D6;color:var(--deep)}
+.news-more .nm-sub:hover{background:var(--tint-2);border-color:#BFDCCB}
+.news-more .ar{font-size:12px;opacity:.7}
+@media (max-width:479px){
+  .news-more{display:grid;grid-template-columns:1fr}
+  .news-more a{width:100%}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -364,7 +380,7 @@
         <div class="g-s">
           <a href="#about">단체·플랫폼 소개</a>
           <a href="#activity">활동 소개</a>
-          <a href="#news">되살림 소식</a>
+          <a href="../news/">되살림 소식</a>
         </div>
       </div>
       <div class="nav-actions">
@@ -655,58 +671,45 @@
       <div class="sec-tit">
         <p class="kicker news-kick"><span class="nk-e" aria-hidden="true">📰</span> 되살림 소식</p>
         <h2 id="newsTitle">고쳐 쓰는 일은<br>한 동네에서만 일어나지 않습니다</h2>
-        <p>수리·수선과 다회용기, 업사이클링을 다룬 기사 가운데 원문을 열어 확인한 다섯 편을 골랐습니다. 되살림공유연구소가 현장에서 만나는 흐름과 맞닿은 이야기들입니다.</p>
+        <p>수리·수선과 다회용기, 업사이클링을 다룬 기사와 블로그를 한곳에 모읍니다(2026년 12월 14일 현재 5편). 누구나 링크 주소를 올릴 수 있는 별도 페이지로 옮겼습니다.</p>
       </div>
 
       <ul class="news-grid">
         <li class="news-c">
           <article class="news-in">
-            <p class="news-meta"><span class="news-src">머니투데이</span><time class="news-date" datetime="2026-11-07">2026.11.07</time></p>
-            <h3><a href="https://www.mt.co.kr/industry/2026/11/07/2026110607565073124" target="_blank" rel="noopener">그릇 7만개 빌려 쓴 이 동네…쓰레기 24% '뚝'</a></h3>
-            <p class="news-sum">광주 동구 친환경자원순환센터는 3층 수리·수선실에서 옷·가구·우산 고치기를 돕고, 지난해 다회용기를 7만 4,047개 빌려 줬습니다. 세대당 생활쓰레기는 2019년 대비 23.9% 줄었고, 동구의회는 주민 수리비와 수리업체 지원 조례안을 통과시켰습니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#다회용기</li><li>#수리수선조례</li></ul>
-            <a class="news-go" href="https://www.mt.co.kr/industry/2026/11/07/2026110607565073124" target="_blank" rel="noopener" aria-label="머니투데이 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
-          </article>
-        </li>
-        <li class="news-c">
-          <article class="news-in">
-            <p class="news-meta"><span class="news-src">한국경제</span><time class="news-date" datetime="2026-11-10">2026.11.10</time></p>
-            <h3><a href="https://www.hankyung.com/article/202611107105i" target="_blank" rel="noopener">1평 공방서 네 사람 모여 바느질…로레알·유니클로서 러브콜</a></h3>
-            <p class="news-sum">헤진 자리를 감추지 않고 드러내 고치는 '보이는 수선'을 알리는 재니들 이야기입니다. 1평 남짓 공방에서 시작해 유니클로 매장 수선 워크숍을 열고, 로레알 같은 회사의 러브콜을 받으며 동네 수선 공간을 넓혀 갑니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#보이는수선</li><li>#의류새활용</li></ul>
-            <a class="news-go" href="https://www.hankyung.com/article/202611107105i" target="_blank" rel="noopener" aria-label="한국경제 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
-          </article>
-        </li>
-        <li class="news-c">
-          <article class="news-in">
-            <p class="news-meta"><span class="news-src">쿠키뉴스</span><time class="news-date" datetime="2026-12-01">2026.12.01</time></p>
-            <h3><a href="https://www.kukinews.com/article/view/kuk202611300227" target="_blank" rel="noopener">고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤</a></h3>
-            <p class="news-sum">스마트폰 배터리나 세탁기 부품을 바꾸려 해도 부품 판매와 수리 정보 공개가 막혀 있습니다. 해외는 제조사의 의무를 강화하는데, 국내 순환경제사회법 제20조는 아직 권고 수준입니다. 수리권 보장은 국정과제로 올라 있지만 이를 의무화한 법안은 국회에 계류돼 있습니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#수리할권리</li><li>#순환경제</li></ul>
-            <a class="news-go" href="https://www.kukinews.com/article/view/kuk202611300227" target="_blank" rel="noopener" aria-label="쿠키뉴스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
+            <p class="news-meta"><span class="news-src">연합뉴스</span><time class="news-date" datetime="2026-12-09">2026.12.09</time></p>
+            <h3><a href="https://www.yna.co.kr/view/AKR20261208139000063" target="_blank" rel="noopener">'자원순환도시 천안' 본격 시동…업사이클센터 문 열어</a></h3>
+            <p class="news-sum">천안시가 충남 최초로 연면적 1,872㎡ 규모의 업사이클센터를 열었습니다. 전시·교육실과 소품숍, 공유작업실, 입주기업 지원까지 한자리에 모았습니다.</p>
+            <ul class="news-tags" aria-label="주제어"><li>#업사이클센터</li><li>#지역거점</li></ul>
+            <a class="news-go" href="https://www.yna.co.kr/view/AKR20261208139000063" target="_blank" rel="noopener" aria-label="연합뉴스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
           </article>
         </li>
         <li class="news-c">
           <article class="news-in">
             <p class="news-meta"><span class="news-src">뉴시스</span><time class="news-date" datetime="2026-12-09">2026.12.09</time></p>
             <h3><a href="https://www.newsis.com/view/NISX20261208_0003900366" target="_blank" rel="noopener">고장 나면 새로 사야 했던 가전…수리 쉽도록 제품기준 만든다</a></h3>
-            <p class="news-sum">정부가 내년부터 가전·타이어·섬유 등 품목별 '한국형 에코디자인' 표준지침 마련에 들어갑니다. 지침에는 내구성과 수리용이성, 재활용성 기준이 담기고, 예비부품 공급과 수리 정보 제공 방안도 함께 검토합니다.</p>
+            <p class="news-sum">정부가 내년부터 가전·타이어·섬유 등 품목별 '한국형 에코디자인' 표준지침을 만듭니다. 내구성·수리용이성·재활용성 기준과 예비부품 공급 방안이 담깁니다.</p>
             <ul class="news-tags" aria-label="주제어"><li>#에코디자인</li><li>#가전수리</li></ul>
             <a class="news-go" href="https://www.newsis.com/view/NISX20261208_0003900366" target="_blank" rel="noopener" aria-label="뉴시스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
           </article>
         </li>
         <li class="news-c">
           <article class="news-in">
-            <p class="news-meta"><span class="news-src">연합뉴스</span><time class="news-date" datetime="2026-12-08">2026.12.08</time></p>
-            <h3><a href="https://www.yna.co.kr/view/AKR20261208139000063" target="_blank" rel="noopener">'자원순환도시 천안' 본격 시동…업사이클센터 문 열어</a></h3>
-            <p class="news-sum">천안시가 충남 최초로 연면적 1,872㎡ 규모의 업사이클센터를 열었습니다. 전시·교육실과 소품숍, 공유작업실(메이커스페이스), 입주기업 지원까지 한자리에 모았습니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#업사이클센터</li><li>#지역거점</li></ul>
-            <a class="news-go" href="https://www.yna.co.kr/view/AKR20261208139000063" target="_blank" rel="noopener" aria-label="연합뉴스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
+            <p class="news-meta"><span class="news-src">쿠키뉴스</span><time class="news-date" datetime="2026-12-01">2026.12.01</time></p>
+            <h3><a href="https://www.kukinews.com/article/view/kuk202611300227" target="_blank" rel="noopener">고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤</a></h3>
+            <p class="news-sum">부품 판매와 수리 정보 공개가 막혀 있는 국내와 달리 해외는 제조사 의무를 강화합니다. 수리권 보장은 국정과제로 올랐지만 의무화 법안은 국회에 계류돼 있습니다.</p>
+            <ul class="news-tags" aria-label="주제어"><li>#수리할권리</li><li>#순환경제</li></ul>
+            <a class="news-go" href="https://www.kukinews.com/article/view/kuk202611300227" target="_blank" rel="noopener" aria-label="쿠키뉴스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
           </article>
         </li>
       </ul>
 
-      <p class="news-note"><b>기사 요약</b>은 원문을 확인해 되살림공유연구소가 정리한 것입니다. 자세한 내용과 판단은 원문을 봐 주세요. 링크는 모두 2026년 12월 14일에 열어 확인했습니다.</p>
+      <div class="news-more">
+        <a class="nm-main" href="../news/">전체 소식 보기 <span class="ar" aria-hidden="true">→</span></a>
+        <a class="nm-sub" href="../news/#post">내가 본 소식 링크 올리기 <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+
+      <p class="news-note"><b>기사 요약</b>은 원문을 확인해 되살림공유연구소가 정리한 것입니다. 자세한 내용과 판단은 원문을 봐 주세요.</p>
     </div>
   </section>
 
@@ -1508,7 +1511,7 @@
       <a href="../map/">되살림순환지도</a>
       <a href="https://usantree-revival-lab.github.io/usan-namu/">공유우산 대여·반납</a>
       <a href="https://blog.naver.com/revival_umbrella">블로그</a>
-      <a href="#news">되살림 소식</a>
+      <a href="../news/">되살림 소식</a>
     </nav>
   </div>
   <div class="wrap foot-bottom">
