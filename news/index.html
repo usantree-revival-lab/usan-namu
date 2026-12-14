@@ -985,6 +985,9 @@
     $('empty').hidden = false;
     $('empty').textContent = '소식을 불러오는 중입니다…';
     loadList();
+
+    // 홈페이지의 「내가 본 소식 링크 올리기」가 ../news/#post 로 들어온다
+    if (/^#(post|add|write)$/.test(location.hash)) window.setTimeout(openDialog, 150);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
