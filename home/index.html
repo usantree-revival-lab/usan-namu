@@ -179,6 +179,72 @@
   .news-in h3{font-size:14.5px}
   .news-sum{font-size:13px}
 }
+
+/* ── 2026-12-14 2차 정비 ─────────────────────────────
+   PC 상단에서 로고가 눌려 사라지고, 작은 노트북(960~1119px)에서
+   오른쪽 이메일 버튼이 잘리던 문제 수정 */
+/* 1) 로고는 어떤 창 폭에서도 줄어들지 않게 */
+.top-in > .brands,
+.top .brand,
+.top .brand .mark,
+.top .brand .word,
+.top .brand .word2{flex:none;min-width:0}
+.top .brand .mark,.top .brand .word,.top .brand .word2{width:auto}
+
+/* 2) 데스크톱(1120px~)에서는 메뉴 옆 안내 문구를 숨겨 폭을 확보 */
+@media (min-width:1120px){
+  .gnav .g-hint{display:none}
+}
+
+/* 3) 1120px 미만은 서랍(햄버거) 메뉴 — 1024px 창에서도 오른쪽 버튼이 잘리지 않게 */
+@media (max-width:1119px){
+  .burger{
+    display:inline-flex;align-items:center;gap:8px;flex:none;margin-left:auto;
+    padding:9px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;
+    font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
+  }
+  .burger-i{width:14px;height:10px;border-top:1.6px solid currentColor;border-bottom:1.6px solid currentColor}
+  .gnav{
+    position:absolute;left:0;right:0;top:100%;
+    display:none;flex-direction:column;align-items:stretch;gap:0;
+    padding:6px 22px 18px;background:#fff;
+    border-bottom:1px solid var(--line);box-shadow:0 22px 40px rgba(14,74,49,.10);
+  }
+  .gnav.open{display:flex}
+  .g{border-bottom:1px solid var(--line)}
+  .g-t{
+    width:100%;justify-content:flex-start;flex-wrap:wrap;row-gap:0;
+    padding:14px 2px;font-size:15px;border-radius:0;pointer-events:auto;text-align:left;
+  }
+  .g-t::after{display:block;margin-left:auto;opacity:.5}
+  .g-t .g-hint{display:block;width:100%;margin:1px 0 0;font-size:10.5px;opacity:.55}
+  .g-s{
+    position:static;opacity:1;visibility:visible;transform:none;
+    min-width:0;padding:0 0 12px;border:0;box-shadow:none;border-radius:0;display:none;gap:6px;
+  }
+  .g.open .g-s{display:grid}
+  .g-s a{padding:11px 13px;font-size:14.5px;background:var(--tint);border-radius:10px;border-left:4px solid transparent}
+  .g:nth-of-type(1) .g-s a{background:#EAF3EA;color:#1C5B36;border-left-color:#4E9A6A}
+  .g:nth-of-type(2) .g-s a{background:#FDF2DE;color:#7A5312;border-left-color:#E0A93B}
+  .g:nth-of-type(3) .g-s a{background:#EAF1F7;color:#23506B;border-left-color:#5C8FB4}
+  .gnav > a,.g-link{
+    width:100%;height:auto;justify-content:flex-start;flex-wrap:wrap;row-gap:0;
+    padding:14px 2px;border-radius:0;border-bottom:1px solid var(--line);
+    font-size:15px;font-weight:700;color:var(--ink);
+  }
+  .gnav > a:hover,.g-link:hover{background:transparent;color:var(--green)}
+  .g-link .g-hint{display:block;width:100%;margin:1px 0 0;font-size:10.5px;opacity:.55}
+  .nav-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 0}
+  .nav-blog,.nav-cta,.nav-call{margin:0;height:44px;padding:0 8px;font-size:13.5px}
+}
+
+/* 4) 아주 좁은 화면에서는 두 번째 로고를 줄여 한 줄에 담기 */
+@media (max-width:399px){
+  .top .brand .mark{height:26px}
+  .top .brand .word{height:19px}
+  .brand-sep{height:20px}
+  .top .brand-revival .word2{height:21px}
+}
 </style>
 <script type="application/ld+json">
 {
