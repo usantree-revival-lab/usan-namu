@@ -28,6 +28,37 @@
 .submit .prin li b{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#fff}
 .submit .prin li > span:last-child{font-size:13px;line-height:1.7;color:#CBE3D4}
 .submit .chk-t{margin-top:16px;font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#8ED8AE}
+
+/* ── 2026-12-14 2차 정비 ── */
+/* 상단 고정 머리말에 앵커 제목이 가리지 않도록 */
+section[id]{scroll-margin-top:118px}
+#submit{scroll-margin-top:118px}
+@media (min-width:641px){
+  section[id],#submit{scroll-margin-top:86px}
+}
+
+/* 목록 머리 — 제목과 태그 안내 */
+.list-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 12px;margin-bottom:14px}
+.list-head .kicker{margin:0}
+.list-hint{font-size:12px;line-height:1.6;color:var(--faint);letter-spacing:-.01em}
+.list-hint b{color:var(--green);font-weight:800}
+
+/* 목적별 칩 — 이모지 + 이름 + 곳수 */
+.tab .t{display:inline-flex;align-items:center;gap:5px}
+.tab .e{font-size:13px;line-height:1}
+@media (max-width:400px){
+  .tab{height:36px;padding:0 12px;font-size:13px}
+}
+
+/* 이 소비가 만드는 가치 — 카드 태그 뱃지 */
+.vtags{display:flex;flex-wrap:wrap;gap:5px}
+.vtags li{
+  display:inline-flex;align-items:center;gap:2px;
+  padding:3px 9px;border-radius:8px;
+  border:1px solid #DBEBE1;background:#F1F8F3;
+  font-size:11.5px;font-weight:800;letter-spacing:-.015em;line-height:1.6;color:#16633E;
+}
+.card:hover .vtags li{border-color:#CBE5D6}
 </style>
 <script type="application/ld+json">
 {
@@ -83,7 +114,10 @@
   <!-- ── 가게·브랜드 목록 ─────────────────── -->
   <section class="listing" aria-labelledby="listTitle">
     <div class="wrap">
-      <h2 id="listTitle" class="kicker" style="margin-bottom:14px">가게·브랜드</h2>
+      <div class="list-head">
+        <h2 id="listTitle" class="kicker">가게·브랜드</h2>
+        <p class="list-hint">카드의 <b>#태그</b>는 그 소비가 만드는 가치입니다.</p>
+      </div>
 
       <div class="tools">
         <div class="tabs" id="tabs" role="group" aria-label="분야 선택"></div>
@@ -100,7 +134,7 @@
            탭과 개수는 이 목록을 읽어 스크립트가 자동으로 만듭니다. -->
       <ul class="cards" id="cards">
 
-        <li class="card" data-cat="업사이클링" id="brand-cancarnayu">
+        <li class="card" data-purpose="together" data-cat="업사이클링" id="brand-cancarnayu">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-4-cancarnayu-th.jpg" alt="캔차나유가 알루미늄 캔으로 만든 캔카를 아이들과 함께 달리며 노는 모습" width="480" height="480" loading="lazy">
@@ -111,13 +145,17 @@
               <p class="desc">버려지는 알루미늄 캔으로 캔카와 캔아트 작품을 만듭니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#폐캔업사이클링</li>
+            <li>#마을순환교육</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="https://blog.naver.com/cancar88" target="_blank" rel="noopener">블로그 <span class="ar" aria-hidden="true">↗</span></a>
             <button type="button" class="link comic-btn" data-comic="cancarnayu" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
           </div>
         </li>
 
-        <li class="card" data-cat="업사이클링" id="brand-neoljang">
+        <li class="card" data-purpose="living" data-cat="업사이클링" id="brand-neoljang">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-3-neoljang-th.jpg" alt="사단법인 트루 장난감학교 쓸모 — 못 쓰게 된 장난감을 모아 놓은 모습" width="480" height="480" loading="lazy">
@@ -128,6 +166,10 @@
               <p class="desc">못 쓰게 된 장난감을 모아 분해하고, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#폐장난감새활용</li>
+            <li>#어린이환경교육</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="http://www.tru.or.kr/" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://smartstore.naver.com/neoljang" target="_blank" rel="noopener">공식 스토어</a>
@@ -137,7 +179,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="업사이클링" id="brand-8reen">
+        <li class="card" data-purpose="living" data-cat="업사이클링" id="brand-8reen">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-2-8reen-th.jpg" alt="에이트린 업사이클 장우산 그린 제품 사진" width="480" height="480" loading="lazy">
@@ -148,6 +190,10 @@
               <p class="desc">부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#폐우산새활용</li>
+            <li>#제로웨이스트굿즈</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="https://8reen.com" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://www.instagram.com/8reen_official/" target="_blank" rel="noopener">인스타그램</a>
@@ -155,7 +201,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="친환경 브랜드" id="brand-drhaskin">
+        <li class="card" data-purpose="living" data-cat="친환경 브랜드" id="brand-drhaskin">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-1-drhaskin-th.jpg" alt="닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진" width="480" height="480" loading="lazy">
@@ -166,6 +212,10 @@
               <p class="desc">예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#유해성분ZERO</li>
+            <li>#자연유래바디케어</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="https://drhaskin.co.kr" target="_blank" rel="noopener">공식몰 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://www.youtube.com/@%EB%8B%A5%ED%84%B0%ED%95%98%EC%8A%A4%ED%82%A8" target="_blank" rel="noopener">유튜브</a>
@@ -173,7 +223,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="제로웨이스트" id="brand-prideco">
+        <li class="card" data-purpose="together" data-cat="제로웨이스트" id="brand-prideco">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-5-prideco-th.jpg" alt="전주 완산동 '탄소중립 완산마을' 건물에 붙은 간판" width="480" height="480" loading="lazy">
@@ -184,6 +234,10 @@
               <p class="desc">전주 완산동 ‘탄소중립 완산마을’을 운영하며 자원순환·제로웨이스트·환경교육을 펼치는 청년환경단체입니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#탄소중립마을</li>
+            <li>#아나바다나눔</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="https://www.prideco.kr/" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://www.instagram.com/_prideco_/" target="_blank" rel="noopener">인스타그램</a>
@@ -191,7 +245,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="친환경 브랜드" id="brand-jeonjubibimbap">
+        <li class="card" data-purpose="local" data-cat="친환경 브랜드" id="brand-jeonjubibimbap">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-6-jeonjubibimbap-th.jpg" alt="천년누리전주빵의 전주비빔빵 — 반으로 잘라 속 재료가 보이는 빵과 커피, 포장된 빵이 담긴 나무 바구니" width="480" height="480" loading="lazy">
@@ -202,6 +256,10 @@
               <p class="desc">어르신·이웃이 함께 일하는 사회적기업이 우리밀·우리쌀과 전주 비빔밥 재료로 전주비빔빵을 굽습니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#우리밀우리쌀</li>
+            <li>#어르신일자리</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="https://smartstore.naver.com/1000nuri" target="_blank" rel="noopener">공식 스토어 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://www.instagram.com/1000nuri/" target="_blank" rel="noopener">인스타그램</a>
@@ -209,7 +267,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="업사이클링" id="brand-goodhand">
+        <li class="card" data-purpose="living" data-cat="업사이클링" id="brand-goodhand">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-7-goodhand-th.jpg" alt="착한공작소의 전주정원 친환경 화분 — 착한공작소 로고가 새겨진 나무 상자와 다육 식물을 심은 화분 세 개" width="480" height="480" loading="lazy">
@@ -220,6 +278,10 @@
               <p class="desc">버려지는 커피박으로 전주 한옥 풍경을 만들고, 공예작가 넷과 요리작가 하나가 전라감영로의 작은 가게에서 손작업과 체험을 이어 갑니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#커피박새활용</li>
+            <li>#전주로컬공예</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="https://goodhand5.com" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://blog.naver.com/goodhandwork" target="_blank" rel="noopener">블로그</a>
@@ -227,7 +289,7 @@
           </div>
         </li>
 
-        <li class="card" data-cat="생태관광" id="brand-happylocaltour">
+        <li class="card" data-purpose="local" data-cat="생태관광" id="brand-happylocaltour">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-8-happylocaltour-th.jpg" alt="해피로컬투어 도보여행 — 숲길을 함께 걷는 참가자들" width="480" height="480" loading="lazy">
@@ -238,6 +300,10 @@
               <p class="desc">여성기업 (유)로컬콘텐츠연구소가 운영하는 생태관광 여행사입니다. 만경강을 걷는 도보여행과 무해한캠프, 자전거여행, 공정여행을 기획합니다.</p>
             </div>
           </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#만경강생태여행</li>
+            <li>#여성기업공정여행</li>
+          </ul>
           <div class="card-links">
             <a class="link primary" href="http://happylocaltour.com" target="_blank" rel="noopener">공식 사이트 <span class="ar" aria-hidden="true">↗</span></a>
             <a class="link" href="https://smartstore.naver.com/happylocaltour" target="_blank" rel="noopener">예약 스토어</a>
@@ -248,7 +314,7 @@
       </ul>
 
       <p class="empty" id="empty" hidden>        <b>해당하는 가게가 없습니다.</b>
-        다른 낱말이나 「전체」로 다시 찾아보세요. 소개하고 싶은 곳이 있다면 아래로 내려 보내 주세요.
+        다른 갈래나 「전체」로 다시 찾아보세요. 소개하고 싶은 곳이 있다면 아래로 내려 보내 주세요.
       </p>
 
       <p class="note">사진은 각 가게의 공식 페이지에서 받았습니다(닥터하스킨 공식몰 · 에이트린 공식 블로그 · 사단법인 트루 공식 사이트 · 캔차나유 블로그 · 프리데코 공식 사이트 · 착한공작소 공식 사이트 · 해피로컬투어 공식 사이트(happylocaltour.com) · 천년누리전주빵 사진은 전주시 공식 웹진 「전주다움」 2019년 11월호에서 받았습니다). 제품 사진과 가격은 각 공식 안내를 봐 주세요. 링크는 모두 각 가게가 직접 운영하는 공식 사이트·스토어·SNS이며, 착한공작소는 공식 사이트(goodhand5.com)와 공식 블로그(blog.naver.com/goodhandwork)를 확인해 적었습니다.</p>
@@ -326,7 +392,7 @@
     </div>
     <div class="cm-body">
       <a class="cm-img-link" id="cmImgLink" href="#" target="_blank" rel="noopener">
-        <img id="cmImg" src="" alt="" width="1200" height="1600" decoding="async">
+        <img id="cmImg" alt="" width="1200" height="1600" decoding="async">
       </a>
     </div>
     <div class="cm-foot">
@@ -356,43 +422,56 @@
     var clear = document.getElementById('qClear');
     if(!ul || !bar) return;
 
-    // 탭에 보일 분야와 순서. 카드에 없는 분야는 탭으로 만들지 않습니다.
-    var CATS = ['업사이클링','친환경 브랜드','제로웨이스트','생태관광'];
+    // 목적별 갈래 — 카드의 data-purpose 값과 짝을 이룹니다. 새 카드는 data-purpose만 적으면 됩니다.
+    var GROUPS = [
+      { key: 'living',   label: '생활용품·선물',   e: '🧼' },
+      { key: 'local',    label: '먹거리·생태여행', e: '🥖' },
+      { key: 'together', label: '동네 순환·교육',  e: '🌱' }
+    ];
 
     var cards = [].slice.call(ul.querySelectorAll('.card'));
     cards.forEach(function(c){
       var key = [
         c.getAttribute('data-cat') || '',
+        c.getAttribute('data-purpose') || '',
         c.querySelector('h3') ? c.querySelector('h3').textContent : '',
-        c.querySelector('.desc') ? c.querySelector('.desc').textContent : ''
+        c.querySelector('.desc') ? c.querySelector('.desc').textContent : '',
+        c.querySelector('.vtags') ? c.querySelector('.vtags').textContent.replace(/[#\s]+/g, ' ') : ''
       ].join(' ').replace(/\s+/g, ' ').toLowerCase();
       c.setAttribute('data-key', key);
+      c.setAttribute('data-purpose', (c.getAttribute('data-purpose') || '').trim());
     });
 
-    var found = [];
-    cards.forEach(function(c){
-      var k = (c.getAttribute('data-cat') || '').trim();
-      if(k && found.indexOf(k) < 0) found.push(k);
-    });
-    var rank = function(k){ var i = CATS.indexOf(k); return i < 0 ? CATS.length : i; };
-    found.sort(function(a,b){ return rank(a) - rank(b); });
-
+    function purposeOf(c){ return c.getAttribute('data-purpose') || ''; }
     function countOf(k){
-      return cards.filter(function(c){ return (c.getAttribute('data-cat') || '').trim() === k; }).length;
+      return cards.filter(function(c){ return purposeOf(c) === k; }).length;
     }
-    function activeCat(){
+    function activeGroup(){
       var on = bar.querySelector('.tab.on');
       return on ? on.getAttribute('data-key') : 'all';
     }
 
+    // 카드에 실제로 있는 갈래만, 정해진 순서대로 칩을 만듭니다.
+    var chips = GROUPS.filter(function(g){ return countOf(g.key) > 0; });
+    cards.forEach(function(c){
+      var k = purposeOf(c);
+      if(!k || chips.some(function(g){ return g.key === k; })) return;
+      chips.push({ key: k, label: k, e: '' });
+    });
+
     var btns = [];
-    function addTab(key, label, n){
+    function addTab(key, label, n, emoji){
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'tab';
       b.setAttribute('data-key', key);
       b.setAttribute('aria-pressed', 'false');
-      var t = document.createElement('span'); t.className = 't'; t.textContent = label;
+      var t = document.createElement('span'); t.className = 't';
+      if(emoji){
+        var e = document.createElement('span'); e.className = 'e'; e.setAttribute('aria-hidden', 'true');
+        e.textContent = emoji; t.appendChild(e);
+      }
+      var tx = document.createElement('span'); tx.textContent = label; t.appendChild(tx);
       var c = document.createElement('span'); c.className = 'n'; c.textContent = n;
       b.appendChild(t); b.appendChild(c);
       b.addEventListener('click', function(){
@@ -402,26 +481,33 @@
         b.classList.add('on');
         b.setAttribute('aria-pressed', 'true');
         apply();
+        try{
+          history.replaceState(null, '', key === 'all' ? location.pathname + location.search : '#cat-' + key);
+        }catch(e){}
       });
       bar.appendChild(b); btns.push(b);
       return b;
     }
 
-    var all = addTab('all', '전체', cards.length);
-    found.forEach(function(k){ addTab(k, k, countOf(k)); });
+    var all = addTab('all', '전체', cards.length, '');
+    chips.forEach(function(g){ addTab(g.key, g.label, countOf(g.key), g.e || ''); });
     all.classList.add('on');
     all.setAttribute('aria-pressed', 'true');
 
     if(factTotal) factTotal.textContent = cards.length;
-    if(factCats) factCats.textContent = found.length ? found.join(' · ') : '—';
+    if(factCats){
+      var fieldNames = Array.prototype.map.call(ul.querySelectorAll('.card .cat'), function(el){ return el.textContent.trim(); })
+        .filter(function(v, i, a){ return v && a.indexOf(v) === i; });
+      factCats.textContent = fieldNames.join(' · ');
+    }
 
     function apply(){
-      var cat = activeCat();
+      var cat = activeGroup();
       var raw = input ? input.value : '';
       var q = raw.trim().toLowerCase();
       var shown = 0;
       cards.forEach(function(c){
-        var okCat = (cat === 'all') || ((c.getAttribute('data-cat') || '').trim() === cat);
+        var okCat = (cat === 'all') || (purposeOf(c) === cat);
         var okQ = !q || (c.getAttribute('data-key') || '').indexOf(q) > -1;
         var show = okCat && okQ;
         c.hidden = !show;
@@ -464,7 +550,7 @@
       if(!target) return;
       if(input && input.value) input.value = '';
       var allBtn = bar.querySelector('.tab[data-key="all"]');
-      if(activeCat() !== 'all' && allBtn) allBtn.click();
+      if(activeGroup() !== 'all' && allBtn) allBtn.click();
       else apply();
       window.setTimeout(function(){
         try { target.scrollIntoView({behavior:'smooth', block:'start'}); }
@@ -473,8 +559,31 @@
         window.setTimeout(function(){ target.classList.remove('is-target'); }, 2600);
       }, 80);
     }
-    openHashCard();
-    window.addEventListener('hashchange', openHashCard);
+    // '#cat-living' 처럼 목적 갈래로 들어오면 그 칩을 켜고 목록으로 이동합니다.
+    function groupFromHash(){
+      var m = /^#cat-([a-z0-9_-]+)$/i.exec(location.hash || '');
+      return m ? m[1] : '';
+    }
+    function openHashGroup(){
+      var k = groupFromHash();
+      if(!k) return false;
+      var target = bar.querySelector('.tab[data-key="' + k + '"]');
+      if(!target) return false;
+      if(input && input.value){ input.value = ''; }
+      if(activeGroup() !== k) target.click();
+      else apply();
+      var anchor = document.getElementById('listTitle') || bar;
+      window.setTimeout(function(){
+        var offset = window.innerWidth <= 640 ? 122 : 92;
+        var top = anchor.getBoundingClientRect().top + window.pageYOffset - offset;
+        try { window.scrollTo({ top: top, behavior: 'smooth' }); }
+        catch(e){ window.scrollTo(0, top); }
+      }, 60);
+      return true;
+    }
+    function openHash(){ if(!openHashCard()) openHashGroup(); }
+    openHash();
+    window.addEventListener('hashchange', openHash);
   });
 })();
 </script>

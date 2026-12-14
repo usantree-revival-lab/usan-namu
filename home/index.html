@@ -29,6 +29,103 @@
 }
 .bigact-map .ba-key{background:rgba(255,255,255,.18);color:#DFF3E7}
 .bigact-market .ba-key{background:rgba(90,63,0,.14);color:#5A3F00}
+
+/* ── 2026-12-14 2차 정비 — 기후·순환 임팩트 전광판 ── */
+.impact{
+  position:relative;overflow:hidden;color:#DCEBE2;
+  background:linear-gradient(152deg,#0E4A31 0%,#12603E 48%,#0C422C 100%);
+}
+.impact::after{
+  content:"";position:absolute;top:-150px;right:-110px;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(141,217,176,.22) 0%,rgba(141,217,176,0) 68%);
+  pointer-events:none;
+}
+.impact .wrap{position:relative;z-index:1;padding-top:32px;padding-bottom:28px}
+@media (min-width:900px){.impact .wrap{padding-top:42px;padding-bottom:38px}}
+.imp-kick{display:flex;align-items:center;gap:9px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#8ED8AE}
+.imp-kick::before{content:"";width:18px;height:1px;background:#8ED8AE;opacity:.75}
+.imp-grid{display:grid;margin-top:14px}
+@media (min-width:760px){.imp-grid{grid-template-columns:repeat(3,1fr);margin-top:18px}}
+.imp{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 16px;align-items:baseline;
+  padding:15px 0;border-top:1px solid rgba(255,255,255,.14);
+}
+.imp:first-child{border-top:0;padding-top:4px}
+.imp-lb{grid-column:2;grid-row:1;font-size:13px;font-weight:800;letter-spacing:-.02em;line-height:1.35;color:#fff}
+.imp-n{grid-column:1;grid-row:1 / span 2;display:inline-flex;align-items:baseline;gap:4px;line-height:1}
+.imp-n b{font-size:clamp(2.3rem,8.4vw,2.9rem);font-weight:800;letter-spacing:-.05em;color:#fff;font-variant-numeric:tabular-nums}
+.imp-n em{font-style:normal;font-size:13px;font-weight:800;color:#8ED8AE}
+.imp-sub{grid-column:2;grid-row:2;font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.5;color:rgba(255,255,255,.6)}
+@media (min-width:760px){
+  .imp{grid-template-columns:minmax(0,1fr);gap:5px;padding:4px 30px;border-top:0;border-left:1px solid rgba(255,255,255,.16)}
+  .imp:first-child{padding-left:0;border-left:0;padding-top:4px}
+  .imp:last-child{padding-right:0}
+  .imp-lb{grid-column:1;grid-row:auto;order:1;font-size:13.5px}
+  .imp-n{grid-column:1;grid-row:auto;order:2}
+  .imp-n b{font-size:clamp(2.8rem,6.2vw,3.5rem)}
+  .imp-n em{font-size:14px}
+  .imp-sub{grid-column:1;grid-row:auto;order:3;font-size:12px}
+}
+.imp-note{
+  display:flex;gap:9px;align-items:flex-start;
+  margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14);
+  font-size:13px;line-height:1.78;letter-spacing:-.01em;color:#CBE3D4;
+}
+@media (min-width:760px){.imp-note{margin-top:24px;font-size:13.5px}}
+.imp-note .imp-leaf{flex:none;font-size:14px;line-height:1.6}
+
+/* ── 2026-12-14 2차 정비 — 1초 가치소비 길잡이(목적별 4갈래) ── */
+.quick{background:var(--tint);border-bottom:1px solid var(--line);padding:24px 0 26px}
+@media (min-width:900px){.quick{padding:30px 0 34px}}
+.quick-head{display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;margin-bottom:14px}
+.quick-head .kicker{margin:0;font-size:11px;letter-spacing:.16em}
+.quick-head p{font-size:13px;color:var(--dim);letter-spacing:-.01em}
+.qbar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (min-width:760px){.qbar{grid-template-columns:repeat(4,1fr);gap:12px}}
+.qb{
+  display:flex;align-items:center;gap:10px;min-width:0;
+  min-height:72px;padding:11px 13px;border-radius:16px;
+  border:1px solid #D8E8DE;background:#fff;
+  transition:transform .18s,box-shadow .18s,border-color .18s;
+}
+.qb:hover{transform:translateY(-2px);border-color:#BFDCCB;box-shadow:0 12px 24px rgba(15,36,27,.11)}
+.qb-ico{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:38px;height:38px;border-radius:12px;background:var(--tint-2);font-size:19px;line-height:1;
+}
+.qb-ico-repair{background:#E7F2EC}
+.qb-ico-living{background:#EDF3F8}
+.qb-ico-local{background:#FDF2DE}
+.qb-ico-umbrella{background:#EAF3ED}
+.qb-t{display:grid;gap:1px;min-width:0}
+.qb-t b{font-size:13.5px;font-weight:800;letter-spacing:-.03em;line-height:1.32;color:var(--ink);word-break:keep-all}
+.qb-t span{font-size:11.5px;font-weight:700;letter-spacing:-.01em;line-height:1.4;color:var(--dim)}
+@media (max-width:400px){
+  .qb{padding:10px 11px;gap:8px}
+  .qb-ico{width:32px;height:32px;font-size:17px}
+  .qb-t b{font-size:12.5px}
+  .qb-t span{font-size:11px}
+}
+
+/* ── 2026-12-14 2차 정비 — 상단·푸터 문의 창구(개인 휴대폰 번호 없이) ── */
+.nav-mail{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);
+  font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;
+  transition:background .18s,border-color .18s,color .18s;
+}
+.nav-mail:hover{border-color:#BFDCCB;background:#F7FBF8;color:var(--green)}
+.nav-mail .ico{width:14px;height:14px;flex:none}
+@media (max-width:959px){.nav-mail{margin:0;height:44px;padding:0 8px;font-size:13.5px}}
+.fc-mail{
+  display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;
+  border-radius:999px;background:var(--green);color:#fff;
+  font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  transition:background .18s;
+}
+.fc-mail:hover{background:var(--green-hover)}
+@media (max-width:819px){.fc-mail,.foot-contact .fc-kakao{height:46px;padding:0 18px;font-size:14px}}
 </style>
 <script type="application/ld+json">
 {
@@ -37,7 +134,8 @@
   "name": "되살림공유연구소",
   "alternateName": "우산나무",
   "url": "https://usantree-revival-lab.github.io/usan-namu/home/",
-  "telephone": "+82-10-4551-7833",
+  "email": "justicejeonju@gmail.com",
+  "sameAs": ["http://pf.kakao.com/_lpxlWn/chat", "https://blog.naver.com/revival_umbrella"],
   "description": "우산 수리·수선과 공유우산 운영, 되살림순환지도·되살림 마켓을 잇는 되살림공유플랫폼 운영",
   "address": { "@type": "PostalAddress", "addressRegion": "전라북도", "addressLocality": "완주군 고산면", "addressCountry": "KR" }
 }
@@ -53,7 +151,7 @@
     { "@type": "Question", "name": "고장 난 우산은 어떻게 맡기나요?", "acceptedAnswer": { "@type": "Answer", "text": "거점 안내판의 우산수선 QR로 고장 부위를 체크해 접수하시거나, 카카오톡 채널 되살림공유연구소로 우산 사진을 보내 주세요. 고칠 수 있는 범위와 걸리는 기간은 우산 상태에 따라 다릅니다." } },
     { "@type": "Question", "name": "되살림순환지도에 없는 가게를 알려 주려면 어떻게 하나요?", "acceptedAnswer": { "@type": "Answer", "text": "되살림순환지도 카드의 ‘되살림 정보 수정 요청’으로 알려 주세요. 확인한 뒤 반영합니다." } },
     { "@type": "Question", "name": "다회용기 도입 상담도 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "학교 축제나 기관 행사처럼 다회용기가 필요한 자리라면 규모에 맞는 대여처와 세척처, 반납 동선을 함께 정리해 드립니다. 날짜와 인원, 대상만 알려 주세요." } },
-    { "@type": "Question", "name": "아이디어나 사업 상담도 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "공유경제·지역순환 쪽 아이디어라면 전화로 1차 상담을 하고, 필요하면 실행 순서와 이해관계자, 예산 구조를 서면으로 정리해 드립니다." } },
+    { "@type": "Question", "name": "아이디어나 사업 상담도 받을 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "공유경제·지역순환 쪽 아이디어라면 카카오톡 채널이나 메일로 1차 상담을 하고, 필요하면 실행 순서와 이해관계자, 예산 구조를 서면으로 정리해 드립니다." } },
     { "@type": "Question", "name": "뜻을 같이할 가게·기관은 어떻게 참여하나요?", "acceptedAnswer": { "@type": "Answer", "text": "거점으로 우산을 두고 싶은 가게, 안내판과 부착택, QR 기록을 함께 쓰실 기관은 카카오톡 채널로 연락 주세요. 역할과 비용은 상의해서 정합니다." } }
   ]
 }
@@ -106,9 +204,10 @@
       <div class="nav-actions">
         <a class="nav-blog" href="https://blog.naver.com/revival_umbrella" target="_blank" rel="noopener">블로그<span class="ext" aria-hidden="true">↗</span></a>
         <a class="nav-cta" href="http://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">채팅</a>
-        <a class="nav-call" href="tel:01045517833" aria-label="전화 문의">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.4 0 .8-.2 1l-2.3 2.3z"/></svg>
-          전화
+        <!-- 0507 스마트콜 번호가 나오면 이 링크를 <a class="nav-call" href="tel:0507-0000-0000">로 바꿔 넣습니다 -->
+        <a class="nav-mail" href="mailto:justicejeonju@gmail.com" aria-label="이메일 문의">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 8.2L4.6 7v10.4h14.8V7L12 13.2zM5.9 6.6h12.2L12 11.1 5.9 6.6z"/></svg>
+          이메일
         </a>
       </div>
     </nav>
@@ -135,6 +234,61 @@
           <a class="btn btn-warm" href="../market/">되살림 마켓 <span class="ar" aria-hidden="true">→</span></a>
         </div>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ── 기후·순환 임팩트 전광판 ─────────────── -->
+  <section class="impact" id="impact" aria-label="지금까지 이어 온 기후·순환 임팩트">
+    <div class="wrap">
+      <p class="imp-kick">지금 이어지고 있는 것</p>
+      <ul class="imp-grid">
+        <li class="imp">
+          <span class="imp-lb">함께하는 순환 공간</span>
+          <span class="imp-n"><b data-to="160">160</b><em>곳</em></span>
+          <span class="imp-sub">전북 119 · 전국 41</span>
+        </li>
+        <li class="imp">
+          <span class="imp-lb">가치소비 파트너</span>
+          <span class="imp-n"><b data-to="8">8</b><em>곳</em></span>
+          <span class="imp-sub">업사이클링 · 친환경 · 생태관광</span>
+        </li>
+        <li class="imp">
+          <span class="imp-lb">공유우산 거점</span>
+          <span class="imp-n"><b data-to="4">4</b><em>곳</em></span>
+          <span class="imp-sub">고산 3 · 봉동 1</span>
+        </li>
+      </ul>
+      <p class="imp-note"><span class="imp-leaf" aria-hidden="true">🌱</span><span>망가진 우산 하나를 고쳐 쓰면 비닐·철제 폐기물이 약 350g 줄고, 일회용 컵 대신 다회용기를 한 번 고르는 일이 그만큼의 쓰레기를 남기지 않습니다.</span></p>
+    </div>
+  </section>
+
+
+  <!-- ── 1초 가치소비 길잡이 (목적별 4갈래) ──── -->
+  <section class="quick" id="quick" aria-labelledby="quickTitle">
+    <div class="wrap">
+      <div class="quick-head">
+        <h2 class="kicker" id="quickTitle">1초 가치소비 길잡이</h2>
+        <p>지금 하시려는 일을 고르시면 바로 그 자리로 갑니다.</p>
+      </div>
+      <nav class="qbar" aria-label="목적별 바로가기">
+        <a class="qb" href="../map/">
+          <span class="qb-ico qb-ico-repair" aria-hidden="true">🔧</span>
+          <span class="qb-t"><b>고장 난 물건 고치기</b><span>수리·수선 지도 160곳</span></span>
+        </a>
+        <a class="qb" href="../market/#cat-living">
+          <span class="qb-ico qb-ico-living" aria-hidden="true">🧼</span>
+          <span class="qb-t"><b>친환경 생활·선물</b><span>마켓 4곳에서 고르기</span></span>
+        </a>
+        <a class="qb" href="../market/#cat-local">
+          <span class="qb-ico qb-ico-local" aria-hidden="true">🥖</span>
+          <span class="qb-t"><b>로컬 먹거리·생태여행</b><span>빵과 만경강 여행 2곳</span></span>
+        </a>
+        <a class="qb" href="#programs">
+          <span class="qb-ico qb-ico-umbrella" aria-hidden="true">☂️</span>
+          <span class="qb-t"><b>공유우산·수리 접수</b><span>거점 4곳 · 수리 2,000원부터</span></span>
+        </a>
+      </nav>
     </div>
   </section>
 
@@ -969,7 +1123,7 @@
         <details>
           <summary><span class="q">Q</span>아이디어나 사업 상담도 받을 수 있나요?</summary>
           <div class="a">
-            <p>공유경제·지역순환 쪽 아이디어라면 전화로 1차 상담을 하고, 필요하면 실행 순서와 이해관계자, 예산 구조를 서면으로 정리해 드립니다.</p>
+            <p>공유경제·지역순환 쪽 아이디어라면 카카오톡 채널이나 메일로 1차 상담을 하고, 필요하면 실행 순서와 이해관계자, 예산 구조를 서면으로 정리해 드립니다.</p>
           </div>
         </details>
         <details>
@@ -1033,14 +1187,49 @@
 
 </main>
 
-<!-- 전화번호와 비영리단체 고유번호는 이 푸터 한 곳에만 적습니다 -->
+<script>
+/* 기후·순환 임팩트 전광판 — 화면에 들어올 때 숫자가 한 번 올라갑니다. (숫자를 줄이겠다는 설정이면 그대로 둔다) */
+(function(){
+  var nums = document.querySelectorAll('.imp-n b[data-to]');
+  if(!nums.length) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce || !('IntersectionObserver' in window) || !window.requestAnimationFrame) return;
+
+  function run(el){
+    var to = parseInt(el.getAttribute('data-to'), 10) || 0;
+    var t0 = null, dur = 900;
+    function step(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0) / dur);
+      el.textContent = String(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      if(p < 1) window.requestAnimationFrame(step);
+      else el.textContent = String(to);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  try{
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        io.unobserve(en.target);
+        run(en.target);
+      });
+    }, { threshold: 0.5 });
+    Array.prototype.forEach.call(nums, function(el){ io.observe(el); });
+  }catch(e){}
+})();
+</script>
+<!-- 비영리단체 고유번호와 문의 창구는 이 푸터 한 곳에 모읍니다. 개인 휴대폰 번호는 싣지 않습니다.
+     0507 스마트콜 번호가 나오면 아래 .fc-mail 버튼을 <a class="fc-tel" href="tel:0507-0000-0000">로 바꿔 넣습니다. -->
 <footer class="foot">
   <div class="wrap foot-contact">
     <div class="fc-t">
-      <b>전화 한 통이면 됩니다</b>
-      <span>우산 수리, 거점, 다회용기 상담은 전화로 받습니다.</span>
+      <b>상담은 채널과 메일로 받습니다</b>
+      <span>우산 수리, 거점, 다회용기 상담은 카카오톡 채널이나 메일로 보내 주세요.</span>
     </div>
-    <a class="fc-kakao" href="tel:01045517833">📞 전화문의</a>
+    <a class="fc-mail" href="mailto:justicejeonju@gmail.com">✉️ 메일 문의</a>
+    <a class="fc-kakao" href="http://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">💬 카카오톡 채널</a>
   </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
