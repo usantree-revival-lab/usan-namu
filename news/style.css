@@ -64,6 +64,13 @@ input,textarea,select{font:inherit;color:inherit}
 }
 .nav a:hover{background:#fff;color:var(--green)}
 .nav a[aria-current="page"]{background:var(--tint-2);color:var(--deep)}
+/* 좁은 화면: 상호 한 줄, 메뉴 한 줄에 다 들어가게 */
+@media (max-width:560px){
+  .top-in{flex-wrap:wrap;height:auto;padding-top:9px;padding-bottom:7px;row-gap:5px}
+  .brand b{font-size:15.5px}
+  .nav{width:100%;margin-left:0;gap:1px;justify-content:space-between}
+  .nav a{height:32px;padding:0 8px;font-size:12px;letter-spacing:-.03em}
+}
 
 /* ── 머리말 ───────────────────────────── */
 .hero{padding:34px 0 6px}
