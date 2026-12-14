@@ -48,7 +48,7 @@
         <h2 id="postTitle">소식 링크 올리기</h2>
         <span class="tag">누구나</span>
       </div>
-      <p class="post-hint">기사·블로그·유튜브·SNS 주소를 붙여넣고 <b>내용 불러오기</b>를 누르면 제목과 요약이 채워집니다. 안 채워지면 직접 적어 주세요.</p>
+      <p class="post-hint">기사·블로그·유튜브·SNS 주소를 붙여넣고 <b>내용 불러오기</b>를 누르면 제목·요약·출처가 채워집니다(사이트에 따라 10초쯤 걸립니다). 안 채워지면 직접 적어 주세요.</p>
 
       <div class="urlrow">
         <label class="sr" for="url">링크 주소</label>
@@ -370,6 +370,12 @@
         t.textContent = d;
         meta.appendChild(t);
       }
+      if (it.isNew && !it.thumb) {
+        var nb2 = document.createElement('span');
+        nb2.className = 'cat new-in';
+        nb2.textContent = '방금 올림';
+        meta.appendChild(nb2);
+      }
       inn.appendChild(meta);
 
       var h3 = document.createElement('h3');
@@ -396,7 +402,7 @@
       foot.className = 'foot';
       var by = document.createElement('span');
       by.className = 'by';
-      by.textContent = it.isNew ? '방금 올림 · 잠시 뒤 모두에게 보입니다' : (it.by || '');
+      by.textContent = it.isNew ? '방금 올림 · 5분 안에 모두에게 보입니다' : (it.by || '');
       foot.appendChild(by);
       if (it.url) {
         var go = document.createElement('a');
@@ -467,24 +473,110 @@
     });
   }
 
-  function metaOf(doc, names) {
-    for (var i = 0; i < names.length; i++) {
-      var el = doc.querySelector('meta[property="' + names[i] + '"],meta[name="' + names[i] + '"]');
-      if (el && el.getAttribute('content')) return el.getAttribute('content').trim();
+  function cleanText(s) {
+    return (s || '').replace(/\s+/g, ' ').trim();
+  }
+
+  var HOSTS = [
+    ['yna.co.kr', '연합뉴스'], ['mt.co.kr', '머니투데이'], ['hankyung.com', '한국경제'],
+    ['kukinews.com', '쿠키뉴스'], ['newsis.com', '뉴시스'], ['news1.kr', '뉴스1'],
+    ['joongang.co.kr', '중앙일보'], ['joins.com', '중앙일보'], ['chosun.com', '조선일보'],
+    ['donga.com', '동아일보'], ['hani.co.kr', '한겨레'], ['khan.co.kr', '경향신문'],
+    ['seoul.co.kr', '서울신문'], ['kmib.co.kr', '국민일보'], ['hankookilbo.com', '한국일보'],
+    ['ohmynews.com', '오마이뉴스'], ['pressian.com', '프레시안'], ['sisajournal.com', '시사저널'],
+    ['sisain.co.kr', '시사IN'], ['weekly.khan.co.kr', '주간경향'], ['mediatoday.co.kr', '미디어오늘'],
+    ['korea.kr', '정책브리핑'], ['gov.kr', '공공기관'], ['go.kr', '공공기관'],
+    ['blog.naver.com', '네이버 블로그'], ['naver.com', '네이버'], ['tistory.com', '티스토리'],
+    ['brunch.co.kr', '브런치'], ['velog.io', '벨로그'], ['medium.com', '미디엄'],
+    ['youtube.com', '유튜브'], ['youtu.be', '유튜브'], ['instagram.com', '인스타그램'],
+    ['facebook.com', '페이스북'], ['x.com', 'X'], ['twitter.com', 'X'],
+    ['threads.net', '스레드'], ['band.us', '밴드'], ['cafe.daum.net', '다음 카페'],
+    ['news.nate.com', '네이트뉴스'], ['v.daum.net', '다음뉴스'], ['n.news.naver.com', '네이버뉴스'],
+    ['thegear.co.kr', '더기어'], ['edaily.co.kr', '이데일리'], ['etnews.com', '전자신문'],
+    ['ecoletimes.com', '에코타임스'], ['greenpostkorea.co.kr', '그린포스트코리아'],
+    ['environmentdaily.co.kr', '환경일보'], ['ecotiger.co.kr', '에코타이거']
+  ];
+  function sourceOf(u, hint) {
+    var h = hostOf(u);
+    if (hint) return hint;
+    for (var i = 0; i < HOSTS.length; i++) {
+      if (h === HOSTS[i][0] || h.slice(-(HOSTS[i][0].length + 1)) === '.' + HOSTS[i][0]) return HOSTS[i][1];
     }
-    return '';
+    return h;
+  }
+
+  function stripMd(line) {
+    return line
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+      .replace(/[*_`>#]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  // r.jina.ai 본문에서 첫 문단을 요약으로 뽑는다
+  function descFromJina(body) {
+    var lines = (body || '').split('\n');
+    var picked = [];
+    for (var i = 0; i < lines.length; i++) {
+      var raw = lines[i].trim();
+      if (!raw) continue;
+      if (/^(Title|URL Source|Published Time|Markdown Content|Warning|Image|\|)/i.test(raw)) continue;
+      if (/^[*\->#\d\s.\[\]]+$/.test(raw)) continue;
+      var t = stripMd(raw);
+      if (t.length < 40) continue;
+      if (/^(광고|구독|로그인|회원가입|댓글|공유|프린트|북마크|기사\s*제보|무단\s*전재)/.test(t)) continue;
+      if (/광고|쿠키|이용약관|개인정보\s*처리방침/.test(t) && t.length < 70) continue;
+      if (/^(Copyright|ⓒ|©)/.test(t)) continue;
+      picked.push(t);
+      if (picked.join(' ').length > 220) break;
+    }
+    var out = picked.join(' ');
+    if (!out) return '';
+    if (out.length > 260) {
+      var cut = out.slice(0, 260);
+      var dot = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('다. '), cut.lastIndexOf('요. '));
+      out = dot > 80 ? cut.slice(0, dot + 1) : cut + '…';
+    }
+    return out;
+  }
+
+  function cleanTitle(t) {
+    t = cleanText(t);
+    var m = /\s+[|:·]\s*([^|:·]{1,20})$/.exec(t);
+    if (m && m[1].length <= 18 && t.length - m[0].length > 8) t = t.slice(0, m.index).trim();
+    return t;
+  }
+
+  function fromJina(u) {
+    return fetchText('https://r.jina.ai/' + u, 15000).then(function (txt) {
+      var titleM = /^Title:\s*(.+)$/m.exec(txt);
+      var dateM = /^Published Time:\s*(\S+)/m.exec(txt);
+      var idx = txt.indexOf('Markdown Content:');
+      var body = idx >= 0 ? txt.slice(idx + 17) : txt;
+      var title = titleM ? cleanTitle(titleM[1]) : '';
+      if (!title) throw new Error('no title');
+      return {
+        title: title,
+        desc: descFromJina(body),
+        source: '',
+        image: '',
+        date: dateM ? dateM[1] : '',
+        via: 'jina'
+      };
+    });
   }
 
   function fromMicrolink(u) {
-    return fetchJSON('https://api.microlink.io/?meta=true&url=' + encodeURIComponent(u), 11000).then(function (j) {
+    return fetchJSON('https://api.microlink.io/?meta=true&url=' + encodeURIComponent(u), 12000).then(function (j) {
       if (!j || j.status !== 'success' || !j.data) throw new Error('no data');
       var d = j.data;
       var src = (d.publisher && (d.publisher.name || d.publisher)) || '';
       if (typeof src !== 'string') src = '';
       return {
-        title: (d.title || '').trim(),
-        desc: (d.description || '').trim(),
-        source: src.trim(),
+        title: cleanTitle(d.title || ''),
+        desc: cleanText(d.description || ''),
+        source: cleanText(src),
         image: (d.image && (d.image.url || d.image)) || '',
         date: d.date || '',
         via: 'microlink'
@@ -492,52 +584,44 @@
     });
   }
 
-  function fromHtml(u) {
-    return fetchText('https://api.allorigins.win/raw?url=' + encodeURIComponent(u), 12000).then(function (html) {
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      var title = metaOf(doc, ['og:title', 'twitter:title']) || (doc.title || '').trim();
-      var desc = metaOf(doc, ['og:description', 'twitter:description', 'description']);
-      var image = metaOf(doc, ['og:image', 'og:image:secure_url', 'twitter:image', 'twitter:image:src']);
-      var site = metaOf(doc, ['og:site_name', 'application-name']);
-      if (!title) throw new Error('no title');
-      return { title: title, desc: desc, source: site, image: image, date: '', via: 'html' };
-    });
-  }
-
-  function fromJsonlink(u) {
-    return fetchJSON('https://jsonlink.io/api/extract?url=' + encodeURIComponent(u), 11000).then(function (j) {
-      if (!j || !j.title) throw new Error('no title');
-      var img = (j.images && j.images.length) ? j.images[0] : (j.image || '');
-      if (img && typeof img === 'object') img = img.url || '';
+  function fromYoutube(u) {
+    return fetchJSON('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(u), 9000).then(function (j) {
+      if (!j || !j.title) throw new Error('no data');
       return {
-        title: (j.title || '').trim(),
-        desc: (j.description || '').trim(),
-        source: (j.domain || '').trim(),
-        image: img || '',
-        date: j.date || '',
-        via: 'jsonlink'
+        title: cleanTitle(j.title),
+        desc: '',
+        source: j.author_name ? ('유튜브 · ' + j.author_name) : '유튜브',
+        image: j.thumbnail_url || '',
+        date: '',
+        via: 'youtube'
       };
     });
   }
 
-  function cleanText(s) {
-    return (s || '').replace(/\s+/g, ' ').trim();
-  }
+  function safe(p) { return p.then(function (v) { return v; }).catch(function () { return null; }); }
 
   function extract(u) {
-    var chain = [fromMicrolink, fromHtml, fromJsonlink];
-    var i = 0;
-    function next() {
-      if (i >= chain.length) return Promise.reject(new Error('all failed'));
-      var fn = chain[i++];
-      return fn(u).catch(function () { return next(); });
-    }
-    return next().then(function (res) {
-      res.title = cleanText(res.title);
-      res.desc = cleanText(res.desc).slice(0, 600);
-      res.source = cleanText(res.source).slice(0, 60);
-      res.image = safeUrl(res.image);
-      return res;
+    var host = hostOf(u);
+    var tasks = [safe(fromJina(u)), safe(fromMicrolink(u))];
+    if (/(^|\.)youtube\.com$|(^|\.)youtu\.be$/.test(host)) tasks.push(safe(fromYoutube(u)));
+    return Promise.all(tasks).then(function (r) {
+      var jina = r[0], micro = r[1], yt = r[2];
+      var out = { title: '', desc: '', source: '', image: '', date: '' };
+      var list = [jina, micro, yt];
+      list.forEach(function (x) {
+        if (!x) return;
+        if (!out.title && x.title) out.title = x.title;
+        if (!out.desc && x.desc) out.desc = x.desc;
+        if (!out.source && x.source) out.source = x.source;
+        if (!out.image && x.image) out.image = x.image;
+        if (!out.date && x.date) out.date = x.date;
+      });
+      if (!out.title) throw new Error('all failed');
+      out.title = cleanTitle(out.title).slice(0, 200);
+      out.desc = cleanText(out.desc).slice(0, 600);
+      out.source = cleanText(out.source) || sourceOf(u);
+      out.image = safeUrl(out.image);
+      return out;
     });
   }
 
@@ -617,7 +701,7 @@
         renderChips();
         renderCards();
         try { localStorage.setItem('usan_news_poster', data.poster); } catch (err) {}
-        setMsg('올렸습니다. 잠시(1~3분) 뒤 모두에게 보입니다. 감사합니다!', 'ok');
+        setMsg('올렸습니다. 5분 안에 모두에게 보입니다. 감사합니다!', 'ok');
         $('url').value = ''; $('title').value = ''; $('summary').value = '';
         $('source').value = ''; $('thumb').value = '';
         updatePreview();
@@ -643,7 +727,7 @@
       $('url').value = u;
       var btn = $('fetchBtn');
       btn.disabled = true;
-      setMsg('링크에서 내용을 불러오는 중입니다…', 'load');
+      setMsg('링크에서 내용을 불러오는 중입니다… (사이트에 따라 10초쯤 걸립니다)', 'load');
       extract(u).then(function (res) {
         fillFrom(u, res);
         setMsg('불러왔습니다. 내용을 확인하고 고칠 곳이 있으면 고쳐 주세요.', 'ok');
