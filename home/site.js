@@ -140,7 +140,40 @@
     });
   }
 
-  /* ── 3. 옛 주소 넘기기 ────────────────────────────────────
+  /* ── 3. 우산 공유 거점 — 이름을 누르면 그 거점의 사진·주소가 열립니다 ── */
+  var spots = document.querySelector('[data-spots]');
+  if (spots) {
+    var tabs = Array.prototype.slice.call(spots.querySelectorAll('.spot-tab'));
+    var panels = Array.prototype.slice.call(spots.querySelectorAll('.spot-panel'));
+    if (tabs.length && panels.length) {
+      var selectSpot = function (tab, focus) {
+        tabs.forEach(function (t) {
+          var on = (t === tab);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          t.tabIndex = on ? 0 : -1;
+        });
+        panels.forEach(function (p) {
+          p.hidden = (p.id !== tab.getAttribute('aria-controls'));
+        });
+        if (focus) tab.focus();
+      };
+      tabs.forEach(function (t, i) {
+        t.addEventListener('click', function () { selectSpot(t, false); });
+        t.addEventListener('keydown', function (e) {
+          var n = null;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = tabs[(i + 1) % tabs.length];
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === 'Home') n = tabs[0];
+          else if (e.key === 'End') n = tabs[tabs.length - 1];
+          if (n) { e.preventDefault(); selectSpot(n, true); }
+        });
+      });
+      var now = tabs.filter(function (t) { return t.getAttribute('aria-selected') === 'true'; })[0] || tabs[0];
+      selectSpot(now, false);
+    }
+  }
+
+  /* ── 4. 옛 주소 넘기기 ────────────────────────────────────
      메인에서 옮겨 간 자리(#comics·#scenes·#about …)를 가리키던
      블로그·미니앱·QR 링크가 그대로 열리도록 새 페이지로 넘깁니다. */
   if (document.body.getAttribute('data-moved') === '1') {
