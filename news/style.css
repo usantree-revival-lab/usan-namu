@@ -87,7 +87,7 @@ main{padding-bottom:46px}
   background:#F1F7F2;font-size:13px;line-height:1.6;color:var(--deep);
 }
 
-.lead{padding:26px 0 24px;border-bottom:3px double var(--rule-strong)}
+.lead{padding:26px 0 24px;border-bottom:3px double var(--rule-strong);position:relative}
 .lead-in{display:grid;gap:20px}
 @media (min-width:860px){
   .lead-in{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:34px;align-items:start}
@@ -113,6 +113,7 @@ main{padding-bottom:46px}
 .item{
   break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;
   padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--rule);
+  position:relative;
 }
 .item:last-child{border-bottom:0;margin-bottom:0}
 .item .th{margin:0 0 11px}
@@ -138,6 +139,19 @@ main{padding-bottom:46px}
 .meta .fresh{color:var(--green);font-weight:800}
 .meta .mk{color:#6B5A2E;font-weight:800;background:#FBF1D6;border-radius:999px;padding:1px 8px;letter-spacing:0}
 .meta > .mk::before{content:none;margin:0}
+.meta .own{color:var(--green);font-weight:800}
+
+/* ── 카드 어디를 눌러도 기사로 ─────────────────
+   제목 링크가 카드 전체를 덮는다(stretched link).
+   호버할 때는 제목에 색이 들어오고 커서는 링크 손모양이 된다. */
+.lead h2 a::after,
+.item h3 a::after{
+  content:"";position:absolute;inset:0;z-index:1;
+}
+.lead:hover h2 a,
+.item:hover h3 a{color:var(--green)}
+/* 카드 안의 다른 링크(원문 보기·기사 전문 보기)는 위로 올린다 */
+.more{position:relative;z-index:2}
 
 .empty{padding:48px 0;text-align:center;font-size:14px;color:var(--muted)}
 
@@ -239,6 +253,92 @@ main{padding-bottom:46px}
 .dlg-f a{font-size:11.5px;font-weight:700;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .dlg-f a:hover{color:var(--green)}
 .dlg-f .plain{font-size:12.5px;font-weight:800;color:var(--ink)}
+
+/* ── 기사 전문 — 지면 안에서 읽기 ─────────── */
+#articleDlg{
+  border:0;padding:0;background:transparent;
+  width:min(760px,100%);max-width:100%;
+  max-height:100vh;overflow:auto;margin:0 auto;
+  overscroll-behavior:contain;
+}
+@supports (height:100dvh){
+  #articleDlg{max-height:100dvh}
+  @media (min-width:820px){#articleDlg{max-height:calc(100dvh - 40px)}}
+}
+#articleDlg::backdrop{background:rgba(16,28,22,.52)}
+@media (min-width:820px){
+  #articleDlg{max-height:calc(100vh - 40px);margin:auto}
+}
+.art{
+  background:var(--paper);border-top:4px solid var(--ink);
+  padding:0 20px 34px;
+}
+@media (min-width:620px){.art{padding:0 42px 46px}}
+.art-bar{
+  position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin:0 -20px;padding:9px 20px;
+  background:var(--paper);border-bottom:1px solid var(--rule);
+}
+@media (min-width:620px){.art-bar{margin:0 -42px;padding:9px 42px}}
+.art-mast{font-size:10.5px;font-weight:800;letter-spacing:.18em;color:var(--muted)}
+.art-x{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 2px;
+  font-size:12px;font-weight:800;letter-spacing:-.01em;color:var(--ink);
+}
+.art-x:hover{color:var(--green)}
+.art-kicker{margin-top:26px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--green)}
+.art-t{
+  margin-top:9px;font-family:var(--head);font-weight:800;
+  font-size:clamp(1.4rem,4.6vw,2rem);line-height:1.34;letter-spacing:-.035em;color:var(--ink);
+}
+.art-by{
+  display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:14px;
+  font-size:12px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;
+}
+.art-by #artBy{font-weight:800;color:var(--body)}
+.art-dot{color:var(--rule-strong)}
+.art-lede{
+  margin-top:20px;padding-top:4px;
+  font-size:16.5px;font-weight:600;line-height:1.9;color:var(--ink);
+}
+.art-fig{margin:22px 0 0}
+.art-fig img{
+  width:100%;aspect-ratio:16/9;object-fit:cover;
+  background:#EDE7D9;border:1px solid var(--rule);
+}
+.art-fig figcaption{margin-top:8px;font-size:11.5px;line-height:1.65;color:var(--muted)}
+.art-text{margin-top:22px;font-size:16px;line-height:1.95;color:var(--body)}
+.art-text p + p{margin-top:1.05em}
+.art-text h3{
+  margin:1.9em 0 .5em;padding-left:10px;border-left:3px solid var(--green);
+  font-family:var(--head);font-size:16px;font-weight:800;letter-spacing:-.02em;line-height:1.45;color:var(--ink);
+}
+.art-text h3:first-child{margin-top:0}
+.art-text blockquote{
+  margin:1.8em 0;padding:2px 0 2px 16px;border-left:2px solid var(--rule-strong);
+  font-family:var(--head);font-size:17px;font-weight:700;line-height:1.6;letter-spacing:-.02em;color:var(--ink);
+}
+.art-text blockquote cite{
+  display:block;margin-top:7px;font-size:11.5px;font-weight:600;font-style:normal;
+  letter-spacing:0;color:var(--muted);
+}
+.art-next{margin-top:32px;padding-top:18px;border-top:3px double var(--rule-strong)}
+.art-next > h3{font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--muted)}
+.art-nav{display:grid;gap:8px;margin-top:12px}
+@media (min-width:560px){.art-nav{grid-template-columns:1fr 1fr}}
+.art-nav a{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:46px;padding:10px 14px;border:1px solid var(--rule-strong);background:var(--card);
+  font-size:13.5px;font-weight:800;letter-spacing:-.02em;color:var(--ink);
+  transition:border-color .16s,color .16s,background .16s;
+}
+.art-nav a:hover{border-color:var(--green);color:var(--green)}
+.art-nav a.main{grid-column:1/-1;background:var(--deep);border-color:var(--deep);color:#fff}
+.art-nav a.main:hover{background:#0B3D28;border-color:#0B3D28;color:#fff}
+.art-nav .ar{font-size:12px;opacity:.7}
+.art-src{margin-top:18px;font-size:11px;line-height:1.75;color:var(--faint)}
+.art-src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.art-src a:hover{color:var(--green)}
 
 /* ── 떠 있는 + ─────────────────────────── */
 .fab{

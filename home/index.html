@@ -177,6 +177,13 @@
 }
 @media (max-width:859px){.front-fig img{aspect-ratio:16/9}}
 
+/* 2026-12-15 — 1면 톱기사는 제목·요약·사진 어디를 눌러도 기사로 들어갑니다.
+   제목 링크가 카드 전체를 덮고(stretched link), 원문·기사 전문 버튼은 그 위에 올립니다. */
+.front{position:relative}
+.front-txt h3 a::after{content:"";position:absolute;inset:0;z-index:1}
+.front:hover .front-txt h3 a{color:var(--green)}
+.front-more{position:relative;z-index:2}
+
 .news-note{
   margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--np-mute);
 }
@@ -533,9 +540,9 @@
         </div>
         <div class="front-body" id="frontBody">
           <div class="front-txt">
-            <h3><a id="frontTitle" href="https://is.gd/usannamu" target="_blank" rel="noopener">내 동네 수리점·친환경 마켓·새활용 소식 한곳에…'되살림공유플랫폼' 문 열어</a></h3>
+            <h3><a id="frontTitle" href="../news/#read-platform-open">내 동네 수리점·친환경 마켓·새활용 소식 한곳에…'되살림공유플랫폼' 문 열어</a></h3>
             <p class="front-lede" id="frontLede">되살림공유연구소가 동네 수리·수선 거점과 공유우산(우산나무), 친환경·업사이클링 가게를 한자리에서 잇는 '되살림공유플랫폼'을 열었습니다. 지도에서 전북 132곳을 포함한 전국 173곳의 순환 거점을 찾고, 협력 마켓 9곳을 만날 수 있습니다.</p>
-            <a class="front-more" id="frontMore" href="https://is.gd/usannamu" target="_blank" rel="noopener">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="front-more" id="frontMore" href="../news/#read-platform-open">기사 전문 읽기 <span class="ar" aria-hidden="true">→</span></a>
           </div>
           <figure class="front-fig" id="frontFig"><img id="frontImg" src="assets/hero-comic.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
         </div>
@@ -707,7 +714,19 @@
     if (el && v) el.textContent = v;
   }
 
+  /* 우리 플랫폼 소식(되살림공유연구소 자체 기사)은 홈으로 튕기지 않고
+     /news/ 지면의 기사 전문(#read-platform-open)으로 보냅니다. */
+  var READ_HREF = '../news/#read-platform-open';
+  function ownNews(it){
+    var u = (it.url || '').toLowerCase();
+    if (/is\.gd\/usannamu/.test(u)) return true;
+    if (/usan-namu\/(home)?\/?$/.test(u)) return true;
+    if (!u && /되살림공유연구소/.test(it.source || '')) return true;
+    return false;
+  }
+
   function paint(it){
+    var own = ownNews(it);
     setText('frontBadge', it.field || '기타');
     setText('frontFlag', isFresh(it.date) ? '[속보]' : '[주요 소식]');
     setText('frontSrc', it.source || '되살림공유연구소');
@@ -715,10 +734,37 @@
     if (t && fmtDate(it.date)){ t.textContent = fmtDate(it.date); t.setAttribute('datetime', (it.date || '').slice(0, 10)); }
 
     var ti = document.getElementById('frontTitle');
-    if (ti && it.title){ ti.textContent = it.title; if (it.url) ti.href = it.url; }
+    if (ti && it.title){
+      ti.textContent = it.title;
+      if (own){
+        ti.href = READ_HREF;
+        ti.removeAttribute('target');
+        ti.removeAttribute('rel');
+      } else if (it.url){
+        ti.href = it.url;
+        ti.target = '_blank';
+        ti.rel = 'noopener';
+      }
+    }
     setText('frontLede', ledeOf(it.sum));
     var more = document.getElementById('frontMore');
-    if (more){ if (it.url){ more.href = it.url; more.hidden = false; } else { more.hidden = true; } }
+    if (more){
+      if (own){
+        more.href = READ_HREF;
+        more.removeAttribute('target');
+        more.removeAttribute('rel');
+        more.innerHTML = '기사 전문 읽기 <span class="ar" aria-hidden="true">→</span>';
+        more.hidden = false;
+      } else if (it.url){
+        more.href = it.url;
+        more.target = '_blank';
+        more.rel = 'noopener';
+        more.innerHTML = '원문 읽기 <span class="ar" aria-hidden="true">↗</span>';
+        more.hidden = false;
+      } else {
+        more.hidden = true;
+      }
+    }
 
     var fig = document.getElementById('frontFig'), img = document.getElementById('frontImg'), body = document.getElementById('frontBody');
     if (img){

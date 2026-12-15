@@ -14,7 +14,7 @@
 <link rel="icon" href="../home/assets/favicon.png">
 <link rel="apple-touch-icon" href="../home/assets/favicon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -93,6 +93,30 @@
   </div>
 </dialog>
 
+<!-- ── 기사 전문 — 지면 안에서 읽기 ───────────── -->
+<dialog id="articleDlg" class="art-dlg" aria-labelledby="artT">
+  <article class="art">
+    <div class="art-bar">
+      <span class="art-mast">되살림 소식</span>
+      <button type="button" class="art-x" id="artClose">닫기 <span aria-hidden="true">✕</span></button>
+    </div>
+    <p class="art-kicker" id="artKicker"></p>
+    <h2 class="art-t" id="artT"></h2>
+    <p class="art-by"><span id="artBy"></span><span class="art-dot" aria-hidden="true">·</span><time id="artDate"></time></p>
+    <p class="art-lede" id="artLede"></p>
+    <figure class="art-fig" id="artFig">
+      <img id="artImg" alt="" referrerpolicy="no-referrer" decoding="async">
+      <figcaption id="artCap"></figcaption>
+    </figure>
+    <div class="art-text" id="artText"></div>
+    <section class="art-next" aria-label="플랫폼 둘러보기">
+      <h3>플랫폼 둘러보기</h3>
+      <div class="art-nav" id="artNav"></div>
+    </section>
+    <p class="art-src">이 기사는 되살림공유연구소가 직접 쓴 지면 기사입니다. 지면 주소 <a href="../home/">https://is.gd/usannamu</a></p>
+  </article>
+</dialog>
+
 <button type="button" class="fab" id="fab" aria-label="소식 올리기" hidden><span aria-hidden="true">+</span></button>
 
 <script>
@@ -163,6 +187,52 @@
      source:'머니투데이', url:'https://www.mt.co.kr/industry/2026/11/07/2026110607565073124',
      thumb:'https://thumb.mt.co.kr/cdn-cgi/image/f=avif/21/2026/11/2026110607565073124_3.jpg', by:'되살림공유연구소'}
   ];
+
+  /* ── 지면 기사 전문 ─────────────────────────
+     되살림공유연구소가 직접 쓴 소식은 원문으로 나가지 않고
+     이 지면 안에서 전문을 펼친다. 주소는 #read-<key>.
+     2026-12-15: 처음 실린 지면 기사는 플랫폼을 연 소식 한 건. */
+  var READER = {
+    'platform-open': {
+      title: "내 동네 수리점·친환경 마켓·새활용 소식 한곳에…'되살림공유플랫폼' 문 열어",
+      field: '친환경',
+      by: '되살림 소식 편집실',
+      date: '2026-12-15',
+      thumb: '../home/assets/hero-comic.jpg',
+      photo: '되살림공유플랫폼 첫 화면. 우산나무·되살림순환지도·되살림 마켓을 세 기둥으로 세웠습니다.',
+      lede: "되살림공유연구소가 동네 수리·수선 거점과 공유우산(우산나무), 친환경·업사이클링 가게를 한자리에 잇는 '되살림공유플랫폼'을 열었습니다. 지도에서 전북 132곳을 포함한 전국 173곳의 순환 거점을 찾고, 협력 마켓 9곳을 만날 수 있습니다.",
+      body: [
+        '되살림공유연구소가 15일 ‘되살림공유플랫폼’을 열었습니다. 버려지는 우산 하나를 고쳐 다시 쓰는 일에서 출발한 단체가, 그 일을 하는 사람과 공간을 한자리에서 찾아볼 수 있도록 지도와 가게 소개, 소식 지면을 한데 묶었습니다.',
+        { h: '지도에 173곳' },
+        '첫 기둥은 ‘되살림순환지도’입니다. 전북 132곳을 포함해 전국 173곳의 수리·수선, 업사이클링, 다회용기·공유, 제로웨이스트 거점이 올라 있습니다. 지역과 분야로 걸러 볼 수 있고, 지도에서 가까운 곳을 찾아 길을 확인할 수 있습니다. 실린 장소는 공개된 자료로 확인한 곳만 담았고, 확인한 날짜와 출처를 함께 적어 두었습니다.',
+        { h: '가게와 브랜드 9곳' },
+        '‘되살림 마켓’에는 되살림과 함께하는 가게와 브랜드 9곳이 소개됩니다. 캔차나유와 널장(사단법인 트루), 에이트린, 닥터하스킨, 프리데코, 천년누리전주빵, 착한공작소, 해피로컬투어, 산내자전거작업장입니다. 곳마다 공식 페이지로 이어지고, 무엇을 하는 곳인지 네 컷 만화로 풀어 놓았습니다.',
+        { h: '우산은 고쳐 쓰고, 빌려 씁니다' },
+        '우산나무는 공유우산 거점 네 곳(율소리카페·청촌방앗간·고산고등학교·고산농협)에서 우산을 빌려 주고 돌려받습니다. 우산 수리는 완주군 고산면 고산로 147-9에서 받으며, 비용은 2,000원부터입니다. 비를 피한 우산은 편한 시간에 거점으로 돌려주시면 됩니다.',
+        { q: '고쳐 쓰는 일은 한 동네에서만 일어나지 않습니다.', c: '되살림공유플랫폼 첫 화면에 적은 문장' },
+        { h: '소식은 함께 채웁니다' },
+        '새로 연 ‘되살림 소식’ 지면은 기사·블로그·유튜브 주소만 붙여 넣으면 제목과 요약이 그대로 실리는 열린 소식판입니다. 수리·수선과 업사이클링, 친환경 소식을 모아 신문 지면처럼 보여 줍니다. 실린 외부 기사의 요약은 원문을 확인해 연구소가 정리한 것이며, 저작권은 각 원문에 있습니다.',
+        '지도에 실린 곳과 지면에 오르는 소식은 계속 늘어납니다. 동네 수리점이나 새활용 가게, 고쳐 쓰는 이야기를 알고 있다면 ‘되살림 소식’ 지면의 + 버튼으로 직접 올릴 수 있습니다.'
+      ]
+    }
+  };
+
+  /* 기사 끝에 두는 플랫폼 바로가기 */
+  var READ_NAV = [
+    { t: '되살림공유플랫폼 홈페이지', h: '../home/', main: true },
+    { t: '되살림순환지도', h: '../map/' },
+    { t: '되살림 마켓', h: '../market/' },
+    { t: '되살림 소식 전체 보기', h: './' }
+  ];
+
+  // 우리 플랫폼 소식인지 — 지면 기사 전문으로 보낸다
+  function internalOf(it) {
+    var u = normLink(it.url || '');
+    if (/^is\.gd\/usannamu/.test(u)) return 'platform-open';
+    if (/^usantree-revival-lab\.github\.io\/usan-namu(\/home)?$/.test(u)) return 'platform-open';
+    if (!u && /되살림공유연구소/.test(it.source || '')) return 'platform-open';
+    return '';
+  }
 
   var $ = function (id) { return document.getElementById(id); };
   var items = [];
@@ -314,6 +384,12 @@
     sec.className = 'sec';
     sec.textContent = it.field || '기타';
     p.appendChild(sec);
+    if (internalOf(it)) {
+      var own = document.createElement('span');
+      own.className = 'own';
+      own.textContent = '자체 기사';
+      p.appendChild(own);
+    }
     var mkName = marketOf(it.url);
     if (mkName) {
       var mk = document.createElement('span');
@@ -343,11 +419,17 @@
 
   function titleNode(it, big) {
     var h = document.createElement(big ? 'h2' : 'h3');
-    if (it.url) {
+    var key = internalOf(it);
+    if (key || it.url) {
       var a = document.createElement('a');
-      a.href = it.url;
-      a.target = '_blank';
-      a.rel = 'noopener nofollow';
+      if (key) {
+        // 제목 하나가 카드 전체를 덮는 링크가 된다(style.css 의 ::after)
+        a.href = '#read-' + key;
+      } else {
+        a.href = it.url;
+        a.target = '_blank';
+        a.rel = 'noopener nofollow';
+      }
       a.textContent = it.title;
       h.appendChild(a);
     } else {
@@ -370,13 +452,19 @@
       s.textContent = it.sum;
       txt.appendChild(s);
     }
-    if (it.url) {
+    if (it.url || internalOf(it)) {
+      var key = internalOf(it);
       var more = document.createElement('a');
       more.className = 'more';
-      more.href = it.url;
-      more.target = '_blank';
-      more.rel = 'noopener nofollow';
-      more.textContent = '원문 보기 ↗';
+      if (key) {
+        more.href = '#read-' + key;
+        more.textContent = '기사 전문 보기 →';
+      } else {
+        more.href = it.url;
+        more.target = '_blank';
+        more.rel = 'noopener nofollow';
+        more.textContent = '원문 보기 ↗';
+      }
       txt.appendChild(more);
     }
     box.appendChild(txt);
@@ -962,6 +1050,97 @@
     });
   }
 
+  /* ── 기사 전문 읽기 ─────────────────────── */
+  function hashKey() {
+    var m = /^#read-([a-z0-9-]+)$/.exec(location.hash || '');
+    return m ? m[1] : '';
+  }
+
+  function fillReader(a) {
+    $('artKicker').textContent = (a.field || '기타') + ' · 지면 기사';
+    $('artT').textContent = a.title || '';
+    $('artBy').textContent = a.by || '되살림 소식 편집실';
+    var d = $('artDate');
+    d.textContent = fmtDate(a.date);
+    if (a.date) d.setAttribute('datetime', (a.date || '').slice(0, 10));
+    $('artLede').textContent = a.lede || '';
+
+    var fig = $('artFig'), img = $('artImg');
+    if (a.thumb) {
+      img.src = a.thumb;
+      img.alt = a.photo || '';
+      img.addEventListener('error', function () { fig.hidden = true; });
+      $('artCap').textContent = a.photo || '';
+      fig.hidden = false;
+    } else {
+      fig.hidden = true;
+    }
+
+    var box = $('artText');
+    box.textContent = '';
+    (a.body || []).forEach(function (node) {
+      var el;
+      if (typeof node === 'string') {
+        el = document.createElement('p');
+        el.textContent = node;
+      } else if (node.h) {
+        el = document.createElement('h3');
+        el.textContent = node.h;
+      } else if (node.q) {
+        el = document.createElement('blockquote');
+        el.textContent = '“' + node.q + '”';
+        if (node.c) {
+          var c = document.createElement('cite');
+          c.textContent = node.c;
+          el.appendChild(c);
+        }
+      } else { return; }
+      box.appendChild(el);
+    });
+
+    var nav = $('artNav');
+    nav.textContent = '';
+    READ_NAV.forEach(function (n) {
+      var a = document.createElement('a');
+      a.href = n.h;
+      if (n.main) a.className = 'main';
+      a.textContent = n.t;
+      var ar = document.createElement('span');
+      ar.className = 'ar';
+      ar.setAttribute('aria-hidden', 'true');
+      ar.textContent = '→';
+      a.appendChild(ar);
+      nav.appendChild(a);
+    });
+  }
+
+  function openReader(key) {
+    var a = READER[key];
+    if (!a) return;
+    fillReader(a);
+    var dlg = $('articleDlg');
+    if (!dlg.open) {
+      if (typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open', '');
+      document.body.classList.add('dlg-open');
+    }
+    dlg.scrollTop = 0;
+  }
+
+  function closeReader() {
+    var dlg = $('articleDlg');
+    if (dlg.open) dlg.close();
+    else dlg.removeAttribute('open');
+    document.body.classList.remove('dlg-open');
+    dropReadHash();
+  }
+
+  function dropReadHash() {
+    if (hashKey() && window.history && history.replaceState) {
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+  }
+
   /* ── 시작 ───────────────────────────── */
   function issueLine() {
     var d = new Date();
@@ -1025,6 +1204,27 @@
     $('empty').hidden = false;
     $('empty').textContent = '소식을 불러오는 중입니다…';
     loadList();
+
+    // 기사 전문 창 — 닫기·배경 누르기·ESC
+    var art = $('articleDlg');
+    $('artClose').addEventListener('click', closeReader);
+    art.addEventListener('close', function () {
+      document.body.classList.remove('dlg-open');
+      dropReadHash();
+    });
+    art.addEventListener('click', function (e) {
+      var r = art.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeReader();
+    });
+    window.addEventListener('hashchange', function () {
+      var k = hashKey();
+      if (k) openReader(k);
+    });
+
+    // 홈페이지 1면이나 바깥에서 /news/#read-platform-open, /news/?read=platform-open 으로 들어온다
+    var m = /[?&]read=([a-z0-9-]+)/.exec(location.search || '');
+    var key = hashKey() || (m ? m[1] : '');
+    if (key) window.setTimeout(function () { openReader(key); }, 120);
 
     // 홈페이지의 「내가 본 소식 링크 올리기」가 ../news/#post 로 들어온다
     if (/^#(post|add|write)$/.test(location.hash)) window.setTimeout(openDialog, 150);
