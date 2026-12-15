@@ -100,58 +100,87 @@
 }
 
 
-/* ── 2026-12-14 — 되살림 소식(수리·수선·다회용기·업사이클링 기사) ── */
+/* ── 2026-12-15 — 되살림 소식: 신문 1면 톱기사 ───────────────────
+   12-14의 3장 카드 나열을 걷어내고, 최신 대표 기사 1건만 지면처럼 얹습니다.
+   결은 /news/(되살림 소식) 지면과 같게 — 아이보리 종이 + 먹색 활자 + 괘선. */
 .news{
-  background:linear-gradient(180deg,#F7FBF8 0%,#F1F8F3 100%);
-  border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  --np-ink:#121E18;--np-body:#2F3B34;--np-mute:#6E7A72;
+  --np-rule:#DCD4C2;--np-rule-2:#B3A98F;
+  background:var(--paper);
+  border-top:3px solid var(--np-ink);
+  border-bottom:1px solid var(--np-rule-2);
 }
-.news-kick{display:flex;align-items:center;gap:7px}
-.news-kick .nk-e{font-size:14px;line-height:1;letter-spacing:0}
-.news-grid{display:grid;gap:13px}
-@media (min-width:640px){.news-grid{grid-template-columns:1fr 1fr;gap:14px}}
-@media (min-width:1000px){.news-grid{grid-template-columns:repeat(3,1fr);gap:16px}}
-.news-c{display:flex}
-.news-in{
-  display:flex;flex-direction:column;gap:9px;width:100%;
-  padding:21px 21px 19px;border:1px solid #DDEAE2;border-radius:18px;background:#fff;
-  transition:border-color .2s,box-shadow .2s,transform .2s;
+.news>.wrap{max-width:1080px}
+
+/* 제호 줄 */
+.news-mast{padding-bottom:15px;border-bottom:3px double var(--np-rule-2)}
+.news-name{
+  display:flex;align-items:center;gap:8px;
+  font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--np-ink);
 }
-.news-in:hover,.news-in:focus-within{
-  border-color:#BFDCCB;box-shadow:0 14px 28px rgba(15,36,27,.09);transform:translateY(-2px);
+.news-name .nn-e{font-size:14px;letter-spacing:0;line-height:1}
+.news-name .nn-no{
+  margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+  color:var(--np-mute);white-space:nowrap;
 }
-.news-meta{display:flex;align-items:center;flex-wrap:wrap;gap:7px;font-size:11.5px;line-height:1.5}
-.news-src{
-  display:inline-flex;align-items:center;padding:3px 9px;border-radius:8px;
-  background:#EDF5EF;color:#16633E;font-size:11px;font-weight:800;letter-spacing:-.01em;
+.news-mast h2{
+  margin-top:13px;
+  font-size:clamp(1.45rem,4.4vw,2rem);line-height:1.34;letter-spacing:-.04em;
+  color:var(--np-ink);
 }
-.news-date{font-size:11.5px;font-weight:700;color:var(--dim);font-variant-numeric:tabular-nums;letter-spacing:0}
-.news-in h3{font-size:15.5px;line-height:1.46;letter-spacing:-.032em;word-break:keep-all}
-.news-in h3 a{transition:color .18s}
-.news-in h3 a:hover,.news-in h3 a:focus-visible{color:var(--green)}
-.news-sum{font-size:13.5px;line-height:1.72;color:var(--body)}
-.news-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
-.news-tags li{
-  display:inline-flex;align-items:center;
-  padding:3px 9px;border-radius:8px;border:1px solid #DBEBE1;background:#F1F8F3;
-  font-size:11.5px;font-weight:800;letter-spacing:-.015em;line-height:1.6;color:#16633E;
+.news-mast .news-sub{
+  margin-top:11px;max-width:44em;
+  font-size:14px;line-height:1.8;color:var(--np-body);
 }
-.news-go{
-  display:inline-flex;align-items:center;gap:5px;width:max-content;margin-top:auto;
-  padding-bottom:2px;border-bottom:1px solid rgba(27,125,76,.28);
-  font-size:13px;font-weight:800;letter-spacing:-.015em;color:var(--green);
-  transition:border-color .18s,color .18s;
+@media (min-width:760px){.news-mast .news-sub{font-size:14.5px}}
+
+/* 1면 톱기사 */
+.front{display:grid;gap:0;margin-top:24px;padding-bottom:24px;border-bottom:1px solid var(--np-rule)}
+.front-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:11.5px;line-height:1.5}
+.front-badge{
+  display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:4px;
+  background:var(--np-ink);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:.05em;
 }
-.news-go:hover,.news-go:focus-visible{color:var(--deep);border-color:var(--green)}
-.news-go .ar{font-size:11px;color:var(--faint)}
+.front-flag{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#A63B12}
+.front-by{
+  display:inline-flex;align-items:center;gap:7px;margin-left:auto;
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;color:var(--np-mute);
+  font-variant-numeric:tabular-nums;
+}
+.front-by .fb-src{font-weight:800;color:var(--np-ink)}
+.front-by .fb-sep{color:var(--np-rule-2)}
+.front-body{display:grid;gap:18px;margin-top:14px}
+@media (min-width:860px){
+  .front-body{grid-template-columns:minmax(0,1.16fr) minmax(0,1fr);gap:34px;align-items:start}
+  .front-body.noimg{grid-template-columns:minmax(0,1fr);max-width:44em}
+}
+.front-txt h3{
+  font-size:clamp(1.3rem,4.4vw,1.85rem);line-height:1.4;letter-spacing:-.038em;
+  color:var(--np-ink);word-break:keep-all;
+}
+.front-txt h3 a{transition:color .18s}
+.front-txt h3 a:hover,.front-txt h3 a:focus-visible{color:var(--green)}
+.front-lede{margin-top:12px;font-size:15px;line-height:1.88;color:var(--np-body)}
+@media (min-width:860px){.front-lede{font-size:15.5px}}
+.front-more{
+  display:inline-flex;align-items:center;gap:5px;width:max-content;margin-top:13px;
+  padding-bottom:2px;border-bottom:1px solid rgba(27,125,76,.32);
+  font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--green);
+}
+.front-more:hover,.front-more:focus-visible{color:var(--deep);border-color:var(--green)}
+.front-more .ar{font-size:11px;opacity:.7}
+.front-fig{margin:0}
+.front-fig img{
+  width:100%;aspect-ratio:16/10;object-fit:cover;
+  background:#EDE7D9;border:1px solid var(--np-rule);
+}
+@media (max-width:859px){.front-fig img{aspect-ratio:16/9}}
+
 .news-note{
-  margin-top:18px;font-size:12.5px;line-height:1.7;color:var(--dim);
+  margin-top:16px;font-size:12.5px;line-height:1.7;color:var(--np-mute);
 }
-.news-note b{font-size:12.5px;color:var(--body)}
-@media (max-width:400px){
-  .news-in{padding:18px 17px 17px}
-  .news-in h3{font-size:14.5px}
-  .news-sum{font-size:13px}
-}
+.news-note b{font-size:12.5px;color:var(--np-body)}
 
 
 /* ── 2026-12-14 3차 정비 — 첫 화면 아래 홈페이지 안내 4컷 ── */
@@ -202,7 +231,7 @@
 }
 
 /* ── 2026-12-14 — 되살림 소식: 별도 페이지(/news/)로 잇는 두 버튼 ── */
-.news-more{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
+.news-more{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
 .news-more a{
   display:inline-flex;align-items:center;justify-content:center;gap:7px;
   min-height:46px;padding:11px 20px;border-radius:13px;
@@ -213,6 +242,7 @@
 .news-more .nm-sub{background:#fff;border:1px solid #CFE1D6;color:var(--deep)}
 .news-more .nm-sub:hover{background:var(--tint-2);border-color:#BFDCCB}
 .news-more .ar{font-size:12px;opacity:.7}
+.news-more .nm-n{font-size:12.5px;font-weight:800;letter-spacing:0;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
 @media (max-width:479px){
   .news-more{display:grid;grid-template-columns:1fr}
   .news-more a{width:100%}
@@ -486,8 +516,42 @@
   </section>
 
 
+  <!-- ── 되살림 소식 — 신문 1면 톱기사 ─────────── -->
+  <section class="sec news" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <header class="news-mast">
+        <p class="news-name"><span class="nn-e" aria-hidden="true">📰</span> 되살림 소식 <span class="nn-no">제1면 · 톱기사</span></p>
+        <h2 id="newsTitle">고쳐 쓰는 일은<br>한 동네에서만 일어나지 않습니다</h2>
+        <p class="news-sub">수리·수선과 다회용기, 업사이클링을 다룬 기사와 블로그를 신문 지면처럼 모읍니다. 지면에 실린 소식 가운데 가장 새것 한 건을 이 자리에 올리고, 나머지는 되살림 소식 지면에서 이어 봅니다.</p>
+      </header>
+
+      <article class="front" id="front">
+        <div class="front-top">
+          <span class="front-badge" id="frontBadge">친환경</span>
+          <span class="front-flag" id="frontFlag">[속보]</span>
+          <span class="front-by"><span class="fb-src" id="frontSrc">되살림공유연구소</span><span class="fb-sep" aria-hidden="true">·</span><time id="frontDate" datetime="2026-12-15">2026.12.15</time></span>
+        </div>
+        <div class="front-body" id="frontBody">
+          <div class="front-txt">
+            <h3><a id="frontTitle" href="https://is.gd/usannamu" target="_blank" rel="noopener">내 동네 수리점·친환경 마켓·새활용 소식 한곳에…'되살림공유플랫폼' 문 열어</a></h3>
+            <p class="front-lede" id="frontLede">되살림공유연구소가 동네 수리·수선 거점과 공유우산(우산나무), 친환경·업사이클링 가게를 한자리에서 잇는 '되살림공유플랫폼'을 열었습니다. 지도에서 전북 132곳을 포함한 전국 173곳의 순환 거점을 찾고, 협력 마켓 9곳을 만날 수 있습니다.</p>
+            <a class="front-more" id="frontMore" href="https://is.gd/usannamu" target="_blank" rel="noopener">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
+          </div>
+          <figure class="front-fig" id="frontFig"><img id="frontImg" src="assets/hero-comic.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async"></figure>
+        </div>
+      </article>
+
+      <div class="news-more">
+        <a class="nm-main" href="../news/">되살림 소식 전체 보기 <span class="nm-n" id="newsCount">20건</span> <span class="ar" aria-hidden="true">→</span></a>
+        <a class="nm-sub" href="../news/#post">내가 본 소식 링크 올리기 <span class="ar" aria-hidden="true">→</span></a>
+      </div>
+
+      <p class="news-note"><b>기사 요약</b>은 원문을 확인해 되살림공유연구소가 정리한 것입니다. 자세한 내용과 판단은 원문을 봐 주세요.</p>
+    </div>
+  </section>
+
   <!-- ── 연구소 소개 (요약) ─────────────────── -->
-  <section class="sec paper" id="about-teaser" aria-labelledby="aboutTeaserTitle">
+  <section class="sec" id="about-teaser" aria-labelledby="aboutTeaserTitle">
     <div class="wrap">
       <div class="abt">
         <div class="abt-t">
@@ -511,53 +575,7 @@
   </section>
 
 
-  <!-- ── 되살림 소식 ──────────────────────── -->
-  <section class="sec news" id="news" aria-labelledby="newsTitle">
-    <div class="wrap">
-      <div class="sec-tit">
-        <p class="kicker news-kick"><span class="nk-e" aria-hidden="true">📰</span> 되살림 소식</p>
-        <h2 id="newsTitle">고쳐 쓰는 일은<br>한 동네에서만 일어나지 않습니다</h2>
-        <p>수리·수선과 다회용기, 업사이클링을 다룬 기사와 블로그를 한곳에 모읍니다. 누구나 링크 주소를 올릴 수 있는 별도 페이지에서 계속 늘어납니다.</p>
-      </div>
 
-      <ul class="news-grid">
-        <li class="news-c">
-          <article class="news-in">
-            <p class="news-meta"><span class="news-src">연합뉴스</span><time class="news-date" datetime="2026-12-09">2026.12.09</time></p>
-            <h3><a href="https://www.yna.co.kr/view/AKR20261208139000063" target="_blank" rel="noopener">'자원순환도시 천안' 본격 시동…업사이클센터 문 열어</a></h3>
-            <p class="news-sum">천안시가 충남 최초로 연면적 1,872㎡ 규모의 업사이클센터를 열었습니다. 전시·교육실과 소품숍, 공유작업실, 입주기업 지원까지 한자리에 모았습니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#업사이클센터</li><li>#지역거점</li></ul>
-            <a class="news-go" href="https://www.yna.co.kr/view/AKR20261208139000063" target="_blank" rel="noopener" aria-label="연합뉴스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
-          </article>
-        </li>
-        <li class="news-c">
-          <article class="news-in">
-            <p class="news-meta"><span class="news-src">뉴시스</span><time class="news-date" datetime="2026-12-09">2026.12.09</time></p>
-            <h3><a href="https://www.newsis.com/view/NISX20261208_0003900366" target="_blank" rel="noopener">고장 나면 새로 사야 했던 가전…수리 쉽도록 제품기준 만든다</a></h3>
-            <p class="news-sum">정부가 내년부터 가전·타이어·섬유 등 품목별 '한국형 에코디자인' 표준지침을 만듭니다. 내구성·수리용이성·재활용성 기준과 예비부품 공급 방안이 담깁니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#에코디자인</li><li>#가전수리</li></ul>
-            <a class="news-go" href="https://www.newsis.com/view/NISX20261208_0003900366" target="_blank" rel="noopener" aria-label="뉴시스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
-          </article>
-        </li>
-        <li class="news-c">
-          <article class="news-in">
-            <p class="news-meta"><span class="news-src">쿠키뉴스</span><time class="news-date" datetime="2026-12-01">2026.12.01</time></p>
-            <h3><a href="https://www.kukinews.com/article/view/kuk202611300227" target="_blank" rel="noopener">고쳐 쓸 권리마저 국내외 격차…'수리권 보장' 언제쯤</a></h3>
-            <p class="news-sum">부품 판매와 수리 정보 공개가 막혀 있는 국내와 달리 해외는 제조사 의무를 강화합니다. 수리권 보장은 국정과제로 올랐지만 의무화 법안은 국회에 계류돼 있습니다.</p>
-            <ul class="news-tags" aria-label="주제어"><li>#수리할권리</li><li>#순환경제</li></ul>
-            <a class="news-go" href="https://www.kukinews.com/article/view/kuk202611300227" target="_blank" rel="noopener" aria-label="쿠키뉴스 기사 원문 읽기(새 창)">원문 읽기 <span class="ar" aria-hidden="true">↗</span></a>
-          </article>
-        </li>
-      </ul>
-
-      <div class="news-more">
-        <a class="nm-main" href="../news/">전체 소식 보기 <span class="ar" aria-hidden="true">→</span></a>
-        <a class="nm-sub" href="../news/#post">내가 본 소식 링크 올리기 <span class="ar" aria-hidden="true">→</span></a>
-      </div>
-
-      <p class="news-note"><b>기사 요약</b>은 원문을 확인해 되살림공유연구소가 정리한 것입니다. 자세한 내용과 판단은 원문을 봐 주세요.</p>
-    </div>
-  </section>
 
 </main>
 
@@ -592,6 +610,149 @@
     }, { threshold: 0.5 });
     Array.prototype.forEach.call(nums, function(el){ io.observe(el); });
   }catch(e){}
+})();
+</script>
+
+<script>
+/* 되살림 소식 1면 — '되살림_소식' 시트에서 가장 새 소식 1건을 받아 이 지면에 올립니다.
+   시트를 못 받으면 위에 적어 둔 지면(2026.12.15 톱기사)을 그대로 둡니다. */
+(function(){
+  var CSV = 'https://docs.google.com/spreadsheets/d/1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU/gviz/tq?tqx=out:csv&headers=1&sheet=' + encodeURIComponent('되살림_소식');
+  var front = document.getElementById('front');
+  if (!front || !window.fetch) return;
+
+  function parseCSV(text){
+    var rows = [], row = [], cur = '', q = false, i = 0, c;
+    text = text.replace(/^\uFEFF/, '');
+    while (i < text.length){
+      c = text.charAt(i);
+      if (q){
+        if (c === '"'){
+          if (text.charAt(i + 1) === '"'){ cur += '"'; i += 2; continue; }
+          q = false; i++; continue;
+        }
+        cur += c; i++; continue;
+      }
+      if (c === '"'){ q = true; i++; continue; }
+      if (c === ','){ row.push(cur); cur = ''; i++; continue; }
+      if (c === '\r'){ i++; continue; }
+      if (c === '\n'){ row.push(cur); rows.push(row); row = []; cur = ''; i++; continue; }
+      cur += c; i++;
+    }
+    if (cur !== '' || row.length){ row.push(cur); rows.push(row); }
+    return rows;
+  }
+
+  function safeUrl(u){
+    if (!u) return '';
+    try {
+      var a = document.createElement('a');
+      a.href = u;
+      var p = a.protocol;
+      return (p === 'http:' || p === 'https:') ? a.href : '';
+    } catch (e) { return ''; }
+  }
+
+  function items(rows){
+    if (!rows.length) return [];
+    var head = rows[0].map(function(h){ return (h || '').trim(); });
+    function col(name, back){ var i = head.indexOf(name); return i < 0 ? back : i; }
+    var iWhen = col('접수일시', 0), iDate = col('게시일', 1), iField = col('분야', 2),
+        iTitle = col('제목', 3), iSum = col('요약', 4), iSrc = col('출처', 5),
+        iUrl = col('링크', 6), iThumb = col('썸네일', 7);
+    var out = [], r, g;
+    for (var k = 1; k < rows.length; k++){
+      r = rows[k];
+      if (!r || !r.length) continue;
+      g = function(i){ return (i >= 0 && r[i] != null) ? String(r[i]).trim() : ''; };
+      var url = safeUrl(g(iUrl)), title = g(iTitle);
+      if (!url && !title) continue;
+      out.push({
+        when: g(iWhen), date: g(iDate) || g(iWhen), field: g(iField),
+        title: title, sum: g(iSum), source: g(iSrc), url: url,
+        thumb: safeUrl(g(iThumb))
+      });
+    }
+    return out;
+  }
+
+  function fmtDate(d){
+    var m = /^(\d{4})-(\d{1,2})-(\d{1,2})/.exec(d || '');
+    if (!m) return '';
+    return m[1] + '.' + ('0' + m[2]).slice(-2) + '.' + ('0' + m[3]).slice(-2);
+  }
+
+  /* 리드 문장 — 요약 앞 두세 문장만 (지면에서는 길면 잘라 씁니다) */
+  function ledeOf(s){
+    s = (s || '').trim();
+    if (!s) return '';
+    if (s.length <= 190) return s;
+    var parts = s.match(/[^.!?]+[.!?]+/g) || [s];
+    var out = '';
+    for (var i = 0; i < parts.length && out.length < 120; i++){
+      out += parts[i];
+      if (out.length >= 120) break;
+    }
+    return (out.length < s.length ? out : s).trim();
+  }
+
+  function isFresh(d){
+    var t = Date.parse((d || '').slice(0, 10));
+    if (isNaN(t)) return false;
+    return (new Date()).getTime() - t < 3 * 864e5;
+  }
+
+  function setText(id, v){
+    var el = document.getElementById(id);
+    if (el && v) el.textContent = v;
+  }
+
+  function paint(it){
+    setText('frontBadge', it.field || '기타');
+    setText('frontFlag', isFresh(it.date) ? '[속보]' : '[주요 소식]');
+    setText('frontSrc', it.source || '되살림공유연구소');
+    var t = document.getElementById('frontDate');
+    if (t && fmtDate(it.date)){ t.textContent = fmtDate(it.date); t.setAttribute('datetime', (it.date || '').slice(0, 10)); }
+
+    var ti = document.getElementById('frontTitle');
+    if (ti && it.title){ ti.textContent = it.title; if (it.url) ti.href = it.url; }
+    setText('frontLede', ledeOf(it.sum));
+    var more = document.getElementById('frontMore');
+    if (more){ if (it.url){ more.href = it.url; more.hidden = false; } else { more.hidden = true; } }
+
+    var fig = document.getElementById('frontFig'), img = document.getElementById('frontImg'), body = document.getElementById('frontBody');
+    if (img){
+      if (it.thumb){
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', function(){ if (fig) fig.hidden = true; if (body) body.className = 'front-body noimg'; });
+        img.src = it.thumb;
+        img.removeAttribute('width'); img.removeAttribute('height');
+        if (fig) fig.hidden = false;
+        if (body) body.className = 'front-body';
+      } else {
+        if (fig) fig.hidden = true;
+        if (body) body.className = 'front-body noimg';
+      }
+    }
+  }
+
+  function newest(list){
+    return list.slice().sort(function(a, b){
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      if (a.when !== b.when) return a.when < b.when ? 1 : -1;
+      return 0;
+    })[0];
+  }
+
+  fetch(CSV, { cache: 'no-store' })
+    .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.text(); })
+    .then(function(text){
+      var list = items(parseCSV(text));
+      if (!list.length) return;
+      setText('newsCount', list.length + '건');
+      paint(newest(list));
+    })
+    .catch(function(){ /* 시트를 못 받으면 이미 적힌 지면을 그대로 둡니다 */ });
 })();
 </script>
 
