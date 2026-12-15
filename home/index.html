@@ -719,7 +719,7 @@
   var READ_HREF = '../news/#read-platform-open';
   function ownNews(it){
     var u = (it.url || '').toLowerCase();
-    if (/is\.gd\/usannamu/.test(u)) return true;
+    if (/is\.gd\/usannamu(_home)?(\/|$)/.test(u)) return true;
     if (/usan-namu\/(home)?\/?$/.test(u)) return true;
     if (!u && /되살림공유연구소/.test(it.source || '')) return true;
     return false;

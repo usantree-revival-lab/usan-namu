@@ -228,7 +228,7 @@
   // 우리 플랫폼 소식인지 — 지면 기사 전문으로 보낸다
   function internalOf(it) {
     var u = normLink(it.url || '');
-    if (/^is\.gd\/usannamu/.test(u)) return 'platform-open';
+    if (/^is\.gd\/usannamu(_home)?$/.test(u)) return 'platform-open';
     if (/^usantree-revival-lab\.github\.io\/usan-namu(\/home)?$/.test(u)) return 'platform-open';
     if (!u && /되살림공유연구소/.test(it.source || '')) return 'platform-open';
     return '';
