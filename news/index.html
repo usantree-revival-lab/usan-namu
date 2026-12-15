@@ -1124,6 +1124,8 @@
       else dlg.setAttribute('open', '');
       document.body.classList.add('dlg-open');
     }
+    // 열자마자 닫기 버튼에 초점 테두리가 생기지 않도록 창 자체에 초점을 둔다
+    if (dlg.focus) dlg.focus();
     dlg.scrollTop = 0;
   }
 

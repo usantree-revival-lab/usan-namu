@@ -261,6 +261,8 @@ main{padding-bottom:46px}
   max-height:100vh;overflow:auto;margin:0 auto;
   overscroll-behavior:contain;
 }
+#articleDlg:focus,
+#articleDlg:focus-visible{outline:none}
 @supports (height:100dvh){
   #articleDlg{max-height:100dvh}
   @media (min-width:820px){#articleDlg{max-height:calc(100dvh - 40px)}}
