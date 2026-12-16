@@ -90,6 +90,10 @@
       if (titleEl) titleEl.textContent = '되살림, 홈 화면에 추가';
       if (descEl) descEl.textContent = '공유 버튼 → ‘홈 화면에 추가’를 누르세요.';
       if (goBtn) goBtn.hidden = true;
+    } else if (kind === 'manual') {
+      if (titleEl) titleEl.textContent = '되살림, 홈 화면에 추가';
+      if (descEl) descEl.textContent = '브라우저 메뉴에서 ‘앱 설치’나 ‘홈 화면에 추가’를 고르세요.';
+      if (goBtn) goBtn.hidden = true;
     } else {
       if (titleEl) titleEl.textContent = '되살림, 홈 화면에 추가';
       if (descEl) descEl.textContent = '앱 아이콘처럼 바로 열 수 있습니다.';
@@ -168,6 +172,18 @@
   }
 
   if (closeBtn) closeBtn.addEventListener('click', function () { close(true); });
+
+  /* 바닥글의 ‘📲 홈 화면에 추가’ 같은 단추 — 닫은 뒤에도 다시 열 수 있게 합니다. */
+  var openers = document.querySelectorAll('[data-pwa-open]');
+  Array.prototype.forEach.call(openers, function (el) {
+    if (isStandalone()) { el.hidden = true; return; }
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      closed = false;
+      paint(deferred ? 'install' : (isIOS() ? 'ios' : 'manual'));
+      reveal();
+    });
+  });
 
   document.addEventListener('keydown', function (e) {
     if (shown && !banner.hidden && (e.key === 'Escape' || e.key === 'Esc')) close(true);
