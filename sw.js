@@ -8,7 +8,7 @@
      · 설치는 조용히, 지면을 새로 열 때부터 적용합니다(작업 중인 화면을 가로채지 않음). */
 'use strict';
 
-var VERSION = 'v2';
+var VERSION = 'v3';
 var PREFIX = 'usan-pwa-';
 var CACHE = PREFIX + VERSION;
 
@@ -22,6 +22,7 @@ var PRECACHE = [
   ROOT + 'icons/icon-512.png',
   ROOT + 'icons/icon-maskable-512.png',
   ROOT + 'icons/apple-touch-icon.png',
+  ROOT + 'home/assets/brand-usan-mark.png',   /* 연결 끊김 지면의 엠블럼(투명 배경) */
   ROOT + 'manifest.webmanifest'
 ];
 
