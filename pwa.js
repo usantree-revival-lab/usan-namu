@@ -88,11 +88,11 @@
   function paint(kind) {
     if (kind === 'ios') {
       if (titleEl) titleEl.textContent = '되살림, 홈 화면에 추가';
-      if (descEl) descEl.textContent = '아래 공유 버튼 → ‘홈 화면에 추가’를 누르면 됩니다.';
+      if (descEl) descEl.textContent = '공유 버튼 → ‘홈 화면에 추가’를 누르세요.';
       if (goBtn) goBtn.hidden = true;
     } else {
       if (titleEl) titleEl.textContent = '되살림, 홈 화면에 추가';
-      if (descEl) descEl.textContent = '앱 아이콘처럼 눌러 바로 열 수 있습니다.';
+      if (descEl) descEl.textContent = '앱 아이콘처럼 바로 열 수 있습니다.';
       if (goBtn) { goBtn.hidden = false; goBtn.textContent = '앱으로 설치'; }
     }
   }
