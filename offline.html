@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>연결이 잠시 끊겼습니다 — 되살림공유플랫폼</title>
+<meta name="theme-color" content="#0E4A31">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+  :root{--deep:#0E4A31;--green:#1B7D4C;--ink:#0F241B;--body:#3C5247;--dim:#6C8177;
+        --paper:#FAF6EE;--line:#E2ECE6}
+  *{box-sizing:border-box}
+  body{
+    margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+    padding:28px 20px calc(28px + env(safe-area-inset-bottom));
+    background:var(--paper);color:var(--body);
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.75;letter-spacing:-.012em;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  .box{width:100%;max-width:420px;text-align:center}
+  .mark{width:82px;height:82px;margin:0 auto 18px;display:block}
+  .kick{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--green)}
+  h1{
+    margin:10px 0 0;font-size:1.45rem;line-height:1.38;letter-spacing:-.04em;color:var(--ink);
+  }
+  p{margin:12px 0 0;font-size:14.5px;line-height:1.8;color:var(--body)}
+  .act{display:grid;gap:8px;margin-top:24px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;
+    border:0;border-radius:13px;font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.02em;
+    cursor:pointer;text-decoration:none;
+  }
+  .btn-main{background:var(--deep);color:#fff}
+  .btn-main:hover{background:#0B3D28}
+  .btn-line{background:#fff;border:1px solid #CFE1D6;color:var(--deep)}
+  .note{margin-top:20px;font-size:12.5px;line-height:1.7;color:var(--dim)}
+  .note b{color:var(--body);font-weight:800}
+</style>
+</head>
+<body>
+  <main class="box">
+    <img class="mark" src="icons/icon-192.png" alt="우산나무 엠블럼" width="192" height="192">
+    <p class="kick">되살림공유플랫폼</p>
+    <h1>연결이 잠시 끊겼습니다</h1>
+    <p>인터넷이 약하거나 오프라인 상태입니다. 연결을 확인하고 다시 열어 주세요. 한 번 열어 둔 지면은 연결이 돌아오면 그대로 최신으로 새로 받아 옵니다.</p>
+    <div class="act">
+      <button class="btn btn-main" type="button" onclick="location.reload()">다시 시도</button>
+      <a class="btn btn-line" href="home/">되살림공유플랫폼 첫 화면으로</a>
+    </div>
+    <p class="note"><b>급한 문의</b>는 카카오톡 채널 <a href="http://pf.kakao.com/_lpxlWn/chat" style="color:var(--green);font-weight:800">되살림공유연구소</a>로 보내 주세요.</p>
+  </main>
+</body>
+</html>

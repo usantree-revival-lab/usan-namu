@@ -1,0 +1,58 @@
+{
+  "name": "되살림공유플랫폼 — 우산나무·되살림지도·되살림 마켓",
+  "short_name": "되살림",
+  "description": "우산을 고쳐 함께 쓰는 우산나무, 전북·전국 173곳의 되살림순환지도, 협력 브랜드 9곳의 되살림 마켓을 한자리에 모은 되살림공유연구소의 플랫폼입니다.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./home/",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "background_color": "#FFFFFF",
+  "theme_color": "#0E4A31",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "되살림순환지도",
+      "short_name": "지도",
+      "description": "우리 동네 수리·공유·새활용 공간 찾기",
+      "url": "./map/",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "되살림 마켓",
+      "short_name": "마켓",
+      "description": "협력 가게·브랜드 둘러보기",
+      "url": "./market/",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "우산나무",
+      "short_name": "우산",
+      "description": "공유우산 거점과 우산 수리 안내",
+      "url": "./home/umbrella/",
+      "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

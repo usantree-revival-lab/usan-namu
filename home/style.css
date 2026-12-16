@@ -1826,3 +1826,48 @@ body.wk-open{overflow:hidden}
   .brand-sep{height:20px}
   .top .brand-revival .word2{height:21px}
 }
+
+/* ── 2026-12-16 — 홈 화면에 추가(앱으로 설치) 안내 띠 ────────────────
+   화면 아래에 소박하게 떠 있는 띠 하나. 닫으면 30일 동안 다시 뜨지 않습니다.
+   문구와 동작(설치 창 열기 · 아이폰 공유 안내)은 /pwa.js 가 맡고, 여기서는 모양만 잡습니다. */
+.pwa{
+  position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+  z-index:9000;
+  width:min(440px,calc(100vw - 24px));
+  display:flex;align-items:center;gap:10px;
+  padding:10px 8px 10px 12px;
+  border:1px solid #D5E7DC;border-radius:16px;
+  background:#FDFBF6;
+  box-shadow:0 14px 34px rgba(15,36,27,.16),0 2px 6px rgba(15,36,27,.06);
+  opacity:0;transform:translate(-50%,12px);
+  transition:opacity .22s ease,transform .22s ease;
+}
+.pwa[hidden]{display:none}
+.pwa.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.pwa{transition:none;transform:translate(-50%,0)}}
+.pwa-ico{
+  flex:none;display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:11px;background:var(--tint-2);font-size:18px;line-height:1;
+}
+.pwa-t{display:grid;gap:1px;min-width:0;flex:1}
+.pwa-t b{font-size:13px;font-weight:800;letter-spacing:-.03em;line-height:1.34;color:var(--ink);word-break:keep-all}
+.pwa-t span{font-size:11.5px;font-weight:600;letter-spacing:-.01em;line-height:1.42;color:var(--dim);word-break:keep-all}
+.pwa-go{
+  flex:none;min-height:38px;padding:0 14px;border:0;border-radius:11px;
+  background:var(--deep);color:#fff;font-family:inherit;font-size:13px;font-weight:800;letter-spacing:-.02em;
+  cursor:pointer;transition:background .16s;
+}
+.pwa-go:hover{background:#0B3D28}
+.pwa-go[hidden]{display:none}
+.pwa-x{
+  flex:none;width:32px;height:32px;border:0;border-radius:99px;background:transparent;
+  color:#8CA096;font-size:14px;line-height:1;cursor:pointer;transition:background .16s,color .16s;
+}
+.pwa-x:hover{background:rgba(15,36,27,.07);color:var(--ink)}
+@media (max-width:359px){
+  .pwa{padding:9px 6px 9px 10px;gap:8px}
+  .pwa-ico{width:32px;height:32px;font-size:16px}
+  .pwa-t b{font-size:12.5px}
+  .pwa-t span{font-size:11px}
+  .pwa-go{padding:0 11px;font-size:12.5px}
+}
