@@ -41,6 +41,7 @@
   var deferred = null;              /* beforeinstallprompt 로 받아 둔 설치 창 */
   var shown = false;
   var closed = false;
+  var hideTimer = 0;
 
   function pad2(n) { return (n < 10 ? '0' : '') + n; }
   function dayKey(d) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
@@ -104,14 +105,17 @@
   function reveal() {
     if (shown || closed) return;
     shown = true;
+    if (hideTimer) { window.clearTimeout(hideTimer); hideTimer = 0; }
     banner.hidden = false;
     if (window.requestAnimationFrame) requestAnimationFrame(function () { banner.classList.add('on'); });
     else banner.classList.add('on');
   }
 
   function hide() {
+    shown = false;
     banner.classList.remove('on');
-    window.setTimeout(function () { banner.hidden = true; }, 220);
+    if (hideTimer) window.clearTimeout(hideTimer);
+    hideTimer = window.setTimeout(function () { banner.hidden = true; hideTimer = 0; }, 220);
   }
 
   function close(remember) {
