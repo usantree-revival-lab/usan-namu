@@ -693,6 +693,7 @@ ol.steps li > span:last-child > span{font-size:14px;color:var(--body);line-heigh
 .foot-contact .fc-t span{font-size:13px;color:var(--dim);line-height:1.5}
 .fc-tel{font-size:clamp(1.7rem,6.4vw,2.2rem);font-weight:800;letter-spacing:-.04em;color:var(--deep);font-variant-numeric:tabular-nums;line-height:1.1}
 .fc-tel:hover{color:var(--green)}
+.foot-contact .fc-t span a{color:var(--green);text-decoration:underline;text-underline-offset:2px}
 .fc-kakao{display:inline-flex;align-items:center;justify-content:center;height:50px;padding:0 22px;border-radius:999px;background:#FEE500;color:#3B2A0B;font-size:14.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
 .fc-kakao:hover{background:#F5DC00}
 .foot-grid{display:grid;gap:22px;padding-top:26px}
