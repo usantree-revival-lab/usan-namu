@@ -1454,6 +1454,7 @@ details[id]{scroll-margin-top:76px}
 .wk-item.is-new:hover{border-color:#E8CC71}
 .wk-ph{flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EFE9DC}
 .wk-ph img{width:100%;height:100%;object-fit:cover}
+.wk-mono{display:grid;place-items:center;width:100%;height:100%;padding:2px;text-align:center;color:#1B5E3A;font-weight:900;font-size:11px;line-height:1.15;letter-spacing:-.04em}
 .wk-b{min-width:0;flex:1}
 .wk-cat{
   display:inline-block;padding:2px 8px;border-radius:99px;
