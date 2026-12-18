@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EE">
+<title>되살림공유연구소 — 활동 소개</title>
+<meta name="description" content="버리기 전에, 다시 쓸 방법을 찾습니다. 되살림공유연구소가 운영하는 우산나무 공유우산, 되살림순환지도, 되살림 마켓, 되살림 소식을 한 장에 담았습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#121E18; --body:#2F3B34; --deep:#0E4A31; --green:#1B5E3A; --mid:#2F6B45;
+  --mute:#65746B; --rule:#D5E2D2; --cream:#FAF6EE; --tint:#EAF3E7; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--body);font-family:"Pretendard Variable",Pretendard,"NSKR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;line-break:strict;font-size:17px;line-height:1.72}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 40px}
+a{color:inherit}
+
+/* 머리 */
+header.head{background:linear-gradient(150deg,#F1F7EE 0%,#E7F2E4 100%);border:1px solid var(--rule);border-radius:22px;padding:28px 22px 24px;margin:20px 0 18px}
+.eyebrow{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:#4C6B56;letter-spacing:.02em}
+.eyebrow b{font-weight:800;color:var(--deep)}
+h1{font-size:40px;font-weight:800;color:var(--deep);letter-spacing:-.04em;line-height:1.05;margin:16px 0 6px}
+.byline{font-size:17px;font-weight:700;color:var(--mid);margin:0 0 8px}
+.lead{font-size:21px;font-weight:800;color:var(--green);letter-spacing:-.03em;line-height:1.35;margin:0 0 14px}
+.intro{font-size:16.5px;line-height:1.78;margin:0;color:#33423A}
+.intro b{color:var(--deep)}
+
+/* 숫자 */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.stat{background:var(--card);border:1px solid #DCE8DC;border-radius:18px;padding:16px 16px 15px}
+.stat .num{font-size:33px;font-weight:800;color:var(--deep);letter-spacing:-.04em;line-height:1.05;white-space:nowrap}
+.stat .num small{font-size:15px;font-weight:800;letter-spacing:0}
+.stat .t{font-size:13.5px;font-weight:800;color:var(--green);margin-top:6px;line-height:1.4}
+.stat .s{font-size:12.5px;color:var(--mute);margin-top:3px;line-height:1.45}
+
+h2.sec{font-size:22px;font-weight:800;color:var(--deep);letter-spacing:-.03em;margin:30px 0 4px}
+.sec-sub{font-size:14px;color:var(--mute);margin:0 0 14px}
+
+/* 활동 카드 */
+.card{background:var(--card);border:1px solid #DCE8DC;border-radius:20px;padding:20px 20px 16px;margin:0 0 12px}
+.card .k{font-size:12px;font-weight:800;color:#4C8A63;letter-spacing:.08em}
+.card h3{font-size:23px;font-weight:800;color:var(--deep);letter-spacing:-.03em;line-height:1.25;margin:4px 0 8px}
+.card p{font-size:16px;line-height:1.72;margin:0;color:#33423A}
+.card .meta{font-size:13.5px;color:#55665A;line-height:1.55;margin-top:10px}
+.card .go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px;padding:13px 16px;background:var(--tint);border-radius:14px;text-decoration:none;color:var(--deep);font-size:16px;font-weight:800;letter-spacing:-.01em}
+.card .go small{font-weight:600;color:var(--mid);font-size:14px}
+
+/* 아래 패널 */
+.panel{background:var(--card);border:1px solid #DCE8DC;border-radius:20px;padding:20px 20px 18px;margin:0 0 12px}
+.panel h3{font-size:19px;font-weight:800;color:var(--deep);letter-spacing:-.02em;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--green);background:var(--tint);border-radius:7px;padding:2px 8px;line-height:1.5}
+.panel p{font-size:16px;line-height:1.74;margin:0}
+.panel ul{margin:0;padding-left:20px}
+.panel li{font-size:16px;line-height:1.65;margin-bottom:6px}
+.panel li::marker{color:#4C8A63}
+.panel li:last-child{margin-bottom:0}
+.history li{list-style:none;position:relative;padding-left:2px;margin-bottom:10px}
+.history ul{padding-left:0}
+.history li b{display:inline-block;min-width:82px;font-weight:800;color:var(--deep);margin-right:6px}
+
+/* 연락처 */
+.contact{background:#F1F7EE;border:1px solid var(--rule);border-radius:22px;padding:22px 20px 20px;margin-top:22px}
+.contact .org{font-size:21px;font-weight:800;color:var(--deep);letter-spacing:-.02em}
+.contact .reg{font-size:13px;color:var(--mute);margin-top:3px}
+.contact dl{margin:14px 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 12px;font-size:15.5px}
+.contact dt{font-weight:800;color:var(--deep);white-space:nowrap}
+.contact dd{margin:0;color:#33423A;line-height:1.55}
+.btn{display:block;text-align:center;text-decoration:none;border-radius:16px;padding:16px 16px;font-size:18px;font-weight:800;letter-spacing:-.01em;margin-top:12px}
+.btn.call{background:var(--deep);color:#fff}
+.btn.home{background:var(--card);border:1.5px solid #BFD8C6;color:var(--deep)}
+.btn small{display:block;font-size:13px;font-weight:600;margin-top:2px;opacity:.85}
+.foot{text-align:center;font-size:12.5px;color:var(--mute);margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="head">
+    <div class="eyebrow">
+      <span><b>비영리단체 되살림공유연구소</b> · 활동 소개</span>
+      <span>2026. 12.</span>
+    </div>
+    <h1>되살림공유연구소</h1>
+    <!-- 이름을 넣으려면 아래 p 의 style="display:none" 을 지우고 이름을 고칩니다. -->
+    <p class="byline" style="display:none">대표 이명주</p>
+    <p class="lead">버리기 전에, 다시 쓸 방법을 찾습니다</p>
+    <p class="intro">고장 난 우산 하나를 고쳐 다시 쓰는 일에서 시작한 비영리단체입니다. 지역의 수리·공유·새활용 자원을 잇는 <b>되살림공유플랫폼</b>을 운영하며, 공개 자료로 확인한 곳만 근거와 확인 날짜와 함께 싣습니다.</p>
+  </header>
+
+  <section class="stats" aria-label="주요 숫자">
+    <div class="stat">
+      <div class="num">227<small>곳</small></div>
+      <div class="t">되살림순환지도 등록 거점</div>
+      <div class="s">전북 160 · 전국 67 (2026. 12. 기준)</div>
+    </div>
+    <div class="stat">
+      <div class="num">10<small>곳</small></div>
+      <div class="t">되살림 마켓 협력 가게·브랜드</div>
+      <div class="s">업사이클링 · 친환경 · 수리·공유 · 생태관광</div>
+    </div>
+    <div class="stat">
+      <div class="num">4<small>곳</small></div>
+      <div class="t">우산나무 공유우산 거점</div>
+      <div class="s">고산 3 · 봉동 1 · 대여·반납 무료</div>
+    </div>
+    <div class="stat">
+      <div class="num">2,000<small>원부터</small></div>
+      <div class="t">우산 수리·수선</div>
+      <div class="s">접수처 완주군 고산면 고산로 147-9</div>
+    </div>
+  </section>
+
+  <h2 class="sec">지금 운영하는 것</h2>
+  <p class="sec-sub">되살림공유플랫폼 — 네 갈래로 이어집니다</p>
+
+  <article class="card">
+    <div class="k">01 · 공유우산</div>
+    <h3>우산나무</h3>
+    <p>고장 난 우산을 고쳐 다시 쓰고, 동네가 함께 빌려 씁니다. 거점은 율소리카페, 청촌방앗간, 고산고등학교(학교 내 운영), 고산농협 네 곳입니다.</p>
+    <div class="meta">거점 QR로 대여·반납·수리 접수 · 수리 2,000원부터</div>
+    <a class="go" href="https://is.gd/usan_share"><span>공유우산 안내 열기</span><small>is.gd/usan_share</small></a>
+  </article>
+
+  <article class="card">
+    <div class="k">02 · 순환 지도</div>
+    <h3>되살림순환지도</h3>
+    <p>전북과 전국의 수리·수선·공유·제로웨이스트·업사이클링·다회용기 거점을 찾아 주는 무료 웹 지도입니다.</p>
+    <div class="meta">공개 자료로 확인한 227곳 (전북 160 · 전국 67)</div>
+    <a class="go" href="https://is.gd/usan_map"><span>지도 열기</span><small>is.gd/usan_map</small></a>
+  </article>
+
+  <article class="card">
+    <div class="k">03 · 가치소비 연대</div>
+    <h3>되살림 마켓</h3>
+    <p>자원 순환을 실천하는 업사이클링·친환경 가게와 브랜드, 제로웨이스트 단체, 수리·공유 작업장, 생태관광 여행사 10곳을 소개하고 공식 페이지로 잇습니다.</p>
+    <div class="meta">입점료·수수료 없이 소개만 합니다</div>
+    <a class="go" href="https://is.gd/doesalim_market"><span>마켓 열기</span><small>is.gd/doesalim_market</small></a>
+  </article>
+
+  <article class="card">
+    <div class="k">04 · 지역 소식</div>
+    <h3>되살림 소식</h3>
+    <p>수리·수선, 업사이클링, 친환경 분야의 지역 소식을 신문 지면처럼 모읍니다. 매일 08:30 새 소식을 자동으로 등록합니다.</p>
+    <div class="meta">분야별 기사 · 누구나 주소로 올리기</div>
+    <a class="go" href="https://is.gd/usan_news"><span>소식 보기</span><small>is.gd/usan_news</small></a>
+  </article>
+
+  <div class="panel">
+    <h3>모두의 용기 <span class="tag">구상 단계</span></h3>
+    <p>농촌형 다회용기 순환 구상입니다. 주민이 용기를 씻어 가까운 거점에 내려놓고, 가게는 일회용기 값 수준의 사용료를 냅니다. 완주군 다회용기 조례(2026년 9월 시행)에 근거해 고산·봉동 식당 10곳에서 시작하는 그림을 그리고 있습니다.</p>
+  </div>
+
+  <div class="panel">
+    <h3>함께할 수 있는 일</h3>
+    <ul>
+      <li>수리·공유·업사이클링 강의와 자문</li>
+      <li>학교·기관 행사 다회용기 도입 상담</li>
+      <li>우산나무 거점 운영 · 공유우산 협의</li>
+      <li>되살림순환지도 장소 제보와 수정</li>
+    </ul>
+  </div>
+
+  <div class="panel history">
+    <h3>걸어온 길</h3>
+    <ul>
+      <li><b>2014</b>우산천·헌 옷 업사이클링 시작</li>
+      <li><b>2020~2022</b>공유경제·사회혁신·지역순환경제 사업, 지자체 컨설팅, 전북 여고·대학 강의</li>
+      <li><b>2024</b>고산고등학교 공유우산 시범 운영</li>
+      <li><b>2026. 12</b>되살림공유플랫폼 문 열기</li>
+      <li><b>현재</b>사회복지사 공부 중</li>
+    </ul>
+  </div>
+
+  <section class="contact">
+    <div class="org">되살림공유연구소</div>
+    <div class="reg">비영리단체 · 고유번호 622-82-69955</div>
+    <dl>
+      <dt>전화</dt><dd>0507-1452-7833</dd>
+      <dt>카카오톡</dt><dd>채널 ‘되살림공유연구소’</dd>
+      <dt>주소</dt><dd>전북 완주군 고산면 고산로 147-9</dd>
+      <dt>홈페이지</dt><dd>is.gd/usannamu</dd>
+    </dl>
+    <a class="btn call" href="tel:0507-1452-7833">전화 걸기<small>0507-1452-7833</small></a>
+    <a class="btn home" href="https://is.gd/usannamu">되살림공유플랫폼 홈페이지<small>is.gd/usannamu</small></a>
+  </section>
+
+  <div class="foot">© 2026 되살림공유연구소 · 되살림공유플랫폼 (우산나무)<br>전북 완주군 고산면 고산로 147-9</div>
+
+</div>
+</body>
+</html>
