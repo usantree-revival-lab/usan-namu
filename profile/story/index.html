@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FAF6EE">
+<title>사진과 이야기 — 되살림공유연구소</title>
+<meta name="description" content="되살림공유연구소의 활동 사진 6장, 홈페이지 안내 4컷 만화, 운영하는 것 상세 소개, 모두의 용기, 함께할 수 있는 일, 걸어온 길.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --ink:#121E18; --body:#2F3B34; --deep:#0E4A31; --green:#1B5E3A; --mid:#2F6B45;
+  --mute:#65746B; --rule:#D9E5D4; --cream:#FAF6EE; --warm:#F6EDD9; --tint:#EAF3E7; --card:#FFFDF8;
+  --wave:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='6' viewBox='0 0 120 6'%3E%3Cpath d='M1 4 Q 11 0 21 4 T 41 4 T 61 4 T 81 4 T 101 4 T 121 4' fill='none' stroke='%237FA98A' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--body);font-family:"Pretendard Variable",Pretendard,"NSKR","Apple SD Gothic Neo","Noto Sans KR",sans-serif;-webkit-font-smoothing:antialiased;word-break:keep-all;line-break:strict;font-size:17px;line-height:1.72}
+.wrap{max-width:640px;margin:0 auto;padding:0 20px 36px}
+a{color:inherit}
+
+/* 맨 위 뒤로 버튼 */
+.topbar{margin:18px 0 12px}
+.back{display:inline-flex;align-items:center;gap:6px;text-decoration:none;background:var(--deep);color:#fff;font-size:15px;font-weight:800;letter-spacing:-.01em;border-radius:999px;padding:9px 16px 9px 13px;box-shadow:0 3px 0 #082F1E}
+.back:active{transform:translateY(2px);box-shadow:0 1px 0 #082F1E}
+
+/* 머리 */
+header.head{background:linear-gradient(160deg,#FBF1DB 0%,#F4EFDF 45%,#E8F2E4 100%);border:1px solid #E6DDC6;border-radius:26px;padding:22px 20px 20px;margin:0 0 8px;box-shadow:0 3px 0 rgba(186,166,120,.16),0 12px 26px rgba(14,74,49,.05)}
+.eyebrow{font-size:13px;font-weight:800;color:var(--deep);letter-spacing:.02em}
+h1{font-size:32px;font-weight:800;color:var(--deep);letter-spacing:-.04em;line-height:1.15;margin:6px 0 6px}
+.head p{font-size:15.5px;line-height:1.7;margin:0;color:#3A463D}
+
+/* 구역 제목 + 삶은 구분선 */
+h2.sec{font-size:21px;font-weight:800;color:var(--deep);letter-spacing:-.03em;margin:30px 0 4px;padding-bottom:12px;background:var(--wave) no-repeat left bottom / 110px 6px}
+.sec-sub{font-size:13.5px;color:var(--mute);margin:0 0 12px}
+
+/* 활동 사진 — 내용은 상자 없이 사진과 캡션만 */
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px;margin:0 0 6px}
+.gallery figure{margin:0}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#E7F2E4;box-shadow:0 2px 8px rgba(90,70,30,.12)}
+.gallery figcaption{padding:7px 2px 0;font-size:13.5px;font-weight:700;color:var(--deep);line-height:1.45;letter-spacing:-.01em}
+.gallery figcaption small{display:block;font-size:12px;font-weight:500;color:var(--mute);margin-top:1px;line-height:1.4}
+
+/* 안내 만화 */
+.comic{margin:0 0 8px}
+.comic img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 2px 10px rgba(90,70,30,.12)}
+.comic .cap{font-size:13px;color:var(--mute);line-height:1.55;margin:10px 2px 12px}
+
+/* 버튼 — 누르는 것은 진초록 크게 */
+.big-btn{display:flex;align-items:center;justify-content:space-between;gap:10px;text-decoration:none;background:linear-gradient(165deg,#16603D 0%,#0E4A31 100%);border-radius:18px;padding:15px 18px;color:#fff;box-shadow:0 3px 0 #082F1E,0 8px 16px rgba(14,74,49,.16)}
+.big-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #082F1E}
+.big-btn .bt{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.3}
+.big-btn .bs{display:block;font-size:13px;font-weight:600;color:rgba(255,255,255,.8);letter-spacing:0;margin-top:1px}
+.big-btn .arr{font-size:20px;font-weight:800;line-height:1}
+
+/* 읽는 글 — 상자 없이 삶은 구분선만 */
+.item{padding:14px 0 16px;border-top:1.5px dashed #E0D5BA}
+.item.first{border-top:0;padding-top:4px}
+.item .k{font-size:12px;font-weight:800;color:#4C8A63;letter-spacing:.08em}
+.item h3{font-size:21px;font-weight:800;color:var(--deep);letter-spacing:-.03em;line-height:1.25;margin:2px 0 6px}
+.item p{font-size:15.5px;line-height:1.74;margin:0;color:#33423A}
+.item .meta{font-size:13.5px;color:#55665A;line-height:1.55;margin-top:6px}
+
+.note{padding:16px 0 4px;border-top:1.5px dashed #E0D5BA}
+.note h3{font-size:19px;font-weight:800;color:var(--deep);letter-spacing:-.02em;margin:0 0 8px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--green);background:var(--tint);border-radius:8px;padding:2px 8px;line-height:1.5}
+.note p{font-size:15.5px;line-height:1.74;margin:0}
+
+.plain-list{list-style:none;margin:0;padding:0}
+.plain-list li{padding:11px 0;border-top:1.5px dashed #E0D5BA;font-size:15.5px;line-height:1.6}
+.plain-list li:first-child{border-top:0;padding-top:2px}
+
+.history{list-style:none;margin:0;padding:0}
+.history li{display:grid;grid-template-columns:96px 1fr;column-gap:10px;align-items:start;padding:11px 0;border-top:1.5px dashed #E0D5BA;font-size:15.5px;line-height:1.6}
+.history li:first-child{border-top:0;padding-top:2px}
+.history li b{font-weight:800;color:var(--deep)}
+
+.back-bottom{margin-top:30px}
+.foot{text-align:center;font-size:12.5px;color:var(--mute);margin-top:22px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="back" href="../"><span aria-hidden="true">←</span> 프로필로 돌아가기</a>
+  </div>
+
+  <header class="head">
+    <div class="eyebrow">되살림공유연구소 · 사진과 이야기</div>
+    <h1>사진과 이야기</h1>
+    <p>활동 사진과 홈페이지 안내 만화, 지금 운영하는 것과 걸어온 길을 모았습니다. 누를 곳은 진초록 버튼뿐입니다.</p>
+  </header>
+
+  <h2 class="sec">활동 사진</h2>
+  <p class="sec-sub">공유우산 거점과 우산천 업사이클링 현장</p>
+  <section class="gallery" aria-label="활동 사진">
+    <figure>
+      <img src="../assets/spot-gosanhs.jpg" alt="고산고등학교 교사 전경" width="800" height="600" loading="lazy">
+      <figcaption>고산고등학교 공유우산 거점<small>학교 안에서 운영</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/spot-yulsoori.jpg" alt="율소리카페 건물 앞의 공유우산 거점과 카페 간판" width="800" height="600" loading="lazy">
+      <figcaption>율소리카페 공유우산 거점<small>봉동읍</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/spot-cheongchon.jpg" alt="고산로 100, 2층에 청촌방앗간 간판이 걸린 건물" width="800" height="600" loading="lazy">
+      <figcaption>청촌방앗간 공유우산 거점<small>고산로 100</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/usan-rack.jpg" alt="거점 출입문 옆 우산 꽂이에 꽂힌 여러 우산. 우산마다 번호표가 붙어 있음" width="800" height="1067" loading="lazy">
+      <figcaption>거점 문 옆 공유우산 꽂이<small>우산마다 번호표</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/usan-cutting.jpg" alt="우산천을 가위로 자르는 작업. 잘린 원단 조각과 ‘우산나무’ 라벨" width="800" height="1067" loading="lazy">
+      <figcaption>우산천을 자르는 작업<small>버린 우산을 새 물건의 재료로</small></figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/usan-holder-cup.jpg" alt="검정 우산천으로 만든 컵홀더 두 개. 텀블러와 일회용 컵에 끼운 모습" width="800" height="600" loading="lazy">
+      <figcaption>우산천으로 만든 컵홀더<small>텀블러와 컵에 끼운 모습</small></figcaption>
+    </figure>
+  </section>
+
+  <h2 class="sec">홈페이지, 이렇게 씁니다</h2>
+  <p class="sec-sub">홈페이지에서 할 수 있는 네 가지를 4컷 만화로</p>
+  <section class="comic" aria-label="홈페이지 안내 만화">
+    <img src="../assets/guide-4cut.jpg" alt="한눈에 보는 되살림공유플랫폼 4컷 만화. 1컷 동네 거점 QR로 공유우산 대여와 수선, 2컷 되살림순환지도에서 가게 검색과 장소 제보, 3컷 되살림 마켓에서 협력 가게 이야기 구경, 4컷 함께 쓰는 순환 플랫폼 안내" width="800" height="800" loading="lazy">
+    <p class="cap">그림 속 지도·가게 수는 만화를 처음 만들었을 때 기준입니다. 지금은 되살림순환지도 227곳, 되살림 마켓 10곳입니다.</p>
+    <a class="big-btn" href="https://is.gd/usannamu">
+      <span><span class="bt">홈페이지 열기</span><span class="bs">is.gd/usannamu</span></span>
+      <span class="arr" aria-hidden="true">→</span>
+    </a>
+  </section>
+
+  <h2 class="sec">지금 운영하는 것</h2>
+  <p class="sec-sub">되살림공유플랫폼 — 네 갈래로 이어집니다</p>
+
+  <article class="item first">
+    <div class="k">01 · 공유우산</div>
+    <h3>우산나무</h3>
+    <p>고장 난 우산을 고쳐 다시 쓰고, 동네가 함께 빌려 씁니다. 거점은 율소리카페, 청촌방앗간, 고산고등학교, 고산농협 네 곳입니다. 고산고등학교는 학교 안에서 운영합니다.</p>
+    <div class="meta">거점 QR로 대여·반납·수리 접수 · 수리 2,000원부터</div>
+  </article>
+
+  <article class="item">
+    <div class="k">02 · 순환 지도</div>
+    <h3>되살림순환지도</h3>
+    <p>전북과 전국의 수리·수선·공유·제로웨이스트·업사이클링·다회용기 거점을 찾아 주는 무료 웹 지도입니다.</p>
+    <div class="meta">전북 160곳, 전국 67곳 — 공개 자료로 확인한 227곳입니다</div>
+  </article>
+
+  <article class="item">
+    <div class="k">03 · 가치소비 연대</div>
+    <h3>되살림 마켓</h3>
+    <p>자원 순환을 실천하는 업사이클링·친환경 가게와 브랜드, 제로웨이스트 단체, 수리·공유 작업장, 생태관광 여행사 10곳을 소개하고 공식 페이지로 잇습니다.</p>
+    <div class="meta">입점료·수수료 없이 소개만 합니다</div>
+  </article>
+
+  <article class="item">
+    <div class="k">04 · 지역 소식</div>
+    <h3>되살림 소식</h3>
+    <p>수리·수선, 업사이클링, 친환경 분야의 지역 소식을 신문 지면처럼 모읍니다. 매일 08:30 새 소식을 자동으로 등록합니다.</p>
+    <div class="meta">분야별 기사 · 누구나 주소로 올리기</div>
+  </article>
+
+  <div class="note">
+    <h3>모두의 용기 <span class="tag">구상 단계</span></h3>
+    <p>농촌형 다회용기 순환 구상입니다. 주민이 용기를 씻어 가까운 거점에 내려놓고, 가게는 일회용기 값 수준의 사용료를 냅니다. 2026년 9월 시행된 완주군 다회용기 조례에 근거해 고산·봉동 식당 10곳에서 시작하는 그림을 그리고 있습니다.</p>
+  </div>
+
+  <div class="note">
+    <h3>함께할 수 있는 일</h3>
+    <ul class="plain-list">
+      <li>수리·공유·업사이클링 강의와 자문</li>
+      <li>학교·기관 행사 다회용기 도입 상담</li>
+      <li>우산나무 거점 운영 · 공유우산 협의</li>
+      <li>되살림순환지도 장소 제보와 수정</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <h3>걸어온 길</h3>
+    <ul class="history">
+      <li><b>2014</b>우산천·헌 옷 업사이클링 시작</li>
+      <li><b>2020~2022</b>공유경제·사회혁신·지역순환경제 사업, 지자체 컨설팅, 전북 여고·대학 강의</li>
+      <li><b>2024</b>고산고등학교·고산농협 두 곳에서 공유우산 시범 운영</li>
+      <li><b>2026. 12</b>되살림공유플랫폼 문 열기</li>
+    </ul>
+  </div>
+
+  <div class="back-bottom">
+    <a class="big-btn" href="../">
+      <span><span class="bt">프로필로 돌아가기</span><span class="bs">버튼과 연락처가 있는 첫 페이지</span></span>
+      <span class="arr" aria-hidden="true">←</span>
+    </a>
+  </div>
+
+  <div class="foot">© 2026 되살림공유연구소 · 되살림공유플랫폼 우산나무<br>전북 완주군 고산면 고산로 147-9</div>
+
+</div>
+</body>
+</html>
