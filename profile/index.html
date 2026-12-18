@@ -31,6 +31,12 @@ h1{font-size:36px;font-weight:800;color:var(--deep);letter-spacing:-.04em;line-h
 .lead{font-size:20px;font-weight:800;color:var(--green);letter-spacing:-.03em;line-height:1.38;margin:0 0 10px}
 .intro{font-size:15.5px;line-height:1.72;margin:0;color:#3A463D}
 .intro b{color:var(--deep)}
+.logos{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.logos img{display:block;width:auto}
+.logos img.mark{height:56px}
+.logos img.word{height:30px}
+.logos .div{width:1px;height:40px;background:#D6CBAE;flex:0 0 auto}
+.role{font-size:14.5px;font-weight:700;color:var(--mid);margin:0 0 8px}
 
 /* 한 줄 숫자 */
 .one-line{text-align:center;font-size:14.5px;color:#4C5B4F;margin:0 0 16px;line-height:1.6}
@@ -77,8 +83,14 @@ h2.sec{font-size:20px;font-weight:800;color:var(--deep);letter-spacing:-.03em;ma
       <img src="assets/rep-illust.jpg" alt="초록 카디건을 입고 책상에 펼친 지도를 손가락으로 가리키는 대표의 수채화 일러스트. 창가에는 무지개색 우산과 화분, 책상에는 지도와 바느질 도구, 우산천으로 만든 가방이 놓여 있음" width="1000" height="667">
     </figure>
     <div class="tx">
+      <div class="logos" aria-label="우산나무 · 되살림공유연구소 로고">
+        <img class="mark" src="assets/brand-usan-mark.png" alt="우산나무 로고" width="432" height="466">
+        <span class="div" aria-hidden="true"></span>
+        <img class="word" src="assets/brand-revival.png" alt="되살림공유연구소 로고" width="1187" height="285">
+      </div>
       <div class="eyebrow"><b>비영리단체</b> · 활동 소개</div>
       <h1>되살림공유연구소</h1>
+      <p class="role">되살림공유연구소 대표 · AI디어협회 대표</p>
       <!-- 이름을 넣으려면 아래 p 의 style="display:none" 을 지우고 이름을 고칩니다. -->
       <p class="byline" style="display:none">대표 이명주</p>
       <p class="lead">버리기 전에, 다시 쓸 방법을 찾습니다</p>

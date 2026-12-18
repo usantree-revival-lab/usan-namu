@@ -29,6 +29,11 @@ header.head{background:linear-gradient(160deg,#FBF1DB 0%,#F4EFDF 45%,#E8F2E4 100
 .eyebrow{font-size:13px;font-weight:800;color:var(--deep);letter-spacing:.02em}
 h1{font-size:32px;font-weight:800;color:var(--deep);letter-spacing:-.04em;line-height:1.15;margin:6px 0 6px}
 .head p{font-size:15.5px;line-height:1.7;margin:0;color:#3A463D}
+.logos{display:flex;align-items:center;gap:10px;margin:0 0 8px}
+.logos img{display:block;width:auto}
+.logos img.mark{height:42px}
+.logos img.word{height:24px}
+.logos .div{width:1px;height:30px;background:#D6CBAE}
 
 /* 구역 제목 + 삶은 구분선 */
 h2.sec{font-size:21px;font-weight:800;color:var(--deep);letter-spacing:-.03em;margin:30px 0 4px;padding-bottom:12px;background:var(--wave) no-repeat left bottom / 110px 6px}
@@ -87,6 +92,11 @@ h2.sec{font-size:21px;font-weight:800;color:var(--deep);letter-spacing:-.03em;ma
   </div>
 
   <header class="head">
+    <div class="logos" aria-label="우산나무 · 되살림공유연구소 로고">
+      <img class="mark" src="../assets/brand-usan-mark.png" alt="우산나무 로고" width="432" height="466">
+      <span class="div" aria-hidden="true"></span>
+      <img class="word" src="../assets/brand-revival.png" alt="되살림공유연구소 로고" width="1187" height="285">
+    </div>
     <div class="eyebrow">되살림공유연구소 · 사진과 이야기</div>
     <h1>사진과 이야기</h1>
     <p>활동 사진과 홈페이지 안내 만화, 지금 운영하는 것과 걸어온 길을 모았습니다. 누를 곳은 진초록 버튼뿐입니다.</p>
