@@ -490,7 +490,7 @@ section[id]{scroll-margin-top:118px}
   <div class="cm-panel" tabindex="-1">
     <div class="cm-head">
       <div class="cm-id">
-        <p class="cm-kicker">간단 소개 만화</p>
+        <p class="cm-kicker" id="cmKicker">간단 소개 만화</p>
         <h2 id="cmTitle"><span id="cmName">—</span><small id="cmSub">—</small></h2>
         <p class="cm-desc" id="cmDesc"></p>
       </div>
@@ -502,7 +502,7 @@ section[id]{scroll-margin-top:118px}
       </a>
     </div>
     <div class="cm-foot">
-      <p class="cm-note">그림으로 소개한 만화입니다. 만화를 누르면 원본 크기로 열립니다. 제품·가격·체험 안내는 공식 페이지에서 확인해 주세요.</p>
+      <p class="cm-note" id="cmNote">그림으로 소개한 만화입니다. 만화를 누르면 원본 크기로 열립니다. 제품·가격·체험 안내는 공식 페이지에서 확인해 주세요.</p>
       <a class="link primary" id="cmLink" href="#" target="_blank" rel="noopener">공식 페이지 <span class="ar" aria-hidden="true">↗</span></a>
     </div>
   </div>
@@ -899,6 +899,8 @@ section[id]{scroll-margin-top:118px}
       name: '제이리본',
       sub: '실제 만든 것들',
       desc: '청바지 업사이클링 파우치, 색동타래버선 키링, 린넨·플라워 레이스 케이프입니다. 사진은 제이리본 대표님이 직접 보내 주신 실제 제품 사진입니다.',
+      kicker: '제품 사진',
+      note: '제이리본 대표님이 보내 주신 실제 제품 사진입니다. 사진을 누르면 원본 크기로 열립니다. 제품·가격·주문은 공식 인스타그램으로 문의해 주세요.',
       img: 'assets/jreborn-products.jpg?v=1',
       alt: '제이리본 실제 제품 사진 네 장 — 청바지 뒷주머니를 살린 파우치 모음, 색동타래버선 키링 두 점, 린넨 레이스 케이프, 플라워 레이스 케이프',
       link: 'https://www.instagram.com/jreborn_kr/',
@@ -921,6 +923,8 @@ section[id]{scroll-margin-top:118px}
     var imgEl = document.getElementById('cmImg');
     var imgLink = document.getElementById('cmImgLink');
     var linkEl = document.getElementById('cmLink');
+    var kickerEl = document.getElementById('cmKicker');
+    var noteEl = document.getElementById('cmNote');
     var closeBtn = modal.querySelector('.cm-close');
     var lastFocus = null;
 
@@ -931,6 +935,8 @@ section[id]{scroll-margin-top:118px}
       nameEl.textContent = d.name;
       subEl.textContent = d.sub;
       descEl.textContent = d.desc;
+      if(kickerEl) kickerEl.textContent = d.kicker || '간단 소개 만화';
+      if(noteEl) noteEl.textContent = d.note || '그림으로 소개한 만화입니다. 만화를 누르면 원본 크기로 열립니다. 제품·가격·체험 안내는 공식 페이지에서 확인해 주세요.';
       imgEl.alt = d.alt;
       imgEl.src = d.img;
       if(imgLink) imgLink.href = d.img;
