@@ -3,7 +3,7 @@
    2026-12-11: 전북_순환지도·전국_업사이클링 두 탭을 그대로 받아 data.json을 다시 만듭니다.
    gviz는 기본 헤더 추론이 깨지는 탭이 있어 headers=0 으로 받습니다.
 """
-import csv, json, os, re, subprocess, sys, urllib.parse
+import csv, json, os, re, subprocess, sys, urllib.parse, datetime
 
 SHEET_ID = '1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU'
 TABS = [('jb', '전북_순환지도'), ('national', '전국_업사이클링')]
@@ -79,7 +79,7 @@ for layer, tab in TABS:
     places.append(got)
 
 places = places[0] + places[1]
-data = {'generated': '2026-12-14', 'source': '되살림공유연구소 지도 DB (Google Sheets)', 'places': places}
+data = {'generated': datetime.date.today().isoformat(), 'source': '되살림공유연구소 지도 DB (Google Sheets)', 'places': places}
 with open(os.path.join(HERE, 'data.json'), 'w', encoding='utf-8') as f:
     json.dump(data, f, ensure_ascii=False, separators=(',', ':'))
 
