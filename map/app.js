@@ -1033,11 +1033,9 @@
     var pts = markers.filter(function (m) { return m.marker._directPin; })
       .map(function (m) { return [m.place.lat, m.place.lng]; });
     if (!pts.length) return;
-    var panelUp = window.matchMedia('(max-width:900px)').matches && listOnScreen();
-    var padB = panelUp ? Math.round(map.getSize().y * 0.58) : 104;
     map.fitBounds(L.latLngBounds(pts), {
       paddingTopLeft: [56, 76],
-      paddingBottomRight: [56, padB],
+      paddingBottomRight: [56, 104],
       maxZoom: 15,
       animate: true
     });
@@ -1064,11 +1062,9 @@
     var pts = markers.map(function (m) { return [m.place.lat, m.place.lng]; });
     if (!pts.length) return;
     if (fewMode) { fitFew(); return; }
-    var panelUp = window.matchMedia('(max-width:900px)').matches && listOnScreen();
-    var padB = panelUp ? Math.round(map.getSize().y * 0.58) : 72;
     map.fitBounds(L.latLngBounds(pts), {
       paddingTopLeft: [36, 78],
-      paddingBottomRight: [36, padB],
+      paddingBottomRight: [36, 72],
       maxZoom: 12,
       animate: true
     });
