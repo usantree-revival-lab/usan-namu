@@ -104,6 +104,8 @@
   var spreadRecords = [];     // 부채꼴로 펼친 핀 기록(해제용)
   var FEW_LIMIT = 8;          // 이 수 이하로 걸리면 클러스터 숫자 대신 실제 핀+이름을 바로 표시
   var SPREAD_MIN_ZOOM = 13;   // 클러스터를 펼친 핀의 이름표·겹침 정리는 이 배율 이상에서
+  var MIN_UNFOLD_ZOOM = 13;   // 클러스터를 눌러 펼칠 때 최소한 이 배율까지는 확대
+  var spreadOffsets = {};     // 부채각로 펼친 핀의 화면 오프셋(라벨 겹침 판정용)
   var map = null;
   var ignoreHash = false;
 
@@ -661,8 +663,8 @@
         markListItem(keepId);
       }
     }
-    syncUnfoldLabels();
     spreadFlatPins();
+    syncUnfoldLabels();
   }
 
   /* ── 클러스터 한 번에 펼치기 ───────────────────────────
@@ -683,23 +685,40 @@
     var pad = 46;
     var fitZ = Math.min(15, map.getBoundsZoom(bounds, false, L.point(pad, pad)));
     var curZ = map.getZoom();
-    if (fitZ <= curZ) {
-      // 화면 전체를 덮는 큰 뭉치(예: 전북 전체)는 한 번에 알아볼 수 있게 두 단계 더 확대
-      map.setView(bounds.getCenter(), Math.min(15, curZ + 2), { animate: true });
+    var target = Math.max(fitZ, MIN_UNFOLD_ZOOM);
+    if (target <= curZ) target = Math.min(15, curZ + 1);   // 화면을 덮는 큰 묶음도 반드시 한 단계는 더 가까이
+    if (target > fitZ) {
+      // 범위가 넓어 맞추기만 하면 핀이 다시 뭉치므로, 이름표·겹침 정리가 되는 배율까지 확대
+      map.setView(bounds.getCenter(), Math.min(15, target), { animate: true });
     } else {
       map.fitBounds(bounds, { padding: [pad, pad], maxZoom: 15, animate: true });
     }
   }
 
-  /* 펼친 핀의 이름표는 충분히 확대했을 때만 보여 줍니다(멀리서 라벨이 뒤덮지 않게) */
+  /* 펼친 핀의 이름표: 충분히 확대했을 때만, 그리고 이미 놓은 이름표와 겹치지 않는 것만 보여 줍니다 */
   function syncUnfoldLabels() {
     if (!map) return;
-    var show = map.getZoom() >= SPREAD_MIN_ZOOM;
+    var showAll = map.getZoom() >= SPREAD_MIN_ZOOM;
+    var boxes = [];
     markers.forEach(function (m) {
       if (!m.marker._unfolded) return;
       var tt = m.marker.getTooltip && m.marker.getTooltip();
       var el = tt && tt._container;
-      if (el) el.classList.toggle('pin-label-off', !show);
+      if (!el) return;
+      if (!showAll) { el.classList.add('pin-label-off'); return; }
+      var text = labelText(m.place.name);
+      var w = Math.min(260, text.length * 11.5 + 20), h = 22;
+      var pt = map.latLngToLayerPoint([m.place.lat, m.place.lng]);
+      var off = spreadOffsets[m.marker._leaflet_id] || [0, 0];
+      var x = pt.x + off[0], y = pt.y + off[1];
+      var box = { l: x - w / 2, r: x + w / 2, t: y + 14, b: y + 14 + h };
+      var hit = false;
+      for (var i = 0; i < boxes.length; i++) {
+        var b = boxes[i];
+        if (!(box.r < b.l || box.l > b.r || box.b < b.t || box.t > b.b)) { hit = true; break; }
+      }
+      if (hit) el.classList.add('pin-label-off');
+      else { el.classList.remove('pin-label-off'); boxes.push(box); }
     });
   }
 
@@ -712,6 +731,7 @@
       if (r.tooltip && r.tooltip.style) { r.tooltip.style.marginLeft = ''; r.tooltip.style.marginTop = ''; }
     });
     spreadRecords = [];
+    spreadOffsets = {};
     if (spiderLegs) spiderLegs.clearLayers();
   }
 
@@ -731,6 +751,7 @@
       }));
     }
     spreadRecords.push({ marker: marker, tooltip: tc || null });
+    spreadOffsets[marker._leaflet_id] = [dx, dy];
   }
 
   function spreadFlatPins() {

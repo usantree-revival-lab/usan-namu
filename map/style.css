@@ -258,10 +258,10 @@ a{color:var(--green-600)}
   pointer-events:none;
 }
 .leaflet-tooltip.pin-label::before{display:none}
-/* 소수 결과(≤8곳)의 이름표 — 조금 더 또렷하게 */
+/* 소수 결과(≤8곳)의 이름표 — 조금 더 또렷하게, 긴 이름도 끝까지 */
 .leaflet-tooltip.pin-label-few{
   font-size:11.5px;padding:2px 9px;border-color:rgba(27,94,58,.30);
-  background:#fff;box-shadow:0 2px 5px rgba(20,40,30,.24);
+  background:#fff;box-shadow:0 2px 5px rgba(20,40,30,.24);max-width:260px;
 }
 /* 클러스터를 눌러 펼친 핀의 이름표 — 확대(≥13) 전에는 숨겨 라벨이 뒤덮지 않게 */
 .leaflet-tooltip.pin-label.pin-label-off{display:none}
