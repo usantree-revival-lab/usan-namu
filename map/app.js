@@ -96,16 +96,18 @@
   var rvmsLoaded = false;
   var rvmsLoading = null;
   var markers = [];           // { place, marker } (좌표 있는 장소만)
-  var cluster = null;
-  var directPins = null;      // 클러스터에 묶지 않고 바로 보여 주는 핀 레이어(소수 결과 · 클러스터 펼침)
-  var spiderLegs = null;      // 겹친 핀을 부채꼴로 펼칠 때 실제 위치와 이어 주는 선
-  var flatIds = {};           // 클러스터를 눌러 펼친 장소 id (필터·검색·탭을 바꾸면 비움)
-  var fewMode = false;        // 지금 화면이 '소수 결과(≤ FEW_LIMIT) 각개 핀' 모드인지
-  var spreadRecords = [];     // 부채꼴로 펼친 핀 기록(해제용)
-  var FEW_LIMIT = 8;          // 이 수 이하로 걸리면 클러스터 숫자 대신 실제 핀+이름을 바로 표시
-  var SPREAD_MIN_ZOOM = 13;   // 클러스터를 펼친 핀의 이름표·겹침 정리는 이 배율 이상에서
-  var MIN_UNFOLD_ZOOM = 13;   // 클러스터를 눌러 펼칠 때 최소한 이 배율까지는 확대
-  var spreadOffsets = {};     // 부채각로 펼친 핀의 화면 오프셋(라벨 겹침 판정용)
+  var cluster = null;         // 필터 없는 '전체' 개요(많은 곳)에서만 쓰는 숫자 클러스터
+  var pinLayer = null;        // 필터·검색 결과 핀을 클러스터 없이 그대로 펼쳐 보여 주는 핀 레이어
+  var flatIds = {};           // '전체' 개요에서 숫자 클러스터를 눌러 펼친 장소 id (render()에서 비움)
+  var overviewMode = false;   // 지금 화면이 숫자 클러스터 '전체 개요'인지
+  var OVERVIEW_MIN = 40;      // 필터 없는 '전체'에서 이 수보다 많을 때만 개요(숫자 클러스터)로 표시
+  var MIN_UNFOLD_ZOOM = 13;   // 개요의 클러스터를 눌러 펼칠 때 최소한 이 배율까지는 확대
+  var openMarker = null;      // 지금 상세 카드가 열려 강조 중인 마커
+  var spiderLegs = null;      // 겹친 핀을 펼칠 때 실제 위치와 이어 주는 선
+  var fewMode = false;        // 지금 화면이 '소수 결과(≤ FEW_LIMIT)'인지 (화면 맞춤에 사용)
+  var spreadRecords = [];     // 펼친 핀 기록(해제용)
+  var FEW_LIMIT = 8;          // 이 수 이하로 걸리면 결과 범위에 딱 맞춰 확대
+  var spreadOffsets = {};     // 펼친 핀의 화면 오프셋
   var map = null;
   var ignoreHash = false;
 
@@ -337,6 +339,7 @@
     map.attributionControl.setPrefix(false);
     window.__map = map;
 
+    /* 필터 없는 '전체' 개요에서만 쓰는 숫자 클러스터 — 클릭하면 그 안의 핀을 펼칩니다 */
     cluster = L.markerClusterGroup({
       showCoverageOnHover: false,
       spiderfyOnMaxZoom: true,
@@ -353,17 +356,32 @@
       }
     });
     map.addLayer(cluster);
-    /* 클러스터에 묶이지 않고 바로 보여 주는 핀 레이어(소수 결과 · 클러스터 펼침) */
+    /* 필터·검색 결과는 숫자 클러스터 없이 모든 핀을 그대로 펼쳐 보여 줍니다 */
     spiderLegs = L.layerGroup().addTo(map);
-    directPins = L.layerGroup().addTo(map);
-    /* 클러스터 숫자를 누르면 그 안의 핀을 한 번에 펼칩니다(전북 큰 뭉치 포함) */
+    pinLayer = L.layerGroup().addTo(map);
     cluster.on('clusterclick clusterkeypress', function (e) {
       if (e.type === 'clusterkeypress' && (!e.originalEvent || e.originalEvent.keyCode !== 13)) return;
       unfoldCluster(e.layer);
     });
-    map.on('zoomend', function () { spreadFlatPins(); syncUnfoldLabels(); });
+    /* 확대·이동이 끝나면 겹친 핀을 다시 펼치고, 선택한 핀의 이름표·강조를 맞춥니다 */
+    map.on('zoomend moveend', function () { spreadFlatPins(); syncLabels(); applyOpenHighlight(); });
 
     L.control.scale({ imperial: false, position: 'bottomright' }).addTo(map);
+  }
+
+  function applyOpenHighlight() {
+    Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (n) { n.classList.remove('is-open'); });
+    if (openMarker) {
+      var icon = openMarker.getElement && openMarker.getElement();
+      if (icon) icon.classList.add('is-open');
+    }
+  }
+
+  function setOpenMarker(marker) {
+    if (openMarker && openMarker !== marker && openMarker.setZIndexOffset) openMarker.setZIndexOffset(0);
+    openMarker = marker || null;
+    if (openMarker && openMarker.setZIndexOffset) openMarker.setZIndexOffset(2000);   // 선택 핀을 맨 위로
+    applyOpenHighlight();
   }
 
   function openDetail(p) {
@@ -378,12 +396,10 @@
     var closeBtn = $('btnDetailClose');
     if (closeBtn) closeBtn.addEventListener('click', closeDetail);
     markListItem(p.id);
-    Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (n) { n.classList.remove('is-open'); });
     var found = markers.filter(function (m) { return m.place.id === p.id; })[0];
-    if (found && found.marker) {
-      var icon = found.marker.getElement && found.marker.getElement();
-      if (icon) icon.classList.add('is-open');
-    }
+    setOpenMarker(found ? found.marker : null);
+    spreadFlatPins();   // 선택한 핀은 제자리(진짜 위치)에 두고 이웃 핀을 다시 펼침
+    syncLabels();       // 선택한 핀의 이름표만 보여 줌
   }
 
   function closeDetail() {
@@ -391,7 +407,9 @@
     var card = $('detailCard');
     if (card) { card.hidden = true; card.innerHTML = ''; }
     Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (el) { el.classList.remove('is-open'); });
-    Array.prototype.forEach.call(document.querySelectorAll('.pin-wrap.is-open'), function (el) { el.classList.remove('is-open'); });
+    setOpenMarker(null);
+    spreadFlatPins();
+    syncLabels();
   }
 
   /* 팝업이 열린 채로 목록을 볼 수 있는 화면인지 */
@@ -509,7 +527,7 @@
     if (p.addr) rows.push('<dt>주소</dt><dd>' + esc(p.addr) + '</dd>');
     if (p.tel) {
       var telHtml = p.tel.indexOf('카카오') !== -1
-        ? '<a href="' + KAKAO_CHAT_URL + '" target="_blank" rel="noopener">' + esc(p.tel) + '</a>'
+        ? '<a href="' + KAKAO_CHAT + '" target="_blank" rel="noopener">' + esc(p.tel) + '</a>'
         : (tel ? '<a href="' + tel + '">' + esc(p.tel) + '</a>' : esc(p.tel));
       rows.push('<dt>전화</dt><dd>' + telHtml + '</dd>');
     }
@@ -550,15 +568,31 @@
     return places.filter(function (p) { return p.layer === state.layer; });
   }
 
+  function searchTokens() {
+    return String(state.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
+  }
+  function inSearch() { return searchTokens().length > 0; }
+  /* 통합 검색 대상: 되살림순환지도 173 + 전국 업사이클링 67 + 무인회수기 57 = 전체 297곳 */
+  function searchPool() { return places.concat(rvmsPlaces); }
+  function matchPlace(p, tokens) {
+    var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours, p.tip, p.status, p.source_name].join(' '));
+    return tokens.every(function (t) { return searchHit(hay, t); });
+  }
+  function layerTag(layer) {
+    return layer === 'jb' ? '지도' : (layer === 'national' ? '전국' : (layer === 'rvms' ? '회수기' : ''));
+  }
+
   function filtered() {
-    var tokens = String(state.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
+    var tokens = searchTokens();
+    if (tokens.length) {
+      /* 어느 탭에 있든 전체 297곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
+      return searchPool().filter(function (p) { return matchPlace(p, tokens); });
+    }
     return layerPlaces().filter(function (p) {
       if (state.favOnly && !isFav(p.id)) return false;
       if (state.region !== 'all' && p.region !== state.region) return false;
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
-      if (!tokens.length) return true;
-      var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours, p.tip, p.status, p.source_name].join(' '));
-      return tokens.every(function (t) { return searchHit(hay, t); });
+      return true;
     });
   }
 
@@ -603,74 +637,51 @@
     box.innerHTML = html;
   }
 
-  /* 가까이 붙은 소수 핀은 이름표를 위/아래로 번갈아 달아 겹침을 줄입니다 */
-  function fewLabelDir(placed, p) {
-    for (var i = 0; i < placed.length; i++) {
-      if (Math.abs(placed[i].lat - p.lat) < 0.012 && Math.abs(placed[i].lng - p.lng) < 0.012 && placed[i].dir === 'bottom') return 'top';
-    }
-    return 'bottom';
-  }
-
+  /* '전체' 필터 없음 + 많은 곳(> OVERVIEW_MIN)은 숫자 클러스터 개요로 깔끔하게 보여 주고,
+     카테고리·지역·즐겨찾기 필터나 검색 결과는 숫자 클러스터 없이 모든 핀을 펼쳐 보여 줍니다. */
   function renderMarkers(list) {
-    if (!cluster) return;
+    if (!pinLayer || !cluster) return;
     var keepId = state.openId;
     resetSpread();
     cluster.clearLayers();
-    if (directPins) directPins.clearLayers();
+    pinLayer.clearLayers();
+    openMarker = null;
     markers = [];
     var pinned = list.filter(function (p) { return p.lat !== null && p.lng !== null; });
     fewMode = pinned.length > 0 && pinned.length <= FEW_LIMIT;
-    var placedFew = [];
+    overviewMode = !inSearch() && state.cat === 'all' && state.region === 'all' && !state.favOnly && pinned.length > OVERVIEW_MIN;
     list.forEach(function (p) {
       if (p.lat === null || p.lng === null) return;
       var marker = L.marker([p.lat, p.lng], { icon: pinIcon(p), title: p.name, riseOnHover: true });
       marker._placeId = p.id;
-      var unfolded = !fewMode && !!flatIds[p.id];
-      var direct = fewMode || unfolded;
+      var direct = !overviewMode || !!flatIds[p.id];
       marker._directPin = direct;
-      marker._unfolded = unfolded;
-      // 핀 아래에 장소명 이름표를 붙입니다(클러스터 안에 묶인 동안은 보이지 않음).
+      // 이름표는 기본으로 숨겨 두고(pin-label-off), 선택한 핀만 syncLabels()에서 보여 줍니다.
       // interactive:false — 이름표가 핀 클릭을 가로막지 않습니다.
-      if (fewMode) {
-        var dir = fewLabelDir(placedFew, p);
-        placedFew.push({ lat: p.lat, lng: p.lng, dir: dir });
-        marker.bindTooltip(labelText(p.name), {
-          permanent: true,
-          direction: dir,
-          offset: dir === 'top' ? [0, -1] : [0, 1],
-          className: 'pin-label pin-label-few',
-          interactive: false
-        });
-      } else {
-        marker.bindTooltip(labelText(p.name), {
-          permanent: true,
-          direction: 'bottom',
-          offset: [0, 1],
-          className: 'pin-label' + (unfolded ? ' pin-label-unfold' : ''),
-          interactive: false
-        });
-      }
-      marker.on('click', function () { openDetail(p); });
-      if (direct) directPins.addLayer(marker);
+      marker.bindTooltip(labelText(p.name), {
+        permanent: true,
+        direction: 'bottom',
+        offset: [0, 1],
+        className: 'pin-label pin-label-off',
+        interactive: false
+      });
+      marker.on('click', function () { selectPlace(p.id, { minZoom: 14 }); });
+      if (direct) pinLayer.addLayer(marker);
       else cluster.addLayer(marker);
       markers.push({ place: p, marker: marker });
     });
     if (keepId) {
       var again = markers.filter(function (m) { return m.place.id === keepId; })[0];
       if (again) {
-        var icon = again.marker.getElement && again.marker.getElement();
-        if (icon) icon.classList.add('is-open');
+        setOpenMarker(again.marker);
         markListItem(keepId);
       }
     }
     spreadFlatPins();
-    syncUnfoldLabels();
+    syncLabels();
   }
 
-  /* ── 클러스터 한 번에 펼치기 ───────────────────────────
-     클러스터 숫자를 누르면 그 안의 핀을 클러스터에서 빼내 실제 핀·이름표로 바로 보여 주고,
-     그 핀들이 화면에 들어오도록 지도를 옮깁니다. '전체'·큰 묶음도 클릭하면 모두 펼쳐집니다. */
-  /* 마커가 가장 몰린 곳(중심) — 넓게 퍼진 큰 클러스터를 펼칠 때 화면의 초점 */
+  /* 전북 전체(132곳 등)처럼 넓게 퍼진 큰 클러스터를 펼칠 때 화면의 초점 — 마커가 가장 몰린 곳 */
   function denseCenter(pts, zoom) {
     if (pts.length < 3) return L.latLngBounds(pts).getCenter();
     var proj = pts.map(function (ll) { return map.project(L.latLng(ll[0], ll[1]), zoom); });
@@ -685,6 +696,7 @@
     return L.latLng(pts[best][0], pts[best][1]);
   }
 
+  /* '전체' 개요의 숫자 클러스터를 누르면 그 안의 핀을 클러스터에서 꺼내 실제 핀으로 펼칩니다 */
   function unfoldCluster(c) {
     if (!c || !c.getAllChildMarkers) return;
     var kids = c.getAllChildMarkers();
@@ -710,34 +722,18 @@
     }
   }
 
-  /* 펼친 핀의 이름표: 충분히 확대했을 때만, 그리고 이미 놓은 이름표와 겹치지 않는 것만 보여 줍니다 */
-  function syncUnfoldLabels() {
-    if (!map) return;
-    var showAll = map.getZoom() >= SPREAD_MIN_ZOOM;
-    var boxes = [];
+  /* 선택한 핀의 이름표만 보여 줍니다(기본은 핀 아이콘만 깔끔하게) */
+  function syncLabels() {
     markers.forEach(function (m) {
-      if (!m.marker._unfolded) return;
       var tt = m.marker.getTooltip && m.marker.getTooltip();
       var el = tt && tt._container;
       if (!el) return;
-      if (!showAll) { el.classList.add('pin-label-off'); return; }
-      var text = labelText(m.place.name);
-      var w = Math.min(260, text.length * 11.5 + 20), h = 22;
-      var pt = map.latLngToLayerPoint([m.place.lat, m.place.lng]);
-      var off = spreadOffsets[m.marker._leaflet_id] || [0, 0];
-      var x = pt.x + off[0], y = pt.y + off[1];
-      var box = { l: x - w / 2, r: x + w / 2, t: y + 14, b: y + 14 + h };
-      var hit = false;
-      for (var i = 0; i < boxes.length; i++) {
-        var b = boxes[i];
-        if (!(box.r < b.l || box.l > b.r || box.b < b.t || box.t > b.b)) { hit = true; break; }
-      }
-      if (hit) el.classList.add('pin-label-off');
-      else { el.classList.remove('pin-label-off'); boxes.push(box); }
+      var on = m.place.id === state.openId;
+      el.classList.toggle('pin-label-off', !on);
+      el.classList.toggle('pin-label-on', on);
     });
   }
 
-  /* 가까이 겹친 핀(클러스터 없이 놓인 핀)을 부채꼴로 펼칩니다 — 작은 spiderfy */
   function resetSpread() {
     spreadRecords.forEach(function (r) {
       var icon = r.marker.getElement && r.marker.getElement();
@@ -758,52 +754,118 @@
     var tt = marker.getTooltip && marker.getTooltip();
     var tc = tt && tt._container;
     if (tc) { tc.style.marginLeft = dx + 'px'; tc.style.marginTop = dy + 'px'; }
-    if (spiderLegs) {
+    if (spiderLegs && (dx || dy)) {
       var from = map.latLngToContainerPoint([place.lat, place.lng]);
       var to = L.point(from.x + dx, from.y + dy);
       spiderLegs.addLayer(L.polyline([map.containerPointToLatLng(from), map.containerPointToLatLng(to)], {
-        color: '#1B5E3A', weight: 1.6, opacity: .55, interactive: false
+        color: '#1B5E3A', weight: 1.4, opacity: .45, interactive: false
       }));
     }
     spreadRecords.push({ marker: marker, tooltip: tc || null });
     spreadOffsets[marker._leaflet_id] = [dx, dy];
   }
 
+  /* ── 겹친 핀 펼치기(spiderfy) ──────────────────────────
+     실제 위치가 너무 가까워 겹치는 핀 무리(연결 요소)를 찾아 한곳에 모아 펼칩니다.
+     - 2~3곳: 작은 원형 부채꼴
+     - 4곳 이상: 꿀벌집(격자) 배열로 촘촘하게
+     무리끼리 겹치는 핀은 서로 밀어내 정리하고, 선택한 핀은 제자리(진짜 위치)에 고정합니다. */
   function spreadFlatPins() {
     resetSpread();
     if (!map) return;
-    var zoom = map.getZoom();
-    if (!fewMode && zoom < SPREAD_MIN_ZOOM) return;   // 멀리서 펼친 핀은 그대로 두고, 확대하면 정리
     var flat = markers.filter(function (m) { return m.marker._directPin; });
     if (flat.length < 2) return;
+    var D = 26;   // 핀 지름(px) — 중심 간 최소 간격
     var pts = flat.map(function (m) {
-      return { m: m, pt: map.latLngToLayerPoint([m.place.lat, m.place.lng]) };
+      var pt = map.latLngToLayerPoint([m.place.lat, m.place.lng]);
+      return { m: m, ax: pt.x, ay: pt.y, x: pt.x, y: pt.y };
     });
-    var used = {};
-    for (var i = 0; i < pts.length; i++) {
-      if (used[i]) continue;
-      var group = [i];
-      used[i] = true;
-      for (var j = i + 1; j < pts.length; j++) {
-        if (used[j]) continue;
-        if (pts[i].pt.distanceTo(pts[j].pt) < 26) { used[j] = true; group.push(j); }
+    var n = pts.length;
+    var par = [];
+    for (var i = 0; i < n; i++) par[i] = i;
+    function find(a) { while (par[a] !== a) { par[a] = par[par[a]]; a = par[a]; } return a; }
+    for (var i2 = 0; i2 < n; i2++) {
+      for (var j2 = i2 + 1; j2 < n; j2++) {
+        var ux = pts[i2].ax - pts[j2].ax, uy = pts[i2].ay - pts[j2].ay;
+        if (ux * ux + uy * uy < D * D) {
+          var ra = find(i2), rb = find(j2);
+          if (ra !== rb) par[rb] = ra;
+        }
       }
-      if (group.length < 2 || group.length > 12) continue;   // 너무 많은 무리는 확대해서 보도록 그대로 둠
-      var cx = 0, cy = 0;
-      group.forEach(function (k) { cx += pts[k].pt.x; cy += pts[k].pt.y; });
-      cx /= group.length; cy /= group.length;
-      var R = Math.min(72, Math.max(24, 9 * group.length));
-      group.forEach(function (k, idx) {
-        var ang = -Math.PI / 2 + (2 * Math.PI * idx) / group.length;
-        var dx = Math.round(cx + R * Math.cos(ang) - pts[k].pt.x);
-        var dy = Math.round(cy + R * Math.sin(ang) - pts[k].pt.y);
-        applySpread(pts[k].m.marker, dx, dy, pts[k].m.place);
-      });
     }
+    var groups = {};
+    for (var i3 = 0; i3 < n; i3++) {
+      var root = find(i3);
+      if (!groups[root]) groups[root] = [];
+      groups[root].push(i3);
+    }
+    Object.keys(groups).forEach(function (key) {
+      var g = groups[key];
+      var nn = g.length;
+      if (nn < 2) return;
+      var gx = 0, gy = 0;
+      g.forEach(function (k) { gx += pts[k].ax; gy += pts[k].ay; });
+      gx /= nn; gy /= nn;
+      var openK = -1;
+      g.forEach(function (k) { if (pts[k].m.place.id === state.openId) openK = k; });
+      if (openK !== -1) { gx = pts[openK].ax; gy = pts[openK].ay; }   // 선택 핀을 중심으로
+      if (nn <= 3) {
+        var R = nn === 2 ? 14 : 16;
+        g.forEach(function (k, idx) {
+          var ang = -Math.PI / 2 + (2 * Math.PI * idx) / nn;
+          pts[k].x = gx + R * Math.cos(ang);
+          pts[k].y = gy + R * Math.sin(ang);
+        });
+        return;
+      }
+      /* 4곳 이상: 중심 기준 각도 순으로 꿀벌집 격자에 놓습니다 */
+      var cols = Math.ceil(Math.sqrt(nn * 1.15));
+      var rows = Math.ceil(nn / cols);
+      var cw = 26, ch = 22.5;
+      var order = g.slice().sort(function (a, b) {
+        return Math.atan2(pts[a].ay - gy, pts[a].ax - gx) - Math.atan2(pts[b].ay - gy, pts[b].ax - gx);
+      });
+      var gw = (cols - 1) * cw, gh = (rows - 1) * ch;
+      order.forEach(function (k, idx) {
+        var rr = Math.floor(idx / cols), cc = idx % cols;
+        pts[k].x = gx - gw / 2 + cc * cw + ((rr % 2) ? cw / 2 : 0);
+        pts[k].y = gy - gh / 2 + rr * ch;
+      });
+    });
+    /* 선택한 핀은 진짜 위치에 고정 */
+    pts.forEach(function (q) { if (q.m.place.id === state.openId) { q.x = q.ax; q.y = q.ay; } });
+    /* 무리끼리 겹친 핀은 서로 밀어내 겹침을 없앱니다 */
+    for (var it = 0; it < 80; it++) {
+      var moved = false;
+      for (var a = 0; a < n; a++) {
+        for (var b = a + 1; b < n; b++) {
+          var dx = pts[b].x - pts[a].x, dy = pts[b].y - pts[a].y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 >= D * D) continue;
+          var dist = Math.sqrt(d2);
+          if (dist < 0.01) { dx = 1; dy = 0; dist = 1; }
+          var ux2 = dx / dist, uy2 = dy / dist;
+          var overlap = D - dist;
+          var aFix = pts[a].m.place.id === state.openId;
+          var bFix = pts[b].m.place.id === state.openId;
+          var ma = aFix ? 0 : (bFix ? 1 : 0.5);
+          var mb = bFix ? 0 : (aFix ? 1 : 0.5);
+          pts[a].x -= ux2 * overlap * ma; pts[a].y -= uy2 * overlap * ma;
+          pts[b].x += ux2 * overlap * mb; pts[b].y += uy2 * overlap * mb;
+          moved = true;
+        }
+      }
+      if (!moved) break;
+    }
+    pts.forEach(function (q) {
+      var dx = Math.round(q.x - q.ax), dy = Math.round(q.y - q.ay);
+      applySpread(q.m.marker, dx, dy, q.m.place);
+    });
   }
 
   function renderList(list) {
     var ul = $('list');
+    var searching = inSearch();
     var html = '';
     list.forEach(function (p) {
       html += '<li class="item" data-id="' + esc(p.id) + '" tabindex="0" role="button">' +
@@ -812,6 +874,7 @@
           '<span class="item-name">' + esc(p.name) + '</span>' +
           '<p class="item-sub">' + esc([p.region, p.desc || p.tip].filter(Boolean).join(' · ')) + '</p>' +
           '<span class="item-tag">' + esc(p.cat) + '</span>' +
+          (searching ? '<span class="item-tag layer-tag">' + esc(layerTag(p.layer)) + '</span>' : '') +
           (needsCheck(p) ? '<span class="item-tag warn">방문 전 확인</span>' : '') +
           (p.lat === null ? '<span class="item-tag warn">위치 미확인</span>' : '') +
         '</div>' +
@@ -821,30 +884,49 @@
     ul.innerHTML = html;
     $('emptyMsg').hidden = list.length > 0;
     if (!list.length) {
-      $('emptyMsg').innerHTML = state.favOnly
-        ? '아직 즐겨찾기한 곳이 없습니다.<br>팝업이나 목록의 ☆를 눌러 저장해 보세요.'
-        : '조건에 맞는 곳이 없습니다.<br>다른 검색어나 카테고리를 눌러 보세요.';
+      $('emptyMsg').innerHTML = searching
+        ? '검색 결과가 없습니다.<br>다른 검색어로 찾아보세요.'
+        : (state.favOnly
+          ? '아직 즐겨찾기한 곳이 없습니다.<br>팝업이나 목록의 ☆를 눌러 저장해 보세요.'
+          : '조건에 맞는 곳이 없습니다.<br>다른 검색어나 카테고리를 눌러 보세요.');
     }
   }
 
   function render() {
-    flatIds = {};          // 필터·검색·탭이 바뀌면 클러스터 펼침 상태를 초기화
+    flatIds = {};          // 필터·검색·탭이 바뀌면 '전체' 개요에서 펼쳐 둔 클러스터 상태를 초기화
     var list = filtered();
+    var searching = inSearch();
     renderRegions();
     renderChips();
     renderList(list);
     renderMarkers(list);
     renderCounts();
+    /* 통합 검색 중에는 탭별 카테고리 칩·지역 선택 대신 검색 결과 안내에 집중합니다 */
+    var chips = $('chips');
+    if (chips) chips.hidden = searching;
+    var sel = $('regionSelect');
+    if (sel) sel.hidden = searching;
   }
 
   /* 마커는 그대로 두고 숫자·제목만 갱신합니다 */
   function renderCounts() {
     var list = filtered();
     var total = layerPlaces().length;
-    $('resultCount').textContent = list.length === total
-      ? '핀을 누르면 상세 정보·길찾기가 열려요'
-      : list.length + '곳 표시 중 (전체 ' + total + '곳)';
-    $('panelTitle').textContent = LAYERS[state.layer].title;
+    var rc = $('resultCount');
+    if (inSearch()) {
+      var q = String(state.q).trim();
+      var br = { jb: 0, national: 0, rvms: 0 };
+      list.forEach(function (p) { if (br[p.layer] !== undefined) br[p.layer]++; });
+      rc.textContent = '“' + q + '” 검색 결과 전체 ' + list.length + '곳 (지도 ' + br.jb + ' · 전국 ' + br.national + ' · 회수기 ' + br.rvms + ')';
+      rc.classList.add('is-search');
+      $('panelTitle').textContent = '검색 결과 “' + q + '”';
+    } else {
+      rc.classList.remove('is-search');
+      rc.textContent = list.length === total
+        ? '핀을 누르면 상세 정보·길찾기가 열려요'
+        : list.length + '곳 표시 중 (전체 ' + total + '곳)';
+      $('panelTitle').textContent = LAYERS[state.layer].title;
+    }
     $('cnt-jb').textContent = places.filter(function (p) { return p.layer === 'jb'; }).length || '–';
     $('cnt-national').textContent = places.filter(function (p) { return p.layer === 'national'; }).length || '–';
     var ecoN = $('cnt-eco');
@@ -883,6 +965,7 @@
         var cnt = $('cnt-rvms');
         if (cnt) cnt.textContent = rvmsPlaces.length || '–';
         if (state.layer === 'rvms') { render(); fitLayer(); }
+        else if (inSearch()) { render(); fitLayer(); }   // 검색 중에 회수기 데이터가 늦게 와도 결과에 포함
         return true;
       })
       .catch(function (e) {
@@ -893,29 +976,6 @@
     return rvmsLoading;
   }
 
-  function highlightInList(id) {
-    var el = document.querySelector('.item[data-id="' + id.replace(/"/g, '\\"') + '"]');
-    if (!el) return;
-    // 숨겨진 모바일 하단 시트를 억지로 스크롤하면 화면이 튀므로, 보일 때만 맞춰 줍니다.
-    if (listOnScreen() && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-    el.classList.add('is-open');
-  }
-
-  /* 확대·클러스터 애니메이션 중에 팝업이 닫혀 버리는 경우를 대비해 잠시 뒤 한 번 더 확인합니다 */
-  function ensurePopupOpen(marker, id) {
-    [260, 900].forEach(function (delay) {
-      setTimeout(function () {
-        if (!map || !map.hasLayer(marker)) return;                       // 클러스터 안이거나 필터로 빠짐
-        if (state.userClosedAt && Date.now() - state.userClosedAt < 2500) return;
-        if (state.openId && state.openId !== id) return;                 // 사용자가 다른 곳을 열었음
-        var cur = map._popup && map._popup._source;
-        if (cur === marker) return;
-        marker.openPopup();
-        state.openId = id;
-      }, delay);
-    });
-  }
-
   function markListItem(id) {
     var el = document.querySelector('.item[data-id="' + id.replace(/"/g, '\\"') + '"]');
     Array.prototype.forEach.call(document.querySelectorAll('.item.is-open'), function (n) { n.classList.remove('is-open'); });
@@ -923,35 +983,28 @@
     if (el && listOnScreen() && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
+  /* 장소 위치로 이동합니다. 상세 카드가 아래(모바일)·오른쪽 아래(PC)를 가리므로
+     핀이 카드 위 보이는 영역 가운데에 오도록 지도 중심을 계산합니다. */
+  function focusPlace(p, minZoom) {
+    if (!map || p.lat === null || p.lng === null) return;
+    var size = map.getSize();
+    var mobile = window.matchMedia('(max-width:900px)').matches;
+    var z = Math.min(17, Math.max(map.getZoom(), minZoom || 15));
+    var fx = mobile ? 0.5 : 0.38, fy = mobile ? 0.24 : 0.42;
+    var pinPt = map.project(L.latLng(p.lat, p.lng), z);
+    var centerPt = pinPt.add(L.point((0.5 - fx) * size.x, (0.5 - fy) * size.y));
+    map.flyTo(map.unproject(centerPt, z), z, { duration: 0.55 });
+  }
+
   function selectPlace(id, opts) {
     opts = opts || {};
     var found = markers.filter(function (m) { return m.place.id === id; })[0];
-
-    if (!found) {
-      var p0 = places.filter(function (x) { return x.id === id; })[0];
-      if (p0) openDetail(p0);
-      if (window.matchMedia('(max-width:900px)').matches) closePanel();
-      return;
-    }
-
-    var p = found.place;
+    var p = found ? found.place : searchPool().filter(function (x) { return x.id === id; })[0];
+    if (!p) return;
     if (window.matchMedia('(max-width:900px)').matches) closePanel();
     openDetail(p);
-
-    if (opts.fly !== false) {
-      if (found.marker._directPin) {
-        // 클러스터에 묶이지 않은 핀(소수 결과·펼친 핀)은 바로 그 자리로 이동
-        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 });
-      } else if (cluster && cluster.zoomToShowLayer) {
-        setTimeout(function () {
-          cluster.zoomToShowLayer(found.marker, function () {
-            var icon = found.marker.getElement && found.marker.getElement();
-            if (icon) icon.classList.add('is-open');
-          });
-        }, 30);
-      } else {
-        map.flyTo([p.lat, p.lng], Math.max(map.getZoom(), 15), { duration: 0.6 });
-      }
+    if (opts.fly !== false && p.lat !== null && p.lng !== null) {
+      focusPlace(p, opts.minZoom || 15);
     }
   }
 
@@ -960,15 +1013,18 @@
     var pts = markers.filter(function (m) { return m.marker._directPin; })
       .map(function (m) { return [m.place.lat, m.place.lng]; });
     if (!pts.length) return;
+    var panelUp = window.matchMedia('(max-width:900px)').matches && listOnScreen();
+    var padB = panelUp ? Math.round(map.getSize().y * 0.58) : 104;
     map.fitBounds(L.latLngBounds(pts), {
       paddingTopLeft: [56, 76],
-      paddingBottomRight: [56, 104],
+      paddingBottomRight: [56, padB],
       maxZoom: 15,
       animate: true
     });
   }
 
   function fitLayer() {
+    if (inSearch()) { fitSearch(); return; }
     var cfg = LAYERS[state.layer];
     var pts = markers.map(function (m) { return [m.place.lat, m.place.lng]; });
     if (!pts.length) { map.setView(cfg.center, cfg.zoom); return; }
@@ -983,6 +1039,21 @@
     }
   }
 
+  /* 통합 검색 결과가 한눈에 들어오도록 결과 범위에 맞춥니다 */
+  function fitSearch() {
+    var pts = markers.map(function (m) { return [m.place.lat, m.place.lng]; });
+    if (!pts.length) return;
+    if (fewMode) { fitFew(); return; }
+    var panelUp = window.matchMedia('(max-width:900px)').matches && listOnScreen();
+    var padB = panelUp ? Math.round(map.getSize().y * 0.58) : 72;
+    map.fitBounds(L.latLngBounds(pts), {
+      paddingTopLeft: [36, 78],
+      paddingBottomRight: [36, padB],
+      maxZoom: 12,
+      animate: true
+    });
+  }
+
   function setLayer(layer, opts) {
     opts = opts || {};
     if (!LAYERS[layer]) return;
@@ -991,6 +1062,9 @@
     state.cat = 'all';
     state.region = 'all';
     state.favOnly = false;
+    state.q = '';
+    if ($('search')) $('search').value = '';
+    if ($('clearSearch')) $('clearSearch').hidden = true;
     Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
       var on = t.getAttribute('data-layer') === layer;
       t.classList.toggle('is-active', on);
@@ -1157,8 +1231,7 @@
       }
       state.cat = chip.getAttribute('data-cat');
       render();
-      if (fewMode) fitFew();                         // 적은 결과(≤8곳)는 핀·이름표가 한눈에 들어오게 맞춤
-      else if (state.cat === 'all') fitLayer();      // '전체'로 돌아가면 권역 전체 화면으로
+      fitLayer();   // 결과가 몇 곳이든 화면에 한눈에 들어오도록 맞춤 (핀은 전부 펼쳐 보임)
     });
 
     var search = $('search');
@@ -1167,11 +1240,10 @@
       clearTimeout(timer);
       state.q = search.value.trim();
       $('clearSearch').hidden = !state.q;
+      if (state.q && !rvmsLoaded) loadRvms();     // 회수기 57곳도 검색 대상에 포함
       render();
-      if (openList) {
-        fitLayer();
-        if (window.matchMedia('(max-width:900px)').matches) openPanel();
-      }
+      if (openList && window.matchMedia('(max-width:900px)').matches) openPanel();
+      fitLayer();   // 통합 검색 결과(또는 검색어를 지우면 원래 탭) 범위에 맞춤
     }
     search.addEventListener('input', function () {
       clearTimeout(timer);

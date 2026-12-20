@@ -136,6 +136,7 @@ a{color:var(--green-600)}
 }
 .region-select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(63,154,111,.16)}
 .chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chips[hidden]{display:none}
 .chip{
   border:1px solid var(--line);background:#fff;border-radius:999px;
   padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2);
@@ -152,6 +153,7 @@ a{color:var(--green-600)}
 .chip:not(.is-active):hover{background:#f5f7f3}
 .meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
 .result-count{font-size:12.5px;color:var(--ink-3);font-weight:600}
+.result-count.is-search{color:#0E4A31;font-weight:800;line-height:1.4}
 .btn-favcopy{font-size:12px;padding:6px 10px;border-radius:10px}
 .btn-favcopy[hidden]{display:none}
 .only-mobile{display:none}
@@ -200,6 +202,7 @@ a{color:var(--green-600)}
   background:#eef2ec;border-radius:6px;padding:1px 6px;margin-top:5px;margin-right:4px;
 }
 .item-tag.warn{background:#fdf1e7;color:#c45c17}
+.item-tag.layer-tag{background:#fff4d6;color:#7a5c00}
 .item-fav{
   flex:0 0 auto;align-self:flex-start;border:0;background:transparent;cursor:pointer;
   font-size:16px;line-height:1;padding:0 2px 0 0;margin-left:auto;color:#c9c3b4;
@@ -249,7 +252,7 @@ a{color:var(--green-600)}
 }
 .item-dot.badge-dot svg{width:13px;height:13px;display:block;fill:currentColor}
 
-/* 핀 이름표(장소명) */
+/* 핀 이름표(장소명) — 기본은 숨김(핀 아이콘만 깔끔하게), 선택한 핀의 이름표만 보여 줍니다 */
 .leaflet-tooltip.pin-label{
   background:rgba(255,255,255,.95);color:#25352d;border:1px solid rgba(20,40,30,.14);
   border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;line-height:1.6;
@@ -258,13 +261,13 @@ a{color:var(--green-600)}
   pointer-events:none;
 }
 .leaflet-tooltip.pin-label::before{display:none}
-/* 소수 결과(≤8곳)의 이름표 — 조금 더 또렷하게, 긴 이름도 끝까지 */
-.leaflet-tooltip.pin-label-few{
-  font-size:11.5px;padding:2px 9px;border-color:rgba(27,94,58,.30);
-  background:#fff;box-shadow:0 2px 5px rgba(20,40,30,.24);max-width:260px;
-}
-/* 클러스터를 눌러 펼친 핀의 이름표 — 확대(≥13) 전에는 숨겨 라벨이 뒤덮지 않게 */
 .leaflet-tooltip.pin-label.pin-label-off{display:none}
+/* 선택한 핀의 이름표 — 진녹색으로 또렷하게, 긴 이름도 끝까지 */
+.leaflet-tooltip.pin-label.pin-label-on{
+  background:#1B5E3A;color:#fff;border-color:#0E4A31;
+  font-size:12.5px;font-weight:800;padding:3px 11px;line-height:1.5;
+  box-shadow:0 3px 10px rgba(14,74,49,.38);max-width:260px;
+}
 
 /* ── 팝업 ───────────────────────────── */
 .leaflet-popup-content-wrapper{border-radius:14px;box-shadow:var(--shadow-lg);padding:0;overflow:hidden}
