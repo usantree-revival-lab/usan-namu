@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -74,6 +74,12 @@
       </div>
 
       <div class="filters">
+        <!-- 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품 (숫자는 products.json에서 JS로 셈) -->
+        <div class="scopes" id="scopeTabs" role="group" aria-label="지역 구분">
+          <button type="button" class="scope on" data-scope="all" aria-pressed="true">전체 (<span class="n" id="scopeN-all">60</span>)</button>
+          <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="e" aria-hidden="true">📍</span> 전북 지역 (<span class="n" id="scopeN-local">15</span>)</button>
+          <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품 (<span class="n" id="scopeN-nation">45</span>)</button>
+        </div>
         <div class="f-top">
           <div class="selwrap">
             <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
@@ -120,9 +126,9 @@
   <section class="nochannel" aria-labelledby="ncTitle">
     <div class="wrap">
       <div class="nochannel-in">
-        <p class="kicker">문의 연결 파트너</p>
-        <h2 id="ncTitle">온라인 판매처가 없어 <em>직접 문의</em>로 잇는 파트너</h2>
-        <p class="nc-desc">체험·방문·맞춤 제작처럼 <b>전화나 채널로 문의</b>해야 하는 파트너 5곳입니다. 자세한 소개와 연락 방법은 되살림 마켓에서 볼 수 있습니다.</p>
+        <p class="kicker">문의 연결 파트너 · 전북 (판매처 준비 중)</p>
+        <h2 id="ncTitle">온라인 판매처가 없어 <em>직접 문의</em>로 잇는 전북 파트너</h2>
+        <p class="nc-desc">체험·방문·맞춤 제작처럼 <b>전화나 채널로 문의</b>해야 하는 <b>전북 지역 파트너 5곳</b>입니다. 아직 온라인 판매처가 없어 되살림 마켓 소개와 연락 방법으로 잇습니다.</p>
         <ul class="nc-list" id="ncList">
           <li class="nc-card"><div class="nc-main"><p class="nc-memo">불러오는 중…</p></div></li>
         </ul>
@@ -165,7 +171,7 @@
   var DATA_URL = 'products.json';
   var ALL = [];      /* 정렬된 전체 상품 */
   var PARTNERS = []; /* no_channel_partners */
-  var state = { q: '', region: '', cat: '전체', partner: false };
+  var state = { q: '', region: '', cat: '전체', partner: false, scope: 'all' };
 
   var grid = document.getElementById('grid');
   var emptyEl = document.getElementById('empty');
@@ -175,6 +181,7 @@
   var qInput = document.getElementById('q');
   var qClear = document.getElementById('qClear');
   var partnerBtn = document.getElementById('partnerOnly');
+  var scopeTabs = document.getElementById('scopeTabs');
   var catChips = document.getElementById('catChips');
   var resetBtn = document.getElementById('reset');
   var resetBtn2 = document.getElementById('reset2');
@@ -183,6 +190,7 @@
   var PREF_PROV = ['전북','서울','경기','인천','대전','대구','광주','울산','부산','세종','강원','충북','충남','전남','경북','경남','제주','전국'];
   var PREF_PAIR = ['전북·전주','전북·완주','전북·익산','전북·남원','전북·군산','전북·김제','전북·정읍','전북·부안','전북·고창','전북·무주','전북·진안','전북·장수','전북·임실','전북·순창'];
   var PREF_CAT = ['가방·잡화','생활·뷰티','먹거리','체험·투어','의류·패션','기타'];
+  var SCOPE_LABEL = { all:'전체', local:'📍 전북 지역', nation:'🌏 전국 가치 상품' };
   var MARKET_ANCHOR = {
     '캔차나유':'brand-cancarnayu',
     '프리데코':'brand-prideco',
@@ -224,6 +232,18 @@
     }
   }
 
+  /* 큰 구분 탭 — 전북 지역(region이 '전북'으로 시작) / 전국 가치 상품(그 밖) / 전체 */
+  function inScope(p, scope){
+    var reg = String(p && p.region || '');
+    if(scope === 'local') return reg.indexOf('전북') === 0;
+    if(scope === 'nation') return reg.indexOf('전북') !== 0;
+    return true;
+  }
+  function scopeList(scope){
+    var sc = scope || 'all';
+    return ALL.filter(function(p){ return inScope(p, sc); });
+  }
+
   /* 지역 매칭 — 선택한 값의 조각(· 로 나눔)이 모두 상품 지역 문자열에 들어 있으면 맞음.
      예) '전북·완주' → 상품 지역 '전북·익산·완주'에 '전북'도 '완주'도 들어 있어 매칭.
          '전북' → '전북·전주', '전북·익산·완주' 모두 매칭. */
@@ -242,12 +262,13 @@
     return ALL.filter(function(p){ return regionMatch(p.region, val); }).length;
   }
 
-  /* 지역 드롭다운 — 실제 데이터에서 광역과 세부 지역을 만들어 채웁니다. */
-  function buildRegions(){
+  /* 지역 드롭다운 — 실제 데이터에서 광역과 세부 지역을 만들어 채웁니다. 현재 탭(scope) 안의 곳만 남깁니다. */
+  function buildRegions(scope){
+    var base = scopeList(scope || 'all');
     var provOrder = [], provSeen = {};
     var pairByProv = {}, pairSeen = {};
 
-    ALL.forEach(function(p){
+    base.forEach(function(p){
       var reg = String(p.region || '').trim();
       if(!reg) return;
       var toks = reg.split('·').map(function(s){ return s.trim(); }).filter(Boolean);
@@ -268,7 +289,7 @@
     }
 
     var provs = ordered(provOrder, PREF_PROV);
-    var html = '<option value="">전체 지역 (' + ALL.length + ')</option>';
+    var html = '<option value="">전체 지역 (' + base.length + ')</option>';
     provs.forEach(function(prov){
       html += '<option value="' + esc(prov) + '">' + esc(prov) + ' (' + regionCount(prov) + ')</option>';
       var pairs = ordered(pairByProv[prov] || [], PREF_PAIR);
@@ -279,10 +300,11 @@
     regionSel.innerHTML = html;
   }
 
-  /* 분류 칩 — 실제로 있는 분류만 표시합니다. */
-  function buildCats(){
+  /* 분류 칩 — 현재 탭 안에 실제로 있는 분류만, 그 탭 안의 숫자로 표시합니다. */
+  function buildCats(scope){
+    var base = scopeList(scope || 'all');
     var counts = {}, order = [];
-    ALL.forEach(function(p){
+    base.forEach(function(p){
       var c = String(p.category || '기타').trim() || '기타';
       if(!counts[c]){ counts[c] = 0; order.push(c); }
       counts[c]++;
@@ -291,7 +313,7 @@
     PREF_CAT.forEach(function(c){ if(counts[c]) cats.push(c); });
     order.forEach(function(c){ if(cats.indexOf(c) === -1) cats.push(c); });
 
-    var html = '<button type="button" class="chip on" data-cat="전체" aria-pressed="true">전체<span class="n">' + ALL.length + '</span></button>';
+    var html = '<button type="button" class="chip on" data-cat="전체" aria-pressed="true">전체<span class="n">' + base.length + '</span></button>';
     cats.forEach(function(c){
       html += '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<span class="n">' + counts[c] + '</span></button>';
     });
@@ -321,12 +343,13 @@
   }
 
   function anyFilter(){
-    return !!(state.q || state.region || state.cat !== '전체' || state.partner);
+    return !!(state.q || state.region || state.cat !== '전체' || state.partner || state.scope !== 'all');
   }
 
   function render(){
     var q = state.q.toLowerCase();
     var list = ALL.filter(function(p){
+      if(!inScope(p, state.scope)) return false;
       if(state.partner && !p.is_partner) return false;
       if(state.cat !== '전체' && p.category !== state.cat) return false;
       if(state.region && !regionMatch(p.region, state.region)) return false;
@@ -349,18 +372,27 @@
 
     resCount.textContent = list.length;
 
+    var scopeBase = SCOPE_LABEL[state.scope] + ' ' + scopeList(state.scope).length + '개';
     var parts = [];
     if(state.region) parts.push('지역 <b>' + esc(state.region) + '</b>');
     if(state.cat !== '전체') parts.push('분류 <b>' + esc(state.cat) + '</b>');
     if(state.q) parts.push('검색 “' + esc(state.q) + '”');
     if(state.partner) parts.push('<span class="star">★</span> 파트너만');
     resDetail.innerHTML = parts.length
-      ? '전체 ' + ALL.length + '개 중 · ' + parts.join(' · ')
-      : '전체 ' + ALL.length + '개 · <span class="star">★</span> 파트너 먼저';
+      ? scopeBase + ' 중 · ' + parts.join(' · ')
+      : scopeBase + ' · <span class="star">★</span> 파트너 먼저';
 
     resetBtn.hidden = !anyFilter();
     resetBtn2.hidden = !anyFilter();
     qClear.classList.toggle('on', !!state.q);
+
+    /* 큰 구분 탭 상태 */
+    var tabs = scopeTabs.querySelectorAll('.scope');
+    for(var j = 0; j < tabs.length; j++){
+      var ton = tabs[j].getAttribute('data-scope') === state.scope;
+      tabs[j].classList.toggle('on', ton);
+      tabs[j].setAttribute('aria-pressed', ton ? 'true' : 'false');
+    }
 
     /* 분류 칩 상태 */
     var chips = catChips.querySelectorAll('.chip');
@@ -372,10 +404,12 @@
   }
 
   function resetAll(){
-    state.q = ''; state.region = ''; state.cat = '전체'; state.partner = false;
+    state.q = ''; state.region = ''; state.cat = '전체'; state.partner = false; state.scope = 'all';
     qInput.value = '';
-    regionSel.value = '';
     partnerBtn.setAttribute('aria-pressed', 'false');
+    buildRegions('all');
+    buildCats('all');
+    regionSel.value = '';
     render();
   }
 
@@ -401,6 +435,24 @@
       '</li>';
     }).join('');
   }
+
+  /* 이벤트 — 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품 */
+  scopeTabs.addEventListener('click', function(e){
+    var btn = e.target.closest ? e.target.closest('.scope') : null;
+    if(!btn) return;
+    var sc = btn.getAttribute('data-scope') || 'all';
+    if(sc === state.scope) return;
+    state.scope = sc;
+    state.region = '';                       /* 세부 지역은 '전체 지역'으로 되돌림 */
+    buildRegions(sc);
+    regionSel.value = '';
+    /* 새 탭에 없는 분류를 골라 두었으면 빈 화면이 되지 않게 '전체'로 */
+    var has = {};
+    scopeList(sc).forEach(function(p){ has[p.category] = 1; });
+    if(state.cat !== '전체' && !has[state.cat]) state.cat = '전체';
+    buildCats(sc);
+    render();
+  });
 
   /* 이벤트 — 분류 칩 */
   catChips.addEventListener('click', function(e){
@@ -496,8 +548,13 @@
       document.getElementById('factPartner').textContent = partnerCount;
       document.getElementById('factShops').textContent = Object.keys(shops).length;
 
-      buildRegions();
-      buildCats();
+      /* 큰 구분 탭 숫자 — products.json에서 실제로 셉니다 */
+      document.getElementById('scopeN-all').textContent = ALL.length;
+      document.getElementById('scopeN-local').textContent = scopeList('local').length;
+      document.getElementById('scopeN-nation').textContent = scopeList('nation').length;
+
+      buildRegions('all');
+      buildCats('all');
       renderPartners(PARTNERS);
       render();
     })

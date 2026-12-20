@@ -121,6 +121,29 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* 필터 */
 .filters{padding:12px;border:1px solid var(--line);border-radius:20px;background:#fff}
 @media (min-width:760px){.filters{padding:14px 16px}}
+
+/* 지역 구분 큰 탭 — 전체 · 📍 전북 지역 · 🌏 전국 가치 상품 */
+.scopes{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  padding:5px;margin-bottom:12px;border:1px solid #EFE6D2;border-radius:16px;background:#FBF8F1;
+}
+@media (min-width:760px){.scopes{gap:7px;padding:6px;border-radius:18px;margin-bottom:14px}}
+.scope{
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 4px;
+  min-height:48px;padding:7px 6px;border:1px solid transparent;border-radius:12px;
+  background:transparent;color:var(--ink);
+  font-size:13.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;text-align:center;
+  transition:background .16s,border-color .16s,color .16s,box-shadow .16s;
+}
+.scope .e{font-size:14.5px;line-height:1}
+.scope .n{font-variant-numeric:tabular-nums;font-weight:800}
+.scope:hover{background:#fff;border-color:#BFDCCB}
+.scope[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 14px rgba(27,94,58,.22)}
+.scope[aria-pressed="true"] .n{color:#FFE08A}
+@media (max-width:420px){
+  .scope{font-size:12px;letter-spacing:-.035em;padding:6px 4px;min-height:46px;gap:1px 3px}
+  .scope .e{font-size:12.5px}
+}
 .f-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:600px){
   .f-top{grid-template-columns:210px minmax(0,1fr);gap:10px;align-items:center}
