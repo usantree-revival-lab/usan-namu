@@ -1254,8 +1254,10 @@
     var timer = null;
     function applySearch(openList) {
       clearTimeout(timer);
+      var had = !!state.q;
       state.q = search.value.trim();
       $('clearSearch').hidden = !state.q;
+      if (had && !state.q) closeDetail();          // 검색어를 지우면 검색 결과 상세 카드도 닫고 원래 탭으로
       if (state.q && !rvmsLoaded) loadRvms();     // 회수기 57곳도 검색 대상에 포함
       render();
       if (openList && window.matchMedia('(max-width:900px)').matches) openPanel();
@@ -1280,7 +1282,7 @@
       applySearch(true);
     });
     $('clearSearch').addEventListener('click', function () {
-      search.value = ''; state.q = ''; $('clearSearch').hidden = true; render(); fitLayer(); search.focus();
+      search.value = ''; state.q = ''; $('clearSearch').hidden = true; closeDetail(); render(); fitLayer(); search.focus();
     });
     $('regionSelect').addEventListener('change', function () {
       state.region = this.value;
