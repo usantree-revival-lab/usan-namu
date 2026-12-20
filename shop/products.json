@@ -5,19 +5,21 @@
     "source": "네이버 스마트스토어·브랜드스토어 공개 상품 페이지(2026-12-20 확인). 자체몰(8reen.com, drhaskin.co.kr)·완주몰(wanjumall.com)·우드블럭 공식몰(woodblock.kr) 교차 확인.",
     "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일). 완주몰 상품은 상세 페이지 og:image를 그대로 씀.",
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
-    "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립"
+    "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
+    "updated_on": "2026-12-21",
+    "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고."
   },
   "summary": {
     "checked_on": "2026-12-20",
     "shops_total": 23,
     "shops_with_products": 18,
     "shops_no_channel": 5,
-    "products_total": 65,
+    "products_total": 62,
     "products_partner": 23,
     "products_map": 42,
-    "image_url_filled": 65,
-    "price_filled": 65,
-    "product_url_filled": 65
+    "image_url_filled": 62,
+    "price_filled": 62,
+    "product_url_filled": 62
   },
   "by_shop": {
     "닥터하스킨": {
@@ -107,7 +109,7 @@
     },
     "아름다운가게 공식스토어": {
       "is_partner": false,
-      "count": 4,
+      "count": 1,
       "region": "전국"
     }
   },
@@ -848,30 +850,6 @@
       "is_partner": false,
       "shop": "아름다운가게 공식스토어",
       "region": "전국",
-      "category": "먹거리",
-      "name": "트라피스트 유기농 과일잼 딸기잼, 410g, 1개",
-      "price": 9900,
-      "image_url": "https://shop-phinf.pstatic.net/20260605_37/1780646039980RgPKx_PNG/15255535569458466_1663181567.png?type=o1000",
-      "product_url": "https://smartstore.naver.com/bstore00/products/13623614396",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 월간 판매·누적판매 1위, 평점 4.96·리뷰 177. 배송비 2,900원 별도."
-    },
-    {
-      "is_partner": false,
-      "shop": "아름다운가게 공식스토어",
-      "region": "전국",
-      "category": "먹거리",
-      "name": "새롬식품 감자라면 국산 감자 아이들라면 순한, 110g, 20개",
-      "price": 32000,
-      "image_url": "https://shop-phinf.pstatic.net/20261126_221/1795677352744RyoSM_PNG/7570564810824525_544879793.png?type=o1000",
-      "product_url": "https://smartstore.naver.com/bstore00/products/13155730787",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 정가 34,000원에서 5% 할인(32,000원). 평점 4.87·리뷰 101. 배송비 2,900원 별도."
-    },
-    {
-      "is_partner": false,
-      "shop": "아름다운가게 공식스토어",
-      "region": "전국",
       "category": "생활·뷰티",
       "name": "비타민엔젤스 나눔 알티지 오메가3 435mg x 120캡슐",
       "price": 25000,
@@ -879,18 +857,6 @@
       "product_url": "https://smartstore.naver.com/bstore00/products/8468975282",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 평점 4.95·리뷰 123. 배송비 2,500원 별도."
-    },
-    {
-      "is_partner": false,
-      "shop": "아름다운가게 공식스토어",
-      "region": "전국",
-      "category": "먹거리",
-      "name": "밀예찬 우리밀 통밀국수 400g, 1개",
-      "price": 2500,
-      "image_url": "https://shop-phinf.pstatic.net/20250317_250/1742192386083C51DL_JPEG/5181455142662698_427281740.jpg?type=o1000",
-      "product_url": "https://smartstore.naver.com/bstore00/products/11601047124",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 평점 4.73·리뷰 80. 배송비 2,900원 별도."
     }
   ],
   "no_channel_partners": [
