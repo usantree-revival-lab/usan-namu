@@ -7,19 +7,19 @@
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
     "updated_on": "2026-12-21",
-    "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고."
+    "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지)."
   },
   "summary": {
     "checked_on": "2026-12-20",
-    "shops_total": 23,
-    "shops_with_products": 18,
+    "shops_total": 22,
+    "shops_with_products": 17,
     "shops_no_channel": 5,
-    "products_total": 62,
+    "products_total": 58,
     "products_partner": 23,
-    "products_map": 42,
-    "image_url_filled": 62,
-    "price_filled": 62,
-    "product_url_filled": 62
+    "products_map": 38,
+    "image_url_filled": 58,
+    "price_filled": 58,
+    "product_url_filled": 58
   },
   "by_shop": {
     "닥터하스킨": {
@@ -101,11 +101,6 @@
       "is_partner": false,
       "count": 4,
       "region": "울산·남구"
-    },
-    "연흥사": {
-      "is_partner": false,
-      "count": 4,
-      "region": "서울·중구"
     },
     "아름다운가게 공식스토어": {
       "is_partner": false,
@@ -797,54 +792,6 @@
       "product_url": "https://smartstore.naver.com/usisan/products/11672465303",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-20. 정가 5,000원에서 30% 할인(3,500원). 평점 5·리뷰 1. 배송비 3,500원 별도."
-    },
-    {
-      "is_partner": false,
-      "shop": "연흥사",
-      "region": "서울·중구",
-      "category": "가방·잡화",
-      "name": "협립 2단 반자동 8k 우산",
-      "price": 11900,
-      "image_url": "https://shop-phinf.pstatic.net/20211022_204/1634886373274FwtI0_PNG/36022261560931806_1761010890.png?type=o1000",
-      "product_url": "https://smartstore.naver.com/usansok/products/5950846375",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 주간베스트 1위·평점 5·리뷰 5. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
-    },
-    {
-      "is_partner": false,
-      "shop": "연흥사",
-      "region": "서울·중구",
-      "category": "가방·잡화",
-      "name": "파라체이즈. 우산 양산 겸용",
-      "price": 23900,
-      "image_url": "https://shop-phinf.pstatic.net/20260511_98/177847989526426C2J_JPEG/10119767655080614_1160638874.jpg?type=o1000",
-      "product_url": "https://smartstore.naver.com/usansok/products/13553382303",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 주간베스트 2위·신상품. 3단 카본살대, 5색. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
-    },
-    {
-      "is_partner": false,
-      "shop": "연흥사",
-      "region": "서울·중구",
-      "category": "가방·잡화",
-      "name": "로베르따 3단 수동",
-      "price": 8000,
-      "image_url": "https://shop-phinf.pstatic.net/20251011_165/1760192517443eJUto_JPEG/94325356557544845_1509616276.jpg?type=o1000",
-      "product_url": "https://smartstore.naver.com/usansok/products/12527057796",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 주간베스트 3위. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
-    },
-    {
-      "is_partner": false,
-      "shop": "연흥사",
-      "region": "서울·중구",
-      "category": "가방·잡화",
-      "name": "파라체이스 우드그립 골프 장우산 7168",
-      "price": 20000,
-      "image_url": "https://shop-phinf.pstatic.net/20240419_204/17135257788723Hx7K_JPEG/114661674607142010_2022957038.jpg?type=o1000",
-      "product_url": "https://smartstore.naver.com/usansok/products/10229010548",
-      "channel": "네이버 스마트스토어",
-      "note": "확인일 2026-12-20. 주간베스트 4위. 대형(2~3인용) 장우산. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
     },
     {
       "is_partner": false,
