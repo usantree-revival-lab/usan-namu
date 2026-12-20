@@ -78,6 +78,9 @@ button{font:inherit;color:inherit;cursor:pointer}
   .hbtn{height:38px;padding:0 4px;font-size:12.5px;gap:3px}
   .hbtn .e{font-size:12.5px}
 }
+@media (max-width:460px){
+  .hbtn-wide .e{display:none}  /* '가게 소개' 탭은 글자가 4자라 좁은 화면에서 아이콘을 빼서 한 줄에 들어가게 */
+}
 @media (max-width:360px){
   .hbtn{font-size:12px}
   .hbtn .e{display:none}
