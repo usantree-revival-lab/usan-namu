@@ -1121,6 +1121,8 @@
       }
       state.cat = chip.getAttribute('data-cat');
       render();
+      if (fewMode) fitFew();                         // 적은 결과(≤8곳)는 핀·이름표가 한눈에 들어오게 맞춤
+      else if (state.cat === 'all') fitLayer();      // '전체'로 돌아가면 권역 전체 화면으로
     });
 
     var search = $('search');
