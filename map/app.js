@@ -990,7 +990,20 @@
     var size = map.getSize();
     var mobile = window.matchMedia('(max-width:900px)').matches;
     var z = Math.min(17, Math.max(map.getZoom(), minZoom || 15));
-    var fx = mobile ? 0.5 : 0.38, fy = mobile ? 0.24 : 0.42;
+    var fx = 0.5, fy = 0.42;
+    if (mobile) {
+      // 상세 카드가 아래를 가리므로, 카드 위에 보이는 지도 영역의 한가운데에 핀이 오도록 합니다
+      var card = $('detailCard');
+      var mapRect = map.getContainer().getBoundingClientRect();
+      var visBottom = mapRect.bottom;
+      if (card && !card.hidden) {
+        var cr = card.getBoundingClientRect();
+        if (cr.top < visBottom) visBottom = Math.max(mapRect.top + 56, cr.top);
+      }
+      fy = Math.max(0.08, ((visBottom - mapRect.top) / 2) / size.y);
+    } else {
+      fx = 0.38; fy = 0.42;
+    }
     var pinPt = map.project(L.latLng(p.lat, p.lng), z);
     var centerPt = pinPt.add(L.point((0.5 - fx) * size.x, (0.5 - fy) * size.y));
     map.flyTo(map.unproject(centerPt, z), z, { duration: 0.55 });
