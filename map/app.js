@@ -31,21 +31,22 @@
   };
 
   var CATS = {
-    '업사이클링·새활용':   { color: '#d6336c' },   /* 눈에 띄는 자주·핑크 — 새활용 기업·비영리·협동조합 */
-    '다회용기 대여':       { color: '#0b7285' },   /* 청록 — 다회용기 대여·세척 */
-    '수리·수선':           { color: '#e8590c' },
-    '공유':                { color: '#1c7ed6' },
-    '제로웨이스트':        { color: '#2f9e44' },
-    '지속협·기관·단체':    { color: '#7048e8' },
-    '공공 새활용센터':     { color: '#0ca678' },
-    '협회·유관기관':       { color: '#5f3dc4' },
-    '친환경 제품·브랜드':  { color: '#5c940d' },   /* 올리브 — 친환경 제품을 만드는 브랜드·기업 */
-    '생태관광':            { color: '#0c8599' },   /* 청록 — 생태·도보·공정여행 기획·운영 */
-    '친환경 브랜드':       { color: '#5c940d' },   /* 올리브 — 위 분류의 짧은 이름(같은 색) */
-    /* ♻️ 무인회수기 탭(별도 rvms.json) — 초록 / 파랑 / 남색 3가지 */
-    '페트병·캔 무인회수기': { color: '#2f9e44' }, /* 초록 — 정상 운영 중인 페트병·캔 무인회수기 */
-    '공병 무인회수기':      { color: '#1c7ed6' }, /* 파랑 — 빈용기(공병) 무인회수기 (자원순환보증금 앱) */
-    '공병 반환수집소':      { color: '#364fc7' }  /* 남색 — 수량 무제한·현금 즉시 지급 */
+    /* 2026-12-21 — 초록·노랑 계열로 통일(흰 실루엣 아이콘이 또렷하게 보이도록 진한 색 위주) */
+    '업사이클링·새활용':   { color: '#1B5E3A' },   /* 진녹색 — 새활용 기업·비영리·협동조합 */
+    '다회용기 대여':       { color: '#1E9E6A' },   /* 에메랄드 — 다회용기 대여·세척 (제로웨이스트와 다른 초록) */
+    '수리·수선':           { color: '#BF7A10' },   /* 앰버·오커옐로 — 수리·수선·AS */
+    '공유':                { color: '#D49B00' },   /* 골든옐로 — 공유·대여(우산나무 노란 포인트) */
+    '제로웨이스트':        { color: '#2F9E44' },   /* 리프그린 — 제로웨이스트·리필 */
+    '지속협·기관·단체':    { color: '#205047' },   /* 딥 틸그린 — 기관·센터·지속협 */
+    '공공 새활용센터':     { color: '#264D3B' },   /* 다크포레스트 — 공공 새활용센터 */
+    '협회·유관기관':       { color: '#2D6A4F' },   /* 보틀그린 — 협회·유관기관 */
+    '친환경 제품·브랜드':  { color: '#5E8C31' },   /* 올리브·세이지 — 친환경 제품을 만드는 브랜드·기업 */
+    '생태관광':            { color: '#9B8F20' },   /* 카키골드 — 생태·도보·공정여행 기획·운영(기타 계열) */
+    '친환경 브랜드':       { color: '#5E8C31' },   /* 올리브 — 위 분류의 짧은 이름(같은 색) */
+    /* ♻️ 무인회수기 탭(별도 rvms.json) — 초록 / 올리브 / 골든머스타드 3가지 */
+    '페트병·캔 무인회수기': { color: '#2F9E44' }, /* 밝은 포레스트 그린 — 정상 운영 중인 페트병·캔 무인회수기 */
+    '공병 무인회수기':      { color: '#5B8A2F' }, /* 올리브그린 — 빈용기(공병) 무인회수기 (자원순환보증금 앱) */
+    '공병 반환수집소':      { color: '#C58B00' }  /* 골든 머스타드 — 수량 무제한·현금 즉시 지급 */
   };
   var LAYERS = {
     jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
@@ -573,7 +574,7 @@
     var html = '<button type="button" class="chip chip-fav' + (state.favOnly ? ' is-active' : '') + '" data-favfilter="1" aria-pressed="' + (state.favOnly ? 'true' : 'false') + '">' +
                '<span class="dot" style="background:#f6c445"></span>⭐ 즐겨찾기 <span class="n">' + favCount() + '</span></button>';
     html += '<button type="button" class="chip' + (state.cat === 'all' ? ' is-active' : '') + '" data-cat="all">' +
-            '<span class="dot" style="background:linear-gradient(135deg,#2f7d5b,#8cc63f)"></span>전체</button>';
+            '<span class="dot" style="background:linear-gradient(135deg,#1B5E3A,#D49B00)"></span>전체</button>';
     cats.forEach(function (c) {
       html += '<button type="button" class="chip' + (state.cat === c ? ' is-active' : '') + '" data-cat="' + esc(c) + '">' +
               '<span class="dot badge-dot" style="background:' + catColor(c) + '">' + iconSvg(catIcon(c)) + '</span>' + esc(c) +

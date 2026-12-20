@@ -12,13 +12,14 @@
   --ink-3:#7b857e;
   --line:#e3ded2;
   --line-2:#ece8dc;
-  --orange:#e8590c;
-  --blue:#1c7ed6;
-  --leaf:#2f9e44;
-  --violet:#7048e8;
-  --teal:#0ca678;
-  --indigo:#5f3dc4;
-  --pink:#d6336c;
+  /* 카테고리 색 계열 — 2026-12-21 초록·노랑으로 통일(app.js CATS와 같은 값) */
+  --orange:#BF7A10;
+  --blue:#D49B00;
+  --leaf:#2F9E44;
+  --violet:#205047;
+  --teal:#1E9E6A;
+  --indigo:#2D6A4F;
+  --pink:#1B5E3A;
   --radius:16px;
   --shadow:0 2px 10px rgba(20,40,30,.08);
   --shadow-lg:0 12px 34px rgba(20,40,30,.18);
@@ -266,6 +267,7 @@ a{color:var(--green-600)}
 .pop-top{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap}
 .badge{
   font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:2.5px 8px;letter-spacing:.01em;
+  text-shadow:0 1px 1px rgba(0,0,0,.22);
 }
 .pop h3{margin:0 0 5px;font-size:16.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.35;padding-right:6px}
 .pop .addr{margin:0 0 9px;font-size:12.5px;color:var(--ink-2);line-height:1.45}
