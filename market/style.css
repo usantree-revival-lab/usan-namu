@@ -1,4 +1,4 @@
-/* 되살림 마켓 — 우산나무(되살림공유연구소)
+/* 되살림 가게 소개 — 우산나무(되살림공유연구소)
    홈페이지·되살림순환지도와 같은 색을 잇습니다.
    크림 바탕 #FAF6EE · 진초록 #0E4A31 / #1B7D4C */
 
@@ -208,7 +208,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .note{margin:18px 0 0;font-size:12.5px;line-height:1.75;color:var(--faint)}
 .note a{color:var(--dim);text-decoration:underline;text-underline-offset:2px}
 
-/* ── 상단 짧은 소개에서 마켓 소개로 ─────── */
+/* ── 상단 짧은 소개에서 가게 소개로 ─────── */
 .intro-link{margin-top:12px;font-size:12.5px;font-weight:700;letter-spacing:-.01em}
 .intro-link a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
 .intro-link a span{font-size:11px;font-weight:800}
@@ -240,7 +240,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .pg.on{border-color:var(--deep);background:var(--deep);color:#fff}
 .pg[disabled]{opacity:.38;cursor:default}
 
-/* ── 마켓 소개 (목록 아래로 내린 설명) ──── */
+/* ── 가게 소개 (목록 아래로 내린 설명) ──── */
 .about{padding:8px 0 6px}
 .about-t{display:inline-block;margin-bottom:10px;font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--brand)}
 .about p{max-width:44em;font-size:13.5px;line-height:1.85;color:var(--dim)}

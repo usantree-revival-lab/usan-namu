@@ -381,7 +381,7 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .bigact-map .btn-solid{background:#fff;color:var(--deep)}
 .bigact-map .btn-solid:hover{background:#E7F4EC}
 
-/* 상단 메뉴 — 되살림 마켓 바로가기(펼침 없는 한 줄 메뉴) */
+/* 상단 메뉴 — 되살림 가게 소개 바로가기(펼침 없는 한 줄 메뉴) */
 .g-link{
   display:inline-flex;align-items:center;gap:6px;
   padding:10px 13px;border-radius:10px;
@@ -904,7 +904,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible,.tab:focus-visible{
 .orgcard .desc{font-size:13.5px;line-height:1.65;color:var(--dim)}
 .orgcard .tlink{margin-top:8px;font-size:13.5px}
 
-/* ── 되살림 마켓 ──────────────────────── */
+/* ── 되살림 가게 소개 ──────────────────────── */
 /* 전용 페이지(/market/)로 이어지는 짧은 소개. 카드 4장은 전용 페이지에 있습니다. */
 .mtea{
   display:grid;gap:22px;
@@ -928,7 +928,7 @@ a:focus-visible,.btn:focus-visible,summary:focus-visible,.tab:focus-visible{
   .mtea-ph{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .mtea-ph img{border-radius:16px}
 }
-/* 02 · 되살림 안에서 마켓으로 건너가는 글자 링크 */
+/* 02 · 되살림 안에서 가게 소개로 건너가는 글자 링크 */
 .bigact-map .ba-go{
   color:#fff;border-bottom:1px solid rgba(143,217,176,.55);padding-bottom:1px;
   transition:border-color .18s,color .18s;
@@ -1068,7 +1068,7 @@ details[id]{scroll-margin-top:76px}
 .bigacts{gap:16px}
 @media (min-width:720px){.bigacts{grid-template-columns:1fr 1fr;gap:18px}}
 @media (min-width:1000px){.bigacts{grid-template-columns:repeat(3,1fr);gap:20px}}
-/* 03 되살림 마켓 — 노란 계열 카드 (자세한 색은 아래 2026-12-13 블록에서) */
+/* 03 되살림 가게 소개 — 노란 계열 카드 (자세한 색은 아래 2026-12-13 블록에서) */
 .bigact-market{background:#FFE9A3}
 .bigact-market .ba-figure b{color:#5A3F00}
 .bigact-market .ba-list li::before{background:#8A5B00}
@@ -1514,7 +1514,7 @@ details[id]{scroll-margin-top:76px}
 
 body.wk-open{overflow:hidden}
 
-/* 마켓 소개 안에 두는 다시 열기 단추 */
+/* 가게 소개 안에 두는 다시 열기 단추 */
 .mtea-week{
   display:inline-flex;align-items:center;gap:6px;
   height:34px;padding:0 13px;border:1px solid #EBD08A;border-radius:99px;
@@ -1539,11 +1539,11 @@ body.wk-open{overflow:hidden}
 }
 
 /* ════════════════════════════════════════════════════════════
-   2026-12-13 세 가지 일 — 세 개를 나란히, 되살림 마켓을 또렷하게
+   2026-12-13 세 가지 일 — 세 개를 나란히, 되살림 가게 소개를 또렷하게
    · #programs 제목 아래 3열 바로가기 카드 (폰에서도 한 줄에 셋)
-   · 03 되살림 마켓 = 화사한 골드 옐로 면 + 짙은 잉크색 글씨 + 짙은 갈색 버튼
+   · 03 되살림 가게 소개 = 화사한 골드 옐로 면 + 짙은 잉크색 글씨 + 짙은 갈색 버튼
    · 01 우산나무 = 밝은 초록 면 + 또렷한 테두리로 1:1:1 균형
-   · 첫 화면 버튼 세 개를 각자의 색으로 (마켓은 노란 채움·짙은 글씨)
+   · 첫 화면 버튼 세 개를 각자의 색으로 (가게 소개는 노란 채움·짙은 글씨)
    ════════════════════════════════════════════════════════════ */
 :root{
   --market:#F5BE32;
@@ -1613,7 +1613,7 @@ body.wk-open{overflow:hidden}
 .bigact-map .ba-ico{background:rgba(255,255,255,.16);box-shadow:none}
 .bigact-map .ba-top .ba-no{color:#8FD9B0}
 
-/* 03 되살림 마켓 — 짙은 진초록 옆에서도 화사하게 도드라지는 골드 옐로 면 */
+/* 03 되살림 가게 소개 — 짙은 진초록 옆에서도 화사하게 도드라지는 골드 옐로 면 */
 .bigact.bigact-market{
   background:linear-gradient(180deg,#FFD766 0%,var(--market,#F5BE32) 52%,#EDB41F 100%);
   border:1px solid #DFA518;

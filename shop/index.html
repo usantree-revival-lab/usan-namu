@@ -6,7 +6,7 @@
 <meta name="google-site-verification" content="vQYyKIqw8jww978uutGsjdLAxamOV7dUWFHJAlprzas" />
 <meta name="naver-site-verification" content="67cb1a32c02fb71dfc580058ccfd75afa2297e0e" />
 <title>되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요 | 우산나무(되살림공유연구소)</title>
-<meta name="keywords" content="우산나무, 되살림공유연구소, 되살림공유플랫폼, 되살림 상점, 되살림 마켓, 가치소비 파트너, 업사이클링 제품, 친환경 선물, 제로웨이스트, 전북 완주">
+<meta name="keywords" content="우산나무, 되살림공유연구소, 되살림공유플랫폼, 되살림 상점, 되살림 가게 소개, 가치소비 파트너, 업사이클링 제품, 친환경 선물, 제로웨이스트, 전북 완주">
 <link rel="canonical" href="https://usantree-revival-lab.github.io/usan-namu/shop/">
 <meta name="description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모은 되살림 상점입니다. 닥터하스킨, 에이트린, 널장, 천년누리전주빵, 해피로컬투어와 전북·전국 가게 12곳의 제품 58개를 지역·분류로 골라 보고, 각 구매 버튼으로 공식 판매처에 바로 연결됩니다. 우산나무(되살림공유연구소).">
 <meta name="theme-color" content="#FAF6EE">
@@ -39,7 +39,7 @@
     <nav class="hnav" aria-label="바로가기">
       <a class="hbtn" href="../home/"><span class="e" aria-hidden="true">🏠</span> 홈</a>
       <a class="hbtn" href="../map/"><span class="e" aria-hidden="true">🗺️</span> 지도</a>
-      <a class="hbtn" href="../market/"><span class="e" aria-hidden="true">🛍️</span> 마켓</a>
+      <a class="hbtn" href="../market/"><span class="e" aria-hidden="true">🛍️</span> 가게 소개</a>
       <a class="hbtn" href="../news/"><span class="e" aria-hidden="true">📰</span> 소식</a>
       <a class="hbtn is-here" href="./" aria-current="page"><span class="e" aria-hidden="true">🛒</span> 상점</a>
     </nav>
@@ -110,7 +110,7 @@
       <ul class="grid" id="grid">
         <li class="loading" id="loading">제품을 불러오는 중…</li>
       </ul>
-      <noscript><p class="empty"><b>제품 목록을 보려면 자바스크립트를 켜 주세요.</b>각 제품의 구매 링크는 <a href="../market/" style="color:var(--green);text-decoration:underline">되살림 마켓</a>에서도 이어 볼 수 있습니다.</p></noscript>
+      <noscript><p class="empty"><b>제품 목록을 보려면 자바스크립트를 켜 주세요.</b>각 제품의 구매 링크는 <a href="../market/" style="color:var(--green);text-decoration:underline">되살림 가게 소개</a>에서도 이어 볼 수 있습니다.</p></noscript>
 
       <p class="empty" id="empty" hidden>
         <b>조건에 맞는 제품이 없습니다.</b>
@@ -128,7 +128,7 @@
       <div class="nochannel-in">
         <p class="kicker">문의 연결 파트너 · 전북 (판매처 준비 중)</p>
         <h2 id="ncTitle">온라인 판매처가 없어 <em>직접 문의</em>로 잇는 전북 파트너</h2>
-        <p class="nc-desc">체험·방문·맞춤 제작처럼 <b>전화나 채널로 문의</b>해야 하는 <b>전북 지역 파트너 5곳</b>입니다. 아직 온라인 판매처가 없어 되살림 마켓 소개와 연락 방법으로 잇습니다.</p>
+        <p class="nc-desc">체험·방문·맞춤 제작처럼 <b>전화나 채널로 문의</b>해야 하는 <b>전북 지역 파트너 5곳</b>입니다. 아직 온라인 판매처가 없어 되살림 가게 소개와 연락 방법으로 잇습니다.</p>
         <ul class="nc-list" id="ncList">
           <li class="nc-card"><div class="nc-main"><p class="nc-memo">불러오는 중…</p></div></li>
         </ul>
@@ -154,7 +154,7 @@
     <nav class="foot-nav" aria-label="바로가기">
       <a href="../home/">홈페이지</a>
       <a href="../map/">되살림순환지도</a>
-      <a href="../market/">되살림 마켓</a>
+      <a href="../market/">되살림 가게 소개</a>
       <a href="../news/">되살림 소식</a>
       <a href="./">되살림 상점</a>
     </nav>
@@ -431,7 +431,7 @@
           '<h3>' + esc(it.shop) + '</h3>' +
           '<p class="nc-memo">' + esc(it.memo) + '</p>' +
         '</div>' +
-        '<a class="nc-link" href="' + esc(marketHref(it.shop)) + '">되살림 마켓에서 소개 보기 <span class="ar" aria-hidden="true">→</span></a>' +
+        '<a class="nc-link" href="' + esc(marketHref(it.shop)) + '">가게 소개에서 보기 <span class="ar" aria-hidden="true">→</span></a>' +
       '</li>';
     }).join('');
   }
