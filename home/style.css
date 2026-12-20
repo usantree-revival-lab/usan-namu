@@ -1885,3 +1885,5 @@ body.wk-open{overflow:hidden}
 }
 .pwa-link:hover{color:var(--deep);text-decoration-color:var(--green)}
 .pwa-link[hidden]{display:none}
+.pwa-note{font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.38;color:#7B8F85;word-break:keep-all;margin-top:2px}
+.pwa-foot-note{font-size:11px;line-height:1.48;color:#7B8F85;letter-spacing:-.01em;word-break:keep-all;margin:4px 0 0;flex-basis:100%}
