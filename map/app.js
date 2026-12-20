@@ -734,11 +734,19 @@
     });
   }
 
+  /* 핀 아이콘 상자 자체를 dx,dy 만큼 옮깁니다 — 보이는 핀과 클릭되는 영역이 정확히 일치하게 */
+  function setPinOffset(marker, dx, dy) {
+    var icon = marker.getElement && marker.getElement();
+    if (!icon) return;
+    var ic = marker.options && marker.options.icon && marker.options.icon.options;
+    var anchor = (ic && ic.iconAnchor) || [13, 13];
+    icon.style.marginLeft = (dx - anchor[0]) + 'px';
+    icon.style.marginTop = (dy - anchor[1]) + 'px';
+  }
+
   function resetSpread() {
     spreadRecords.forEach(function (r) {
-      var icon = r.marker.getElement && r.marker.getElement();
-      var pin = icon && icon.querySelector('.pin-b');
-      if (pin) { pin.style.removeProperty('--sx'); pin.style.removeProperty('--sy'); }
+      setPinOffset(r.marker, 0, 0);
       if (r.tooltip && r.tooltip.style) { r.tooltip.style.marginLeft = ''; r.tooltip.style.marginTop = ''; }
     });
     spreadRecords = [];
@@ -749,8 +757,7 @@
   function applySpread(marker, dx, dy, place) {
     var icon = marker.getElement && marker.getElement();
     if (!icon) return;
-    var pin = icon.querySelector('.pin-b');
-    if (pin) { pin.style.setProperty('--sx', dx + 'px'); pin.style.setProperty('--sy', dy + 'px'); }
+    setPinOffset(marker, dx, dy);
     var tt = marker.getTooltip && marker.getTooltip();
     var tc = tt && tt._container;
     if (tc) { tc.style.marginLeft = dx + 'px'; tc.style.marginTop = dy + 'px'; }
