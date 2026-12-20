@@ -670,6 +670,21 @@
   /* ── 클러스터 한 번에 펼치기 ───────────────────────────
      클러스터 숫자를 누르면 그 안의 핀을 클러스터에서 빼내 실제 핀·이름표로 바로 보여 주고,
      그 핀들이 화면에 들어오도록 지도를 옮깁니다. '전체'·큰 묶음도 클릭하면 모두 펼쳐집니다. */
+  /* 마커가 가장 몰린 곳(중심) — 넓게 퍼진 큰 클러스터를 펼칠 때 화면의 초점 */
+  function denseCenter(pts, zoom) {
+    if (pts.length < 3) return L.latLngBounds(pts).getCenter();
+    var proj = pts.map(function (ll) { return map.project(L.latLng(ll[0], ll[1]), zoom); });
+    var best = 0, bestN = -1;
+    for (var i = 0; i < proj.length; i++) {
+      var n = 0;
+      for (var j = 0; j < proj.length; j++) {
+        if (Math.abs(proj[i].x - proj[j].x) < 160 && Math.abs(proj[i].y - proj[j].y) < 160) n++;
+      }
+      if (n > bestN) { bestN = n; best = i; }
+    }
+    return L.latLng(pts[best][0], pts[best][1]);
+  }
+
   function unfoldCluster(c) {
     if (!c || !c.getAllChildMarkers) return;
     var kids = c.getAllChildMarkers();
@@ -685,11 +700,11 @@
     var pad = 46;
     var fitZ = Math.min(15, map.getBoundsZoom(bounds, false, L.point(pad, pad)));
     var curZ = map.getZoom();
-    var target = Math.max(fitZ, MIN_UNFOLD_ZOOM);
+    var target = Math.min(15, Math.max(fitZ, MIN_UNFOLD_ZOOM));
     if (target <= curZ) target = Math.min(15, curZ + 1);   // 화면을 덮는 큰 묶음도 반드시 한 단계는 더 가까이
     if (target > fitZ) {
-      // 범위가 넓어 맞추기만 하면 핀이 다시 뭉치므로, 이름표·겹침 정리가 되는 배율까지 확대
-      map.setView(bounds.getCenter(), Math.min(15, target), { animate: true });
+      // 범위가 넓어 한 화면에 다 담기지 않는 묶음(예: 전북 전체 132)은 가장 밀집한 곳을 중심으로 확대
+      map.setView(denseCenter(pts, target), target, { animate: true });
     } else {
       map.fitBounds(bounds, { padding: [pad, pad], maxZoom: 15, animate: true });
     }
