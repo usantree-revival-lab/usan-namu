@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -76,9 +76,9 @@
       <div class="filters">
         <!-- 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품 (숫자는 products.json에서 JS로 셈) -->
         <div class="scopes" id="scopeTabs" role="group" aria-label="지역 구분">
-          <button type="button" class="scope on" data-scope="all" aria-pressed="true">전체 (<span class="n" id="scopeN-all">60</span>)</button>
-          <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="e" aria-hidden="true">📍</span> 전북 지역 (<span class="n" id="scopeN-local">15</span>)</button>
-          <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품 (<span class="n" id="scopeN-nation">45</span>)</button>
+          <button type="button" class="scope on" data-scope="all" aria-pressed="true"><span class="lbl">전체 <span class="c">(<span class="n" id="scopeN-all">60</span>)</span></span></button>
+          <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">📍</span> 전북 지역 <span class="c">(<span class="n" id="scopeN-local">15</span>)</span></span></button>
+          <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품 <span class="c">(<span class="n" id="scopeN-nation">45</span>)</span></span></button>
         </div>
         <div class="f-top">
           <div class="selwrap">
