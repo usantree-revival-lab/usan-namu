@@ -2,22 +2,22 @@
   "meta": {
     "title": "되살림 상점 파트너별 제품 리스트 초안",
     "checked_on": "2026-12-20",
-    "source": "네이버 스마트스토어·브랜드스토어 공개 상품 페이지(2026-12-20 확인). 자체몰(8reen.com, drhaskin.co.kr) 교차 확인.",
-    "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일).",
+    "source": "네이버 스마트스토어·브랜드스토어 공개 상품 페이지(2026-12-20 확인). 자체몰(8reen.com, drhaskin.co.kr)·완주몰(wanjumall.com)·우드블럭 공식몰(woodblock.kr) 교차 확인.",
+    "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일). 완주몰 상품은 상세 페이지 og:image를 그대로 씀.",
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립"
   },
   "summary": {
     "checked_on": "2026-12-20",
-    "shops_total": 20,
-    "shops_with_products": 15,
+    "shops_total": 23,
+    "shops_with_products": 18,
     "shops_no_channel": 5,
-    "products_total": 60,
+    "products_total": 65,
     "products_partner": 23,
-    "products_map": 37,
-    "image_url_filled": 60,
-    "price_filled": 60,
-    "product_url_filled": 60
+    "products_map": 42,
+    "image_url_filled": 65,
+    "price_filled": 65,
+    "product_url_filled": 65
   },
   "by_shop": {
     "닥터하스킨": {
@@ -51,6 +51,21 @@
       "region": "전북·전주"
     },
     "얀스무크": {
+      "is_partner": false,
+      "count": 1,
+      "region": "전북·전주"
+    },
+    "사각사각": {
+      "is_partner": false,
+      "count": 3,
+      "region": "전북·익산"
+    },
+    "퀼트갤러리뀀": {
+      "is_partner": false,
+      "count": 1,
+      "region": "전북·완주"
+    },
+    "우드블럭": {
       "is_partner": false,
       "count": 1,
       "region": "전북·전주"
@@ -432,6 +447,66 @@
       "product_url": "https://smartstore.naver.com/yarnsmuk/products/13934228626",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-20. 2026-12-20 기준 스토어에 공개된 상품이 이 1개뿐(무료배송). 상품명이 스토어명 '얀스무크'로만 표기되고 상세 설명은 '핸드메이드상품입니다'뿐 — 구체 품목·옵션은 상세 페이지·판매자 확인 필요."
+    },
+    {
+      "is_partner": false,
+      "shop": "사각사각",
+      "region": "전북·익산",
+      "category": "생활·뷰티",
+      "name": "인테리어 수납장 원목 손잡이 세트 - 해양동물 칭구들 (4개 1set)",
+      "price": 30000,
+      "image_url": "https://shop-phinf.pstatic.net/20241107_275/17309627536827uoNN_JPEG/48663943567878546_349480541.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/sagac6538/products/11102325785",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 38,000원에서 21% 할인(30,000원). 배송비 3,400원 별도. 사회적기업 (유)사각사각(자투리목 목공·제로웨이스트숍 게스트 지구인 운영)의 원목 수납장 손잡이 세트."
+    },
+    {
+      "is_partner": false,
+      "shop": "사각사각",
+      "region": "전북·익산",
+      "category": "생활·뷰티",
+      "name": "원목타일냄비받침",
+      "price": 15000,
+      "image_url": "https://shop-phinf.pstatic.net/20220321_273/1647846216406JAuOh_JPEG/48982043722506805_583763588.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/sagac6538/products/6440949441",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 배송비 3,200원 별도. 원목 100% 고무나무로 직접 만든 친환경 냄비받침(손잡이형·냄비모양형 2가지, 타일 랜덤 발송)."
+    },
+    {
+      "is_partner": false,
+      "shop": "사각사각",
+      "region": "전북·익산",
+      "category": "생활·뷰티",
+      "name": "고무나무 퍼즐모양 원목티코스터, 개인 티코스터, 감성소품 (4ea-1set)",
+      "price": 24000,
+      "image_url": "https://shop-phinf.pstatic.net/20220321_214/1647841408688giYRO_JPEG/48977307147450875_639203595.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/sagac6538/products/6440664209",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 배송비 3,200원 별도. 고무나무 퍼즐 모양 원목 티코스터 4개 1세트."
+    },
+    {
+      "is_partner": false,
+      "shop": "퀼트갤러리뀀",
+      "region": "전북·완주",
+      "category": "가방·잡화",
+      "name": "퀼트갤러리뀀 데님 업사이클 다용도 복조리백 벌룬미니백 텀블러백 에코백",
+      "price": 105000,
+      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000922/image/detail/1000000922_detail_080.jpg",
+      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000922",
+      "channel": "완주몰",
+      "note": "확인일 2026-12-20. 정가 150,000원에서 연말 할인 30%(105,000원, 2026-12-30까지). 완주군 공식 온라인몰 완주몰. 배송비 20,000원 이상 무료(미만 3,000원). 재질 데님·가죽(일부)."
+    },
+    {
+      "is_partner": false,
+      "shop": "우드블럭",
+      "region": "전북·전주",
+      "category": "생활·뷰티",
+      "name": "우드블럭 친환경 약산성 비누바 24종 (샴푸바·바디바·클렌징바·주방세제바·올인원 펫바, 6,000~13,000원)",
+      "price": 11000,
+      "image_url": "https://shop-phinf.pstatic.net/20250314_191/1741928210877fkH8v_JPEG/4916442020641253_1160678426.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/woodblock",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 24종 약산성 비누바 — 샴푸바·바디바·클렌징바 11,000~13,000원, 주방세제바 6,000원, 올인원·펫바 13,000원(대표 11,000원). 공식몰 woodblock.kr도 운영. 매출의 1%는 쓰레기산을 숲으로 바꾸는 데 사용. 2026-12-20 스마트스토어 기준 비누바 전 품목 일시품절(재입고 시 구매 가능) — 품절 표시(2026-12-20 기준)."
     },
     {
       "is_partner": false,
