@@ -380,16 +380,105 @@
     return !!panel && panel.classList.contains('is-open');
   }
 
+  /* ── 핀 실루엣 아이콘 ─────────────────────────────────
+     카테고리 색 원형 배지 안에 들어가는 흰색 단색 SVG(24×24 뷰박스).
+     분류만으로 애매한 곳(옷수선·우산·기관·병)은 이름·설명으로 한 번 더 나눕니다. */
+  var PIN_ICONS = {
+    umbrella: '<path d="M2.1 11.3C2.7 5.9 6.9 2 12 2s9.3 3.9 9.9 9.3A3.3 3.3 0 0 0 15.3 11.3A3.3 3.3 0 0 0 8.7 11.3A3.3 3.3 0 0 0 2.1 11.3Z"/><path d="M12 .9c.66 0 1.2.54 1.2 1.2v1.3h-2.4V2.1C10.8 1.44 11.34.9 12 .9z"/><path d="M12 12.2v6.4a2.5 2.5 0 0 1-5 0" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+    shirt: '<path d="M9.3 2.7 3.9 5.4c-.7.35-1 1.2-.66 1.9l1.6 3.05c.31.6 1.02.85 1.62.54l1.52-.76v8.97c0 .88.72 1.6 1.6 1.6h4.84c.88 0 1.6-.72 1.6-1.6v-8.97l1.52.76c.6.3 1.3.06 1.62-.54l1.6-3.05c.34-.7.04-1.55-.66-1.9L15 2.7c-.55 1.5-1.62 2.5-2.85 2.5S9.85 4.2 9.3 2.7z"/>',
+    wrench: '<g transform="rotate(45 12 12)"><path d="M10.06 1.9A4.9 4.9 0 1 0 13.94 1.9L13.5 5.4A1.55 1.55 0 0 1 10.5 5.4Z"/><rect x="10.3" y="9.2" width="3.4" height="12" rx="1.7"/></g>',
+    shoe: '<path d="M4.4 17V13c0-1 .3-2 1-2.8l1-1.1c.6-.7 1.5-1.1 2.4-1.1h.6c.7 0 1.4.2 2 .7l3.2 2.7c.6.5 1.3.9 2 1.1l2.2.7c1 .3 1.7 1.2 1.7 2.3V17z"/><rect x="2.6" y="18.2" width="19" height="2.9" rx="1.45"/>',
+    bag: '<path d="M5.1 9h13.8c.95 0 1.75.66 1.93 1.6l1.24 7.9A2.1 2.1 0 0 1 20 21H4a2.1 2.1 0 0 1-2.07-2.5l1.24-7.9C3.35 9.66 4.15 9 5.1 9z"/><path d="M8.1 9.2V7.4a3.9 3.9 0 0 1 7.8 0v1.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+    shop: '<path d="M6.2 8.4h11.6c.9 0 1.6.66 1.7 1.5l.9 8.3c.13 1.2-.83 2.3-2.04 2.3H5.64c-1.21 0-2.17-1.1-2.04-2.3l.9-8.3c.1-.84.8-1.5 1.7-1.5z"/><path d="M8.8 8.9V7.6a3.2 3.2 0 0 1 6.4 0v1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    pet: '<path fill-rule="evenodd" d="M10.2 1.6H13.8A.9.9 0 0 1 14.7 2.5V4.1A.9.9 0 0 1 13.8 5H13.4V6C13.4 6.5 13.6 6.9 13.9 7.2C15.4 8.6 16.6 10 16.6 12V19.2A2.4 2.4 0 0 1 14.2 21.6H9.8A2.4 2.4 0 0 1 7.4 19.2V12C7.4 10 8.6 8.6 10.1 7.2C10.4 6.9 10.6 6.5 10.6 6V5H10.2A.9.9 0 0 1 9.3 4.1V2.5A.9.9 0 0 1 10.2 1.6ZM9.3 12.5h5.4v1.05H9.3ZM9.3 15h5.4v1.05H9.3Z"/>',
+    bottle: '<path d="M9.7 1.5H14.3C15 1.5 15.5 2.1 15.4 2.8L15 4.6C14.9 4.95 14.6 5.2 14.25 5.2H13.4V9.3C16.3 10.3 18.2 12.7 18.2 15.5C18.2 19.1 15.4 21.9 12 21.9C8.6 21.9 5.8 19.1 5.8 15.5C5.8 12.7 7.7 10.3 10.6 9.3V5.2H9.75C9.4 5.2 9.1 4.95 9 4.6L8.6 2.8C8.5 2.1 9 1.5 9.7 1.5Z"/>',
+    building: '<path d="M12 1.8 21.8 7.3V9H2.2V7.3zM4.3 10.6H7.1V18H4.3zM10.6 10.6H13.4V18H10.6zM16.9 10.6H19.7V18H16.9zM2.6 19.2h18.8c.4 0 .7.3.7.7v1c0 .4-.3.7-.7.7H2.6c-.4 0-.7-.3-.7-.7v-1c0-.4.3-.7.7-.7z"/>',
+    leaf: '<path d="M20.7 3.1C12.5 2.6 5.8 5.6 4 11.5c-1.2 3.9.2 7.6 2.6 8.9 2.6 1.4 6.2-.1 8.7-2.6 2.9-2.9 4.8-7.9 5.4-14.7z"/><path d="M3.2 21.4c.4-3.2 2.3-5.6 5.6-6.7" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+    recycle: '<path d="M5.2 12a6.8 6.8 0 0 1 11.3-5.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M15.5 10.4H22.1L18.8 15.2Z"/><path d="M18.8 12a6.8 6.8 0 0 1-11.3 5.1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/><path d="M8.5 13.6H1.9L5.2 8.8Z"/>',
+    box: '<path fill-rule="evenodd" d="M3.4 7.4 12 4.2l8.6 3.2v11.4c0 .9-.7 1.6-1.6 1.6H5c-.9 0-1.6-.7-1.6-1.6zm8-.6c.33 0 .6.27.6.6v7.3c0 .33-.27.6-.6.6s-.6-.27-.6-.6V7.4c0-.33.27-.6.6-.6z"/>',
+    awning: '<path fill-rule="evenodd" d="M5.6 4.2h12.8c.4 0 .8.25.95.63l2.3 5.6c.2.5-.16 1.05-.7 1.05H2.95c-.54 0-.9-.55-.7-1.05l2.3-5.6c.15-.38.55-.63.95-.63zM4.4 12.2h15.2v8.1c0 .6-.5 1.1-1.1 1.1H5.5c-.6 0-1.1-.5-1.1-1.1zM9.4 14.2h5.2v3.6H9.4z"/>',
+    bike: '<g fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.6" cy="16.2" r="3.5"/><circle cx="18.4" cy="16.2" r="3.5"/><path d="M5.6 16.2 9.4 9.4h5.6l3.4 6.8M9.4 9.4l3.2 6.8H5.6M14.4 9.4l-1.5-2.8h3"/></g>',
+    star: '<path d="M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.47 6.1 20.58l1.13-6.58L2.45 9.34l6.6-.96z"/>'
+  };
+  /* 분류별 기본 아이콘 */
+  var CAT_ICON = {
+    '업사이클링·새활용': 'recycle',
+    '다회용기 대여': 'leaf',
+    '수리·수선': 'wrench',
+    '공유': 'box',
+    '제로웨이스트': 'leaf',
+    '지속협·기관·단체': 'building',
+    '공공 새활용센터': 'building',
+    '협회·유관기관': 'building',
+    '친환경 제품·브랜드': 'shop',
+    '친환경 브랜드': 'shop',
+    '생태관광': 'leaf',
+    '페트병·캔 무인회수기': 'pet',
+    '공병 무인회수기': 'bottle',
+    '공병 반환수집소': 'bottle'
+  };
+  function catIcon(c) { return CAT_ICON[c] || 'star'; }
+  function iconSvg(kind) {
+    var body = PIN_ICONS[kind] || PIN_ICONS.star;
+    return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + body + '</svg>';
+  }
+  function iconKind(p) {
+    var cat = p.cat || '';
+    var name = String(p.name || '');
+    var desc = String(p.desc || p.tip || '');
+    var text = name + ' ' + desc;
+    var repair = cat === '수리·수선';
+
+    /* 무인회수기 탭 — 페트병 / 유리병 */
+    if (cat === '페트병·캔 무인회수기') return 'pet';
+    if (cat === '공병 무인회수기' || cat === '공병 반환수집소') return 'bottle';
+    /* 우산 — 공유우산 거점, 우산 수리·판매·공방 */
+    if (/우산/.test(name)) return 'umbrella';
+    /* 기관·센터·협회 */
+    if (cat === '지속협·기관·단체' || cat === '협회·유관기관' || cat === '공공 새활용센터') return 'building';
+    if (cat === '다회용기 대여') return 'leaf';
+    /* 공유 — 공구·장난감·물품 대여, 공유공간, 공영자전거 */
+    if (cat === '공유') {
+      if (/공영자전거|자전거/.test(name)) return 'bike';
+      if (/장난감|물품|나눔곳간/.test(name)) return 'box';
+      if (/공구|해피하우스|연장도서관/.test(text)) return 'wrench';
+      if (/다회용기|공유그릇/.test(text)) return 'leaf';
+      if (/공유공간|문화공간|예술곳간/.test(name)) return 'awning';
+      return 'box';
+    }
+    /* 업사이클링 분류 중 이름이 기관·센터 (예: 전주ESG센터) */
+    if (cat === '업사이클링·새활용' && /(센터|협의회|협회|연구소|연구원|공단|연합|재단|복지관)/.test(name)) return 'building';
+    /* 의류·기부재판매·세탁 */
+    if (/아름다운가게|굿윌스토어|세탁/.test(name)) return 'shirt';
+    /* 신발·구두 / 가죽·가방 / 옷 */
+    if (/구두|신발|운동화|밑창/.test(name)) return 'shoe';
+    if (/가죽복원|가죽밍크|어바웃리페어/.test(name)) return 'bag';
+    if (/옷|의류/.test(name)) return 'shirt';
+    /* 수리·수선은 설명으로 한 번 더 구분 */
+    if (repair) {
+      if (/의류|옷|리폼|침구|커튼|직물/.test(desc)) return 'shirt';
+      if (/구두|신발|운동화|밑창/.test(desc)) return 'shoe';
+      return 'wrench';
+    }
+    /* 업사이클링·제로웨이스트 쪽 옷·의류 교환·수선 거점 */
+    if (/헌옷|폐의류|청바지|폐섬유/.test(name)) return 'shirt';
+    if (/의류 교환|의류교환|수선모임|수선 워크숍|옷 맞춤|재활용 패션/.test(text)) return 'shirt';
+    /* 제로웨이스트·생태관광·다회용기·리필 */
+    if (cat === '제로웨이스트' || cat === '생태관광') return 'leaf';
+    if (/다회용기|리필/.test(text)) return 'leaf';
+    /* 플리마켓·장터·오픈스튜디오 */
+    if (/플리마켓|마켓|장터|시장|오픈스튜디오/.test(name)) return 'awning';
+    return catIcon(cat);
+  }
+
   function pinIcon(p) {
-    var color = catColor(p.cat);
+    var kind = iconKind(p);
     return L.divIcon({
-      className: 'pin-wrap',
-      html: '<svg width="20" height="26" viewBox="0 0 20 26" aria-hidden="true">' +
-            '<path d="M10 25.2C10 25.2 18.6 15.4 18.6 9.6A8.6 8.6 0 1 0 1.4 9.6C1.4 15.4 10 25.2 10 25.2Z" fill="' + color + '" stroke="#fff" stroke-width="2"/>' +
-            '<circle cx="10" cy="9.4" r="3" fill="#fff"/></svg>',
-      iconSize: [20, 26],
-      iconAnchor: [10, 26],
-      popupAnchor: [0, -22]
+      className: 'pin-wrap pin-' + kind,
+      html: '<span class="pin-b" style="background:' + catColor(p.cat) + '">' + iconSvg(kind) + '</span>',
+      iconSize: [26, 26],
+      iconAnchor: [13, 13],
+      popupAnchor: [0, -14]
     });
   }
 
@@ -487,7 +576,7 @@
             '<span class="dot" style="background:linear-gradient(135deg,#2f7d5b,#8cc63f)"></span>전체</button>';
     cats.forEach(function (c) {
       html += '<button type="button" class="chip' + (state.cat === c ? ' is-active' : '') + '" data-cat="' + esc(c) + '">' +
-              '<span class="dot" style="background:' + catColor(c) + '"></span>' + esc(c) +
+              '<span class="dot badge-dot" style="background:' + catColor(c) + '">' + iconSvg(catIcon(c)) + '</span>' + esc(c) +
               ' <span class="n">' + counts[c] + '</span></button>';
     });
     box.innerHTML = html;
@@ -530,7 +619,7 @@
     var html = '';
     list.forEach(function (p) {
       html += '<li class="item" data-id="' + esc(p.id) + '" tabindex="0" role="button">' +
-        '<span class="item-dot" style="background:' + catColor(p.cat) + '"></span>' +
+        '<span class="item-dot badge-dot" style="background:' + catColor(p.cat) + '">' + iconSvg(iconKind(p)) + '</span>' +
         '<div class="item-body">' +
           '<span class="item-name">' + esc(p.name) + '</span>' +
           '<p class="item-sub">' + esc([p.region, p.desc || p.tip].filter(Boolean).join(' · ')) + '</p>' +
