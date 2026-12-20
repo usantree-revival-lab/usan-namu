@@ -71,8 +71,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hbtn.is-here{border-color:var(--deep);background:var(--deep);color:#fff}
 @media (max-width:640px){
   .top-in{gap:8px;padding:8px 0 10px}
-  .hnav{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:7px}
-  .hbtn{height:40px;padding:0 8px;font-size:13px}
+  .hnav{width:100%;display:flex;flex-wrap:wrap;gap:6px}
+  .hbtn{flex:1 1 auto;height:40px;padding:0 10px;font-size:13px}
 }
 
 /* ── 머리말 ─────────────────────────── */

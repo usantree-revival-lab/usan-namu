@@ -1,0 +1,863 @@
+{
+  "meta": {
+    "title": "되살림 상점 파트너별 제품 리스트 초안",
+    "checked_on": "2026-12-20",
+    "source": "네이버 스마트스토어·브랜드스토어 공개 상품 페이지(2026-12-20 확인). 자체몰(8reen.com, drhaskin.co.kr) 교차 확인.",
+    "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일).",
+    "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
+    "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립"
+  },
+  "summary": {
+    "checked_on": "2026-12-20",
+    "shops_total": 20,
+    "shops_with_products": 15,
+    "shops_no_channel": 5,
+    "products_total": 60,
+    "products_partner": 23,
+    "products_map": 37,
+    "image_url_filled": 60,
+    "price_filled": 60,
+    "product_url_filled": 60
+  },
+  "by_shop": {
+    "닥터하스킨": {
+      "is_partner": true,
+      "count": 5,
+      "region": "대전·대덕"
+    },
+    "에이트린": {
+      "is_partner": true,
+      "count": 3,
+      "region": "경기·광명"
+    },
+    "널장": {
+      "is_partner": true,
+      "count": 5,
+      "region": "경기·고양"
+    },
+    "천년누리전주빵": {
+      "is_partner": true,
+      "count": 5,
+      "region": "전북·전주"
+    },
+    "해피로컬투어": {
+      "is_partner": true,
+      "count": 5,
+      "region": "전북·익산·완주"
+    },
+    "욱샘작업실": {
+      "is_partner": false,
+      "count": 4,
+      "region": "전북·전주"
+    },
+    "얀스무크": {
+      "is_partner": false,
+      "count": 1,
+      "region": "전북·전주"
+    },
+    "119레오": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·강남"
+    },
+    "플리츠마마": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·마포"
+    },
+    "터치포굿": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·종로"
+    },
+    "에코파티메아리": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·중구"
+    },
+    "리블랭크": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·금천"
+    },
+    "우시산": {
+      "is_partner": false,
+      "count": 4,
+      "region": "울산·남구"
+    },
+    "연흥사": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·중구"
+    },
+    "아름다운가게 공식스토어": {
+      "is_partner": false,
+      "count": 4,
+      "region": "전국"
+    }
+  },
+  "products": [
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "닥터하스킨 와이파인 클렌저 여성청결제 Y존케어",
+      "price": 29000,
+      "image_url": "https://shop-phinf.pstatic.net/20251211_95/1765435405528tYkfh_JPEG/2652188324091165_1005184469.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/4320882923",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 브랜드스토어 실시간 판매순 1위권. 자체몰(drhaskin.co.kr)에도 동일 제품 판매."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "닥터하스킨 미라클아토 울트라 모이스처 크림(극윤)",
+      "price": 57000,
+      "image_url": "https://shop-phinf.pstatic.net/20260701_112/1782866881617uNiMx_JPEG/116874601589108858_398394886.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/308001204",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 브랜드스토어 판매순 상위(3위권). 미라클아토 대표 보습 크림 라인(80ml). 자체몰 판매가 57,000원."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "닥터하스킨 미라클아토 더 순한 힐링밤 멀티밤",
+      "price": 29000,
+      "image_url": "https://shop-phinf.pstatic.net/20260820_200/1787212210919x9dDS_JPEG/121345106021684288_2026213145.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/7497296338",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 브랜드스토어 판매순 상위(4위권)."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "성리[PICK] 다카포 타임리스 리프팅 크림",
+      "price": 77000,
+      "image_url": "https://shop-phinf.pstatic.net/20260810_72/1786345069803Xfp1M_JPEG/88289083593219827_2039456404.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/13715444572",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 정가 96,000원에서 19% 할인(77,000원). 브랜드스토어 상단 노출 상품."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "성리[PICK] 다카포 타임리스 리프팅 앰플",
+      "price": 69000,
+      "image_url": "https://shop-phinf.pstatic.net/20260810_101/1786344326865cyITj_JPEG/120477261980278725_1539765336.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/13715441370",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 정가 87,000원에서 20% 할인(69,000원). 브랜드스토어 상단 노출 상품."
+    },
+    {
+      "is_partner": true,
+      "shop": "에이트린",
+      "region": "경기·광명",
+      "category": "가방·잡화",
+      "name": "[친환경 우산] 에이트린 업사이클 장우산 튼튼한 가벼운 판촉물 답례품 선물 UV자외선차단 그린 베이지 블랙",
+      "price": 31900,
+      "image_url": "https://shop-phinf.pstatic.net/20251028_267/1761614443095fuVgt_JPEG/22951690204186300_569369897.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/8reen_/products/9014120280",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 폐플라스틱 재활용 부품·GRS 인증 원단 업사이클 장우산. 자체몰 8reen.com에서도 판매(블랙·그린 31,900원)."
+    },
+    {
+      "is_partner": true,
+      "shop": "에이트린",
+      "region": "경기·광명",
+      "category": "체험·투어",
+      "name": "국내 최초 친환경 우산 만들기 체험",
+      "price": 33000,
+      "image_url": "https://shop-phinf.pstatic.net/20250925_161/17587794028186U6JE_JPEG/73787896807373786_672966928.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/8reen_/products/12460209960",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 체험 상품(예약형). 자체몰 8reen.com 상품 링크도 스마트스토어로 연결."
+    },
+    {
+      "is_partner": true,
+      "shop": "에이트린",
+      "region": "경기·광명",
+      "category": "기타",
+      "name": "[부품] 에이트린 업사이클 장우산 수리용 부품 손잡이 대 살대 소켓 소켓캡 원단 캡",
+      "price": 10,
+      "image_url": "https://shop-phinf.pstatic.net/20260519_182/17791588702004g3dE_JPEG/21840423982400816_1519818046.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/8reen_/products/13547849743",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 우산 수리용 부품 상품. 목록에 표시된 가격이 10원(옵션별 최저가)으로 보여 실제 옵션 가격은 상세 페이지에서 확인 필요."
+    },
+    {
+      "is_partner": true,
+      "shop": "널장",
+      "region": "경기·고양",
+      "category": "생활·뷰티",
+      "name": "만년달력 늘력ㅣ친환경 재활용 플라스틱 업사이클 만년달력 캘린더ㅣ사단법인 트루",
+      "price": 35000,
+      "image_url": "https://shop-phinf.pstatic.net/20261201_267/1796099231612kPfJx_PNG/58910702724481751_316166190.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/neoljang/products/13912830601",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 스토어 대표 소비자용 업사이클 제품(재활용 플라스틱 만년달력)."
+    },
+    {
+      "is_partner": true,
+      "shop": "널장",
+      "region": "경기·고양",
+      "category": "기타",
+      "name": "주문제작 상패Aㅣ친환경 업사이클 상패 감사패 공로패 기념패ㅣ재활용 플라스틱",
+      "price": 75000,
+      "image_url": "https://shop-phinf.pstatic.net/20261201_159/1796084456008wuiRp_PNG/123440643957164741_1630545753.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/neoljang/products/13886538859",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주문제작 상품."
+    },
+    {
+      "is_partner": true,
+      "shop": "널장",
+      "region": "경기·고양",
+      "category": "기타",
+      "name": "주문제작 상패Bㅣ친환경 업사이클 상패 감사패 공로패 기념패ㅣ재활용 플라스틱",
+      "price": 65000,
+      "image_url": "https://shop-phinf.pstatic.net/20261201_95/1796084502778QbCd7_PNG/42829211812683040_2127372892.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/neoljang/products/13895698165",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주문제작 상품. 스토어 메인 상단 1번 상품."
+    },
+    {
+      "is_partner": true,
+      "shop": "널장",
+      "region": "경기·고양",
+      "category": "기타",
+      "name": "주문제작 상패Cㅣ친환경 업사이클 상패 감사패 공로패 기념패ㅣ재활용 플라스틱",
+      "price": 85000,
+      "image_url": "https://shop-phinf.pstatic.net/20261201_284/1796084530960FLBml_PNG/120712374730503543_680609827.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/neoljang/products/13891671141",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주문제작 상품. 스토어 메인 상단 2번 상품."
+    },
+    {
+      "is_partner": true,
+      "shop": "널장",
+      "region": "경기·고양",
+      "category": "기타",
+      "name": "[PE 600mm] 업사이클 판재 널(NEOL) 재활용 플라스틱 시트ㅣ인테리어 메이커 소재ㅣ사단법인트루",
+      "price": 40000,
+      "image_url": "https://shop-phinf.pstatic.net/20261201_146/1796103607128PYxQr_PNG/123459795060893786_959296783.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/neoljang/products/13912988319",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 폐장난감 100% 재활용 플라스틱 판재(시트). 규격·옵션별 가격이 다를 수 있음 — 상세 페이지 기준 40,000원."
+    },
+    {
+      "is_partner": true,
+      "shop": "천년누리전주빵",
+      "region": "전북·전주",
+      "category": "먹거리",
+      "name": "전주비빔빵 시그니처4종 불고기 떡갈비 오징어 채식(비건) 비빔밥빵 고로케 크로켓",
+      "price": 5000,
+      "image_url": "https://shop-phinf.pstatic.net/20220512_290/165232923510260ctM_JPEG/53465014814922156_1290258627.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/1000nuri/products/416933701",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 스토어 월간 판매 1위. 배송비 4,000원 별도. 쿠팡에도 상품 검색됨(판매자=본사 여부 미확인, 2026-12-19 조사 기준)."
+    },
+    {
+      "is_partner": true,
+      "shop": "천년누리전주빵",
+      "region": "전북·전주",
+      "category": "먹거리",
+      "name": "우리밀 발효빵 소금빵, 소보루,슈크림,땅콩크림,카스테라, 단팥빵",
+      "price": 12500,
+      "image_url": "https://shop-phinf.pstatic.net/20260707_97/1783393957446GV8bl_JPEG/6347597309846038_26027138.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/1000nuri/products/4546998747",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 15,000원에서 16% 할인(12,500원). 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": true,
+      "shop": "천년누리전주빵",
+      "region": "전북·전주",
+      "category": "먹거리",
+      "name": "쌀빵  국산쌀 국산팥 호두단팥빵 무설탕팥빵",
+      "price": 21000,
+      "image_url": "https://shop-phinf.pstatic.net/20190305_291/1000nurijj_1551745029733BTUBX_PNG/34463888580429550_1574727142.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/1000nuri/products/2131025463",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 24,000원에서 12% 할인(21,000원). 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": true,
+      "shop": "천년누리전주빵",
+      "region": "전북·전주",
+      "category": "먹거리",
+      "name": "다크 초코 통밀 브라우니 2개입",
+      "price": 6400,
+      "image_url": "https://shop-phinf.pstatic.net/20190313_216/1000nurijj_15524421939429bA3K_PNG/75748494564693881_69821447.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/1000nuri/products/2405290240",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 8,000원에서 20% 할인(6,400원). 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": true,
+      "shop": "천년누리전주빵",
+      "region": "전북·전주",
+      "category": "먹거리",
+      "name": "국산 팥 우리밀 생크림 단팥빵(2개입)",
+      "price": 7500,
+      "image_url": "https://shop-phinf.pstatic.net/20190219_143/1000nurijj_1550540214921qwu0V_PNG/33171394433707195_18998055.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/1000nuri/products/9674486993",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 10,000원에서 25% 할인(7,500원). 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": true,
+      "shop": "해피로컬투어",
+      "region": "전북·익산·완주",
+      "category": "체험·투어",
+      "name": "스테이 삼례 런케이션 나를 찾는 여행 청소년 특별편",
+      "price": 10000,
+      "image_url": "https://shop-phinf.pstatic.net/20261209_284/1796808063559TwIgJ_PNG/82657143961487377_1210809326.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/happylocaltour/products/13649191207",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 2026-12-20 기준 스토어에서 판매 중(품절 아님)인 유일한 상품. 예약·참가형."
+    },
+    {
+      "is_partner": true,
+      "shop": "해피로컬투어",
+      "region": "전북·익산·완주",
+      "category": "체험·투어",
+      "name": "2026 완주 시나브로 치유길 x 무해한 캠프",
+      "price": 10000,
+      "image_url": "https://shop-phinf.pstatic.net/20260820_205/1787198567160V1jlr_JPEG/26028809229853237_1348300187.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/happylocaltour/products/13718402956",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 품절 표시(2026-12-20 기준). 프로그램 종료·재오픈 여부는 판매자 확인 필요."
+    },
+    {
+      "is_partner": true,
+      "shop": "해피로컬투어",
+      "region": "전북·익산·완주",
+      "category": "체험·투어",
+      "name": "별빛주막 소양한상",
+      "price": 50000,
+      "image_url": "https://shop-phinf.pstatic.net/20251105_109/17623492346649t4JC_JPEG/17047535684431948_882660209.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/happylocaltour/products/12634346064",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 80,000원에서 할인가 50,000원 표시. 품절(2026-12-20 기준)."
+    },
+    {
+      "is_partner": true,
+      "shop": "해피로컬투어",
+      "region": "전북·익산·완주",
+      "category": "체험·투어",
+      "name": "만경강 명랑운동회- 만경강에 공룡이 나타났다",
+      "price": 40000,
+      "image_url": "https://shop-phinf.pstatic.net/20250405_6/1743817532196IufDn_JPEG/24258323019096108_392667574.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/happylocaltour/products/11619608447",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 품절 표시(2026-12-20 기준)."
+    },
+    {
+      "is_partner": true,
+      "shop": "해피로컬투어",
+      "region": "전북·익산·완주",
+      "category": "체험·투어",
+      "name": "2024 만경 바비큐 피크닉 사전신청_Dear My Mangyeong",
+      "price": 20000,
+      "image_url": "https://shop-phinf.pstatic.net/20241119_165/17320013108968aLTx_PNG/84774095406494148_1337848703.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/happylocaltour/products/11145326456",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 품절 표시(2026-12-20 기준). 2024년 상품명."
+    },
+    {
+      "is_partner": false,
+      "shop": "욱샘작업실",
+      "region": "전북·전주",
+      "category": "가방·잡화",
+      "name": "빅 크로스백",
+      "price": 48000,
+      "image_url": "https://shop-phinf.pstatic.net/20250314_145/1741912409542NpGKn_JPEG/4900640635632224_723337922.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/wookaasm/products/11589276563",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 스토어 인기도순 1위. 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "욱샘작업실",
+      "region": "전북·전주",
+      "category": "가방·잡화",
+      "name": "비건 카드지갑",
+      "price": 15000,
+      "image_url": "https://shop-phinf.pstatic.net/20250310_111/1741590287024t6nzJ_JPEG/75723097166882260_1670082345.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/wookaasm/products/11573951943",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 20,000원에서 25% 할인(15,000원). 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "욱샘작업실",
+      "region": "전북·전주",
+      "category": "가방·잡화",
+      "name": "친환경 텀블러 가방",
+      "price": 18000,
+      "image_url": "https://shop-phinf.pstatic.net/20250310_153/1741588558705BJLhO_JPEG/6649880786654947_1960109379.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/wookaasm/products/11573862322",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 20,000원에서 10% 할인(18,000원). 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "욱샘작업실",
+      "region": "전북·전주",
+      "category": "가방·잡화",
+      "name": "담다 - 미니크로스가방",
+      "price": 30000,
+      "image_url": "https://shop-phinf.pstatic.net/20250310_237/17415847446516laSH_JPEG/7179193783010327_1795916761.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/wookaasm/products/11573705799",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 스토어 인기도순 5위. 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "얀스무크",
+      "region": "전북·전주",
+      "category": "가방·잡화",
+      "name": "얀스무크",
+      "price": 60000,
+      "image_url": "https://shop-phinf.pstatic.net/20261208_44/1796707467257W6VaB_JPEG/2415476249688174_322631890.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/yarnsmuk/products/13934228626",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 2026-12-20 기준 스토어에 공개된 상품이 이 1개뿐(무료배송). 상품명이 스토어명 '얀스무크'로만 표기되고 상세 설명은 '핸드메이드상품입니다'뿐 — 구체 품목·옵션은 상세 페이지·판매자 확인 필요."
+    },
+    {
+      "is_partner": false,
+      "shop": "119레오",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "방화복 팔찌",
+      "price": 22000,
+      "image_url": "https://shop-phinf.pstatic.net/20201217_1/1608196036454bMdQb_JPEG/9331820166575600_1444097859.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/119reo/products/3726583295",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 평점 4.7·리뷰 380개로 스토어 리뷰 최다 상품. 배송비 3,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "119레오",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "방화복 핸드폰 가방",
+      "price": 52000,
+      "image_url": "https://shop-phinf.pstatic.net/20220526_272/1653571199345T1VRj_PNG/54707033147180374_1251272443.png?type=o1000",
+      "product_url": "https://brand.naver.com/119reo/products/6722063493",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 스토어 상단 '선물 추천' 1번 상품. 쿠팡 브랜드샵(shop.coupang.com/A00200238)도 보유."
+    },
+    {
+      "is_partner": false,
+      "shop": "119레오",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "클래식 백팩 (소방관의 용기를 구한 방화복 업사이클링)",
+      "price": 130000,
+      "image_url": "https://shop-phinf.pstatic.net/20250626_4/1750898713404Di30J_PNG/85031639532943601_1614542993.png?type=o1000",
+      "product_url": "https://brand.naver.com/119reo/products/12020855643",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 평점 5·리뷰 8. '선물 추천' 3번 상품."
+    },
+    {
+      "is_partner": false,
+      "shop": "119레오",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "히어로 미니 메신저백 블랙",
+      "price": 139000,
+      "image_url": "https://shop-phinf.pstatic.net/20230517_172/1684252108060XVl6T_PNG/2555539875850470_821147365.png?type=o1000",
+      "product_url": "https://brand.naver.com/119reo/products/8557285985",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 평점 4.94·리뷰 16. '선물 추천' 상품."
+    },
+    {
+      "is_partner": false,
+      "shop": "플리츠마마",
+      "region": "서울·마포",
+      "category": "가방·잡화",
+      "name": "[플리츠마마] 폴카도트 미니백 4colors",
+      "price": 55000,
+      "image_url": "https://shop-phinf.pstatic.net/20260318_60/1773827495104Ni6vB_JPEG/107960438211066087_727876740.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/pleatsmama/products/13259308605",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 스토어 'MD'S PICK' 1번 상품. 평점 5·리뷰 1."
+    },
+    {
+      "is_partner": false,
+      "shop": "플리츠마마",
+      "region": "서울·마포",
+      "category": "가방·잡화",
+      "name": "[플리츠마마] 뉴보우백팩 블랙",
+      "price": 79000,
+      "image_url": "https://shop-phinf.pstatic.net/20260114_205/1768364514695wCf7r_JPEG/102497431365378930_1046657805.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/pleatsmama/products/11618688114",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 스토어 'MD'S PICK' 2번 상품. 평점 4.77·리뷰 13."
+    },
+    {
+      "is_partner": false,
+      "shop": "플리츠마마",
+      "region": "서울·마포",
+      "category": "가방·잡화",
+      "name": "플리츠마마 숄더 니트 플리츠 백 가방 썬라이즈글리터블랙",
+      "price": 60000,
+      "image_url": "https://shop-phinf.pstatic.net/20250313_293/1741855151599b98UB_JPEG/28712004711432116_1075114080.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/pleatsmama/products/10190718519",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 정가 75,000원에서 20% 할인(60,000원). 평점 4.89·리뷰 18."
+    },
+    {
+      "is_partner": false,
+      "shop": "플리츠마마",
+      "region": "서울·마포",
+      "category": "가방·잡화",
+      "name": "[플리츠마마] 나노백 세이지",
+      "price": 39000,
+      "image_url": "https://shop-phinf.pstatic.net/20240421_21/17136794960784LwBA_JPEG/64363978134492390_1391972382.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/pleatsmama/products/5705598155",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 평점 4.91·리뷰 23. 배송비 3,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "터치포굿",
+      "region": "서울·종로",
+      "category": "생활·뷰티",
+      "name": "호랑이 까치 안전 키링",
+      "price": 10000,
+      "image_url": "https://shop-phinf.pstatic.net/20260415_191/1776220176764TCmDH_JPEG/25548985900345629_1601472638.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/touch4good/products/13402142466",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간베스트 1위. 반사 기능성 원단 안전 키링. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "터치포굿",
+      "region": "서울·종로",
+      "category": "생활·뷰티",
+      "name": "(터치포굿) 약사여래 찜질핫팩 인형 _ PET 업사이클 인형 커들리에이드",
+      "price": 26000,
+      "image_url": "https://shop-phinf.pstatic.net/20250121_247/1737449155786Gz46j_JPEG/108825379400745_1172609492.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/touch4good/products/11383544467",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 평점 4.93·리뷰 28. 인기도순 1위. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "터치포굿",
+      "region": "서울·종로",
+      "category": "생활·뷰티",
+      "name": "(터치포굿) PET 업사이클 인형 커들리에이드(CUDDLY AID) 인형핫팩",
+      "price": 23500,
+      "image_url": "https://shop-phinf.pstatic.net/20241016_183/1729053029270zLiNY_JPEG/63185827363689496_1386807194.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/touch4good/products/10997940998",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 평점 5·리뷰 6. 인기도순 2위. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "터치포굿",
+      "region": "서울·종로",
+      "category": "생활·뷰티",
+      "name": "십이지신 키링",
+      "price": 9500,
+      "image_url": "https://shop-phinf.pstatic.net/20260916_27/1789539465152PvyE5_JPEG/32492222368430019_1634170686.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/touch4good/products/13763967377",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 10,000원에서 5% 할인(9,500원). 검정·흰색은 주문제작만 가능하다고 표기. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코파티메아리",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "나일론 경량 출근가방 크로스백 플래핑백 친환경 업사이클링",
+      "price": 37800,
+      "image_url": "https://shop-phinf.pstatic.net/20260727_189/1785124897874rTCEx_PNG/119257703518735801_1962514882.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/ecopartymearry/products/12153572643",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 42,000원에서 10% 할인(37,800원). '베스트 리뷰' 상품. 배송비 3,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코파티메아리",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "[어닝] 어닝파우치 가벼운 손가방 핸드백",
+      "price": 14250,
+      "image_url": "https://shop-phinf.pstatic.net/20260701_174/1782884452496p2u3N_PNG/24960485285956248_979444096.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/ecopartymearry/products/10843831543",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 15,000원에서 5% 할인(14,250원). '꾸준히 사랑받는 인기템' 1번. 배송비 3,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코파티메아리",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "친환경선물 업사이클링 카드지갑 친환경 데님 카드슬롯지갑 리업소재",
+      "price": 21600,
+      "image_url": "https://shop-phinf.pstatic.net/20260702_239/1782958763684NmqI4_PNG/117091691567769208_934683096.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/ecopartymearry/products/12006386807",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 24,000원에서 10% 할인(21,600원). '베스트 리뷰' 1번 상품. 배송비 3,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코파티메아리",
+      "region": "서울·중구",
+      "category": "체험·투어",
+      "name": "[환경교육키트]업사이클링 천연소가죽 필통 kit (만들기영상/교육자료제공)",
+      "price": 7500,
+      "image_url": "https://shop-phinf.pstatic.net/20260724_126/1784869101121UV7Va_PNG/78071688329745041_540516538.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/ecopartymearry/products/5496592880",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 환경교육 DIY 키트. 구매 후 환경교육 PPT·영상 자료 요청 가능(판매자 안내). 배송비 3,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "리블랭크",
+      "region": "서울·금천",
+      "category": "가방·잡화",
+      "name": "마이 리얼 런치백T",
+      "price": 10000,
+      "image_url": "https://shop-phinf.pstatic.net/20260223_76/1771834889746xQOos_JPEG/21807242861103478_217390213.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/reblank/products/13155946730",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 스토어 인기도순 1위·신상품. 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "리블랭크",
+      "region": "서울·금천",
+      "category": "가방·잡화",
+      "name": "투 톤 클러치(Two Tone Clutch)",
+      "price": 34500,
+      "image_url": "https://shop-phinf.pstatic.net/20260210_73/1770713469568DBznL_JPEG/2415185447247729_2047130775.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/reblank/products/13094919967",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 69,000원에서 50% 할인(34,500원). 주간 랭킹 4위. 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "리블랭크",
+      "region": "서울·금천",
+      "category": "가방·잡화",
+      "name": "[명함지갑] 넉넉한 공간의 명함케이스",
+      "price": 30000,
+      "image_url": "https://shop-phinf.pstatic.net/20250805_5/1754372189437XeGVj_JPEG/88504957551826553_1412714282.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/reblank/products/12205346297",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 인기도순 5위. 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "리블랭크",
+      "region": "서울·금천",
+      "category": "생활·뷰티",
+      "name": "휘이휘이 야자잎 모빌",
+      "price": 34000,
+      "image_url": "https://shop-phinf.pstatic.net/20250404_235/1743749025872Rsmig_JPEG/62052332821060631_864353167.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/reblank/products/11677466683",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간 랭킹 1위·인기도순 7위. 인테리어 소품. 배송비 4,000원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "우시산",
+      "region": "울산·남구",
+      "category": "생활·뷰티",
+      "name": "우시산 페트병 새활용 반코팅장갑",
+      "price": 5000,
+      "image_url": "https://shop-phinf.pstatic.net/20260428_251/1777364181364DG8vA_JPEG/49331671449704839_1843271582.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usisan/products/13463297430",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 신상품·전체 인기도순 1위. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "우시산",
+      "region": "울산·남구",
+      "category": "가방·잡화",
+      "name": "우시산 페트병 새활용 고래별자리 우산",
+      "price": 28000,
+      "image_url": "https://shop-phinf.pstatic.net/20210303_238/1614737257603AL99m_JPEG/15873091364798562_885479887.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usisan/products/5429397917",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간 BEST 2위. 배송비 3,500원 별도. (이름이 비슷한 '고래우산'은 품절 상태로 별도 상품.)"
+    },
+    {
+      "is_partner": false,
+      "shop": "우시산",
+      "region": "울산·남구",
+      "category": "체험·투어",
+      "name": "우시산 청바지 새활용 고래 인형 체험키트",
+      "price": 10000,
+      "image_url": "https://shop-phinf.pstatic.net/20250210_111/1739177858439iEFPD_JPEG/73310727043495518_159817044.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usisan/products/11453899732",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 16,000원에서 37% 할인(10,000원). 체험키트. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "우시산",
+      "region": "울산·남구",
+      "category": "생활·뷰티",
+      "name": "우시산 병뚜껑 새활용 별까루 키링",
+      "price": 3500,
+      "image_url": "https://shop-phinf.pstatic.net/20241213_40/1734076169657qk7QC_JPEG/81924867553702950_738629743.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usisan/products/11672465303",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 정가 5,000원에서 30% 할인(3,500원). 평점 5·리뷰 1. 배송비 3,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "연흥사",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "협립 2단 반자동 8k 우산",
+      "price": 11900,
+      "image_url": "https://shop-phinf.pstatic.net/20211022_204/1634886373274FwtI0_PNG/36022261560931806_1761010890.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/usansok/products/5950846375",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간베스트 1위·평점 5·리뷰 5. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
+    },
+    {
+      "is_partner": false,
+      "shop": "연흥사",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "파라체이즈. 우산 양산 겸용",
+      "price": 23900,
+      "image_url": "https://shop-phinf.pstatic.net/20260511_98/177847989526426C2J_JPEG/10119767655080614_1160638874.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usansok/products/13553382303",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간베스트 2위·신상품. 3단 카본살대, 5색. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
+    },
+    {
+      "is_partner": false,
+      "shop": "연흥사",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "로베르따 3단 수동",
+      "price": 8000,
+      "image_url": "https://shop-phinf.pstatic.net/20251011_165/1760192517443eJUto_JPEG/94325356557544845_1509616276.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usansok/products/12527057796",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간베스트 3위. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
+    },
+    {
+      "is_partner": false,
+      "shop": "연흥사",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "파라체이스 우드그립 골프 장우산 7168",
+      "price": 20000,
+      "image_url": "https://shop-phinf.pstatic.net/20240419_204/17135257788723Hx7K_JPEG/114661674607142010_2022957038.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/usansok/products/10229010548",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 주간베스트 4위. 대형(2~3인용) 장우산. 배송비 4,000원 별도. 스토어(usansok)와 되살림순환지도 청계천 연흥사의 동일 여부는 아직 미확인(판매자 주소·전화 비공개) — 전화 확인 필요."
+    },
+    {
+      "is_partner": false,
+      "shop": "아름다운가게 공식스토어",
+      "region": "전국",
+      "category": "먹거리",
+      "name": "트라피스트 유기농 과일잼 딸기잼, 410g, 1개",
+      "price": 9900,
+      "image_url": "https://shop-phinf.pstatic.net/20260605_37/1780646039980RgPKx_PNG/15255535569458466_1663181567.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/bstore00/products/13623614396",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 월간 판매·누적판매 1위, 평점 4.96·리뷰 177. 배송비 2,900원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "아름다운가게 공식스토어",
+      "region": "전국",
+      "category": "먹거리",
+      "name": "새롬식품 감자라면 국산 감자 아이들라면 순한, 110g, 20개",
+      "price": 32000,
+      "image_url": "https://shop-phinf.pstatic.net/20261126_221/1795677352744RyoSM_PNG/7570564810824525_544879793.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/bstore00/products/13155730787",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 정가 34,000원에서 5% 할인(32,000원). 평점 4.87·리뷰 101. 배송비 2,900원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "아름다운가게 공식스토어",
+      "region": "전국",
+      "category": "생활·뷰티",
+      "name": "비타민엔젤스 나눔 알티지 오메가3 435mg x 120캡슐",
+      "price": 25000,
+      "image_url": "https://shop-phinf.pstatic.net/20230427_240/168258305778599rRX_JPEG/%BF%C0%B8%DE%B0%A13_%BD%E6%B3%D7%C0%CF.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/bstore00/products/8468975282",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 평점 4.95·리뷰 123. 배송비 2,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "아름다운가게 공식스토어",
+      "region": "전국",
+      "category": "먹거리",
+      "name": "밀예찬 우리밀 통밀국수 400g, 1개",
+      "price": 2500,
+      "image_url": "https://shop-phinf.pstatic.net/20250317_250/1742192386083C51DL_JPEG/5181455142662698_427281740.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/bstore00/products/11601047124",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 평점 4.73·리뷰 80. 배송비 2,900원 별도."
+    }
+  ],
+  "no_channel_partners": [
+    {
+      "is_partner": true,
+      "shop": "캔차나유 (화양연화 치유팜)",
+      "region": "전북·완주",
+      "category": "체험·투어",
+      "status": "판매처 없음(문의 연결)",
+      "memo": "네이버 스마트스토어·자체몰·쿠팡·11번가 없음(공개 블로그 blog.naver.com/cancar88만). 알루미늄 캔 업사이클 체험(캔아트·캔카 만들기·다육화분)은 사전 신청제 — 문의 연결용 지도 정보로 안내."
+    },
+    {
+      "is_partner": true,
+      "shop": "프리데코 (탄소중립 완산마을)",
+      "region": "전북·전주",
+      "category": "체험·투어",
+      "status": "판매처 없음(문의 연결)",
+      "memo": "온라인 판매처 없음(자체 사이트 prideco.kr만, 스토어 링크 없음). 제로웨이스트 생활용품·아나바다 존·폐우산 새활용 체험 — 방문·문의 연결."
+    },
+    {
+      "is_partner": true,
+      "shop": "착한공작소",
+      "region": "전북·전주",
+      "category": "체험·투어",
+      "status": "판매처 없음(문의 연결)",
+      "memo": "온라인 판매처 없음(공식 goodhand5.com·블로그만). 커피박 방향제·화분·키링 새활용 체험, 헌옷 파우치, 수공예 클래스 — 문의 연결."
+    },
+    {
+      "is_partner": true,
+      "shop": "산내자전거작업장",
+      "region": "전북·남원",
+      "category": "기타",
+      "status": "판매처 없음(문의 연결)",
+      "memo": "온라인 판매처 없음(링크트리 linktr.ee/bicycle.sannae만). 자전거 수리·자가정비 교육·공유자전거 대여 — 방문 전 운영시간 확인."
+    },
+    {
+      "is_partner": true,
+      "shop": "제이리본 (reborn)",
+      "region": "전북·완주",
+      "category": "의류·패션",
+      "status": "판매처 없음(문의 연결)",
+      "memo": "온라인 판매처 없음(인스타그램 jreborn.kr만). 옷 맞춤 제작·레이스 케이프·색동타래버선 키링·업사이클 파우치 — 방문 전 연락 필요(자택 작업)."
+    }
+  ]
+}
