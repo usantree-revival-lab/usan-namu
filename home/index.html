@@ -878,21 +878,55 @@
   </div>
 </div>
 
-<!-- ── 이번 주 새로 함께한 곳 팝업 ───────────── -->
+<!-- ── 되살림 상점 시범 오픈 팝업 (2026-12-20) ───────────── -->
 <div class="wk" id="wkPopup" role="dialog" aria-modal="true" aria-labelledby="wkTitle" aria-describedby="wkSub" hidden>
   <div class="wk-bg" data-wk-close></div>
   <div class="wk-panel" tabindex="-1">
     <div class="wk-top">
-      <p class="wk-badge"><span aria-hidden="true">✨</span> 이번 주 새로 함께한 곳</p>
+      <p class="wk-badge"><span aria-hidden="true">🛍️</span> 시범 오픈</p>
       <button class="wk-x" type="button" data-wk-close aria-label="팝업 닫기">✕</button>
     </div>
     <div class="wk-head">
-      <h2 id="wkTitle">이번 주 <em>되살림 마켓</em>에<br>새로 모인 곳들</h2>
-      <p class="wk-sub" id="wkSub">되살림 큐레이터가 직접 살핀 10곳입니다.</p>
+      <h2 id="wkTitle">지역별 가치소비 선물,<br><em>되살림 상점</em>이 열렸습니다</h2>
+      <p class="wk-sub" id="wkSub">전북·전국 가치소비 가게 15곳의 실제 제품 60개를 지역별로 골라 볼 수 있어요. 구매와 결제는 각 가게의 공식 판매처에서 진행됩니다.</p>
     </div>
-    <ul class="wk-list" id="wkList"></ul>
+    <ul class="wk-list" id="wkList">
+      <li>
+        <a class="wk-item" href="../shop/">
+          <span class="wk-ph"><span class="wk-ico" aria-hidden="true">📍</span></span>
+          <span class="wk-b">
+            <span class="wk-cat up">지역별 선택</span>
+            <span class="wk-nm">전북·전주·완주·익산·서울·울산 등</span>
+            <span class="wk-dc">원하는 지역 먼저 보기</span>
+          </span>
+          <span class="wk-ar" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="wk-item" href="../shop/">
+          <span class="wk-ph"><span class="wk-ico wk-ico-star" aria-hidden="true">★</span></span>
+          <span class="wk-b">
+            <span class="wk-cat eco">파트너 우선</span>
+            <span class="wk-nm">에이트린 · 널장 · 닥터하스킨 등</span>
+            <span class="wk-dc">가치소비 파트너 23개 제품 우선 소개</span>
+          </span>
+          <span class="wk-ar" aria-hidden="true">→</span>
+        </a>
+      </li>
+      <li>
+        <a class="wk-item" href="../shop/">
+          <span class="wk-ph"><span class="wk-ico wk-ico-link" aria-hidden="true">🔗</span></span>
+          <span class="wk-b">
+            <span class="wk-cat zero">한 번에 연결</span>
+            <span class="wk-nm">마음에 드는 제품을 누르면</span>
+            <span class="wk-dc">각 가게의 공식 판매처로 바로 이동</span>
+          </span>
+          <span class="wk-ar" aria-hidden="true">→</span>
+        </a>
+      </li>
+    </ul>
     <div class="wk-act">
-      <a class="wk-go" href="../market/"><span>되살림 마켓 전체(<span id="wkTotal">10</span>곳) 보러 가기 <span aria-hidden="true">→</span></span></a>
+      <a class="wk-go" href="../shop/"><span>되살림 상점 구경하러 가기 <span aria-hidden="true">→</span></span></a>
       <button class="wk-hide" type="button" data-wk-hide>오늘 하루 보지 않기</button>
     </div>
   </div>
@@ -900,8 +934,7 @@
 
 <script>
 (function(){
-  // 되살림 마켓에 새로 더한 곳. 새 가게가 들어오면 이 목록에 한 줄만 더하면 됩니다.
-  // added 날짜부터 7일 동안만 홈페이지 팝업에 자동으로 나오고, 그 뒤에는 저절로 빠집니다.
+  // 되살림 마켓에 새로 더한 곳. (예전 '이번 주 새로 함께한 곳' 팝업 목록 — 지금 첫 화면 팝업은 아래에서 고정으로 띄움)
   var MARKET_NEW = [
     {
       id: 'brand-jreborn',
@@ -986,27 +1019,13 @@
     }
   ];
 
-  var WEEK_DAYS = 7;                          // 팝업에 담을 기간(일)
-  var POP_KEY = 'usanMarketWeekHide';         // '오늘 하루 보지 않기' 기록
-  var CAT_CLASS = { '업사이클링':'up', '친환경 브랜드':'eco', '제로웨이스트':'zero', '생태관광':'tour', '수리·공유':'repair' };
+  // [2026-12-20] 첫 화면 팝업은 '되살림 상점 시범 오픈' 안내로 고정했습니다.
+  // 위 MARKET_NEW는 예전 '이번 주 새로 함께한 곳' 팝업에 쓰던 목록이라 지금은 팝업에 쓰지 않습니다.
+  // 새 가게 소식을 다시 팝업으로 알리고 싶을 때 그대로 쓸 수 있습니다.
+  var POP_KEY = 'usan_shop_open_pop_v1';     // '오늘 하루 보지 않기' 기록 — 되살림 상점 시범 오픈 팝업 전용 키(예전 마켓 팝업 키와 분리)
 
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-  function daysSince(ymd){
-    var p = String(ymd || '').split('-');
-    if(p.length !== 3) return -1;
-    var a = new Date(+p[0], +p[1] - 1, +p[2]);
-    if(isNaN(a.getTime())) return -1;
-    var n = new Date();
-    var b = new Date(n.getFullYear(), n.getMonth(), n.getDate());
-    return Math.round((b - a) / 86400000);
-  }
-  function freshItems(){
-    return MARKET_NEW.filter(function(it){
-      var n = daysSince(it.added);
-      return n >= 0 && n < WEEK_DAYS;
-    });
-  }
   function ready(fn){
     if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn);
     else fn();
@@ -1016,98 +1035,7 @@
     var popup = document.getElementById('wkPopup');
     if(!popup) return;
     var panel = popup.querySelector('.wk-panel');
-    var listEl = document.getElementById('wkList');
-    var subEl = document.getElementById('wkSub');
-    var totalEl = document.getElementById('wkTotal');
-    var weekBtn = document.getElementById('mteaWeek');
-    var weekN = document.getElementById('mteaWeekN');
-    var items = freshItems();
-
-    if(totalEl) totalEl.textContent = MARKET_NEW.length;
-
-    // 7일 안에 새로 더한 곳이 없으면 팝업도, 다시 열기 단추도 숨깁니다.
-    if(!items.length){
-      if(weekBtn) weekBtn.hidden = true;
-      return;
-    }
-
-    if(weekN) weekN.textContent = items.length;
-    if(weekBtn) weekBtn.hidden = false;
-
-    // 오늘 더한 곳이 위로 오도록 날짜 순으로 정렬합니다.
-    items.sort(function(a, b){
-      if(a.added === b.added) return 0;
-      return a.added < b.added ? 1 : -1;
-    });
-    var today = dayKey(new Date());
-    var newCount = 0;
-    items.forEach(function(it){ if(it.added === today) newCount++; });
-
-    if(subEl){
-      var sub = '되살림 큐레이터가 직접 살핀 <b>' + items.length + '곳</b>입니다.';
-      if(newCount) sub += ' 오늘 새로 합류한 <b>' + newCount + '곳</b>부터 보세요.';
-      subEl.innerHTML = sub;
-    }
-
-    items.forEach(function(it){
-      var isNew = (it.added === today);
-      var li = document.createElement('li');
-      var a = document.createElement('a');
-      a.className = 'wk-item' + (isNew ? ' is-new' : '');
-      a.href = '../market/' + (it.id ? '#' + it.id : '');
-
-      var ph = document.createElement('span');
-      ph.className = 'wk-ph';
-      if(it.thumb){
-        var img = document.createElement('img');
-        img.src = it.thumb;
-        img.alt = it.alt || (it.name + ' 대표 사진');
-        img.width = 58; img.height = 58;
-        img.loading = 'lazy';
-        ph.appendChild(img);
-      }else{
-        // 대표 사진이 아직 없으면 이름 표기를 둡니다.
-        var mono = document.createElement('span');
-        mono.className = 'wk-mono';
-        mono.setAttribute('role', 'img');
-        mono.setAttribute('aria-label', it.alt || (it.name + ' 이름 표기'));
-        mono.textContent = it.mono || it.name;
-        ph.appendChild(mono);
-      }
-
-      var body = document.createElement('span');
-      body.className = 'wk-b';
-      if(isNew){
-        var nw = document.createElement('span');
-        nw.className = 'wk-new';
-        nw.textContent = 'NEW';
-        body.appendChild(nw);
-      }
-      var cat = document.createElement('span');
-      cat.className = 'wk-cat ' + (CAT_CLASS[it.cat] || 'up');
-      cat.textContent = it.cat;
-      var nm = document.createElement('span');
-      nm.className = 'wk-nm';
-      nm.textContent = it.name;
-      if(it.sub){
-        var sm = document.createElement('small');
-        sm.textContent = it.sub;
-        nm.appendChild(sm);
-      }
-      var dc = document.createElement('span');
-      dc.className = 'wk-dc';
-      dc.textContent = it.desc;
-      body.appendChild(cat); body.appendChild(nm); body.appendChild(dc);
-
-      var ar = document.createElement('span');
-      ar.className = 'wk-ar';
-      ar.setAttribute('aria-hidden', 'true');
-      ar.textContent = '→';
-
-      a.appendChild(ph); a.appendChild(body); a.appendChild(ar);
-      li.appendChild(a);
-      listEl.appendChild(li);
-    });
+    var weekBtn = document.getElementById('mteaWeek');   // 예전 다시 열기 단추(지금은 숨김 상태) — 누르면 같은 팝업이 열림
 
     var lastFocus = null;
 
@@ -1159,7 +1087,7 @@
 
     if(weekBtn) weekBtn.addEventListener('click', function(){ openPopup(); });
 
-    // 오늘 이미 '보지 않기'를 눌렀으면 띄우지 않습니다.
+    // 오늘 이미 '보지 않기'를 눌렀으면 띄우지 않습니다. (되살림 상점 시범 오픈 팝업은 조건 없이 늘 뜸)
     var hid = null;
     try{ hid = localStorage.getItem(POP_KEY); }catch(e){}
     if(hid !== dayKey(new Date())) window.setTimeout(openPopup, 700);

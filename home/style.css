@@ -1384,9 +1384,9 @@ details[id]{scroll-margin-top:76px}
 .partners-fold[open] .partners-sum .pf-ico{transform:rotate(180deg)}
 .partners-fold .places{padding-bottom:14px;margin-top:4px;border-top:1px solid var(--line);padding-top:12px}
 
-/* ── 이번 주 새로 함께한 곳 팝업 ──────────── */
-/* 홈페이지에 들어오면 한 번 뜨는 안내. 최근 7일 안에 마켓에 더한 곳만 보여 주고,
-   보여 줄 곳이 없으면 뜨지 않습니다. */
+/* ── 첫 화면 팝업 (2026-12-20: 되살림 상점 시범 오픈) ──────────── */
+/* 홈페이지에 들어오면 한 번 뜨는 안내. 지금은 되살림 상점 시범 오픈을 알리고,
+   '오늘 하루 보지 않기'를 누른 날만 쉬어 갑니다. */
 .wk{
   position:fixed;inset:0;z-index:9990;
   display:flex;align-items:center;justify-content:center;
@@ -1455,6 +1455,9 @@ details[id]{scroll-margin-top:76px}
 .wk-ph{flex:none;width:58px;height:58px;border-radius:12px;overflow:hidden;background:#EFE9DC}
 .wk-ph img{width:100%;height:100%;object-fit:cover}
 .wk-mono{display:grid;place-items:center;width:100%;height:100%;padding:2px;text-align:center;color:#1B5E3A;font-weight:900;font-size:11px;line-height:1.15;letter-spacing:-.04em}
+.wk-ico{display:grid;place-items:center;width:100%;height:100%;background:#EAF3EC;color:#1B5E3A;font-size:23px;line-height:1}
+.wk-ico-star{background:#FDF3D2;color:#B07D06;font-size:25px;font-weight:900}
+.wk-ico-link{background:#E5EFF7;font-size:20px}
 .wk-b{min-width:0;flex:1}
 .wk-cat{
   display:inline-block;padding:2px 8px;border-radius:99px;
