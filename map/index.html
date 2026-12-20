@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=33">
+<link rel="stylesheet" href="style.css?v=34">
 </head>
 <body>
 
@@ -56,7 +56,13 @@
   <button type="button" class="tab" role="tab" aria-selected="false" data-layer="eco">
     친환경 브랜드 <span class="cnt" id="cnt-eco">–</span>
   </button>
+  <button type="button" class="tab tab-rvms" role="tab" aria-selected="false" data-layer="rvms">
+    ♻️ 무인회수기 <span class="cnt" id="cnt-rvms">–</span>
+  </button>
 </nav>
+
+<!-- 무인회수기 탭 전용: 맨 위 알림 띠 (탭을 눌렀을 때만 표시) -->
+<div id="rvmsNotice" class="rvms-notice" role="note" hidden>⚠️ 전주시 투명페트병 무인회수기 41대는 업체 사정으로 2025.10부터 전면 중단 (헛걸음 주의 · 2026.12.06 확인) · 군산 페트병 회수기 0대 · 부안 9대는 아파트 내부로 외부인 제한</div>
 
 <section class="tools">
   <div class="search-row">
@@ -76,6 +82,37 @@
     <button type="button" id="btnFavCopy" class="btn btn-ghost btn-favcopy" hidden>📋 즐겨찾기 목록 복사</button>
     <button type="button" id="btnList" class="btn btn-ghost only-mobile">목록 보기</button>
   </div>
+
+  <!-- 무인회수기 탭 전용: 전북 헌옷 수거·교환·기부 안내 (탭을 눌렀을 때만 표시) -->
+  <details id="clothesBox" class="clothes-box" hidden>
+    <summary>👕 전북 헌옷 수거·교환·기부 안내 <span class="clothes-sum-sub">교환 · 기부 · 수거함</span></summary>
+    <div class="clothes-grid">
+      <div class="clothes-item">
+        <strong>👕 무료 의류 교환 — 전주시새활용센터 다시봄 1층 21%랩</strong>
+        <p>깨끗한 계절 옷 최대 3벌을 가져가면 교환권으로 다른 옷으로 바꿔 드립니다. (2026.02 오픈)</p>
+        <a href="https://www.mt.co.kr/industry/2026/08/08/2026080617301646969" target="_blank" rel="noopener">머니투데이 2026-08-08 ↗</a>
+      </div>
+      <div class="clothes-item">
+        <strong>📦 방문·택배 기부 — 굿윌스토어</strong>
+        <p>전주·완주·익산·군산·김제 방문 수거(50L 봉투 2개 / 박스 3개 이상) · 전국 무료 택배 수거 1박스 이상 · <a href="tel:15330091">1533-0091</a></p>
+        <a href="https://www.goodwillstore.org/donation/donate_items.php" target="_blank" rel="noopener">굿윌스토어 기부 안내 ↗</a>
+      </div>
+      <div class="clothes-item">
+        <strong>♻️ 아름다운가게</strong>
+        <p>기존 지도에 6곳 수록 + 매장 물품기부 안내</p>
+        <a href="https://www.beautifulstore.org/donation" target="_blank" rel="noopener">아름다운가게 물품기부 안내 ↗</a>
+      </div>
+      <div class="clothes-item">
+        <strong>🗑️ 동네 의류수거함 공식 데이터</strong>
+        <p>전주 1,150곳 · 익산 997곳 · 군산 211곳 · 남원 132곳 · 임실 74곳 (지방 공공데이터 파일)</p>
+        <span class="clothes-links">
+          <a href="https://www.data.go.kr/data/15127143/fileData.do" target="_blank" rel="noopener">전주 1,150곳 ↗</a>
+          <a href="https://www.data.go.kr/data/15127154/fileData.do" target="_blank" rel="noopener">익산 997곳 ↗</a>
+          <a href="https://www.data.go.kr/data/15139214/standard.do" target="_blank" rel="noopener">군산·남원·임실 등 전국 표준데이터 ↗</a>
+        </span>
+      </div>
+    </div>
+  </details>
 </section>
 
 <main class="stage">
@@ -201,7 +238,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=37"></script>
+<script src="app.js?v=38"></script>
 <script data-goatcounter="https://usantree.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

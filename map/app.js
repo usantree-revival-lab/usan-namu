@@ -41,7 +41,11 @@
     '협회·유관기관':       { color: '#5f3dc4' },
     '친환경 제품·브랜드':  { color: '#5c940d' },   /* 올리브 — 친환경 제품을 만드는 브랜드·기업 */
     '생태관광':            { color: '#0c8599' },   /* 청록 — 생태·도보·공정여행 기획·운영 */
-    '친환경 브랜드':       { color: '#5c940d' }    /* 올리브 — 위 분류의 짧은 이름(같은 색) */
+    '친환경 브랜드':       { color: '#5c940d' },   /* 올리브 — 위 분류의 짧은 이름(같은 색) */
+    /* ♻️ 무인회수기 탭(별도 rvms.json) — 초록 / 파랑 / 남색 3가지 */
+    '페트병·캔 무인회수기': { color: '#2f9e44' }, /* 초록 — 정상 운영 중인 페트병·캔 무인회수기 */
+    '공병 무인회수기':      { color: '#1c7ed6' }, /* 파랑 — 빈용기(공병) 무인회수기 (자원순환보증금 앱) */
+    '공병 반환수집소':      { color: '#364fc7' }  /* 남색 — 수량 무제한·현금 즉시 지급 */
   };
   var LAYERS = {
     jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
@@ -50,7 +54,10 @@
                 cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드'] },
     /* 세 번째 탭 — 전북·전국을 한 번에 보는 '친환경 브랜드' 모음 */
     eco:      { title: '친환경 브랜드', center: [36.1, 127.45], zoom: 7, minZoom: 7,
-                cats: ['친환경 제품·브랜드'] }
+                cats: ['친환경 제품·브랜드'] },
+    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (기존 240곳 data.json과 섞지 않는 별도 rvms.json) */
+    rvms:     { title: '무인회수기',       center: [35.8, 127.1],  zoom: 8, minZoom: 7,
+                cats: ['페트병·캔 무인회수기', '공병 무인회수기', '공병 반환수집소'] }
   };
 
   /* 친환경 브랜드로 묶는 분류 이름(시트에 두 이름이 섞여 있어도 한 탭에 모읍니다) */
@@ -83,7 +90,10 @@
     popupAt: 0,
     userClosedAt: 0
   };
-  var places = [];            // 현재 화면에 쓰는 전체 데이터
+  var places = [];            // 현재 화면에 쓰는 전체 데이터 (기존 240곳 data.json + 시트)
+  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 240곳과 완전히 분리)
+  var rvmsLoaded = false;
+  var rvmsLoading = null;
   var markers = [];           // { place, marker } (좌표 있는 장소만)
   var cluster = null;
   var map = null;
@@ -395,6 +405,10 @@
     }
     if (p.hours) rows.push('<dt>운영</dt><dd>' + esc(p.hours) + '</dd>');
     if (p.desc) rows.push('<dt>품목</dt><dd>' + esc(p.desc) + '</dd>');
+    /* ♻️ 무인회수기 전용 줄 — 가동 상태 · 이용 팁 · 출처 링크 */
+    if (p.status) rows.push('<dt>가동</dt><dd><span class="rvms-on">● ' + esc(p.status) + '</span>' + (p.checked ? ' · ' + esc(p.checked) + ' 확인' : '') + '</dd>');
+    if (p.tip) rows.push('<dt>이용 팁</dt><dd>' + esc(p.tip) + '</dd>');
+    if (p.source) rows.push('<dt>출처</dt><dd><a href="' + esc(p.source) + '" target="_blank" rel="noopener">' + esc(p.source_name || '원문 보기') + ' ↗</a></dd>');
     if (p.home) rows.push('<dt>홈피</dt><dd><a href="' + esc(p.home) + '" target="_blank" rel="noopener">' + esc(homeLabel(p)) + '</a></dd>');
 
     var note = [];
@@ -421,6 +435,7 @@
 
   /* ── 필터 & 렌더 ─────────────────────────────────────── */
   function layerPlaces() {
+    if (state.layer === 'rvms') return rvmsPlaces;
     if (state.layer === 'eco') return places.filter(isEco);
     return places.filter(function (p) { return p.layer === state.layer; });
   }
@@ -432,7 +447,7 @@
       if (state.region !== 'all' && p.region !== state.region) return false;
       if (state.cat !== 'all' && p.cat !== state.cat) return false;
       if (!tokens.length) return true;
-      var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours].join(' '));
+      var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours, p.tip, p.status, p.source_name].join(' '));
       return tokens.every(function (t) { return searchHit(hay, t); });
     });
   }
@@ -518,7 +533,7 @@
         '<span class="item-dot" style="background:' + catColor(p.cat) + '"></span>' +
         '<div class="item-body">' +
           '<span class="item-name">' + esc(p.name) + '</span>' +
-          '<p class="item-sub">' + esc([p.region, p.desc].filter(Boolean).join(' · ')) + '</p>' +
+          '<p class="item-sub">' + esc([p.region, p.desc || p.tip].filter(Boolean).join(' · ')) + '</p>' +
           '<span class="item-tag">' + esc(p.cat) + '</span>' +
           (needsCheck(p) ? '<span class="item-tag warn">방문 전 확인</span>' : '') +
           (p.lat === null ? '<span class="item-tag warn">위치 미확인</span>' : '') +
@@ -556,7 +571,48 @@
     $('cnt-national').textContent = places.filter(function (p) { return p.layer === 'national'; }).length || '–';
     var ecoN = $('cnt-eco');
     if (ecoN) ecoN.textContent = places.filter(isEco).length || '–';
+    var rvmsN = $('cnt-rvms');
+    if (rvmsN) rvmsN.textContent = rvmsPlaces.length || '–';
     updateFavChip();
+  }
+
+  /* ── ♻️ 무인회수기 탭 (별도 rvms.json — 탭을 눌렀을 때만 화면에 표시) ── */
+  function syncRvmsUI() {
+    var on = state.layer === 'rvms';
+    var notice = $('rvmsNotice');
+    if (notice) notice.hidden = !on;
+    var clothes = $('clothesBox');
+    if (clothes) {
+      clothes.hidden = !on;
+      if (on && clothes.dataset.inited !== '1') {
+        clothes.dataset.inited = '1';
+        clothes.open = !window.matchMedia('(max-width:900px)').matches;   // PC는 펼쳐서, 모바일은 접어서 시작
+      }
+    }
+  }
+
+  function loadRvms() {
+    if (rvmsLoaded) return Promise.resolve(true);
+    if (rvmsLoading) return rvmsLoading;
+    rvmsLoading = fetch('rvms.json?v=1', { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function (json) {
+        rvmsPlaces = (json.places || []).map(function (p) {
+          p.layer = 'rvms';
+          return p;
+        });
+        rvmsLoaded = true;
+        var cnt = $('cnt-rvms');
+        if (cnt) cnt.textContent = rvmsPlaces.length || '–';
+        if (state.layer === 'rvms') { render(); fitLayer(); }
+        return true;
+      })
+      .catch(function (e) {
+        rvmsLoading = null;
+        if (window.console && console.info) console.info('[지도] 무인회수기 데이터를 불러오지 못했습니다:', e.message);
+        return false;
+      });
+    return rvmsLoading;
   }
 
   function highlightInList(id) {
@@ -645,6 +701,8 @@
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    syncRvmsUI();
+    if (layer === 'rvms' && !rvmsLoaded) loadRvms();
     render();
     if (opts.fit !== false) fitLayer();
   }
@@ -983,6 +1041,8 @@
         render();
         map.invalidateSize();   // 화면 크기를 먼저 확정한 뒤 권역에 맞춥니다
         fitLayer();
+        loadRvms();             // 무인회수기 데이터는 미리 받아 두되, 탭을 누르기 전에는 핀·경고 띠를 그리지 않습니다
+        if (location.hash === '#rvms') setLayer('rvms');
       })
       .catch(function () {
         $('dataStatus').textContent = '데이터를 불러오지 못했습니다';
