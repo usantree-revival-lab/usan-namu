@@ -99,66 +99,6 @@
   "products": [
     {
       "is_partner": true,
-      "shop": "닥터하스킨",
-      "region": "대전·대덕",
-      "category": "생활·뷰티",
-      "name": "닥터하스킨 와이파인 클렌저 여성청결제 Y존케어",
-      "price": 29000,
-      "image_url": "https://shop-phinf.pstatic.net/20251211_95/1765435405528tYkfh_JPEG/2652188324091165_1005184469.jpg?type=o1000",
-      "product_url": "https://brand.naver.com/drhaskin/products/4320882923",
-      "channel": "네이버 브랜드스토어",
-      "note": "확인일 2026-12-20. 브랜드스토어 실시간 판매순 1위권. 자체몰(drhaskin.co.kr)에도 동일 제품 판매."
-    },
-    {
-      "is_partner": true,
-      "shop": "닥터하스킨",
-      "region": "대전·대덕",
-      "category": "생활·뷰티",
-      "name": "닥터하스킨 미라클아토 울트라 모이스처 크림(극윤)",
-      "price": 57000,
-      "image_url": "https://shop-phinf.pstatic.net/20260701_112/1782866881617uNiMx_JPEG/116874601589108858_398394886.jpg?type=o1000",
-      "product_url": "https://brand.naver.com/drhaskin/products/308001204",
-      "channel": "네이버 브랜드스토어",
-      "note": "확인일 2026-12-20. 브랜드스토어 판매순 상위(3위권). 미라클아토 대표 보습 크림 라인(80ml). 자체몰 판매가 57,000원."
-    },
-    {
-      "is_partner": true,
-      "shop": "닥터하스킨",
-      "region": "대전·대덕",
-      "category": "생활·뷰티",
-      "name": "닥터하스킨 미라클아토 더 순한 힐링밤 멀티밤",
-      "price": 29000,
-      "image_url": "https://shop-phinf.pstatic.net/20260820_200/1787212210919x9dDS_JPEG/121345106021684288_2026213145.jpg?type=o1000",
-      "product_url": "https://brand.naver.com/drhaskin/products/7497296338",
-      "channel": "네이버 브랜드스토어",
-      "note": "확인일 2026-12-20. 브랜드스토어 판매순 상위(4위권)."
-    },
-    {
-      "is_partner": true,
-      "shop": "닥터하스킨",
-      "region": "대전·대덕",
-      "category": "생활·뷰티",
-      "name": "성리[PICK] 다카포 타임리스 리프팅 크림",
-      "price": 77000,
-      "image_url": "https://shop-phinf.pstatic.net/20260810_72/1786345069803Xfp1M_JPEG/88289083593219827_2039456404.jpg?type=o1000",
-      "product_url": "https://brand.naver.com/drhaskin/products/13715444572",
-      "channel": "네이버 브랜드스토어",
-      "note": "확인일 2026-12-20. 정가 96,000원에서 19% 할인(77,000원). 브랜드스토어 상단 노출 상품."
-    },
-    {
-      "is_partner": true,
-      "shop": "닥터하스킨",
-      "region": "대전·대덕",
-      "category": "생활·뷰티",
-      "name": "성리[PICK] 다카포 타임리스 리프팅 앰플",
-      "price": 69000,
-      "image_url": "https://shop-phinf.pstatic.net/20260810_101/1786344326865cyITj_JPEG/120477261980278725_1539765336.jpg?type=o1000",
-      "product_url": "https://brand.naver.com/drhaskin/products/13715441370",
-      "channel": "네이버 브랜드스토어",
-      "note": "확인일 2026-12-20. 정가 87,000원에서 20% 할인(69,000원). 브랜드스토어 상단 노출 상품."
-    },
-    {
-      "is_partner": true,
       "shop": "에이트린",
       "region": "경기·광명",
       "category": "가방·잡화",
@@ -252,6 +192,66 @@
       "product_url": "https://smartstore.naver.com/neoljang/products/13912988319",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-20. 폐장난감 100% 재활용 플라스틱 판재(시트). 규격·옵션별 가격이 다를 수 있음 — 상세 페이지 기준 40,000원."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "닥터하스킨 와이파인 클렌저 여성청결제 Y존케어",
+      "price": 29000,
+      "image_url": "https://shop-phinf.pstatic.net/20251211_95/1765435405528tYkfh_JPEG/2652188324091165_1005184469.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/4320882923",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 브랜드스토어 실시간 판매순 1위권. 자체몰(drhaskin.co.kr)에도 동일 제품 판매."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "닥터하스킨 미라클아토 울트라 모이스처 크림(극윤)",
+      "price": 57000,
+      "image_url": "https://shop-phinf.pstatic.net/20260701_112/1782866881617uNiMx_JPEG/116874601589108858_398394886.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/308001204",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 브랜드스토어 판매순 상위(3위권). 미라클아토 대표 보습 크림 라인(80ml). 자체몰 판매가 57,000원."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "닥터하스킨 미라클아토 더 순한 힐링밤 멀티밤",
+      "price": 29000,
+      "image_url": "https://shop-phinf.pstatic.net/20260820_200/1787212210919x9dDS_JPEG/121345106021684288_2026213145.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/7497296338",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 브랜드스토어 판매순 상위(4위권)."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "성리[PICK] 다카포 타임리스 리프팅 크림",
+      "price": 77000,
+      "image_url": "https://shop-phinf.pstatic.net/20260810_72/1786345069803Xfp1M_JPEG/88289083593219827_2039456404.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/13715444572",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 정가 96,000원에서 19% 할인(77,000원). 브랜드스토어 상단 노출 상품."
+    },
+    {
+      "is_partner": true,
+      "shop": "닥터하스킨",
+      "region": "대전·대덕",
+      "category": "생활·뷰티",
+      "name": "성리[PICK] 다카포 타임리스 리프팅 앰플",
+      "price": 69000,
+      "image_url": "https://shop-phinf.pstatic.net/20260810_101/1786344326865cyITj_JPEG/120477261980278725_1539765336.jpg?type=o1000",
+      "product_url": "https://brand.naver.com/drhaskin/products/13715441370",
+      "channel": "네이버 브랜드스토어",
+      "note": "확인일 2026-12-20. 정가 87,000원에서 20% 할인(69,000원). 브랜드스토어 상단 노출 상품."
     },
     {
       "is_partner": true,

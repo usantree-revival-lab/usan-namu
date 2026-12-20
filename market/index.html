@@ -77,7 +77,7 @@ section[id]{scroll-margin-top:118px}
 
 /* 새로 합류한 곳 표시 — 합류한 날부터 7일만 보입니다 */
 .catrow{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-/* 가치상점 번호 — 함께한 순서(1호~10호) */
+/* 가치상점 번호 — 파트너 번호(1호~10호) */
 .no{
   padding:2px 8px;border-radius:99px;background:var(--green);color:#fff;
   font-size:9.5px;font-weight:900;letter-spacing:.02em;line-height:1.75;
@@ -99,9 +99,9 @@ section[id]{scroll-margin-top:118px}
   "name": "되살림 마켓 — 되살림과 연결된 가게·브랜드",
   "url": "https://usantree-revival-lab.github.io/usan-namu/market/",
   "itemListElement": [
-    { "@type": "ListItem", "position": 1, "name": "닥터하스킨 (미라클아토)", "url": "https://drhaskin.co.kr" },
-    { "@type": "ListItem", "position": 2, "name": "에이트린 (8reen)", "url": "https://8reen.com" },
-    { "@type": "ListItem", "position": 3, "name": "널장 (사단법인 트루)", "url": "http://www.tru.or.kr/" },
+    { "@type": "ListItem", "position": 1, "name": "에이트린 (8reen)", "url": "https://8reen.com" },
+    { "@type": "ListItem", "position": 2, "name": "널장 (사단법인 트루)", "url": "http://www.tru.or.kr/" },
+    { "@type": "ListItem", "position": 3, "name": "닥터하스킨 (미라클아토)", "url": "https://drhaskin.co.kr" },
     { "@type": "ListItem", "position": 4, "name": "캔차나유 (화양연화 치유팜)", "url": "https://blog.naver.com/cancar88" },
     { "@type": "ListItem", "position": 5, "name": "프리데코 (탄소중립 완산마을)", "url": "https://www.prideco.kr/" },
     { "@type": "ListItem", "position": 6, "name": "천년누리전주빵 (전주비빔빵)", "url": "https://smartstore.naver.com/1000nuri" },
@@ -152,7 +152,7 @@ section[id]{scroll-margin-top:118px}
     <div class="wrap">
       <div class="list-head">
         <h2 id="listTitle" class="kicker">가게·브랜드</h2>
-        <p class="list-hint">카드의 <b>1호~10호</b>는 되살림 마켓에 함께한 순서이고, <b>#태그</b>는 그 소비가 만드는 가치입니다. 5곳씩 페이지를 넘겨 보세요.</p>
+        <p class="list-hint">카드의 <b>1호~10호</b>는 되살림 마켓의 <b>파트너 번호</b>이고, <b>#태그</b>는 그 소비가 만드는 가치입니다. 5곳씩 페이지를 넘겨 보세요.</p>
       </div>
 
       <div class="tools">
@@ -170,36 +170,13 @@ section[id]{scroll-margin-top:118px}
            탭과 개수는 이 목록을 읽어 스크립트가 자동으로 만듭니다. -->
       <ul class="cards" id="cards">
 
-        <li class="card" data-purpose="living" data-cat="친환경 브랜드" id="brand-drhaskin">
-          <div class="card-top">
-            <figure class="card-ph">
-              <img src="../home/assets/market-1-drhaskin-th.jpg" alt="닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진" width="480" height="480" loading="lazy">
-            </figure>
-            <div class="card-id">
-              <div class="catrow"><span class="no">1호</span><span class="cat">친환경 브랜드</span></div>
-              <h3>닥터하스킨 <small>미라클아토</small></h3>
-              <p class="desc" data-more="직접 기른 허브와 허브 꽃수로 만든 극윤 크림과 힐링밤이 대표 제품입니다.">예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
-            </div>
-          </div>
-          <ul class="vtags" aria-label="이 소비가 만드는 가치">
-            <li>#유해성분ZERO</li>
-            <li>#자연유래바디케어</li>
-          </ul>
-          <div class="card-links">
-            <a class="link primary" href="https://drhaskin.co.kr" target="_blank" rel="noopener">공식몰 <span class="ar" aria-hidden="true">↗</span></a>
-            <a class="link" href="https://www.youtube.com/@%EB%8B%A5%ED%84%B0%ED%95%98%EC%8A%A4%ED%82%A8" target="_blank" rel="noopener">유튜브</a>
-            <button type="button" class="link comic-btn" data-comic="drhaskin" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
-            <a class="link press-btn" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02276326645649656" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📰</span> 관련 기사</a>
-          </div>
-        </li>
-
         <li class="card" data-purpose="living" data-cat="업사이클링" id="brand-8reen">
           <div class="card-top">
             <figure class="card-ph">
               <img src="../home/assets/market-2-8reen-th.jpg" alt="에이트린 업사이클 장우산 그린 제품 사진" width="480" height="480" loading="lazy">
             </figure>
             <div class="card-id">
-              <div class="catrow"><span class="no">2호</span><span class="cat">업사이클링</span></div>
+              <div class="catrow"><span class="no">1호</span><span class="cat">업사이클링</span></div>
               <h3>에이트린 <small>8reen</small></h3>
               <p class="desc" data-more="모든 부품을 재생 플라스틱으로 만들어 나사 없이 30초면 분리되고, 고장 난 부품만 갈아 끼울 수 있습니다.">부품을 줄인 업사이클 장우산을 만들고, 우산 만들기 체험과 강의를 합니다.</p>
             </div>
@@ -222,7 +199,7 @@ section[id]{scroll-margin-top:118px}
               <img src="../home/assets/market-3-neoljang-th.jpg" alt="사단법인 트루 장난감학교 쓸모 — 못 쓰게 된 장난감을 모아 놓은 모습" width="480" height="480" loading="lazy">
             </figure>
             <div class="card-id">
-              <div class="catrow"><span class="no">3호</span><span class="cat">업사이클링</span></div>
+              <div class="catrow"><span class="no">2호</span><span class="cat">업사이클링</span></div>
               <h3>널장 <small>사단법인 트루</small></h3>
               <p class="desc" data-more="‘널’은 감사패·가구·매장 집기로 쓰이고, 학교·기관으로 찾아가는 장난감 분해 수업도 합니다.">못 쓰게 된 장난감을 모아 분해하고, 창의교육과 재생 플라스틱 판재 ‘널’로 다시 만듭니다.</p>
             </div>
@@ -238,6 +215,29 @@ section[id]{scroll-margin-top:118px}
             <a class="link" href="https://www.facebook.com/toyrecycleunion/" target="_blank" rel="noopener">페이스북</a>
             <button type="button" class="link comic-btn" data-comic="neoljang" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
             <a class="link press-btn" href="https://www.fnnews.com/news/202507270621034446" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📰</span> 관련 기사</a>
+          </div>
+        </li>
+
+        <li class="card" data-purpose="living" data-cat="친환경 브랜드" id="brand-drhaskin">
+          <div class="card-top">
+            <figure class="card-ph">
+              <img src="../home/assets/market-1-drhaskin-th.jpg" alt="닥터하스킨 미라클아토 울트라 모이스처 크림 제품 사진" width="480" height="480" loading="lazy">
+            </figure>
+            <div class="card-id">
+              <div class="catrow"><span class="no">3호</span><span class="cat">친환경 브랜드</span></div>
+              <h3>닥터하스킨 <small>미라클아토</small></h3>
+              <p class="desc" data-more="직접 기른 허브와 허브 꽃수로 만든 극윤 크림과 힐링밤이 대표 제품입니다.">예민한 피부를 위한 보습 제품을 만드는 친환경 화장품 브랜드입니다.</p>
+            </div>
+          </div>
+          <ul class="vtags" aria-label="이 소비가 만드는 가치">
+            <li>#유해성분ZERO</li>
+            <li>#자연유래바디케어</li>
+          </ul>
+          <div class="card-links">
+            <a class="link primary" href="https://drhaskin.co.kr" target="_blank" rel="noopener">공식몰 <span class="ar" aria-hidden="true">↗</span></a>
+            <a class="link" href="https://www.youtube.com/@%EB%8B%A5%ED%84%B0%ED%95%98%EC%8A%A4%ED%82%A8" target="_blank" rel="noopener">유튜브</a>
+            <button type="button" class="link comic-btn" data-comic="drhaskin" aria-haspopup="dialog"><span class="e" aria-hidden="true">📖</span> 간단 소개 만화</button>
+            <a class="link press-btn" href="https://www.edaily.co.kr/News/Read?mediaCodeNo=257&amp;newsId=02276326645649656" target="_blank" rel="noopener"><span class="e" aria-hidden="true">📰</span> 관련 기사</a>
           </div>
         </li>
 
