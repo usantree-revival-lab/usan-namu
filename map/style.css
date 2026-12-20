@@ -381,12 +381,12 @@ a{color:var(--green-600)}
 
 @media (max-width:900px){
   .hero{padding:6px 10px}
-  .hero-in{flex-wrap:nowrap;align-items:center;gap:6px}
-  .brand{flex:1 1 auto;min-width:0}
+  .hero-in{flex-wrap:wrap;align-items:center;gap:6px}
+  .brand{flex:1 1 auto;min-width:140px}
   .brand h1{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;gap:4px}
   .tagline{font-size:10.5px;margin:2px 0 0;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .org{display:none}
-  .hero-side{display:flex;align-items:center;gap:4px;width:auto;flex:0 0 auto;margin-left:auto}
+  .hero-side{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:4px;width:auto;flex:0 1 auto;margin-left:auto}
   .btn-howto{padding:4px 7px;font-size:11px;border-radius:8px}
   .btn-request{padding:4px 8px;font-size:11px;border-radius:8px;white-space:nowrap;flex:0 0 auto}
   .tabs{padding:0 10px;gap:4px}
