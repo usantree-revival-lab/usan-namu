@@ -90,7 +90,7 @@
           </div>
           <div class="search">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.6-3.6"></path></svg>
-            <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="상품명·가게명·지역 검색" placeholder="상품명·가게명·지역으로 검색">
+            <input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="상품명·가게명·지역·키워드 검색" placeholder="검색 (예: 페트병, 우산, 전북…)">
             <button type="button" class="clear" id="qClear" aria-label="검색어 지우기">✕</button>
           </div>
         </div>
@@ -354,7 +354,8 @@
       if(state.cat !== '전체' && p.category !== state.cat) return false;
       if(state.region && !regionMatch(p.region, state.region)) return false;
       if(q){
-        var hay = (p.name + ' ' + p.shop + ' ' + p.region).toLowerCase();
+        var kw = Array.isArray(p.keywords) ? p.keywords.join(' ') : (p.keywords || '');
+        var hay = (p.name + ' ' + p.shop + ' ' + p.region + ' ' + kw).toLowerCase();
         if(hay.indexOf(q) === -1) return false;
       }
       return true;
@@ -531,7 +532,7 @@
           _soldout: isSoldout(p),
           name: p.name, shop: p.shop, region: p.region, category: p.category || '기타',
           price: p.price, image_url: p.image_url, product_url: p.product_url,
-          channel: p.channel, note: p.note,
+          channel: p.channel, note: p.note, keywords: p.keywords,
           _url: withUtm(p.product_url)
         };
       }).sort(function(a, b){

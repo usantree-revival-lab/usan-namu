@@ -7,7 +7,8 @@
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
     "updated_on": "2026-12-21",
-    "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지)."
+    "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지).",
+    "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21)."
   },
   "summary": {
     "checked_on": "2026-12-20",
@@ -559,6 +560,14 @@
       "region": "서울·마포",
       "category": "가방·잡화",
       "name": "[플리츠마마] 폴카도트 미니백 4colors",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 55000,
       "image_url": "https://shop-phinf.pstatic.net/20260318_60/1773827495104Ni6vB_JPEG/107960438211066087_727876740.jpg?type=o1000",
       "product_url": "https://brand.naver.com/pleatsmama/products/13259308605",
@@ -571,6 +580,14 @@
       "region": "서울·마포",
       "category": "가방·잡화",
       "name": "[플리츠마마] 뉴보우백팩 블랙",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 79000,
       "image_url": "https://shop-phinf.pstatic.net/20260114_205/1768364514695wCf7r_JPEG/102497431365378930_1046657805.jpg?type=o1000",
       "product_url": "https://brand.naver.com/pleatsmama/products/11618688114",
@@ -583,6 +600,14 @@
       "region": "서울·마포",
       "category": "가방·잡화",
       "name": "플리츠마마 숄더 니트 플리츠 백 가방 썬라이즈글리터블랙",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 60000,
       "image_url": "https://shop-phinf.pstatic.net/20250313_293/1741855151599b98UB_JPEG/28712004711432116_1075114080.jpg?type=o1000",
       "product_url": "https://brand.naver.com/pleatsmama/products/10190718519",
@@ -595,6 +620,14 @@
       "region": "서울·마포",
       "category": "가방·잡화",
       "name": "[플리츠마마] 나노백 세이지",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 39000,
       "image_url": "https://shop-phinf.pstatic.net/20240421_21/17136794960784LwBA_JPEG/64363978134492390_1391972382.jpg?type=o1000",
       "product_url": "https://brand.naver.com/pleatsmama/products/5705598155",
@@ -619,6 +652,14 @@
       "region": "서울·종로",
       "category": "생활·뷰티",
       "name": "(터치포굿) 약사여래 찜질핫팩 인형 _ PET 업사이클 인형 커들리에이드",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 26000,
       "image_url": "https://shop-phinf.pstatic.net/20250121_247/1737449155786Gz46j_JPEG/108825379400745_1172609492.jpg?type=o1000",
       "product_url": "https://smartstore.naver.com/touch4good/products/11383544467",
@@ -631,6 +672,14 @@
       "region": "서울·종로",
       "category": "생활·뷰티",
       "name": "(터치포굿) PET 업사이클 인형 커들리에이드(CUDDLY AID) 인형핫팩",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 23500,
       "image_url": "https://shop-phinf.pstatic.net/20241016_183/1729053029270zLiNY_JPEG/63185827363689496_1386807194.jpg?type=o1000",
       "product_url": "https://smartstore.naver.com/touch4good/products/10997940998",
@@ -751,6 +800,14 @@
       "region": "울산·남구",
       "category": "생활·뷰티",
       "name": "우시산 페트병 새활용 반코팅장갑",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 5000,
       "image_url": "https://shop-phinf.pstatic.net/20260428_251/1777364181364DG8vA_JPEG/49331671449704839_1843271582.jpg?type=o1000",
       "product_url": "https://smartstore.naver.com/usisan/products/13463297430",
@@ -763,6 +820,14 @@
       "region": "울산·남구",
       "category": "가방·잡화",
       "name": "우시산 페트병 새활용 고래별자리 우산",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
       "price": 28000,
       "image_url": "https://shop-phinf.pstatic.net/20210303_238/1614737257603AL99m_JPEG/15873091364798562_885479887.jpg?type=o1000",
       "product_url": "https://smartstore.naver.com/usisan/products/5429397917",
