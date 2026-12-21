@@ -238,6 +238,28 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media (min-width:960px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 
+/* 전체 탭 구역 머리글 — 📍 전북 지역 / 🌏 전국 가치 상품 */
+.sec-head{
+  grid-column:1 / -1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;
+  margin:8px 0 0;padding:11px 14px;border:1px solid var(--line);border-radius:14px;
+  letter-spacing:-.02em;line-height:1.3;
+}
+.sec-head:first-child{margin-top:0}
+.sec-head .sec-ic{font-size:15px;line-height:1}
+.sec-head .sec-t{font-size:14.5px;font-weight:800}
+.sec-head .sec-n{
+  display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+  font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;
+}
+.sec-head .sec-d{margin-left:auto;font-size:11.5px;font-weight:600}
+.sec-head.sec-local{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 8px 18px rgba(27,94,58,.16)}
+.sec-head.sec-local .sec-n{background:rgba(255,255,255,.16);color:#FFE08A}
+.sec-head.sec-local .sec-d{color:#CFE3D6}
+.sec-head.sec-nation{background:var(--tint);border-color:var(--line);color:var(--deep)}
+.sec-head.sec-nation .sec-n{background:var(--tint-2);color:var(--green)}
+.sec-head.sec-nation .sec-d{color:var(--faint)}
+@media (max-width:560px){.sec-head{padding:10px 12px}.sec-head .sec-d{display:none}}
+
 .card{
   display:flex;flex-direction:column;
   border:1px solid var(--line);border-radius:16px;background:var(--paper);overflow:hidden;
@@ -255,7 +277,7 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .card .body{display:flex;flex-direction:column;gap:3px;padding:10px 11px 11px;flex:1;min-width:0}
 @media (min-width:640px){.card .body{padding:12px 13px 13px}}
 .badges{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:2px}
-.b-region,.b-partner,.b-cat,.b-soldout{
+.b-region,.b-partner,.b-cat,.b-soldout,.b-local{
   display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:999px;
   font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;
 }
@@ -263,6 +285,10 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .b-cat{background:var(--tint);color:var(--dim)}
 .b-partner{background:var(--green);color:#fff}
 .b-soldout{background:var(--sold-bg);color:var(--sold)}
+/* 📍 전북 지역 — 따뜻한 포인트 배지(진한 호박색 글씨 + 크림빛 노란 바탕) */
+.b-local{background:#FFE9B8;color:#6B4000;border:1px solid #EEC572;font-weight:800;letter-spacing:-.02em}
+.card.is-local{border-color:#EBD7AB;background:linear-gradient(180deg,#FFFDF7 0%,var(--paper) 46%)}
+.card.is-local:hover{border-color:#DCC27F;box-shadow:0 10px 24px rgba(107,64,0,.10)}
 .card .shop{font-size:11.5px;font-weight:700;color:var(--dim);letter-spacing:-.01em;line-height:1.5}
 .card .name{
   font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.025em;

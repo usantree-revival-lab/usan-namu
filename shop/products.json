@@ -6,21 +6,24 @@
     "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일). 완주몰 상품은 상세 페이지 og:image를 그대로 씀.",
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
-    "updated_on": "2026-12-21",
+    "updated_on": "2026-12-22",
     "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지).",
-    "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21)."
+    "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21). 2026-12-22 신규 추가 중 페트병(PET) 새활용 상품 11개(컨티뉴 2·큐클리프 2·엘에이알 2·에코드림 리클 3·project 1907 2)에도 같은 keywords를 넣어 검색되게 함.",
+    "new_brands_note": "2026-12-22 사용자 승인으로 전국 업사이클링 브랜드 10곳(컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·에코드림 리클·project 1907·베이크솔) 신규 상품 28개와 전북 지역(퓨린 2·한그루 4·숲쟁이협동조합 1) 7개를 추가. 스티치 오브 스토리즈는 공식 플랫폼에 가격·이미지만 있고 구매 버튼 없이 견적·협찬 문의만 가능해 상품 추가 보류. 컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·project 1907·퓨린·한그루·숲쟁이협동조합은 2026-12-22 공식몰·스마트스토어·완주몰에서 판매 상태 확인, 품절이던 래코드 Airbag backpack(S)·Airbag Tote Bag, 오운유 프로텍트 써클 파우치(라이트 그린), LAR 얼스니트 씨블루·포레스트 아이보리, project 1907 Re-PET Apron_Half, 베이크솔 외 상품은 제외."
   },
   "summary": {
-    "checked_on": "2026-12-20",
-    "shops_total": 22,
-    "shops_with_products": 17,
+    "checked_on": "2026-12-22",
+    "shops_total": 35,
+    "shops_with_products": 30,
     "shops_no_channel": 5,
-    "products_total": 58,
+    "products_total": 93,
     "products_partner": 23,
-    "products_map": 38,
-    "image_url_filled": 58,
-    "price_filled": 58,
-    "product_url_filled": 58
+    "products_map": 66,
+    "image_url_filled": 93,
+    "price_filled": 93,
+    "product_url_filled": 93,
+    "products_local": 27,
+    "products_nation": 66
   },
   "by_shop": {
     "닥터하스킨": {
@@ -107,6 +110,71 @@
       "is_partner": false,
       "count": 1,
       "region": "전국"
+    },
+    "컨티뉴": {
+      "is_partner": false,
+      "count": 3,
+      "region": "경기·고양"
+    },
+    "큐클리프": {
+      "is_partner": false,
+      "count": 2,
+      "region": "서울·성동"
+    },
+    "래코드": {
+      "is_partner": false,
+      "count": 4,
+      "region": "서울·강남"
+    },
+    "오운유": {
+      "is_partner": false,
+      "count": 3,
+      "region": "서울·중구"
+    },
+    "노플라스틱선데이": {
+      "is_partner": false,
+      "count": 3,
+      "region": "서울·성동"
+    },
+    "오버랩": {
+      "is_partner": false,
+      "count": 3,
+      "region": "경기·구리"
+    },
+    "엘에이알": {
+      "is_partner": false,
+      "count": 3,
+      "region": "서울·양천"
+    },
+    "에코드림 리클": {
+      "is_partner": false,
+      "count": 3,
+      "region": "전남·광양"
+    },
+    "project 1907": {
+      "is_partner": false,
+      "count": 3,
+      "region": "서울·영등포"
+    },
+    "베이크솔": {
+      "is_partner": false,
+      "count": 1,
+      "region": "부산·사상"
+    },
+    "퓨린": {
+      "is_partner": false,
+      "count": 2,
+      "region": "전북·전주"
+    },
+    "한그루": {
+      "is_partner": false,
+      "count": 4,
+      "region": "전북·완주"
+    },
+    "숲쟁이협동조합": {
+      "is_partner": false,
+      "count": 1,
+      "region": "전북·완주"
     }
   },
   "products": [
@@ -492,7 +560,7 @@
       "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000922/image/detail/1000000922_detail_080.jpg",
       "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000922",
       "channel": "완주몰",
-      "note": "확인일 2026-12-20. 정가 150,000원에서 연말 할인 30%(105,000원, 2026-12-30까지). 완주군 공식 온라인몰 완주몰. 배송비 20,000원 이상 무료(미만 3,000원). 재질 데님·가죽(일부)."
+      "note": "확인일 2026-12-22. (완주몰 가격·판매 상태 재확인) 정가 150,000원에서 연말 할인 30%(105,000원, 2026-12-30까지). 완주군 공식 온라인몰 완주몰. 배송비 20,000원 이상 무료(미만 3,000원). 재질 데님·가죽(일부)."
     },
     {
       "is_partner": false,
@@ -869,6 +937,532 @@
       "product_url": "https://smartstore.naver.com/bstore00/products/8468975282",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-20. 재단법인 아름다운가게 본사 운영 온라인 공식스토어(지도상 전주·군산·익산 지점 판매처는 아님). 평점 4.95·리뷰 123. 배송비 2,500원 별도."
+    },
+    {
+      "is_partner": false,
+      "shop": "컨티뉴",
+      "region": "경기·고양",
+      "category": "가방·잡화",
+      "name": "리사이클 브리프케이스 [블랙]",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 259000,
+      "image_url": "https://cafe24img.poxo.com/continew675/web/product/big/202210/74a36d690ddf47ba771074080cdefb11.jpg",
+      "product_url": "https://wecontinew.co.kr/product/detail.html?product_no=821",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 자동차에서 수거한 시트가죽·에어백·안전벨트 스트랩과 폐페트병 업사이클 원단으로 만든 브리프케이스(17인치 노트북 수납). 판매중. 컨티뉴(㈜모어댄) 공식몰."
+    },
+    {
+      "is_partner": false,
+      "shop": "컨티뉴",
+      "region": "경기·고양",
+      "category": "의류·패션",
+      "name": "스니커즈 네오 NEO [블랙]",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 149000,
+      "image_url": "https://cafe24img.poxo.com/continew675/web/product/big/20200331/bcffa22bc08462f7474841673630c172.jpg",
+      "product_url": "https://wecontinew.co.kr/product/detail.html?product_no=430",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 자동차 시트 가죽과 페트병을 업사이클링한 가죽, 이태리 비브람(VIBRAM) 리사이클 아웃솔. 사이즈 220~290(10단위). 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "컨티뉴",
+      "region": "경기·고양",
+      "category": "가방·잡화",
+      "name": "뉴에어맨 짚 지갑 [스톤블랙,브라운]",
+      "price": 89000,
+      "image_url": "https://cafe24img.poxo.com/continew675/web/product/big/202308/a08b2f658c0aff1db942e30cda7aed4c.jpg",
+      "product_url": "https://wecontinew.co.kr/product/detail.html?product_no=731",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 소재 자동차 시트 가죽·리사이클 폴리. 색상 스톤블랙·브라운. 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "큐클리프",
+      "region": "서울·성동",
+      "category": "가방·잡화",
+      "name": "[Hidden Worker] Nurse Bag_BANNER (White)_01",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 49000,
+      "image_url": "https://contents.sixshop.com/uploadedFiles/117506/product/image_1750140366223.jpg",
+      "product_url": "https://www.cueclyp.com/product/00",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 고려대학교 현수막 재단(모듈형 현수막) + 써클립 원단(현수막 30%+재생 PET 70%)으로 만든 널스백. 크로스백·파우치 겸용 One&Only 업사이클링 상품. 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "큐클리프",
+      "region": "서울·성동",
+      "category": "가방·잡화",
+      "name": "75D 리사이클 3단우산 - Seagrass",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 59000,
+      "image_url": "https://contents.sixshop.com/uploadedFiles/117506/product/image_1607566888878.jpg",
+      "product_url": "https://www.cueclyp.com/product/C20CUMRE02MKF",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 폐페트병 재생 섬유로 짠 REGEN 원단(재생 PET 100%, OEKO-TEX 인증) 3단 우산. U자형 손잡이·우산 커버 동봉. 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "래코드",
+      "region": "서울·강남",
+      "category": "의류·패션",
+      "name": "[RE;CODE] MA-1 Sleeve Airbag Sweatshirt",
+      "price": 299000,
+      "image_url": "https://images.kolonmall.com/Prod_Img/RC/2026/LS1/RJTAS26601IVX_LS1.jpg",
+      "product_url": "https://www.re-code.co.kr/Product/RJTAS26601IVX",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 폐차 에어백 원단으로 만든 MA-1 소매 맨투맨(아이보리). 판매중. 코오롱FnC 래코드 공식몰."
+    },
+    {
+      "is_partner": false,
+      "shop": "래코드",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "(RE;CODE x Do Ho Suh) Wrinkled Inside-Out Shoulder Bag",
+      "price": 69000,
+      "image_url": "https://images.kolonmall.com/Prod_Img/RC/2026/LS20/RYBAX26131IVX_LS20.jpg",
+      "product_url": "https://www.re-code.co.kr/Product/RYBAX26131IVX",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 에어백 원단 숄더백(아이보리). 서도호 작가 협업 캡슐 컬렉션, '마지막 수량 입고' 표시. 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "래코드",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "[RE;CODE] Airbag Card Pouch",
+      "price": 29000,
+      "image_url": "https://images.kolonmall.com/Prod_Img/RC/2026/LS1/RYBAX26823IVX_LS1.jpg",
+      "product_url": "https://www.re-code.co.kr/Product/RYBAX26823IVX",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 염색하지 않은 생지 상태의 에어백 원단으로 만든 미니 카드 파우치(아이보리). 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "래코드",
+      "region": "서울·강남",
+      "category": "가방·잡화",
+      "name": "[RE;CODE] Airbag Travel Pouch",
+      "price": 39000,
+      "image_url": "https://images.kolonmall.com/Prod_Img/RC/2026/LS15/RYBAX26824IVX_LS15.jpg",
+      "product_url": "https://www.re-code.co.kr/Product/RYBAX26824IVX",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 생지 에어백 원단 트래블 파우치(아이보리), 투웨이 지퍼. 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "오운유",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "프로텍트 노트북 파우치 (베이지)",
+      "price": 39000,
+      "image_url": "https://m.ownushop.co.kr/web/product/big/202404/3d1aa08e83fa484bbc9884bc18556efc.jpg",
+      "product_url": "https://ownushop.co.kr/product/detail.html?product_no=591",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 버려지는 소방 방화복 원단을 업사이클링한 노트북 파우치. 아라미드 원단으로 방수·스크래치에 강함. 판매중. 배송비 3,000원."
+    },
+    {
+      "is_partner": false,
+      "shop": "오운유",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "프로텍트 쇼퍼백 (카키)",
+      "price": 29000,
+      "image_url": "https://m.ownushop.co.kr/web/product/big/202611/3cd7b4c797de90b52d0ecf8fd8e8ba57.png",
+      "product_url": "https://ownushop.co.kr/product/detail.html?product_no=797",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 군용 방독면 보호 후드 원단을 업사이클링한 쇼퍼백. 판매중. 배송비 3,000원."
+    },
+    {
+      "is_partner": false,
+      "shop": "오운유",
+      "region": "서울·중구",
+      "category": "가방·잡화",
+      "name": "써클 파우치",
+      "price": 21000,
+      "image_url": "https://m.ownushop.co.kr/web/product/big/202507/50fd812f581a1521ff16a8f2f7ff1e93.jpg",
+      "product_url": "https://ownushop.co.kr/product/detail.html?product_no=553",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 폐기 예정 방화복 특수 원단·폐페트병 재활용 원단·재생 데님 등 업사이클 원단으로 제작하는 써클 파우치. 판매중. 배송비 3,000원."
+    },
+    {
+      "is_partner": false,
+      "shop": "노플라스틱선데이",
+      "region": "서울·성동",
+      "category": "가방·잡화",
+      "name": "주렁주렁 별 키링",
+      "keywords": [
+        "재활용 플라스틱",
+        "폐플라스틱",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 18900,
+      "image_url": "https://noplasticsunday.com/web/product/big/202609/b4d17cbb731953f045fc02f6caa95972.png",
+      "product_url": "https://noplasticsunday.com/product/%EC%A3%BC%EB%A0%81%EC%A3%BC%EB%A0%81-%EB%B3%84-%ED%82%A4%EB%A7%81/292/",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 정가 21,000원 → 10% 할인 18,900원. 재활용 플라스틱(Made From Recycled Plastic·Made in Korea). 80×160mm. 판매중(함께 구매하는 부착 고리 옵션만 품절). 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "노플라스틱선데이",
+      "region": "서울·성동",
+      "category": "가방·잡화",
+      "name": "[KBO] NFC 태그미 럭키 야구 키링 시즌 3",
+      "keywords": [
+        "재활용 플라스틱",
+        "폐플라스틱",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 10800,
+      "image_url": "https://noplasticsunday.com/web/product/big/202608/d0c021f651777cbf0ff46add2aa97e5a.png",
+      "product_url": "https://noplasticsunday.com/product/kbo-nfc-%ED%83%9C%EA%B7%B8%EB%AF%B8-%EB%9F%AD%ED%82%A4-%EC%95%BC%EA%B5%AC-%ED%82%A4%EB%A7%81-%EC%8B%9C%EC%A6%8C-3/270/",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 정가 18,000원 → 40% 할인 10,800원. 2026 KBO 공식 굿즈, 재활용 플라스틱으로 만든 NFC 럭키 야구 키링. 판매중. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "노플라스틱선데이",
+      "region": "서울·성동",
+      "category": "가방·잡화",
+      "name": "별 키링",
+      "keywords": [
+        "재활용 플라스틱",
+        "폐플라스틱",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 8000,
+      "image_url": "https://noplasticsunday.com/web/product/big/202604/ce67a77c8ac8875b36c56f6f6ece5f70.png",
+      "product_url": "https://noplasticsunday.com/product/%EB%B3%84-%ED%82%A4%EB%A7%81/193/",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 재활용 플라스틱(Made From Recycled Plastic·Made in Korea), 45×100mm. 판매중. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "오버랩",
+      "region": "경기·구리",
+      "category": "가방·잡화",
+      "name": "OVPR-102 / 스탠다드 사코슈백 블랙",
+      "price": 39000,
+      "image_url": "https://www.overlab.kr/web/product/big/202509/a9b2a9b428c13bad3b0a9dfb22360ee7.jpg",
+      "product_url": "https://www.overlab.kr/product/detail.html?product_no=21",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 수명 다한 패러글라이더 캐노피·산줄을 업사이클링한 시그니처 사코슈백. 판매중. 오버랩(㈜오버랩웍스, 사업자 주소 서울 구로) 공식몰. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "오버랩",
+      "region": "경기·구리",
+      "category": "가방·잡화",
+      "name": "OVPR-112 / 패러우산 블랙",
+      "price": 29900,
+      "image_url": "https://www.overlab.kr/web/product/big/202604/d6d876e1cee20fe77bef61657d7c2c69.jpg",
+      "product_url": "https://www.overlab.kr/product/detail.html?product_no=29",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 패러글라이더 생산과정에서 나온 재고 원단을 활용한 우산. UV차단 우양산 겸용. 판매중(블랙·라임·오렌지 3색). 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "오버랩",
+      "region": "경기·구리",
+      "category": "가방·잡화",
+      "name": "OVPR-104 / 수납 월렛 블랙",
+      "price": 16500,
+      "image_url": "https://www.overlab.kr/web/product/big/202509/36cdfabd84a7413d6863f4cca5e3922b.jpg",
+      "product_url": "https://www.overlab.kr/product/detail.html?product_no=36",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 수명 다한 패러글라이더 캐노피를 업사이클링한 수납 월렛. 판매중. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "엘에이알",
+      "region": "서울·양천",
+      "category": "의류·패션",
+      "name": "엘에이알 친환경 스니커즈 얼스 3.0 [다크 그레이] (굽 3.5cm)",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 129000,
+      "image_url": "https://lookaround.life/web/product/big/202610/d3a5100c2dd9fc5639bf18beecc6c626.jpg",
+      "product_url": "https://lookaround.life/product/detail.html?product_no=451",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. GRS 인증 리사이클 레더 + 페트병 3개를 재활용한 재생폴리에스터 + 대나무 원사·피마자 오일 인솔 + 생분해 촉진 아웃솔. 치수 230~280mm. 판매중(무료배송)."
+    },
+    {
+      "is_partner": false,
+      "shop": "엘에이알",
+      "region": "서울·양천",
+      "category": "의류·패션",
+      "name": "엘에이알 친환경 스니커즈 포레스트 3.0 [올블랙] (굽 4.5cm)",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 139000,
+      "image_url": "https://lookaround.life/web/product/big/202610/4e2a5326f8374878eeab4261036d6a7e.png",
+      "product_url": "https://lookaround.life/product/detail.html?product_no=259",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 페트병 10개를 재활용한 재생폴리에스터 + GRS 인증 리사이클 레더 + 대나무 원사·피마자 오일 인솔 + 과테말라 천연 고무 아웃솔. 판매중(무료배송)."
+    },
+    {
+      "is_partner": false,
+      "shop": "엘에이알",
+      "region": "서울·양천",
+      "category": "가방·잡화",
+      "name": "시그니처 리사이클 나일론 스퀘어백 2.0 [네이비]",
+      "price": 89000,
+      "image_url": "https://lookaround.life/web/product/big/202604/484104fc2b5afe5120823e570a24bf3f.jpg",
+      "product_url": "https://lookaround.life/product/detail.html?product_no=436",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 재생 나일론 100%, 발수 코팅 원단(생활 방수). 판매중."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코드림 리클",
+      "region": "전남·광양",
+      "category": "의류·패션",
+      "name": "[RC-061891] 페트병 업사이클링 리클 남녀공용 반팔 티셔츠 (독도/고래/파도/소록도/심플)",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 19800,
+      "image_url": "https://godomall.speedycdn.net/4259d5c5f4095e7abae064ef8775c92b/goods/1000000020/image/detail/1000000020_detail_077.jpg",
+      "product_url": "http://edstory.co.kr/goods/goods_view.php?goodsNo=1000000020",
+      "channel": "공식몰(이담스토리)",
+      "note": "확인일 2026-12-22. 정가 22,800원 → 19,800원. 폐페트병 100% 재생 폴리에스터 반팔 티셔츠(독도·고래·파도·소록도·심플). 일부 사이즈 품절, 다수 옵션 재고 있음. 배송비 3,000원(3만원 이상 무료). 에코드림 자사몰 이담스토리 판매."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코드림 리클",
+      "region": "전남·광양",
+      "category": "의류·패션",
+      "name": "[RC-071693] 페트병 업사이클링 리클 남녀공용 카라 티셔츠",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 39600,
+      "image_url": "https://godomall.speedycdn.net/4259d5c5f4095e7abae064ef8775c92b/goods/1000000049/image/detail/1000000049_detail_040.jpg",
+      "product_url": "http://edstory.co.kr/goods/goods_view.php?goodsNo=1000000049",
+      "channel": "공식몰(이담스토리)",
+      "note": "확인일 2026-12-22. 정가 46,900원 → 39,600원. 폐페트병 재생 폴리에스터 카라 티셔츠(블랙·네이비·퍼플). 판매중. 배송비 무료."
+    },
+    {
+      "is_partner": false,
+      "shop": "에코드림 리클",
+      "region": "전남·광양",
+      "category": "의류·패션",
+      "name": "[RC-031055] 페트병 업사이클링 리클 남녀공용 후드 티셔츠",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 38500,
+      "image_url": "https://godomall.speedycdn.net/4259d5c5f4095e7abae064ef8775c92b/goods/1000000211/image/detail/1000000211_detail_20.jpg",
+      "product_url": "http://edstory.co.kr/goods/goods_view.php?goodsNo=1000000211",
+      "channel": "공식몰(이담스토리)",
+      "note": "확인일 2026-12-22. 정가 55,000원 → 38,500원. 폐페트병 재생 폴리에스터 후드 티셔츠(XS~XL). 판매중. 배송비 무료."
+    },
+    {
+      "is_partner": false,
+      "shop": "project 1907",
+      "region": "서울·영등포",
+      "category": "가방·잡화",
+      "name": "[PARAGLIDER] Hip Sack",
+      "price": 48000,
+      "image_url": "https://m.project1907.com/web/product/big/202102/e09d728fc6cc642bfe1574cfe19ff831.jpg",
+      "product_url": "https://project1907.com/product/detail.html?product_no=39",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 패러글라이더 원단을 업사이클링한 힙색(yellow green·orange). 판매중. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "project 1907",
+      "region": "서울·영등포",
+      "category": "가방·잡화",
+      "name": "[1만개 누적💡] [PLASTIC] 3단 우산",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 27000,
+      "image_url": "https://m.project1907.com/web/product/big/202301/6677f06fc57533c2206b0125a40dc71a.jpg",
+      "product_url": "https://project1907.com/product/detail.html?product_no=258",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 국내에서 수거한 폐페트병으로 만든 3단 우산(작업한 영문 표기: made from domestic plastic bottles). yellow·red·navy·black. 판매중. 29CM에서는 18,750원 할인 판매 확인. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "project 1907",
+      "region": "서울·영등포",
+      "category": "가방·잡화",
+      "name": "[1만개 누적💡] [PLASTIC] Round Pouch",
+      "keywords": [
+        "페트병",
+        "폐페트병",
+        "PET",
+        "새활용",
+        "업사이클링",
+        "리사이클"
+      ],
+      "price": 15000,
+      "image_url": "https://m.project1907.com/web/product/big/202403/9a49c871f8cf53bcbff911f88b31752d.jpg",
+      "product_url": "https://project1907.com/product/detail.html?product_no=50",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 국내에서 수거한 폐페트병으로 만든 라운드 파우치(6색). 판매중. 배송비 3,000원(5만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "베이크솔",
+      "region": "부산·사상",
+      "category": "의류·패션",
+      "name": "영웅스니커즈(폐소방호스 스니커즈)",
+      "price": 198000,
+      "image_url": "https://bakesole.com/web/product/big/202512/9ab41dbd98f9c2a6f0864d75674e7957.png",
+      "product_url": "https://bakesole.com/product/detail.html?product_no=125&cate_no=50&display_group=1",
+      "channel": "공식몰",
+      "note": "확인일 2026-12-22. 소방관과 함께한 폐소방호스로 만든 히어로 스니커즈(그레이 230~290). 판매중. 배송비 3,500원(5만원 이상 무료). 베이크솔(㈜월간슈즈) 공식몰."
+    },
+    {
+      "is_partner": false,
+      "shop": "퓨린",
+      "region": "전북·전주",
+      "category": "생활·뷰티",
+      "name": "퓨린 친환경 실리콘 세탁볼 먼지 오염 미세플라스틱 제거 드럼 통돌이 세탁기 런드리볼",
+      "price": 18000,
+      "image_url": "https://shop-phinf.pstatic.net/20260629_261/1782705974201bc5fO_JPEG/3897389701183793_1124494725.jpg?type=o1000",
+      "product_url": "https://smartstore.naver.com/pureen_market/products/13614844747",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-22. 미세플라스틱 저감 세탁볼(외부·내부 볼 모두 100% 실리콘), 특허 제10-2954533호. 드럼·통돌이 겸용, 1일 1세탁 기준 3개월 사용 권장. 평점 4.91·리뷰 11. 무료배송. 퓨린 공식 스마트스토어(판매자 퓨린, 대표 이기영)."
+    },
+    {
+      "is_partner": false,
+      "shop": "퓨린",
+      "region": "전북·전주",
+      "category": "생활·뷰티",
+      "name": "퓨린 친환경 천연 수세미 미세플라스틱 제로 식물성 나무 추출 셀룰로오스 100% 천연소재 자연 생분해",
+      "price": 3000,
+      "image_url": "https://shop-phinf.pstatic.net/20261015_125/1792040143281v4xlD_PNG/38785148567717670_247454146.png?type=o1000",
+      "product_url": "https://smartstore.naver.com/pureen_market/products/13785991917",
+      "channel": "네이버 스마트스토어",
+      "note": "확인일 2026-12-22. 식물성 나무에서 추출한 셀룰로오스 100% 천연 수세미(자연 생분해·다회용·국산). 평점 5.0·리뷰 1. 배송비 3,000원. 퓨린 공식 스마트스토어."
+    },
+    {
+      "is_partner": false,
+      "shop": "한그루",
+      "region": "전북·완주",
+      "category": "생활·뷰티",
+      "name": "한그루 편백나무 주걱",
+      "price": 6600,
+      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000144/image/detail/1000000144_detail_092.jpg",
+      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000144",
+      "channel": "완주몰",
+      "note": "확인일 2026-12-22. 코팅 등 인공적인 후가공을 하지 않은 편백나무 100% 수제 주걱(약 22cm). 완주 용진 한그루영농조합 제작. 판매중. 배송비 3,000원(2만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "한그루",
+      "region": "전북·완주",
+      "category": "생활·뷰티",
+      "name": "한그루 편백나무 뒤집개",
+      "price": 7200,
+      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000145/image/detail/1000000145_detail_075.jpg",
+      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000145",
+      "channel": "완주몰",
+      "note": "확인일 2026-12-22. 무도장 편백나무 100% 수제 뒤집개(약 40cm). 판매중. 배송비 3,000원(2만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "한그루",
+      "region": "전북·완주",
+      "category": "생활·뷰티",
+      "name": "한그루 편백나무 베개볼 1.3kg",
+      "price": 16000,
+      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000143/image/detail/1000000143_detail_065.jpg",
+      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000143",
+      "channel": "완주몰",
+      "note": "확인일 2026-12-22. 무도장 편백나무 100% 베개 속 충전재(베개볼) 1.3kg. 판매중. 배송비 3,000원(2만원 이상 무료)."
+    },
+    {
+      "is_partner": false,
+      "shop": "한그루",
+      "region": "전북·완주",
+      "category": "생활·뷰티",
+      "name": "한그루 편백나무 보조 경침 (30*12*6)",
+      "price": 23000,
+      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000142/image/detail/1000000142_detail_090.jpg",
+      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000142",
+      "channel": "완주몰",
+      "note": "확인일 2026-12-22. 무도장 편백나무 100% 원목 경침(약 30cm). 판매중. 배송비 무료(2만원 이상)."
+    },
+    {
+      "is_partner": false,
+      "shop": "숲쟁이협동조합",
+      "region": "전북·완주",
+      "category": "생활·뷰티",
+      "name": "숲쟁이 협동조합 피톤치드 꽃잠베개",
+      "price": 30000,
+      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000544/image/detail/1000000544_detail_52.jpg",
+      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000544",
+      "channel": "완주몰",
+      "note": "확인일 2026-12-22. 겉지·속지 면 100% + 국산 편백 큐브 1.0kg 충전재. 주문 후 맞춤 제작(기본 2~3일, 자수 5~7일). 판매중. 배송비 무료."
     }
   ],
   "no_channel_partners": [
