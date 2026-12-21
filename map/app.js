@@ -1398,27 +1398,6 @@
     $('btnPanelClose').addEventListener('click', closePanel);
     $('panelGrab').addEventListener('click', closePanel);
 
-    /* 새 장소 4곳 추가 안내 팝업 */
-    var pop = $('updatePop');
-    var popKey = 'usan_map_notice_20261212_market';
-    if (pop) {
-      try {
-        if (!localStorage.getItem(popKey)) pop.hidden = false;
-      } catch (e) { pop.hidden = false; }
-      $('btnCloseUpdate').addEventListener('click', function () {
-        pop.hidden = true;
-        try { localStorage.setItem(popKey, '1'); } catch (e) {}
-      });
-      $('btnShowAdded').addEventListener('click', function () {
-        pop.hidden = true;
-        try { localStorage.setItem(popKey, '1'); } catch (e) {}
-        state.q = '';
-        if ($('search')) $('search').value = '';
-        if ($('clearSearch')) $('clearSearch').hidden = true;
-        setLayer('national');
-        if ($('btnResetFilter')) $('btnResetFilter').hidden = false;
-      });
-    }
     if ($('btnResetFilter')) {
       $('btnResetFilter').addEventListener('click', function () {
         $('btnResetFilter').hidden = true;
