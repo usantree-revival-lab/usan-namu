@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 </head>
 <body>
 
@@ -79,8 +79,16 @@
   <div class="chips" id="chips" role="group" aria-label="카테고리 필터" title="카테고리를 누르면 그 분류만 보입니다. 칩의 색 배지가 지도 핀의 색·아이콘과 같습니다."></div>
   <div class="meta-row">
     <span id="resultCount" class="result-count">불러오는 중 …</span>
-    <button type="button" id="btnFavCopy" class="btn btn-ghost btn-favcopy" hidden>📋 즐겨찾기 목록 복사</button>
-    <button type="button" id="btnList" class="btn btn-ghost only-mobile">목록 보기</button>
+    <div class="meta-btns">
+      <button type="button" id="btnLegend" class="btn btn-ghost btn-legend" aria-expanded="false" aria-controls="legendBox">🎨 아이콘 보기</button>
+      <button type="button" id="btnFavCopy" class="btn btn-ghost btn-favcopy" hidden>📋 즐겨찾기 목록 복사</button>
+      <button type="button" id="btnList" class="btn btn-ghost only-mobile">목록 보기</button>
+    </div>
+  </div>
+  <!-- 핀 모양(15종) 범례 — 기본은 접힘, '아이콘 보기'를 누르면 펼쳐집니다 -->
+  <div id="legendBox" class="legend-box" hidden>
+    <p class="legend-cap"><b>핀 모양 15종</b> · 색은 분류(위 칩과 같은 색), 모양은 무엇을 하는 곳인지, 숫자 원은 가까운 곳 묶음입니다. 확대하면 묶음이 저절로 풀립니다.</p>
+    <div id="legendGrid" class="legend-grid"></div>
   </div>
 
   <!-- 무인회수기 탭 전용: 전북 헌옷 수거·교환·기부 안내 (탭을 눌렀을 때만 표시) -->
@@ -238,7 +246,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
-<script src="app.js?v=49"></script>
+<script src="app.js?v=50"></script>
 <script data-goatcounter="https://usantree.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

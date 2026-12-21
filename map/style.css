@@ -135,12 +135,14 @@ a{color:var(--green-600)}
   min-height:42px;max-width:146px;
 }
 .region-select:focus{outline:none;border-color:var(--green-500);box-shadow:0 0 0 3px rgba(63,154,111,.16)}
-.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.chips{display:flex;gap:7px;flex-wrap:nowrap;overflow-x:auto;margin-top:9px;padding-bottom:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
 .chips[hidden]{display:none}
 .chip{
   border:1px solid var(--line);background:#fff;border-radius:999px;
   padding:6px 12px;font-size:13px;font-weight:600;color:var(--ink-2);
   display:inline-flex;align-items:center;gap:6px;transition:background .12s,border-color .12s;
+  flex:0 0 auto;
 }
 .chip .dot{width:9px;height:9px;border-radius:50%;background:#bbb;flex:0 0 auto}
 .chip .n{font-size:11.5px;color:var(--ink-3);font-weight:700}
@@ -152,11 +154,25 @@ a{color:var(--green-600)}
 .chip-fav.is-active .n{color:#6b5200}
 .chip:not(.is-active):hover{background:#f5f7f3}
 .meta-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;flex-wrap:wrap}
+.meta-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-left:auto}
 .result-count{font-size:12.5px;color:var(--ink-3);font-weight:600}
 .result-count.is-search{color:#0E4A31;font-weight:800;line-height:1.4}
 .btn-favcopy{font-size:12px;padding:6px 10px;border-radius:10px}
+.btn-legend{font-size:12px;padding:6px 10px;border-radius:10px}
+.btn-legend.is-on{background:#eef5ef;border-color:#C8DDD0;color:#0E4A31}
 .btn-favcopy[hidden]{display:none}
 .only-mobile{display:none}
+/* 핀 모양 범례 — 기본 접힘, '아이콘 보기'로 펼침 */
+.legend-box{margin-top:8px;border:1px solid var(--line);border-radius:12px;background:#fbfaf5;padding:8px 10px}
+.legend-box[hidden]{display:none}
+.legend-cap{margin:0 0 6px;font-size:11.5px;color:var(--ink-3);line-height:1.45}
+.legend-cap b{color:var(--green-800)}
+.legend-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:5px 10px;max-height:min(26dvh,190px);overflow-y:auto}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink-2);min-width:0;line-height:1.3}
+.legend-ic{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(20,40,30,.12);flex:0 0 auto}
+.legend-ic svg{width:12px;height:12px;fill:currentColor;display:block}
+.legend-cl{width:26px;height:26px;border-radius:50%;background:rgba(31,64,55,.92);color:#fff;font-weight:800;font-size:11px;display:inline-flex;align-items:center;justify-content:center;border:2px solid #fff;box-shadow:0 0 0 1px rgba(20,40,30,.12);flex:0 0 auto}
+.legend-item small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:600}
 
 /* ── 지도 + 목록 ─────────────────────── */
 .stage{
@@ -181,6 +197,21 @@ a{color:var(--green-600)}
 }
 .panel-head strong{font-size:14.5px;color:var(--green-800)}
 .list{list-style:none;margin:0;padding:6px 8px 24px;overflow-y:auto;flex:1 1 auto;min-height:0;scrollbar-width:thin}
+/* 목록 분류 그룹 — 머리글을 누르면 접기·펼치기 */
+.group{margin:0 0 4px}
+.group-head{
+  display:flex;width:100%;align-items:center;gap:8px;padding:7px 8px;border:0;
+  background:#f4f7f3;border-radius:10px;font-weight:800;font-size:12.5px;color:var(--green-800);
+  text-align:left;position:sticky;top:-6px;z-index:2;
+}
+.group-head:hover{background:#eaf1ec}
+.group-head .item-dot.badge-dot{margin-top:0}
+.group-name{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.group-n{font-size:11.5px;font-weight:800;color:var(--green-700);background:#e2ece5;border-radius:999px;padding:1px 7px}
+.group-chev{font-size:12px;color:var(--green-600);transition:transform .15s ease;flex:0 0 auto}
+.group.is-collapsed .group-chev{transform:rotate(-90deg)}
+.group-items{list-style:none;margin:2px 0 0;padding:0}
+.group.is-collapsed .group-items{display:none}
 .item{
   display:flex;gap:10px;padding:10px 10px;border-radius:12px;border:1px solid transparent;
   cursor:pointer;transition:background .12s,border-color .12s;
@@ -210,28 +241,33 @@ a{color:var(--green-600)}
 .item-fav:hover{color:#e8a000}
 .item-fav.is-on{color:#f0a500}
 
-/* 클러스터 */
+/* 클러스터 — 숫자만 크게(34px), 작은 묶음(1~4)은 작게(26px) */
 .marker-cluster{background:transparent}
 .marker-cluster div{
-  width:38px;height:38px;margin:0;border-radius:50%;
+  width:34px;height:34px;margin:0;border-radius:50%;
   background:rgba(31,64,55,.92);color:#fff;border:3px solid rgba(255,255,255,.92);
   font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 7px rgba(20,40,30,.35);
+  box-shadow:0 2px 7px rgba(20,40,30,.35);letter-spacing:-.02em;
 }
+.marker-cluster.mc-mini div{
+  width:26px;height:26px;font-size:11px;border-width:2px;background:rgba(31,64,55,.82);
+  box-shadow:0 1px 5px rgba(20,40,30,.3);
+}
+.marker-cluster.mc-lg div{font-size:11.5px}
 .marker-cluster span{line-height:1}
 .empty{padding:22px 16px;color:var(--ink-3);font-size:13.5px;text-align:center;line-height:1.7;margin:0}
 
 /* ── 지도 핀 (카테고리 색 원형 배지 + 흰색 실루엣 아이콘) ── */
 .pin-wrap{background:transparent;border:0;overflow:visible}
 .pin-b{
-  width:26px;height:26px;border-radius:50%;box-sizing:border-box;
+  width:22px;height:22px;border-radius:50%;box-sizing:border-box;
   border:2px solid #fff;color:#fff;
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 2px 5px rgba(20,40,30,.38),0 0 0 1px rgba(20,40,30,.10);
   transform:translate(var(--sx,0px),var(--sy,0px));
   transform-origin:50% 50%;transition:transform .12s ease,box-shadow .12s ease;
 }
-.pin-b svg{width:15px;height:15px;display:block;fill:currentColor}
+.pin-b svg{width:13px;height:13px;display:block;fill:currentColor}
 .pin-wrap:hover .pin-b{transform:translate(var(--sx,0px),var(--sy,0px)) scale(1.15)}
 .pin-wrap.is-open .pin-b{
   transform:translate(var(--sx,0px),var(--sy,0px)) scale(1.18);
@@ -435,7 +471,14 @@ a{color:var(--green-600)}
   .chips{flex-wrap:nowrap;overflow-x:auto;margin-top:5px;padding-bottom:2px;scrollbar-width:none}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;padding:4px 9px;font-size:11.5px}
-  .meta-row{margin-top:4px;font-size:11.5px}
+  .meta-row{margin-top:4px;font-size:11.5px;gap:4px}
+  .meta-btns{gap:4px}
+  .btn-legend{padding:4px 8px;font-size:11px;border-radius:8px}
+  .legend-box{padding:7px 8px;margin-top:5px}
+  .legend-cap{font-size:11px;margin-bottom:5px}
+  .legend-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;max-height:30dvh}
+  .legend-item{font-size:11.5px}
+  .group-head{padding:6px 8px;font-size:12px}
   .only-mobile{display:inline-flex;padding:4px 9px;font-size:11.5px}
   .stage{
     margin:6px 10px 4px;
