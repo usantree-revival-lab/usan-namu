@@ -128,6 +128,21 @@
 .alb-more{display:flex;justify-content:center;margin-top:22px}
 .alb-more .btn{height:44px;padding:0 18px;font-size:13.5px}
 
+/* ── 2026-12-23 머리말은 간결하게, 설명과 올리기 안내는 맨 아래로 ── */
+.phead.alb-phead{padding:12px 0 16px}
+@media (min-width:900px){.phead.alb-phead{padding:16px 0 24px}}
+.alb-phead h1{margin-top:8px;font-size:clamp(1.62rem,5.6vw,2.2rem);line-height:1.22}
+.alb-phead-sub{margin-top:6px;font-size:12.5px;font-weight:600;letter-spacing:-.005em;color:var(--dim)}
+@media (min-width:760px){.alb-phead-sub{font-size:13.5px}}
+
+.alb-guide{border-top:1px solid var(--line);padding:40px 0 46px}
+@media (min-width:900px){.alb-guide{padding:60px 0 68px}}
+.alb-guide .sec-tit{margin-bottom:0}
+.alb-guide .sec-tit h2 em{font-style:normal;color:var(--green)}
+.alb-guide .sec-tit p{max-width:40em;font-size:14.5px;line-height:1.8;color:var(--body)}
+.alb-guide .phead-facts{margin-top:18px}
+.alb-guide .phead-act{margin-top:20px}
+
 .lb-cap{color:#D6E6DC;font-size:13px;font-weight:700;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 <script type="application/ld+json">
@@ -208,22 +223,11 @@
 
 <main>
 
-<div class="phead">
+<div class="phead alb-phead">
   <div class="wrap">
     <nav class="pcrumbs" aria-label="지금 위치"><a href="../">되살림공유플랫폼</a><span class="sep" aria-hidden="true">/</span><b>홍보 자료실</b></nav>
-    <p class="phead-kick">되살림공유연구소 · 홍보 자료실</p>
-    <h1>되살림을 알리는 자료,<br>한곳에 <em>모았습니다</em></h1>
-    <p class="phead-lead">홍보 영상과 릴스, 주간 되살림 소식지, 4컷 만화와 설명서, 활동 사진까지 — 되살림공유연구소가 만든 홍보 자료를 한자리에 모았습니다. 그림을 누르면 크게 넘겨 보고, 영상 카드는 영상이나 안내 페이지로 이어집니다.</p>
-    <ul class="phead-facts">
-      <li><b data-fact="video">6</b>영상·릴스</li>
-      <li><b data-fact="news">6</b>소식지·카드뉴스</li>
-      <li><b data-fact="comic">10</b>만화·설명서</li>
-      <li><b data-fact="scene">7</b>활동 사진</li>
-    </ul>
-    <div class="phead-act">
-      <a class="btn btn-solid" href="../add/" target="_blank" rel="noopener">새 활동 사진·만화·영상 올리기 <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="../umbrella/#activity">우산나무 활동 자료 보기</a>
-    </div>
+    <h1>홍보 <em>자료실</em></h1>
+    <p class="alb-phead-sub">영상·릴스 · 소식지·카드뉴스 · 만화·설명서 · 활동 사진</p>
   </div>
 </div>
 
@@ -639,9 +643,6 @@
       </div>
 
     </div>
-    <div class="alb-more">
-      <a class="btn btn-line" href="../add/?t=scene" target="_blank" rel="noopener">새 활동 사진·만화·영상 올리기 <span class="ar" aria-hidden="true">→</span></a>
-    </div>
   </div>
 </section>
 
@@ -658,6 +659,28 @@
       <a class="pmore-a" href="../umbrella/"><span class="pmore-ico" aria-hidden="true">☂️</span><span class="pmore-t"><b>우산나무</b><span>공유우산 · 우산 수리</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a class="pmore-a" href="../../map/"><span class="pmore-ico" aria-hidden="true">🗺️</span><span class="pmore-t"><b>되살림순환지도</b><span>241곳 + 무인회수기 57곳</span></span><span class="ar" aria-hidden="true">→</span></a>
       <a class="pmore-a" href="../../shop/"><span class="pmore-ico" aria-hidden="true">🛍️</span><span class="pmore-t"><b>되살림 상점</b><span>30곳 · 93개 제품</span></span><span class="ar" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ── 홍보 자료실 안내 · 올리기 (맨 아래) ───── -->
+<section class="alb-sec paper alb-guide" id="guide" aria-labelledby="albGuideT">
+  <div class="wrap">
+    <div class="sec-tit">
+      <p class="kicker">되살림공유연구소 · 홍보 자료실</p>
+      <h2 id="albGuideT">되살림을 알리는 자료,<br>한곳에 <em>모았습니다</em></h2>
+      <p>홍보 영상과 릴스, 주간 되살림 소식지, 4컷 만화와 설명서, 활동 사진까지 — 되살림공유연구소가 만든 홍보 자료를 한자리에 모았습니다. 그림을 누르면 크게 넘겨 보고, 영상 카드는 영상이나 안내 페이지로 이어집니다.</p>
+    </div>
+    <ul class="phead-facts">
+      <li><b data-fact="video">6</b>영상·릴스</li>
+      <li><b data-fact="news">6</b>소식지·카드뉴스</li>
+      <li><b data-fact="comic">10</b>만화·설명서</li>
+      <li><b data-fact="scene">7</b>활동 사진</li>
+    </ul>
+    <div class="phead-act">
+      <a class="btn btn-solid" href="../add/" target="_blank" rel="noopener">새 활동 사진·만화·영상 올리기 <span class="ar" aria-hidden="true">→</span></a>
+      <a class="btn btn-line" href="../umbrella/#activity">우산나무 활동 자료 보기</a>
     </div>
   </div>
 </section>

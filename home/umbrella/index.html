@@ -29,6 +29,15 @@
 <style>
 /* 이 페이지에서만 쓰는 자리 */
 #p-umbrella{scroll-margin-top:96px}
+
+/* 2026-12-23 머리말은 간결하게, 설명·접수 버튼은 맨 아래로 */
+.phead.phead-compact{padding:12px 0 14px}
+@media (min-width:900px){.phead.phead-compact{padding:16px 0 22px}}
+.phead.phead-compact h1{margin-top:8px;font-size:clamp(1.62rem,5.6vw,2.2rem);line-height:1.24}
+.phead.phead-compact .ptoc{margin-top:14px}
+.um-guide-lead{margin-top:12px;max-width:40em;font-size:15px;line-height:1.8;color:var(--body)}
+.um-guide .phead-facts{margin-top:18px}
+.um-guide .phead-act{margin-top:20px}
 </style>
 <script type="application/ld+json">
 {
@@ -106,21 +115,11 @@
 
 <main>
 
-<div class="phead">
+<div class="phead phead-compact">
   <div class="wrap">
     <nav class="pcrumbs" aria-label="지금 위치"><a href="../">되살림공유플랫폼</a><span class="sep" aria-hidden="true">/</span><b>우산나무</b></nav>
     <p class="phead-kick">우산나무 · 공유우산</p>
     <h1>우산을 고치고,<br>동네가 함께 <em>씁니다</em></h1>
-    <p class="phead-lead">고장 난 우산을 고쳐 다시 쓰고, 동네 가게·학교·기관 네 곳에 두어 함께 빌려 씁니다. 대여는 무료이고, 우산 수리는 2,000원부터입니다.</p>
-    <ul class="phead-facts">
-      <li><b>4곳</b>공유우산 거점 (고산 3 · 봉동 1)</li>
-      <li><b>무료</b>대여·반납</li>
-      <li><b>2,000원~</b>우산 수리·수선</li>
-    </ul>
-    <div class="phead-act">
-      <a class="btn btn-solid" href="#partners">공유 거점 보기 <span class="ar" aria-hidden="true">→</span></a>
-      <a class="btn btn-line" href="http://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">우산 수리 접수</a>
-    </div>
     <nav class="ptoc" aria-label="이 페이지 목차">
       <a href="#p-umbrella">우산나무란</a>
       <a href="#comics">이용 방법 만화</a>
@@ -905,6 +904,25 @@
         <a class="pmore-a" href="../about/"><span class="pmore-ico" aria-hidden="true">🏛️</span><span class="pmore-t"><b>연구소 소개</b><span>활동 프로필 · 운영 원칙</span></span><span class="ar" aria-hidden="true">→</span></a>
         <a class="pmore-a" href="../../map/"><span class="pmore-ico" aria-hidden="true">🗺️</span><span class="pmore-t"><b>되살림순환지도</b><span>전북·전국 240곳</span></span><span class="ar" aria-hidden="true">→</span></a>
         <a class="pmore-a" href="../../market/"><span class="pmore-ico" aria-hidden="true">🛍️</span><span class="pmore-t"><b>되살림 가게 소개</b><span>협력 가게·브랜드 10곳</span></span><span class="ar" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ── 우산나무 안내 (맨 아래로 내린 설명·접수) ── -->
+  <section class="sec um-guide" id="um-guide" aria-labelledby="umGuideT">
+    <div class="wrap">
+      <p class="kicker">우산나무 · 공유우산</p>
+      <h2 id="umGuideT">우산나무 안내</h2>
+      <p class="um-guide-lead">고장 난 우산을 고쳐 다시 쓰고, 동네 가게·학교·기관 네 곳에 두어 함께 빌려 씁니다. 대여는 무료이고, 우산 수리는 2,000원부터입니다.</p>
+      <ul class="phead-facts">
+        <li><b>4곳</b>공유우산 거점 (고산 3 · 봉동 1)</li>
+        <li><b>무료</b>대여·반납</li>
+        <li><b>2,000원~</b>우산 수리·수선</li>
+      </ul>
+      <div class="phead-act">
+        <a class="btn btn-solid" href="#partners">공유 거점 보기 <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn btn-line" href="http://pf.kakao.com/_lpxlWn/chat" target="_blank" rel="noopener">우산 수리 접수</a>
       </div>
     </div>
   </section>

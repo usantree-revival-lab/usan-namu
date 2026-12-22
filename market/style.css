@@ -76,8 +76,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 }
 
 /* ── 머리말 ─────────────────────────── */
-.intro{padding:36px 0 22px;border-bottom:1px solid var(--line)}
-@media (min-width:760px){.intro{padding:50px 0 30px}}
+.intro{padding:22px 0 16px;border-bottom:1px solid var(--line)}
+@media (min-width:760px){.intro{padding:36px 0 24px}}
 .kicker{
   display:inline-block;margin-bottom:14px;
   font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--brand);
@@ -242,6 +242,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* ── 가게 소개 (목록 아래로 내린 설명) ──── */
 .about{padding:8px 0 6px}
+.about .lead{margin-top:4px;max-width:40em;font-size:14.5px;line-height:1.85;color:var(--body)}
+.about .lead b{color:var(--green);font-weight:800}
+.about .facts{margin-top:16px}
+.about .list-hint{margin-top:14px}
 .about-t{display:inline-block;margin-bottom:10px;font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--brand)}
 .about p{max-width:44em;font-size:13.5px;line-height:1.85;color:var(--dim)}
 .about p + p{margin-top:8px}

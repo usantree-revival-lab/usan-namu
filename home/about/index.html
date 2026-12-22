@@ -28,6 +28,14 @@
 <script src="../site.js?v=2" defer></script>
 <style>
 #about .vtags{margin:0 0 26px}
+
+/* 2026-12-23 머리말은 간결하게, 리드·요약은 맨 아래로 */
+.phead.phead-compact{padding:12px 0 14px}
+@media (min-width:900px){.phead.phead-compact{padding:16px 0 22px}}
+.phead.phead-compact h1{margin-top:8px;font-size:clamp(1.62rem,5.6vw,2.2rem);line-height:1.24}
+.phead.phead-compact .ptoc{margin-top:14px}
+.about-guide-lead{margin-top:12px;max-width:40em;font-size:15px;line-height:1.8;color:var(--body)}
+.about-guide .phead-facts{margin-top:18px}
 </style>
 <script type="application/ld+json">
 {
@@ -121,17 +129,11 @@
 
 <main>
 
-<div class="phead">
+<div class="phead phead-compact">
   <div class="wrap">
     <nav class="pcrumbs" aria-label="지금 위치"><a href="../">되살림공유플랫폼</a><span class="sep" aria-hidden="true">/</span><b>연구소 소개</b></nav>
     <p class="phead-kick">단체·플랫폼 소개</p>
     <h1>작은 수리에서 시작해,<br>지역이 함께 쓰는 <em>플랫폼</em></h1>
-    <p class="phead-lead">되살림공유연구소가 무엇을 하는 곳이고, 어떤 원칙으로 플랫폼을 운영하는지 한자리에 모았습니다.</p>
-    <ul class="phead-facts">
-      <li><b>비영리단체</b>고유번호 622-82-69955</li>
-      <li><b>240곳</b>되살림순환지도 (2026. 12.)</li>
-      <li><b>2024</b>고산고등학교 공유우산 시범 운영</li>
-    </ul>
     <nav class="ptoc" aria-label="이 페이지 목차">
       <a href="#about">단체 소개</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -309,6 +311,21 @@
         <a class="pmore-a" href="../../map/"><span class="pmore-ico" aria-hidden="true">🗺️</span><span class="pmore-t"><b>되살림순환지도</b><span>전북·전국 240곳</span></span><span class="ar" aria-hidden="true">→</span></a>
         <a class="pmore-a" href="../../market/"><span class="pmore-ico" aria-hidden="true">🛍️</span><span class="pmore-t"><b>되살림 가게 소개</b><span>협력 가게·브랜드 10곳</span></span><span class="ar" aria-hidden="true">→</span></a>
       </div>
+    </div>
+  </section>
+
+
+  <!-- ── 연구소 소개 안내 (맨 아래로 내린 리드·요약) ── -->
+  <section class="sec about-guide" id="about-guide" aria-labelledby="abGuideT">
+    <div class="wrap">
+      <p class="kicker">단체·플랫폼 소개</p>
+      <h2 id="abGuideT">연구소 소개 안내</h2>
+      <p class="about-guide-lead">되살림공유연구소가 무엇을 하는 곳이고, 어떤 원칙으로 플랫폼을 운영하는지 한자리에 모았습니다.</p>
+      <ul class="phead-facts">
+        <li><b>비영리단체</b>고유번호 622-82-69955</li>
+        <li><b>240곳</b>되살림순환지도 (2026. 12.)</li>
+        <li><b>2024</b>고산고등학교 공유우산 시범 운영</li>
+      </ul>
     </div>
   </section>
 

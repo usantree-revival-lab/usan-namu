@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -54,14 +54,6 @@
       <p class="kicker">되살림 상점 · REVIVAL SHOP</p>
       <h1>되살림 <em>상점</em></h1>
       <p class="sub">가치 있는 선물, 우리 지역에서 먼저 골라요</p>
-      <p class="lead">가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 각 구매 버튼을 누르면 공식 판매처로 바로 연결됩니다.</p>
-      <ul class="facts">
-        <li class="fact"><b id="factTotal">93</b>개 제품</li>
-        <li class="fact"><b id="factPartner">23</b>개 ★ 파트너</li>
-        <li class="fact">가게 <b id="factShops">30</b>곳</li>
-        <li class="fact">2026-12-22 조사 기준</li>
-      </ul>
-      <p class="intro-note">되살림공유연구소가 직접 파는 것이 아니라, 각 가게의 공식 판매처로 잇는 자리입니다. 가격·재고·배송 조건은 판매처에서 확인해 주세요.</p>
     </div>
   </section>
 
@@ -70,7 +62,6 @@
     <div class="wrap">
       <div class="list-head">
         <h2 id="listTitle">제품 골라보기</h2>
-        <p class="list-hint"><b>📍 전북 지역</b> 제품을 먼저, 그다음 전국 가치 상품을 보여 드립니다. 각 구역 안에서 <b>★ 파트너</b>·판매 중 제품을 먼저, 품절 상품은 맨 뒤에 표시합니다.</p>
       </div>
 
       <div class="filters">
@@ -132,6 +123,24 @@
         <ul class="nc-list" id="ncList">
           <li class="nc-card"><div class="nc-main"><p class="nc-memo">불러오는 중…</p></div></li>
         </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 상점 안내 (맨 아래로 내린 설명) ─── -->
+  <section class="shop-about" id="about" aria-labelledby="shopAboutT">
+    <div class="wrap">
+      <div class="shop-about-in">
+        <h2 id="shopAboutT">되살림 상점 안내</h2>
+        <p class="lead">가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 각 구매 버튼을 누르면 공식 판매처로 바로 연결됩니다.</p>
+        <ul class="facts">
+          <li class="fact"><b id="factTotal">93</b>개 제품</li>
+          <li class="fact"><b id="factPartner">23</b>개 ★ 파트너</li>
+          <li class="fact">가게 <b id="factShops">30</b>곳</li>
+          <li class="fact">2026-12-22 조사 기준</li>
+        </ul>
+        <p class="list-hint"><b>📍 전북 지역</b> 제품을 먼저, 그다음 전국 가치 상품을 보여 드립니다. 각 구역 안에서 <b>★ 파트너</b>·판매 중 제품을 먼저, 품절 상품은 맨 뒤에 표시합니다.</p>
+        <p class="intro-note">되살림공유연구소가 직접 파는 것이 아니라, 각 가게의 공식 판매처로 잇는 자리입니다. 가격·재고·배송 조건은 판매처에서 확인해 주세요.</p>
       </div>
     </div>
   </section>
