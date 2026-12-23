@@ -1887,3 +1887,19 @@ body.wk-open{overflow:hidden}
 .pwa-link[hidden]{display:none}
 .pwa-note{font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.38;color:#7B8F85;word-break:keep-all;margin-top:2px}
 .pwa-foot-note{font-size:11px;line-height:1.48;color:#7B8F85;letter-spacing:-.01em;word-break:keep-all;margin:4px 0 0;flex-basis:100%}
+
+/* ── 하단 안내 상자 (되살림 상점 안내 상자와 같은 결) ── */
+.notice-band{padding:0 0 46px}
+@media (min-width:900px){.notice-band{padding:0 0 64px}}
+.link-notice{
+  max-width:52em;padding:14px 16px;
+  border:1px solid #CBE3D6;border-left:4px solid var(--green);border-radius:12px;
+  background:var(--tint);
+}
+.link-notice p{margin:0}
+.link-notice .link-notice-t{
+  display:inline-block;margin-bottom:3px;
+  font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--green);
+}
+.link-notice p:not(.link-notice-t){font-size:13px;line-height:1.75;color:var(--body)}
+.link-notice a{color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}

@@ -364,6 +364,17 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .shop-about .facts{margin-top:14px}
 .shop-about .list-hint{margin-top:14px;max-width:46em}
 .shop-about .intro-note{margin-top:10px}
+.link-notice{
+  margin-top:18px;max-width:46em;padding:14px 16px;
+  border:1px solid #CBE3D6;border-left:4px solid var(--green);border-radius:12px;
+  background:var(--tint);
+}
+.link-notice-t{
+  display:inline-block;margin-bottom:3px;
+  font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--green);
+}
+.link-notice p{font-size:13px;line-height:1.75;color:var(--body)}
+.link-notice a{color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
 
 /* ── 푸터 ───────────────────────────── */
 .foot{margin-top:34px;border-top:1px solid var(--line);background:#fff;padding:24px 0 30px}
