@@ -550,7 +550,8 @@
 
   /* 구매 버튼 클릭 — GoatCounter에 클릭 이벤트를 남기되, 오류가 링크 이동을 막지 않게 감쌉니다.
      이벤트 이름: shop-click/<파트너|지도가게>/<가게>/<제품>
-     count()는 navigator.sendBeacon으로 보내므로 페이지를 기다리게 하지 않고, no_session으로 같은 사람이 여러 번 눌러도 매번 셉니다. */
+     count()는 navigator.sendBeacon으로 보내므로 페이지를 기다리게 하지 않습니다.
+     no_session은 쓰지 않아 GoatCounter 세션(같은 방문) 안에서는 같은 이벤트를 여러 번 눌러도 한 번만 집계됩니다. */
   function trackBuy(a){
     try{
       var shop = a.getAttribute('data-shop') || '';
@@ -560,8 +561,7 @@
         window.goatcounter.count({
           path: 'shop-click/' + group + '/' + gcSeg(shop) + '/' + gcSeg(name),
           title: name + ' — ' + shop + (group === '파트너' ? ' (파트너)' : ''),
-          event: true,
-          no_session: true
+          event: true
         });
       }
     }catch(err){ /* 기록 실패가 구매 링크 이동을 막지 않습니다 */ }
