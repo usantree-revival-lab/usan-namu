@@ -236,6 +236,14 @@
     return /품절\s*(표시|\()/.test(note);
   }
 
+  /* GoatCounter 클릭 이벤트 경로 조각 — '/'는 경로 구분자라 '·'로 바꿔 계층이 깨지지 않게 합니다. */
+  function gcSeg(s){
+    return String(s == null ? '' : s)
+      .replace(/\s*\/\s*/g, '·')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
   /* 구매 링크에 UTM 꼬리표를 안전하게 붙입니다. */
   function withUtm(u){
     var tail = 'utm_source=usannamu&utm_medium=referral&utm_campaign=revival_shop';
@@ -363,7 +371,7 @@
           '<span class="price">' + fmt(p.price) + '원</span>' +
           (p._soldout ? '<span class="b-soldout">품절</span>' : '') +
         '</div>' +
-        '<a class="buy" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '" aria-label="' + esc(p.name) + ' 구매하러 가기 (새 창)">구매하러 가기 <span class="ar" aria-hidden="true">↗</span></a>' +
+        '<a class="buy" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '"' + (p.is_partner ? ' data-partner="1"' : '') + ' aria-label="' + esc(p.name) + ' 구매하러 가기 (새 창)">구매하러 가기 <span class="ar" aria-hidden="true">↗</span></a>' +
       '</div>' +
     '</li>';
   }
@@ -540,21 +548,32 @@
     }
   }, true);
 
-  /* 구매 버튼 클릭 — GoatCounter에 클릭 이벤트를 남기되, 오류가 링크 이동을 막지 않게 감쌉니다. */
-  grid.addEventListener('click', function(e){
-    var a = e.target.closest ? e.target.closest('a.buy') : null;
-    if(!a) return;
+  /* 구매 버튼 클릭 — GoatCounter에 클릭 이벤트를 남기되, 오류가 링크 이동을 막지 않게 감쌉니다.
+     이벤트 이름: shop-click/<파트너|지도가게>/<가게>/<제품>
+     count()는 navigator.sendBeacon으로 보내므로 페이지를 기다리게 하지 않고, no_session으로 같은 사람이 여러 번 눌러도 매번 셉니다. */
+  function trackBuy(a){
     try{
       var shop = a.getAttribute('data-shop') || '';
       var name = a.getAttribute('data-name') || '';
+      var group = a.getAttribute('data-partner') === '1' ? '파트너' : '지도가게';
       if(window.goatcounter && typeof window.goatcounter.count === 'function'){
         window.goatcounter.count({
-          path: 'shop-click/' + shop + '/' + name,
-          title: name + ' — ' + shop,
-          event: true
+          path: 'shop-click/' + group + '/' + gcSeg(shop) + '/' + gcSeg(name),
+          title: name + ' — ' + shop + (group === '파트너' ? ' (파트너)' : ''),
+          event: true,
+          no_session: true
         });
       }
     }catch(err){ /* 기록 실패가 구매 링크 이동을 막지 않습니다 */ }
+  }
+  grid.addEventListener('click', function(e){
+    var a = e.target.closest ? e.target.closest('a.buy') : null;
+    if(a) trackBuy(a);
+  });
+  grid.addEventListener('auxclick', function(e){ /* 휠 클릭(새 탭)도 클릭으로 셉니다 */
+    if(e.button !== 1) return;
+    var a = e.target.closest ? e.target.closest('a.buy') : null;
+    if(a) trackBuy(a);
   });
 
   /* 데이터 불러오기 */
