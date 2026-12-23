@@ -6,23 +6,24 @@
     "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일). 완주몰 상품은 상세 페이지 og:image를 그대로 씀.",
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
-    "updated_on": "2026-12-22",
+    "updated_on": "2026-12-23",
+    "removal_note": "2026-12-23 사용자 요청(\"뀀 제품은 빼자\")으로 퀼트갤러리뀀 상품 1종(완주몰, goodsNo=1000000922) 삭제. by_shop에서도 퀼트갤러리뀀 제거(가게 35→34곳·제품 있는 가게 30→29곳·제품 93→92개·전북 27→26개). summary.products_map은 이전 값 66이 실제 비파트너 제품 수와 맞지 않아 실제 배열 기준으로 다시 셈(비파트너 69개 = 92−파트너 23).",
     "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지).",
     "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21). 2026-12-22 신규 추가 중 페트병(PET) 새활용 상품 11개(컨티뉴 2·큐클리프 2·엘에이알 2·에코드림 리클 3·project 1907 2)에도 같은 keywords를 넣어 검색되게 함.",
     "new_brands_note": "2026-12-22 사용자 승인으로 전국 업사이클링 브랜드 10곳(컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·에코드림 리클·project 1907·베이크솔) 신규 상품 28개와 전북 지역(퓨린 2·한그루 4·숲쟁이협동조합 1) 7개를 추가. 스티치 오브 스토리즈는 공식 플랫폼에 가격·이미지만 있고 구매 버튼 없이 견적·협찬 문의만 가능해 상품 추가 보류. 컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·project 1907·퓨린·한그루·숲쟁이협동조합은 2026-12-22 공식몰·스마트스토어·완주몰에서 판매 상태 확인, 품절이던 래코드 Airbag backpack(S)·Airbag Tote Bag, 오운유 프로텍트 써클 파우치(라이트 그린), LAR 얼스니트 씨블루·포레스트 아이보리, project 1907 Re-PET Apron_Half, 베이크솔 외 상품은 제외."
   },
   "summary": {
     "checked_on": "2026-12-22",
-    "shops_total": 35,
-    "shops_with_products": 30,
+    "shops_total": 34,
+    "shops_with_products": 29,
     "shops_no_channel": 5,
-    "products_total": 93,
+    "products_total": 92,
     "products_partner": 23,
-    "products_map": 66,
-    "image_url_filled": 93,
-    "price_filled": 93,
-    "product_url_filled": 93,
-    "products_local": 27,
+    "products_map": 69,
+    "image_url_filled": 92,
+    "price_filled": 92,
+    "product_url_filled": 92,
+    "products_local": 26,
     "products_nation": 66
   },
   "by_shop": {
@@ -65,11 +66,6 @@
       "is_partner": false,
       "count": 3,
       "region": "전북·익산"
-    },
-    "퀼트갤러리뀀": {
-      "is_partner": false,
-      "count": 1,
-      "region": "전북·완주"
     },
     "우드블럭": {
       "is_partner": false,
@@ -549,18 +545,6 @@
       "product_url": "https://smartstore.naver.com/sagac6538/products/6440664209",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-20. 배송비 3,200원 별도. 고무나무 퍼즐 모양 원목 티코스터 4개 1세트."
-    },
-    {
-      "is_partner": false,
-      "shop": "퀼트갤러리뀀",
-      "region": "전북·완주",
-      "category": "가방·잡화",
-      "name": "퀼트갤러리뀀 데님 업사이클 다용도 복조리백 벌룬미니백 텀블러백 에코백",
-      "price": 105000,
-      "image_url": "https://godomall-storage.cdn-nhncommerce.com/c085ad56a1023cfffdb82b1ec29b047d/goods/1000000922/image/detail/1000000922_detail_080.jpg",
-      "product_url": "https://m.wanjumall.com/goods/goods_view.php?goodsNo=1000000922",
-      "channel": "완주몰",
-      "note": "확인일 2026-12-22. (완주몰 가격·판매 상태 재확인) 정가 150,000원에서 연말 할인 30%(105,000원, 2026-12-30까지). 완주군 공식 온라인몰 완주몰. 배송비 20,000원 이상 무료(미만 3,000원). 재질 데님·가죽(일부)."
     },
     {
       "is_partner": false,
