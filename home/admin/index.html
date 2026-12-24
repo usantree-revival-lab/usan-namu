@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>운영자 바로가기 — 되살림공유플랫폼</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1B5E3A">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="../../icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root{
+    --deep:#1B5E3A;--deep2:#14492D;--ivory:#FAF6EE;--tint:#EAF3EA;
+    --line:#D7E6DC;--ink:#10261C;--body:#3C5247;--dim:#6C8177;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:var(--ivory);color:var(--body);
+    font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px;line-height:1.6;letter-spacing:-.012em;word-break:keep-all;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+
+  /* 머리글 — 진녹색 띠 */
+  .hero{
+    background:linear-gradient(160deg,#1B5E3A 0%,#14492D 100%);
+    color:#fff;padding:26px 20px 24px;
+  }
+  .hero-in{max-width:560px;margin:0 auto}
+  .hero-brand{display:flex;align-items:center;gap:9px}
+  .hero-brand img{width:34px;height:34px;padding:4px;display:block;background:#FDFBF6;border-radius:10px}
+  .hero-brand span{font-size:13px;font-weight:800;letter-spacing:-.01em;color:#D6ECDE}
+  .hero-kick{
+    display:inline-block;margin-top:18px;padding:3px 10px;border-radius:999px;
+    background:rgba(255,255,255,.14);color:#BFE3CC;
+    font-size:11px;font-weight:800;letter-spacing:.1em;
+  }
+  h1{margin:8px 0 0;font-size:26px;font-weight:800;letter-spacing:-.04em;line-height:1.25;color:#fff}
+  .hero p{margin:8px 0 0;font-size:13.5px;font-weight:600;line-height:1.6;color:rgba(255,255,255,.8)}
+
+  main{max-width:560px;margin:0 auto;padding:22px 16px calc(30px + env(safe-area-inset-bottom))}
+  section + section{margin-top:24px}
+  .sec-h{display:flex;align-items:center;gap:8px;margin:0 0 10px 2px}
+  .sec-h .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:24px;height:24px;padding:0 6px;border-radius:8px;
+    background:var(--tint);color:var(--deep);font-size:11px;font-weight:800;letter-spacing:.02em;
+  }
+  .sec-h h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--deep)}
+  .sec-h small{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:-.01em}
+
+  .cards{display:grid;gap:10px}
+  .card{
+    display:flex;align-items:center;gap:12px;min-height:62px;padding:13px 14px;
+    border:1.5px solid var(--line);border-radius:16px;background:#fff;
+    box-shadow:0 3px 10px rgba(27,94,58,.06);
+    transition:border-color .16s,box-shadow .16s,transform .1s;
+  }
+  .card:hover{border-color:#9CC8B0;box-shadow:0 6px 16px rgba(27,94,58,.12)}
+  .card:active{transform:translateY(1px)}
+  .card:focus-visible{outline:3px solid rgba(27,94,58,.35);outline-offset:2px}
+  .card-ico{
+    flex:none;display:inline-flex;align-items:center;justify-content:center;
+    width:42px;height:42px;border-radius:12px;background:var(--tint);font-size:20px;line-height:1;
+  }
+  .card-b{display:grid;gap:1px;min-width:0;flex:1}
+  .card-b b{font-size:16px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+  .card-b span{font-size:12.5px;font-weight:600;line-height:1.45;letter-spacing:-.01em;color:var(--dim)}
+  .card-ar{flex:none;font-size:15px;font-weight:800;color:#93B3A1}
+
+  /* 통계 대시보드 — 눈에 먼저 들어오는 진녹색 카드 */
+  .card.primary{
+    background:var(--deep);border-color:var(--deep);color:#fff;
+    box-shadow:0 10px 22px rgba(27,94,58,.26);
+  }
+  .card.primary:hover{background:var(--deep2);border-color:var(--deep2)}
+  .card.primary .card-ico{background:rgba(255,255,255,.16)}
+  .card.primary .card-b b{color:#fff;font-size:17.5px}
+  .card.primary .card-b span{color:#CBE6D4}
+  .card.primary .card-ar{color:#CBE6D4}
+
+  .hint{
+    margin-top:10px;padding:11px 14px;border:1px dashed #B7D6C3;border-radius:12px;
+    background:var(--tint);font-size:12.5px;font-weight:600;line-height:1.65;color:var(--deep);
+  }
+  .hint b{font-weight:800}
+  .hint code{
+    display:inline-block;padding:1px 7px;border:1px solid #C6DFD0;border-radius:6px;
+    background:#fff;color:var(--deep);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:12.5px;font-weight:800;letter-spacing:0;
+  }
+
+  @media (min-width:560px){
+    .cards.two{grid-template-columns:1fr 1fr}
+  }
+
+  .notice{
+    margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:11.5px;font-weight:500;line-height:1.7;letter-spacing:-.01em;color:var(--dim);
+  }
+  .notice b{font-weight:800;color:#55705F}
+  .copy{margin:6px 0 0;font-size:11px;color:#93A69B}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-in">
+    <div class="hero-brand">
+      <img src="../assets/brand-usan-mark.png" alt="우산나무 엠블럼">
+      <span>되살림공유연구소 · 되살림공유플랫폼</span>
+    </div>
+    <span class="hero-kick">운영자 바로가기</span>
+    <h1>자주 쓰는 관리 창구와<br>플랫폼을 한 곳에</h1>
+    <p>통계·메일·시트·저장소로 바로 가고, 공개 페이지도 여기서 엽니다.</p>
+  </div>
+</header>
+
+<main>
+
+  <section aria-labelledby="sec-stat">
+    <div class="sec-h"><span class="num">01</span><h2 id="sec-stat">방문·클릭 통계</h2></div>
+    <div class="cards">
+      <a class="card primary" href="https://usantree.goatcounter.com" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">📊</span>
+        <span class="card-b">
+          <b>GoatCounter 대시보드</b>
+          <span>방문수·페이지별 방문을 엽니다</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <p class="hint"><b>상점 클릭만 보려면</b> 필터에 <code>shop-click</code> 입력</p>
+  </section>
+
+  <section aria-labelledby="sec-work">
+    <div class="sec-h"><span class="num">02</span><h2 id="sec-work">메일·시트 관리</h2></div>
+    <div class="cards two">
+      <a class="card" href="https://mail.google.com/" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">✉️</span>
+        <span class="card-b">
+          <b>Gmail</b>
+          <span>메일함</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://drive.google.com/" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">📁</span>
+        <span class="card-b">
+          <b>Google Drive</b>
+          <span>드라이브 파일</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">🧾</span>
+        <span class="card-b">
+          <b>Google Sheets</b>
+          <span>스프레드시트</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://github.com/usantree-revival-lab/usan-namu" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">🐙</span>
+        <span class="card-b">
+          <b>GitHub 저장소</b>
+          <span>usan-namu 코드·변경 기록</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section aria-labelledby="sec-move">
+    <div class="sec-h"><span class="num">03</span><h2 id="sec-move">플랫폼 이동</h2><small>공개 페이지</small></div>
+    <div class="cards two">
+      <a class="card" href="/usan-namu/home/">
+        <span class="card-ico" aria-hidden="true">🏠</span>
+        <span class="card-b"><b>홈</b><span>되살림공유플랫폼 첫 화면</span></span>
+        <span class="card-ar" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/usan-namu/map/">
+        <span class="card-ico" aria-hidden="true">🗺️</span>
+        <span class="card-b"><b>되살림순환지도</b><span>수리·공유·새활용 거점</span></span>
+        <span class="card-ar" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/usan-namu/shop/">
+        <span class="card-ico" aria-hidden="true">🛍️</span>
+        <span class="card-b"><b>되살림 상점</b><span>지역별 가치소비 제품</span></span>
+        <span class="card-ar" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/usan-namu/market/">
+        <span class="card-ico" aria-hidden="true">🏪</span>
+        <span class="card-b"><b>되살림 가게 소개</b><span>협력 가게·브랜드</span></span>
+        <span class="card-ar" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/usan-namu/news/">
+        <span class="card-ico" aria-hidden="true">📰</span>
+        <span class="card-b"><b>되살림 소식</b><span>활동·소식 모음</span></span>
+        <span class="card-ar" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="/usan-namu/home/album/">
+        <span class="card-ico" aria-hidden="true">🎬</span>
+        <span class="card-b"><b>홍보 자료실</b><span>영상·소식지·만화·사진</span></span>
+        <span class="card-ar" aria-hidden="true">→</span>
+      </a>
+      <a class="card" href="https://is.gd/usan_share" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">☂️</span>
+        <span class="card-b"><b>우산나무 공유우산</b><span>대여·반납 바로 열기</span></span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="notice">
+    <b>안내</b> · 외부 관리 화면은 각 계정에 로그인해야 열립니다. 내부 메모·현황은 비공개 공간에서 관리합니다.
+  </p>
+  <p class="copy">© 2026 되살림공유연구소 · 되살림공유플랫폼 (우산나무)</p>
+</main>
+
+</body>
+</html>
