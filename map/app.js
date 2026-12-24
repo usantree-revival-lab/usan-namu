@@ -41,6 +41,7 @@
     '공공 새활용센터':     { color: '#264D3B' },   /* 다크포레스트 — 공공 새활용센터 */
     '협회·유관기관':       { color: '#2D6A4F' },   /* 보틀그린 — 협회·유관기관 */
     '친환경 제품·브랜드':  { color: '#5E8C31' },   /* 올리브·세이지 — 친환경 제품을 만드는 브랜드·기업 */
+    '편집숍·플랫폼':       { color: '#0E7C66' },   /* 딥 틸 — 여러 브랜드 제품을 모아 파는 편집숍·온라인 플랫폼 */
     '생태관광':            { color: '#9B8F20' },   /* 카키골드 — 생태·도보·공정여행 기획·운영(기타 계열) */
     '친환경 브랜드':       { color: '#5E8C31' },   /* 올리브 — 위 분류의 짧은 이름(같은 색) */
     /* ♻️ 무인회수기 탭(별도 rvms.json) — 초록 / 올리브 / 골든머스타드 3가지 */
@@ -52,11 +53,11 @@
     jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
                 cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '생태관광', '지속협·기관·단체', '친환경 제품·브랜드'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
-                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드'] },
+                cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드', '편집숍·플랫폼'] },
     /* 세 번째 탭 — 전북·전국을 한 번에 보는 '친환경 브랜드' 모음 */
     eco:      { title: '친환경 브랜드', center: [36.1, 127.45], zoom: 7, minZoom: 7,
                 cats: ['친환경 제품·브랜드'] },
-    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (기존 240곳 data.json과 섞지 않는 별도 rvms.json) */
+    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (지도 247곳 data.json과 섞지 않는 별도 rvms.json) */
     rvms:     { title: '무인회수기',       center: [35.8, 127.1],  zoom: 8, minZoom: 7,
                 cats: ['페트병·캔 무인회수기', '공병 무인회수기', '공병 반환수집소'] }
   };
@@ -69,7 +70,8 @@
   var SYNONYMS = [
     ['수리', '수선'],
     ['새활용', '업사이클', '업사이클링', '리사이클', '리사이클링'],
-    ['다회용기', '다회용컵', '다회용', '용기', '컵']
+    ['다회용기', '다회용컵', '다회용', '용기', '컵'],
+    ['편집숍', '편집샵', '셀렉트숍']
   ];
   function searchHit(hay, t) {
     var group = null;
@@ -91,8 +93,8 @@
     popupAt: 0,
     userClosedAt: 0
   };
-  var places = [];            // 현재 화면에 쓰는 전체 데이터 (기존 240곳 data.json + 시트)
-  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 240곳과 완전히 분리)
+  var places = [];            // 현재 화면에 쓰는 전체 데이터 (247곳 data.json + 시트)
+  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 지도 247곳과 완전히 분리)
   var rvmsLoaded = false;
   var rvmsLoading = null;
   var markers = [];           // { place, marker } (좌표 있는 장소만)
@@ -438,6 +440,7 @@
     shoe: '<path d="M4.4 17V13c0-1 .3-2 1-2.8l1-1.1c.6-.7 1.5-1.1 2.4-1.1h.6c.7 0 1.4.2 2 .7l3.2 2.7c.6.5 1.3.9 2 1.1l2.2.7c1 .3 1.7 1.2 1.7 2.3V17z"/><rect x="2.6" y="18.2" width="19" height="2.9" rx="1.45"/>',
     bag: '<path d="M5.1 9h13.8c.95 0 1.75.66 1.93 1.6l1.24 7.9A2.1 2.1 0 0 1 20 21H4a2.1 2.1 0 0 1-2.07-2.5l1.24-7.9C3.35 9.66 4.15 9 5.1 9z"/><path d="M8.1 9.2V7.4a3.9 3.9 0 0 1 7.8 0v1.8" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
     shop: '<path d="M6.2 8.4h11.6c.9 0 1.6.66 1.7 1.5l.9 8.3c.13 1.2-.83 2.3-2.04 2.3H5.64c-1.21 0-2.17-1.1-2.04-2.3l.9-8.3c.1-.84.8-1.5 1.7-1.5z"/><path d="M8.8 8.9V7.6a3.2 3.2 0 0 1 6.4 0v1.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+    basket: '<path d="M3.2 9.2h17.6l-1.9 9.2a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6L3.2 9.2z"/><path d="M8 9.2l2.3-5.4M16 9.2l-2.3-5.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M9.4 12.6v4.4M12 12.6v4.4M14.6 12.6v4.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
     pet: '<path fill-rule="evenodd" d="M10.2 1.6H13.8A.9.9 0 0 1 14.7 2.5V4.1A.9.9 0 0 1 13.8 5H13.4V6C13.4 6.5 13.6 6.9 13.9 7.2C15.4 8.6 16.6 10 16.6 12V19.2A2.4 2.4 0 0 1 14.2 21.6H9.8A2.4 2.4 0 0 1 7.4 19.2V12C7.4 10 8.6 8.6 10.1 7.2C10.4 6.9 10.6 6.5 10.6 6V5H10.2A.9.9 0 0 1 9.3 4.1V2.5A.9.9 0 0 1 10.2 1.6ZM9.3 12.5h5.4v1.05H9.3ZM9.3 15h5.4v1.05H9.3Z"/>',
     bottle: '<path d="M9.7 1.5H14.3C15 1.5 15.5 2.1 15.4 2.8L15 4.6C14.9 4.95 14.6 5.2 14.25 5.2H13.4V9.3C16.3 10.3 18.2 12.7 18.2 15.5C18.2 19.1 15.4 21.9 12 21.9C8.6 21.9 5.8 19.1 5.8 15.5C5.8 12.7 7.7 10.3 10.6 9.3V5.2H9.75C9.4 5.2 9.1 4.95 9 4.6L8.6 2.8C8.5 2.1 9 1.5 9.7 1.5Z"/>',
     building: '<path d="M12 1.8 21.8 7.3V9H2.2V7.3zM4.3 10.6H7.1V18H4.3zM10.6 10.6H13.4V18H10.6zM16.9 10.6H19.7V18H16.9zM2.6 19.2h18.8c.4 0 .7.3.7.7v1c0 .4-.3.7-.7.7H2.6c-.4 0-.7-.3-.7-.7v-1c0-.4.3-.7.7-.7z"/>',
@@ -460,6 +463,7 @@
     '협회·유관기관': 'building',
     '친환경 제품·브랜드': 'shop',
     '친환경 브랜드': 'shop',
+    '편집숍·플랫폼': 'basket',
     '생태관광': 'leaf',
     '페트병·캔 무인회수기': 'pet',
     '공병 무인회수기': 'bottle',
@@ -480,6 +484,8 @@
     /* 무인회수기 탭 — 페트병 / 유리병 */
     if (cat === '페트병·캔 무인회수기') return 'pet';
     if (cat === '공병 무인회수기' || cat === '공병 반환수집소') return 'bottle';
+    /* 편집숍·플랫폼 — 여러 브랜드 제품을 모아 파는 가게·온라인 플랫폼 */
+    if (cat === '편집숍·플랫폼') return 'basket';
     /* 우산 — 공유우산 거점, 우산 수리·판매·공방 */
     if (/우산/.test(name)) return 'umbrella';
     /* 기관·센터·협회 */
@@ -531,7 +537,7 @@
     });
   }
 
-  /* 15종 핀 모양 범례 — 기본 접힘, '아이콘 보기'를 누르면 펼쳐집니다 */
+  /* 16종 핀 모양 범례 — 기본 접힘, '아이콘 보기'를 누르면 펼쳐집니다 */
   var LEGEND = [
     { kind: 'recycle',  label: '업사이클링·새활용' },
     { kind: 'leaf',     label: '제로웨이스트·다회용기' },
@@ -542,6 +548,7 @@
     { kind: 'box',      label: '공유(물품·장난감·공간)' },
     { kind: 'building', label: '기관·센터·협회' },
     { kind: 'shop',     label: '친환경 브랜드·가게' },
+    { kind: 'basket',   label: '편집숍·플랫폼(모아 파는 곳)' },
     { kind: 'awning',   label: '마켓·장터·오픈스튜디오' },
     { kind: 'bike',     label: '자전거·공영자전거' },
     { kind: 'umbrella', label: '우산·우산 수리' },
@@ -554,7 +561,7 @@
     if (!box || legendBuilt) return;
     var html = '<span class="legend-item legend-cluster"><span class="legend-cl">12</span>가까운 곳 묶음<small>누르면 그 범위로 확대</small></span>';
     LEGEND.forEach(function (it, i) {
-      html += '<span class="legend-item"><span class="legend-ic" style="background:' + ['#1B5E3A', '#2F9E44', '#BF7A10', '#BF7A10', '#BF7A10', '#BF7A10', '#D49B00', '#205047', '#5E8C31', '#9B8F20', '#D49B00', '#D49B00', '#2F9E44', '#5B8A2F', '#6b7280'][i] + '">' + iconSvg(it.kind) + '</span>' + esc(it.label) + '</span>';
+      html += '<span class="legend-item"><span class="legend-ic" style="background:' + ['#1B5E3A', '#2F9E44', '#BF7A10', '#BF7A10', '#BF7A10', '#BF7A10', '#D49B00', '#205047', '#5E8C31', '#0E7C66', '#9B8F20', '#D49B00', '#D49B00', '#2F9E44', '#5B8A2F', '#6b7280'][i] + '">' + iconSvg(it.kind) + '</span>' + esc(it.label) + '</span>';
     });
     box.innerHTML = html;
     legendBuilt = true;
@@ -621,7 +628,7 @@
     return String(state.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
   }
   function inSearch() { return searchTokens().length > 0; }
-  /* 통합 검색 대상: 되살림순환지도 173 + 전국 업사이클링 67 + 무인회수기 57 = 전체 297곳 */
+  /* 통합 검색 대상: 되살림순환지도 173 + 전국 업사이클링 74 + 무인회수기 57 = 전체 304곳 */
   function searchPool() { return places.concat(rvmsPlaces); }
   function matchPlace(p, tokens) {
     var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours, p.tip, p.status, p.source_name].join(' '));
@@ -634,7 +641,7 @@
   function filtered() {
     var tokens = searchTokens();
     if (tokens.length) {
-      /* 어느 탭에 있든 전체 297곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
+      /* 어느 탭에 있든 전체 304곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
       return searchPool().filter(function (p) { return matchPlace(p, tokens); });
     }
     return layerPlaces().filter(function (p) {
@@ -1470,7 +1477,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=33', { cache: 'no-store' })
+    fetch('data.json?v=34', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
