@@ -375,6 +375,21 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 }
 .link-notice p{font-size:13px;line-height:1.75;color:var(--body)}
 .link-notice a{color:var(--green);font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+#linkNoticeT{scroll-margin-top:120px}
+@media (min-width:681px){#linkNoticeT{scroll-margin-top:84px}}
+
+/* 상단 단순링크 안내 바로가기 (한 줄) */
+.link-quick-row{margin-top:12px}
+.link-quick{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:6px 12px;border-radius:999px;
+  border:1px solid #CBE3D6;background:var(--tint);
+  font-size:clamp(11px,3.05vw,12.5px);font-weight:700;line-height:1.2;
+  letter-spacing:-.02em;color:var(--green);white-space:nowrap;
+  transition:background .16s,border-color .16s;
+}
+.link-quick .ar{font-size:11px;opacity:.7}
+.link-quick:hover{border-color:var(--green);background:#fff}
 
 /* ── 푸터 ───────────────────────────── */
 .foot{margin-top:34px;border-top:1px solid var(--line);background:#fff;padding:24px 0 30px}
