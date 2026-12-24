@@ -8,7 +8,7 @@
      · 설치는 조용히, 지면을 새로 열 때부터 적용합니다(작업 중인 화면을 가로채지 않음). */
 'use strict';
 
-var VERSION = 'v3';
+var VERSION = 'v4';
 var PREFIX = 'usan-pwa-';
 var CACHE = PREFIX + VERSION;
 

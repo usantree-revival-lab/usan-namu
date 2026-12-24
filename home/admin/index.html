@@ -98,6 +98,27 @@
     .cards.two{grid-template-columns:1fr 1fr}
   }
 
+  /* 접어 두는 섹션 — 03 플랫폼 이동 */
+  details.fold{margin-top:24px}
+  details.fold > summary{
+    display:flex;align-items:center;gap:8px;min-height:46px;padding:8px 12px 8px 10px;
+    border:1px solid var(--line);border-radius:14px;background:var(--tint);
+    cursor:pointer;list-style:none;user-select:none;-webkit-tap-highlight-color:transparent;
+  }
+  details.fold > summary::-webkit-details-marker{display:none}
+  details.fold > summary:focus-visible{outline:3px solid rgba(27,94,58,.35);outline-offset:2px}
+  details.fold > summary:active{background:#DFEEE2}
+  details.fold .num{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:24px;height:24px;padding:0 6px;border-radius:8px;
+    background:#fff;color:var(--deep);font-size:11px;font-weight:800;letter-spacing:.02em;
+  }
+  details.fold h2{margin:0;font-size:15px;font-weight:800;letter-spacing:-.03em;color:var(--deep)}
+  details.fold small{font-size:11.5px;font-weight:600;color:var(--dim);letter-spacing:-.01em}
+  details.fold .fold-ar{margin-left:auto;flex:none;width:20px;height:20px;color:var(--deep);transition:transform .18s}
+  details.fold[open] .fold-ar{transform:rotate(180deg)}
+  details.fold[open] > summary{margin-bottom:10px}
+
   .notice{
     margin-top:26px;padding-top:16px;border-top:1px solid var(--line);
     font-size:11.5px;font-weight:500;line-height:1.7;letter-spacing:-.01em;color:var(--dim);
@@ -138,13 +159,53 @@
   </section>
 
   <section aria-labelledby="sec-work">
-    <div class="sec-h"><span class="num">02</span><h2 id="sec-work">메일·시트 관리</h2></div>
+    <div class="sec-h"><span class="num">02</span><h2 id="sec-work">메일·시트·자료 관리</h2></div>
     <div class="cards two">
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU/edit" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">🗺️</span>
+        <span class="card-b">
+          <b>되살림순환지도 DB · 제보 시트</b>
+          <span>전북·전국 지도 데이터 시트</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU/edit?gid=1010866374#gid=1010866374" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">📝</span>
+        <span class="card-b">
+          <b>제보·수정요청 접수</b>
+          <span>지도 제보 폼으로 들어온 요청 탭</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1DNQN3r1WgSHAlXG_jMWtM2So3SmTXPeaW5__95K-HoU/edit?gid=1716036330#gid=1716036330" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">📰</span>
+        <span class="card-b">
+          <b>되살림 소식 시트</b>
+          <span>소식 카드 원본 (되살림_소식 탭)</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1qHCW7PS9bCVF9Dp6Wis2yGmWfinoF2Bb5gIhAh1N7lI/edit" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">☂️</span>
+        <span class="card-b">
+          <b>공유우산 대여·반납 대장</b>
+          <span>공유우산 대장 (로그인 필요)</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
+      <a class="card" href="https://docs.google.com/spreadsheets/d/1rl4oI5ZR7r_18ApIiNkrxZ9Jl6N0IZUtJfinsg27LTY/edit" target="_blank" rel="noopener">
+        <span class="card-ico" aria-hidden="true">📣</span>
+        <span class="card-b">
+          <b>SNS 자동발행 중간창고</b>
+          <span>페이스북·인스타·스레드·유튜브 글</span>
+        </span>
+        <span class="card-ar" aria-hidden="true">↗</span>
+      </a>
       <a class="card" href="https://mail.google.com/" target="_blank" rel="noopener">
         <span class="card-ico" aria-hidden="true">✉️</span>
         <span class="card-b">
-          <b>Gmail</b>
-          <span>메일함</span>
+          <b>Gmail 메일함</b>
+          <span>문의·알림 메일</span>
         </span>
         <span class="card-ar" aria-hidden="true">↗</span>
       </a>
@@ -153,14 +214,6 @@
         <span class="card-b">
           <b>Google Drive</b>
           <span>드라이브 파일</span>
-        </span>
-        <span class="card-ar" aria-hidden="true">↗</span>
-      </a>
-      <a class="card" href="https://docs.google.com/spreadsheets/" target="_blank" rel="noopener">
-        <span class="card-ico" aria-hidden="true">🧾</span>
-        <span class="card-b">
-          <b>Google Sheets</b>
-          <span>스프레드시트</span>
         </span>
         <span class="card-ar" aria-hidden="true">↗</span>
       </a>
@@ -175,8 +228,11 @@
     </div>
   </section>
 
-  <section aria-labelledby="sec-move">
-    <div class="sec-h"><span class="num">03</span><h2 id="sec-move">플랫폼 이동</h2><small>공개 페이지</small></div>
+  <details class="fold">
+    <summary>
+      <span class="num">03</span><h2 id="sec-move">플랫폼 이동</h2><small>공개 페이지</small>
+      <svg class="fold-ar" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </summary>
     <div class="cards two">
       <a class="card" href="/usan-namu/home/">
         <span class="card-ico" aria-hidden="true">🏠</span>
@@ -214,7 +270,7 @@
         <span class="card-ar" aria-hidden="true">↗</span>
       </a>
     </div>
-  </section>
+  </details>
 
   <p class="notice">
     <b>안내</b> · 외부 관리 화면은 각 계정에 로그인해야 열립니다. 내부 메모·현황은 비공개 공간에서 관리합니다.
