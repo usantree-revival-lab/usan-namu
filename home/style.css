@@ -1876,17 +1876,40 @@ body.wk-open{overflow:hidden}
   .pwa-t span{font-size:11px}
   .pwa-go{padding:0 11px;font-size:12.5px}
 }
-/* 바닥글의 ‘📲 홈 화면에 추가’ — 안내 띠를 닫은 뒤에도 다시 부를 수 있는 조용한 단추 */
+/* 바닥글의 ‘📲 홈 화면에 추가’ — 안내 띠를 닫은 뒤에도 다시 부를 수 있는 단추.
+   2026-12-24 모바일에서 눈에 더 띄게: 밝은 아이보리·연녹색 강조 상자 + 진녹색 큰 탭 버튼.
+   단추 하나가 상자 전체이며, 누르면 /pwa.js 가 안내 띠를 다시 띄웁니다. */
 .pwa-link{
-  display:inline-flex;align-items:center;gap:4px;margin-top:8px;padding:0;border:0;background:none;
-  font-family:inherit;font-size:12px;font-weight:700;letter-spacing:-.01em;color:var(--green);
-  cursor:pointer;text-decoration:underline;text-underline-offset:3px;
-  text-decoration-thickness:1px;text-decoration-color:rgba(27,125,76,.35);
+  display:flex;flex-direction:column;align-items:center;
+  width:100%;max-width:520px;margin:16px auto 0;padding:18px 16px 15px;
+  border:1.5px solid #BFDCCB;border-radius:18px;
+  background:linear-gradient(180deg,#FDFBF6 0%,#EAF3EA 100%);
+  box-shadow:0 8px 22px rgba(27,94,58,.10);
+  font-family:inherit;text-align:center;cursor:pointer;text-decoration:none;
+  transition:border-color .18s,box-shadow .18s,transform .12s;
 }
-.pwa-link:hover{color:var(--deep);text-decoration-color:var(--green)}
+.pwa-link:hover{border-color:#1B5E3A;box-shadow:0 10px 26px rgba(27,94,58,.16)}
+.pwa-link:active{transform:translateY(1px)}
+.pwa-link:focus-visible{outline:3px solid rgba(27,94,58,.35);outline-offset:3px}
 .pwa-link[hidden]{display:none}
+.pwa-cta-lead{
+  font-size:16.5px;font-weight:800;letter-spacing:-.03em;line-height:1.4;color:#1B5E3A;word-break:keep-all;
+}
+.pwa-cta-btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  width:100%;min-height:58px;margin-top:12px;padding:14px 12px;
+  border-radius:14px;background:#1B5E3A;color:#fff;
+  font-size:clamp(18px,5.2vw,20px);font-weight:800;letter-spacing:-.03em;line-height:1.25;
+  box-shadow:0 6px 14px rgba(27,94,58,.28);word-break:keep-all;
+  transition:background .16s;
+}
+.pwa-link:hover .pwa-cta-btn{background:#14492D}
+.pwa-cta-sub{
+  margin-top:11px;font-size:15px;font-weight:700;letter-spacing:-.02em;line-height:1.4;color:#1B5E3A;word-break:keep-all;
+}
+.pwa-cta-sub::before{content:"";display:block;width:28px;height:2px;margin:0 auto 10px;border-radius:2px;background:rgba(27,94,58,.25)}
 .pwa-note{font-size:10.5px;font-weight:500;letter-spacing:-.01em;line-height:1.38;color:#7B8F85;word-break:keep-all;margin-top:2px}
-.pwa-foot-note{font-size:11px;line-height:1.48;color:#7B8F85;letter-spacing:-.01em;word-break:keep-all;margin:4px 0 0;flex-basis:100%}
+.pwa-foot-note{display:block;max-width:34em;margin:10px auto 0;font-size:11px;line-height:1.5;color:#6C8177;letter-spacing:-.01em;word-break:keep-all}
 
 /* ── 하단 안내 상자 (되살림 상점 안내 상자와 같은 결) ── */
 .notice-band{padding:0 0 46px}
