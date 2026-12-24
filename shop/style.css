@@ -312,6 +312,19 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .card.is-soldout .buy{background:#fff;border:1px solid var(--line);color:var(--dim)}
 .card.is-soldout .buy:hover{border-color:#BFDCCB;background:var(--tint);color:var(--green)}
 .card.is-soldout .price{color:var(--dim)}
+/* 🔗 링크 복사 — 구매 버튼 아래 작은 보조 버튼 */
+.copy-link{
+  display:flex;align-items:center;justify-content:center;gap:3px;
+  height:30px;margin-top:5px;padding:0 8px;border-radius:9px;
+  border:1px solid var(--line);background:#fff;color:var(--dim);
+  font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;
+  transition:border-color .16s,background .16s,color .16s;
+}
+.copy-link .cl-ico{font-size:11px;line-height:1}
+.copy-link:hover{border-color:#BFDCCB;background:var(--tint);color:var(--green)}
+.copy-link.is-copied{border-color:var(--green);background:var(--green);color:#fff}
+.copy-link.is-fail{border-color:#E5B4B4;background:#FDF3F3;color:#A14343}
 
 .empty{
   margin-top:6px;padding:34px 18px;border:1px dashed #CFE0D6;border-radius:18px;

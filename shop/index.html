@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -183,6 +183,7 @@
   'use strict';
 
   var DATA_URL = 'products.json';
+  var SHOP_LINK_BASE = 'https://usantree-revival-lab.github.io/usan-namu/shop/'; /* 🔗 링크 복사 버튼이 복사하는 주소 */
   var ALL = [];      /* 정렬된 전체 상품 */
   var PARTNERS = []; /* no_channel_partners */
   var state = { q: '', region: '', cat: '전체', partner: false, scope: 'all' };
@@ -373,6 +374,7 @@
           (p._soldout ? '<span class="b-soldout">품절</span>' : '') +
         '</div>' +
         '<a class="buy" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '"' + (p.is_partner ? ' data-partner="1"' : '') + ' aria-label="' + esc(p.name) + ' 구매하러 가기 (새 창)">구매하러 가기 <span class="ar" aria-hidden="true">↗</span></a>' +
+        '<button type="button" class="copy-link" data-q="' + esc(p.name) + '" aria-label="' + esc(p.name) + ' 링크 복사"><span class="cl-ico" aria-hidden="true">🔗</span><span class="cl-t">링크 복사</span></button>' +
       '</div>' +
     '</li>';
   }
@@ -463,7 +465,64 @@
     buildRegions('all');
     buildCats('all');
     regionSel.value = '';
+    syncUrl();
     render();
+  }
+
+  /* 주소창의 ?q= 값을 현재 검색어와 맞춥니다. 다른 파라미터와 #해시는 그대로 둡니다. */
+  function syncUrl(){
+    try{
+      var u = new URL(location.href);
+      if(state.q) u.searchParams.set('q', state.q);
+      else u.searchParams.delete('q');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }catch(err){ /* 주소 표시를 바꾸지 못해도 검색은 그대로 동작합니다 */ }
+  }
+
+  /* 클립보드 복사 — 최신 브라우저는 Clipboard API, 그 밖에는 임시 글상자로 복사합니다. */
+  function copyText(text, done){
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.left = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      var ok = false;
+      try{
+        ta.focus();
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand('copy');
+      }catch(err){ ok = false; }
+      document.body.removeChild(ta);
+      done(ok);
+    }
+    if(navigator.clipboard && typeof navigator.clipboard.writeText === 'function'){
+      /* Promise 시절이 아닌 환경도 있어 try/catch로 감쌉니다 */
+      try{
+        navigator.clipboard.writeText(text).then(function(){ done(true); }, fallback);
+        return;
+      }catch(err){ /* 아래 fallback으로 */ }
+    }
+    fallback();
+  }
+
+  function copyLink(btn){
+    var q = btn.getAttribute('data-q') || '';
+    var url = SHOP_LINK_BASE + '?q=' + encodeURIComponent(q);
+    var t = btn.querySelector('.cl-t');
+    copyText(url, function(ok){
+      if(btn._copyTimer) clearTimeout(btn._copyTimer);
+      btn.classList.toggle('is-copied', ok);
+      btn.classList.toggle('is-fail', !ok);
+      if(t) t.textContent = ok ? '복사됨!' : '복사 실패';
+      btn._copyTimer = setTimeout(function(){
+        btn.classList.remove('is-copied');
+        btn.classList.remove('is-fail');
+        if(t) t.textContent = '링크 복사';
+        btn._copyTimer = null;
+      }, 1500);
+    });
   }
 
   function marketHref(shop){
@@ -524,10 +583,11 @@
   /* 이벤트 — 검색 */
   qInput.addEventListener('input', function(){
     state.q = qInput.value.trim();
+    syncUrl();
     render();
   });
   qClear.addEventListener('click', function(){
-    qInput.value = ''; state.q = ''; render(); qInput.focus();
+    qInput.value = ''; state.q = ''; syncUrl(); render(); qInput.focus();
   });
 
   /* 이벤트 — ★ 파트너만 보기 */
@@ -568,6 +628,8 @@
     }catch(err){ /* 기록 실패가 구매 링크 이동을 막지 않습니다 */ }
   }
   grid.addEventListener('click', function(e){
+    var cbtn = e.target.closest ? e.target.closest('button.copy-link') : null;
+    if(cbtn){ copyLink(cbtn); return; }
     var a = e.target.closest ? e.target.closest('a.buy') : null;
     if(a) trackBuy(a);
   });
@@ -576,6 +638,13 @@
     var a = e.target.closest ? e.target.closest('a.buy') : null;
     if(a) trackBuy(a);
   });
+
+  /* 주소에 ?q=검색어 가 있으면 검색창에 채우고 그 검색어로 바로 걸러 보여 드립니다.
+     (예: /shop/?q=조아지구) 다른 파라미터와 #해시는 건드리지 않습니다. */
+  try{
+    var initQ = (new URLSearchParams(location.search).get('q') || '').trim();
+    if(initQ){ state.q = initQ; qInput.value = initQ; }
+  }catch(err){ /* URLSearchParams를 못 쓰는 환경도 그대로 동작 */ }
 
   /* 데이터 불러오기 */
   fetch(DATA_URL, { cache: 'no-cache' })
