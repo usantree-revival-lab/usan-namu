@@ -8,7 +8,7 @@
 <title>되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요 | 우산나무(되살림공유연구소)</title>
 <meta name="keywords" content="우산나무, 되살림공유연구소, 되살림공유플랫폼, 되살림 상점, 되살림 가게 소개, 가치소비 파트너, 업사이클링 제품, 친환경 선물, 제로웨이스트, 전북 완주">
 <link rel="canonical" href="https://usantree-revival-lab.github.io/usan-namu/shop/">
-<meta name="description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모은 되살림 상점입니다. 닥터하스킨, 에이트린, 널장, 천년누리전주빵, 해피로컬투어와 전북·전국 가게 31곳의 제품 94개를 지역·분류로 골라 보고, 각 구매 버튼으로 공식 판매처에 바로 연결됩니다. 우산나무(되살림공유연구소).">
+<meta name="description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모은 되살림 상점입니다. 닥터하스킨, 에이트린, 널장, 천년누리전주빵, 해피로컬투어와 전북·전국 가게 33곳의 제품 96개(정식 입점 전 준비중·예시 2개 포함)를 지역·분류로 골라 보고, 각 구매 버튼으로 공식 판매처에 바로 연결됩니다. 우산나무(되살림공유연구소).">
 <meta name="theme-color" content="#FAF6EE">
 <meta property="og:title" content="되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요">
 <meta property="og:description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 각 구매 버튼을 누르면 공식 판매처로 바로 연결됩니다.">
@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 
@@ -68,8 +68,8 @@
       <div class="filters">
         <!-- 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품 (숫자는 products.json에서 JS로 셈) -->
         <div class="scopes" id="scopeTabs" role="group" aria-label="지역 구분">
-          <button type="button" class="scope on" data-scope="all" aria-pressed="true"><span class="lbl">전체 <span class="c">(<span class="n" id="scopeN-all">94</span>)</span></span></button>
-          <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">📍</span> 전북 지역 <span class="c">(<span class="n" id="scopeN-local">28</span>)</span></span></button>
+          <button type="button" class="scope on" data-scope="all" aria-pressed="true"><span class="lbl">전체 <span class="c">(<span class="n" id="scopeN-all">96</span>)</span></span></button>
+          <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">📍</span> 전북 지역 <span class="c">(<span class="n" id="scopeN-local">30</span>)</span></span></button>
           <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품 <span class="c">(<span class="n" id="scopeN-nation">66</span>)</span></span></button>
         </div>
         <div class="f-top">
@@ -135,9 +135,9 @@
         <h2 id="shopAboutT">되살림 상점 안내</h2>
         <p class="lead">가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 각 '공식 판매처로 이동' 버튼을 누르면 해당 판매처로 바로 연결됩니다.</p>
         <ul class="facts">
-          <li class="fact"><b id="factTotal">94</b>개 제품</li>
-          <li class="fact"><b id="factPartner">23</b>개 ★ 파트너</li>
-          <li class="fact">가게 <b id="factShops">31</b>곳</li>
+          <li class="fact"><b id="factTotal">96</b>개 제품</li>
+          <li class="fact"><b id="factPartner">25</b>개 ★ 파트너</li>
+          <li class="fact">가게 <b id="factShops">33</b>곳</li>
           <li class="fact">2026-12-25 조사 기준</li>
         </ul>
         <p class="list-hint"><b>📍 전북 지역</b> 제품을 먼저, 그다음 전국 가치 상품을 보여 드립니다. 각 구역 안에서 <b>★ 파트너</b>·판매 중 제품을 먼저, 품절 상품은 맨 뒤에 표시합니다.</p>
@@ -362,11 +362,17 @@
     return toks.join('·');
   }
 
+  /* 준비중·예시 카드(is_preview)의 버튼 — 같은 탭에서 ./preview/.../ 미리보기 상세페이지로 연결 */
+  function previewBtnHtml(p){
+    return '<a class="buy buy-preview" href="' + esc(p._url) + '" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '"' + (p.is_partner ? ' data-partner="1"' : '') + ' data-preview="1" aria-label="' + esc(p.name) + ' 상세페이지 보기 (준비중)">상세페이지 보기 (준비중) <span class="ar" aria-hidden="true">→</span></a>';
+  }
+
   function cardHtml(p){
-    var cls = 'card' + (p._local ? ' is-local' : '') + (p.is_partner ? ' is-partner' : '') + (p._soldout ? ' is-soldout' : '');
+    var cls = 'card' + (p._local ? ' is-local' : '') + (p.is_partner ? ' is-partner' : '') + (p._soldout ? ' is-soldout' : '') + (p.is_preview ? ' is-preview' : '');
     return '<li class="' + cls + '">' +
       '<div class="ph">' +
         '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + ' 상품 사진" loading="lazy" decoding="async" referrerpolicy="no-referrer">' +
+        (p.is_preview ? '<span class="b-preview">준비중</span>' : '') +
       '</div>' +
       '<div class="body">' +
         '<div class="badges">' +
@@ -380,7 +386,9 @@
           '<span class="price">' + fmt(p.price) + '원</span>' +
           (p._soldout ? '<span class="b-soldout">품절</span>' : '') +
         '</div>' +
-        '<a class="buy" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '"' + (p.is_partner ? ' data-partner="1"' : '') + ' aria-label="' + esc(p.name) + ' 공식 판매처로 이동 (새 창)">공식 판매처로 이동 <span class="ar" aria-hidden="true">↗</span></a>' +
+        (p.is_preview
+          ? previewBtnHtml(p)
+          : '<a class="buy" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '"' + (p.is_partner ? ' data-partner="1"' : '') + ' aria-label="' + esc(p.name) + ' 공식 판매처로 이동 (새 창)">공식 판매처로 이동 <span class="ar" aria-hidden="true">↗</span></a>') +
         '<button type="button" class="copy-link" data-p="' + esc(p.code) + '" data-q="' + esc(p.name) + '" aria-label="' + esc(p.name) + ' 링크 복사"><span class="cl-ico" aria-hidden="true">🔗</span><span class="cl-t">링크 복사</span></button>' +
       '</div>' +
     '</li>';
@@ -668,12 +676,12 @@
     var cbtn = e.target.closest ? e.target.closest('button.copy-link') : null;
     if(cbtn){ copyLink(cbtn); return; }
     var a = e.target.closest ? e.target.closest('a.buy') : null;
-    if(a) trackBuy(a);
+    if(a && a.getAttribute('data-preview') !== '1') trackBuy(a);   /* 준비중 예시 미리보기 클릭은 판매처 클릭 집계에서 뺍니다 */
   });
   grid.addEventListener('auxclick', function(e){ /* 휠 클릭(새 탭)도 클릭으로 셉니다 */
     if(e.button !== 1) return;
     var a = e.target.closest ? e.target.closest('a.buy') : null;
-    if(a) trackBuy(a);
+    if(a && a.getAttribute('data-preview') !== '1') trackBuy(a);
   });
 
   /* 주소의 ?p=번호(짧은 주소) 또는 ?q=검색어를 읽어 바로 걸러 보여 드립니다.
@@ -718,10 +726,11 @@
           is_partner: !!p.is_partner,
           _local: isLocal(p),
           _soldout: isSoldout(p),
+          is_preview: !!p.is_preview,
           name: p.name, shop: p.shop, region: p.region, category: p.category || '기타',
           price: p.price, image_url: p.image_url, product_url: p.product_url,
           channel: p.channel, note: p.note, keywords: p.keywords,
-          _url: withUtm(p.product_url)
+          _url: p.is_preview ? p.product_url : withUtm(p.product_url)   /* 준비중 예시는 상대경로 그대로(미리보기 페이지) */
         };
       }).sort(function(a, b){
         /* 기본 정렬: 📍 전북 지역 먼저 → 판매 중 먼저 → ★ 파트너 먼저 → 원래 순서 */

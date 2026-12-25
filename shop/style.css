@@ -326,6 +326,19 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .copy-link.is-copied{border-color:var(--green);background:var(--green);color:#fff}
 .copy-link.is-fail{border-color:#E5B4B4;background:#FDF3F3;color:#A14343}
 
+/* 준비중·예시 카드 (is_preview) — 썸네일 위 '준비중' 배지 + 미리보기 버튼 */
+.card .ph .b-preview{
+  position:absolute;left:8px;top:8px;z-index:2;
+  display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+  background:rgba(27,94,58,.94);color:#fff;border:1px solid rgba(255,255,255,.6);
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+  box-shadow:0 2px 6px rgba(15,36,27,.18);
+}
+.card.is-preview{border-color:#BFDCCB;background:linear-gradient(180deg,#F6FBF7 0%,var(--paper) 46%)}
+.buy.buy-preview{background:#fff;color:var(--green);border:1.5px dashed var(--green)}
+.buy.buy-preview .ar{opacity:1}
+.buy.buy-preview:hover{background:var(--tint)}
+
 .empty{
   margin-top:6px;padding:34px 18px;border:1px dashed #CFE0D6;border-radius:18px;
   background:#fff;text-align:center;font-size:14px;color:var(--dim);line-height:1.8;

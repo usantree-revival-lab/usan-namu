@@ -1,0 +1,981 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCFBF7">
+<link rel="icon" href="../../../home/assets/favicon.png">
+<title>캔차나유(화양연화 치유팜) 캔카 체험 안내 — 정원 캔카 만들기 · K-캔카 경주대회</title>
+<meta name="description" content="버려진 캔이 다시 달리고 다시 피어납니다. 캔차나유(화양연화 치유팜)의 업사이클링 캔아트 체험 — 정원 캔카 만들기, K-캔카 만들기 &amp; 경주대회. 공생마켓 현장 체험 5,000원, 단체·출강 문의.">
+<style>
+  :root{
+    --bg:#FCFBF7;
+    --paper:#FFFFFF;
+    --ink:#22302A;
+    --ink-2:#46534D;
+    --muted:#7C8682;
+    --line:#EFEBDE;
+    --line-soft:#F4F1E8;
+    --green:#2E7D4F;
+    --green-deep:#1F5C3A;
+    --green-soft:#ECF7F0;
+    --yellow:#F5B041;
+    --yellow-deep:#A66A06;
+    --yellow-soft:#FFF6E5;
+    --blue:#2B6CB0;
+    --blue-deep:#22568C;
+    --blue-soft:#EAF3FF;
+    --coral:#D0613F;
+    --coral-soft:#FFF0EA;
+    --eg-bg:#FBF0D6;
+    --eg-ink:#8F611B;
+    --shadow:0 10px 26px rgba(34,48,42,.07);
+    --shadow-soft:0 4px 14px rgba(34,48,42,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#EEEAE0;
+    color:var(--ink);
+    font-family:'Noto Sans KR','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif;
+    font-size:15px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  img{max-width:100%}
+  a{color:inherit}
+  .page{
+    max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;
+    overflow-x:clip;box-shadow:0 0 60px rgba(34,48,42,.10);
+  }
+  .wrap{padding-left:18px;padding-right:18px}
+  .eg{
+    display:inline-block;font-size:11px;font-weight:500;line-height:1.45;color:var(--eg-ink);
+    background:var(--eg-bg);border-radius:4px;padding:0 4px;margin-left:2px;vertical-align:1px;white-space:nowrap;
+  }
+
+  /* ── top brand bar ── */
+  .top{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:12px 18px;
+    background:rgba(252,251,247,.94);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:baseline;gap:5px;font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--green);line-height:1;white-space:nowrap}
+  .brand .dot{color:var(--yellow);font-weight:700}
+  .brand .farm{font-size:10.5px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+  .top-tag{font-size:10.5px;color:var(--muted);letter-spacing:.03em;text-align:right;line-height:1.3;white-space:nowrap}
+
+  /* ── full-bleed photos ── */
+  .bleed-fig{margin:0}
+  .bleed-img{display:block;width:100%;height:auto}
+  .hero-img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 50%}
+  .making-img{width:100%;height:auto;aspect-ratio:2.3/1;object-fit:cover;object-position:50% 50%}
+  .racing-img{width:100%;height:auto;aspect-ratio:2.4/1;object-fit:cover;object-position:50% 55%}
+  .closeup-img{width:100%;height:auto;aspect-ratio:1.95/1;object-fit:cover;object-position:46% 50%}
+  .photo-note{display:flex;justify-content:flex-end;padding:8px 18px 0;margin:0}
+  .photo-note span{
+    display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;letter-spacing:.01em;
+    color:#828C87;background:#F3F0E6;border-radius:999px;padding:2px 9px;line-height:1.5;
+  }
+  .photo-note span::before{content:"✦";font-size:9px;color:#B7BEB9}
+
+  /* ── hero copy ── */
+  .hero-copy{
+    padding-top:18px;padding-bottom:6px;
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(255,246,229,.95) 0%, rgba(255,246,229,0) 62%),
+      radial-gradient(90% 60% at 0% 45%, rgba(236,247,240,.95) 0%, rgba(236,247,240,0) 58%);
+  }
+  .kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--green)}
+  h1{margin:10px 0 0;font-size:31px;line-height:1.3;letter-spacing:-.035em;font-weight:700;color:var(--ink)}
+  .hl{font-style:normal;background:linear-gradient(transparent 58%, #CDEBD8 58%);padding:0 2px;margin:0 -2px;border-radius:2px}
+  .hl-y{background:linear-gradient(transparent 58%, #FFE2A3 58%)}
+  .story{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+  .story b{font-weight:700;color:var(--green-deep)}
+
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+  .tags li{font-size:12px;font-weight:600;letter-spacing:-.01em;border-radius:999px;padding:5px 11px;line-height:1.4}
+  .t-green{background:var(--green-soft);color:var(--green)}
+  .t-blue{background:var(--blue-soft);color:var(--blue)}
+  .t-yellow{background:var(--yellow-soft);color:var(--yellow-deep)}
+
+  .summary{
+    margin-top:16px;background:var(--paper);border-radius:20px;padding:15px 16px 13px;
+    border:1px solid #F0ECDF;box-shadow:0 14px 34px rgba(46,125,79,.08);
+  }
+  .sum-row{display:flex;align-items:stretch;gap:12px}
+  .sum-item{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .sum-item.s1{flex:1 1 auto}
+  .sum-item.s2{flex:0 0 auto;padding-left:14px;border-left:1px dashed #D6E4D9;text-align:right;align-items:flex-end}
+  .s-k{font-size:11px;color:var(--muted);letter-spacing:.02em;line-height:1.35}
+  .s-v{font-size:30px;font-weight:700;letter-spacing:-.03em;line-height:1.15;color:var(--green);white-space:nowrap}
+  .s-v small{font-size:15px;font-weight:700;margin-left:1px}
+  .s-v2{font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.3;color:var(--blue);white-space:nowrap}
+  .s-v2 small{font-size:12.5px;font-weight:700;margin-left:1px}
+  .s-note{margin:5px 0 0;font-size:10.5px;line-height:1.5;color:var(--muted)}
+  .sum-foot{
+    margin:11px 0 0;padding:7px 11px;border-radius:11px;background:var(--green-soft);
+    color:var(--green-deep);font-size:11.5px;font-weight:600;line-height:1.5;text-align:center;
+  }
+
+  /* ── section headings ── */
+  .sec{padding-top:40px}
+  .sec-first{padding-top:34px}
+  .eyebrow{margin:0;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#6C7873}
+  .eyebrow .num{display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em}
+  .num.n-green{background:var(--green-soft);color:var(--green)}
+  .num.n-blue{background:var(--blue-soft);color:var(--blue)}
+  .num.n-yellow{background:var(--yellow-soft);color:var(--yellow-deep)}
+  h2{margin:8px 0 0;font-size:23px;line-height:1.38;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
+  .body-t{margin:10px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+  .body-t b{font-weight:700;color:var(--green-deep)}
+  .note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:#8A938E}
+  .h3{margin:24px 0 0;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 6px}
+
+  /* ── chips ── */
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+  .chips li{font-size:11.5px;color:#4F5C57;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.45}
+
+  /* ── 02 making steps (4-col flow) ── */
+  .steps4{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .steps4 li{
+    position:relative;background:var(--paper);border-radius:18px;padding:21px 3px 11px;
+    text-align:center;display:flex;flex-direction:column;align-items:center;box-shadow:var(--shadow-soft);
+  }
+  .steps4 .s-no{
+    position:absolute;top:7px;left:8px;font-size:9.5px;font-weight:700;letter-spacing:.04em;line-height:1;
+    color:var(--muted);
+  }
+  .s-ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;margin-bottom:7px}
+  .s-ic svg{width:25px;height:25px;display:block;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .s-ic.g{background:var(--green-soft)} .s-ic.g svg{stroke:var(--green)}
+  .s-ic.b{background:var(--blue-soft)} .s-ic.b svg{stroke:var(--blue)}
+  .s-ic.y{background:var(--yellow-soft)} .s-ic.y svg{stroke:#C28210}
+  .s-ic.c{background:var(--coral-soft)} .s-ic.c svg{stroke:var(--coral)}
+  .steps4 b{font-size:11.5px;font-weight:700;letter-spacing:-.03em;line-height:1.35;color:var(--ink)}
+  .steps4 .s-d{display:block;margin-top:3px;font-size:9.8px;line-height:1.45;color:#63706A;letter-spacing:-.02em}
+  .steps4 li:not(:last-child)::after{
+    content:"";position:absolute;top:38px;right:-5.5px;width:5px;height:5px;
+    border-top:2px solid #B9CDBF;border-right:2px solid #B9CDBF;transform:rotate(45deg);z-index:2;
+  }
+
+  /* ── 03 racing timeline ── */
+  .tl{list-style:none;margin:16px 0 0;padding:0}
+  .tl li{position:relative;display:flex;gap:10px;padding-bottom:9px}
+  .tl li:last-child{padding-bottom:0}
+  .tl li:not(:last-child)::before{
+    content:"";position:absolute;left:14px;top:30px;bottom:-2px;width:2px;background:linear-gradient(#CFE4D6,#EAF3EE);
+  }
+  .tl .tno{
+    position:relative;z-index:1;flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;
+    font-size:11.5px;font-weight:700;color:#fff;line-height:1;
+  }
+  .tl .t1 .tno{background:var(--green)}
+  .tl .t2 .tno{background:var(--blue)}
+  .tl .t3 .tno{background:#D99A2B}
+  .tl .t4 .tno{background:var(--coral)}
+  .tcard{flex:1;min-width:0;background:var(--paper);border-radius:16px;padding:11px 13px 11px;box-shadow:var(--shadow-soft)}
+  .t-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .t-head b{font-size:14.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .ttime{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.5;white-space:nowrap}
+  .t1 .ttime{background:var(--green-soft);color:var(--green)}
+  .t2 .ttime{background:var(--blue-soft);color:var(--blue)}
+  .t3 .ttime{background:var(--yellow-soft);color:var(--yellow-deep)}
+  .t4 .ttime{background:var(--coral-soft);color:var(--coral)}
+  .tcard p{margin:3px 0 0;font-size:12.5px;line-height:1.62;color:var(--ink-2)}
+
+  /* ── 04 audience cards ── */
+  .who3{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+  .who3 li{border-radius:18px;padding:14px 6px 13px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .w-ic{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(34,48,42,.06);margin-bottom:8px}
+  .w-ic svg{width:26px;height:26px;display:block;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .who3 b{font-size:12px;font-weight:700;letter-spacing:-.03em;line-height:1.35}
+  .who3 .w-d{display:block;margin-top:4px;font-size:10px;line-height:1.5;color:#55615C;letter-spacing:-.02em}
+  .w-g{background:var(--green-soft)} .w-g .w-ic svg{stroke:var(--green)}
+  .w-b{background:var(--blue-soft)} .w-b .w-ic svg{stroke:var(--blue)}
+  .w-y{background:var(--yellow-soft)} .w-y .w-ic svg{stroke:#C28210}
+
+  /* ── 05 real photos ── */
+  .real-flag{
+    display:inline-flex;align-items:flex-start;gap:5px;margin:12px 0 0;
+    font-size:10.5px;font-weight:700;line-height:1.5;color:var(--green);
+    background:var(--green-soft);border-radius:12px;padding:5px 11px 5px 8px;
+  }
+  .real-flag svg{width:13px;height:13px;flex:0 0 13px;margin-top:2px;display:block;fill:none;stroke:var(--green);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+  .gbig{margin:14px 18px 0;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .gbig img{display:block;width:100%;height:auto}
+  .gbig figcaption{padding:12px 15px 14px}
+  .ggrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 18px 0}
+  .ggrid figure{margin:0;background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-soft)}
+  .ggrid img{display:block;width:100%;height:122px;object-fit:cover}
+  .ggrid figcaption{padding:9px 10px 11px}
+  .real-badge{
+    display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;
+    color:var(--green);background:var(--green-soft);border-radius:999px;padding:2px 8px 2px 6px;letter-spacing:.01em;line-height:1.5;
+  }
+  .real-badge svg{width:11px;height:11px;display:block;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+  .gcap b{display:block;margin-top:6px;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .ggrid .gcap b{margin-top:5px;font-size:12.5px}
+  .gcap p{margin:3px 0 0;font-size:11.5px;line-height:1.58;color:var(--ink-2)}
+  .ggrid .gcap p{font-size:10.5px;line-height:1.5}
+  .gsrc{margin:12px 18px 0;font-size:10.5px;line-height:1.6;color:#8A938E}
+
+  /* ── 06 info table ── */
+  .info-table{margin:16px 0 0;background:var(--paper);border-radius:20px;padding:3px 16px;box-shadow:var(--shadow-soft)}
+  .info-table > div{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:13px;line-height:1.6}
+  .info-table > div:first-child{border-top:0}
+  .info-table dt{flex:0 0 64px;color:var(--muted);font-size:12px;padding-top:1px}
+  .info-table dd{margin:0;flex:1;min-width:0;font-weight:600;font-size:12.5px;color:var(--ink)}
+  .info-table dd small{display:block;font-size:11.5px;font-weight:400;color:var(--ink-2);line-height:1.6;margin-top:2px}
+
+  /* ── 07 market banner ── */
+  .market{
+    margin-top:40px;padding:26px 18px 24px;
+    background:
+      radial-gradient(110% 80% at 100% 0%, rgba(245,176,65,.22) 0%, rgba(245,176,65,0) 62%),
+      linear-gradient(180deg,#FFF8EA 0%, #FFF1D8 100%);
+    border-top:1.5px solid #F6DFB0;border-bottom:1.5px solid #F6DFB0;
+  }
+  .mk-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .mk-pill{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.06em;color:#8A5A00;background:#fff;border-radius:999px;padding:5px 11px;line-height:1.4;box-shadow:0 3px 10px rgba(190,130,20,.10)}
+  .mk-pill svg{width:14px;height:14px;display:block;fill:none;stroke:#C28210;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .mk-price{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
+  .mk-price span{font-size:11px;font-weight:600;color:#8A5A00}
+  .mk-price strong{font-size:34px;font-weight:700;letter-spacing:-.035em;line-height:1.1;color:#7A4B00}
+  .mk-price strong small{font-size:16px;font-weight:700;margin-left:1px}
+  .market h2{margin:12px 0 0;font-size:22px;line-height:1.4;color:#3A2E12}
+  .market h2 em{font-style:normal;background:linear-gradient(transparent 58%, #FFD98F 58%);padding:0 2px;margin:0 -2px;border-radius:2px}
+  .mk-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+  .mk-list li{display:flex;gap:10px;align-items:baseline;background:rgba(255,255,255,.78);border-radius:13px;padding:9px 12px;font-size:13px;line-height:1.55;color:#3F3319}
+  .mk-list b{flex:0 0 44px;font-size:11.5px;font-weight:700;color:#9A6A10;letter-spacing:.02em}
+  .mk-note{margin:12px 0 0;font-size:11px;line-height:1.6;color:#8A6C3A}
+
+  /* ── 08 contact ── */
+  .contact3{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .cc{
+    display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;
+    border-radius:20px;padding:15px 5px 13px;border:0;cursor:pointer;font-family:inherit;color:var(--ink);
+    -webkit-tap-highlight-color:transparent;min-width:0;
+  }
+  .cc-ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:8px;box-shadow:0 4px 12px rgba(34,48,42,.07)}
+  .cc-ic svg{width:24px;height:24px;display:block;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .cc b{font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+  .cc .cc-sub{display:block;margin-top:4px;font-size:10px;line-height:1.5;font-weight:600;color:#4F5C57}
+  .cc .cc-tel{display:block;font-size:11.5px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+  .cc .cc-mail{font-size:9.5px;letter-spacing:-.01em;line-height:1.45}
+  .cc .cc-url{font-size:9.5px;letter-spacing:-.01em;line-height:1.45}
+  .cc .cc-sub br{display:block;content:""}
+  .cc-green{background:linear-gradient(135deg,#2E7D4F 0%,#256A41 100%);color:#fff;box-shadow:0 10px 22px rgba(46,125,79,.24)}
+  .cc-green .cc-ic svg{stroke:var(--green)}
+  .cc-green .cc-sub{color:#DCEFE3}
+  .cc-blue{background:var(--blue-soft)}
+  .cc-blue .cc-ic svg{stroke:var(--blue)}
+  .cc-yellow{background:var(--yellow-soft)}
+  .cc-yellow .cc-ic svg{stroke:#C28210}
+  .cc-arrow{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fff;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 8px;line-height:1.4;white-space:nowrap}
+  .cc-blue .cc-arrow{color:var(--blue);background:#fff}
+  .cc-yellow .cc-arrow{color:var(--yellow-deep);background:#fff}
+
+  .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .steps li{
+    display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:11px 13px;
+    font-size:13px;line-height:1.6;box-shadow:var(--shadow-soft);
+  }
+  .steps .n{flex:0 0 22px;height:22px;border-radius:50%;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:1px;line-height:1}
+  .steps li:nth-child(1) .n{background:var(--green)}
+  .steps li:nth-child(2) .n{background:var(--blue)}
+  .steps li:nth-child(3) .n{background:#D99A2B}
+  .steps li:nth-child(4) .n{background:var(--coral)}
+  .steps b{font-weight:700}
+  .steps small{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:1px}
+
+  .copybox{margin-top:12px;background:var(--paper);border:1.5px dashed #C6DBC9;border-radius:16px;padding:12px 14px}
+  .cb-label{margin:0 0 5px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--green)}
+  #inquiryText{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2);white-space:pre-line}
+  .copy-btn{
+    margin-top:10px;display:inline-flex;align-items:center;gap:6px;background:var(--green);border:0;border-radius:999px;
+    padding:8px 14px;font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;
+  }
+  .copy-btn svg{width:14px;height:14px;display:block;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+  .cta-stack{display:grid;gap:9px;margin-top:14px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:11px 16px;
+    border-radius:14px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;
+    text-decoration:none;cursor:pointer;font-family:inherit;
+  }
+  .btn-green{background:var(--green);color:#fff;border:1px solid var(--green);box-shadow:0 8px 18px rgba(46,125,79,.22)}
+  .btn-ghost{background:var(--paper);color:var(--green);border:1.5px solid rgba(46,125,79,.30)}
+  .btn svg{width:20px;height:20px;flex:0 0 20px;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .btn .arr{font-weight:500}
+
+  .visit{display:flex;gap:11px;align-items:flex-start;margin-top:12px;background:var(--paper);border-radius:18px;padding:14px;box-shadow:var(--shadow-soft)}
+  .visit .v-ic{width:36px;height:36px;flex:0 0 36px;border-radius:12px;background:var(--yellow-soft);display:grid;place-items:center}
+  .visit .v-ic svg{width:20px;height:20px;display:block;fill:none;stroke:#C28210;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .visit b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .visit p{margin:2px 0 0;font-size:13px;line-height:1.6}
+  .visit .small{margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  /* ── 09 director ── */
+  .director{margin-top:16px;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .director > img{display:block;width:100%;height:auto}
+  .director-body{padding:14px 15px 16px}
+  .director-body h3{margin:8px 0 0;font-size:18px;line-height:1.4;letter-spacing:-.02em;font-weight:700}
+  .director-body h3 small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px;letter-spacing:0}
+  .quote{margin:10px 0 0;padding:11px 13px;background:var(--green-soft);border-radius:12px;font-size:13.5px;line-height:1.6;color:var(--green-deep);font-weight:600}
+  .director-body p.d-txt{margin:9px 0 0;font-size:13px;line-height:1.68;color:var(--ink-2)}
+  .creds{display:flex;flex-wrap:wrap;gap:5px;margin:11px 0 0;padding:0;list-style:none}
+  .creds li{font-size:11.5px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 9px;line-height:1.5}
+  .creds li.cr-g{background:var(--green-soft);border-color:#D5E9DB;color:var(--green-deep);font-weight:600}
+
+  .ex-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+  .ex-list li{display:flex;gap:11px;align-items:center;background:var(--paper);border-radius:16px;padding:10px;box-shadow:var(--shadow-soft)}
+  .ex-thumb{flex:0 0 76px;height:62px;border-radius:11px;overflow:hidden;background:#EEE}
+  .ex-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+  .ex-mark{display:grid;place-items:center;background:var(--blue-soft)}
+  .ex-mark svg{width:30px;height:30px;display:block;fill:none;stroke:var(--blue);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ex-txt{min-width:0}
+  .ex-txt b{display:block;font-size:13px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .ex-txt span{display:block;margin-top:2px;font-size:11.5px;line-height:1.5;color:var(--ink-2)}
+  .ex-txt small{display:block;margin-top:1px;font-size:10.5px;line-height:1.45;color:var(--muted)}
+
+  /* ── footer ── */
+  footer{padding:30px 18px 36px;margin-top:40px;background:#F6F4EC}
+  .foot-brand{display:flex;align-items:baseline;justify-content:center;gap:6px;margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--green)}
+  .foot-brand .dot{color:var(--yellow)}
+  .foot-brand .farm{font-size:12px;font-weight:600;color:var(--muted)}
+  .foot-photo{margin:0;background:var(--paper);border-radius:16px;padding:12px 14px;font-size:11.5px;line-height:1.68;color:#5B6661}
+  .foot-photo b{display:block;font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .foot-photo + .foot-photo{margin-top:8px}
+  .foot-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--eg-ink);background:var(--eg-bg);border-radius:10px;padding:9px 11px}
+  .foot-copy{margin:10px 0 0;font-size:11px;line-height:1.6;color:#7C8682;text-align:center}
+  .credit{margin:10px 0 0;font-size:11.5px;font-weight:700;color:var(--green);letter-spacing:.03em;text-align:center}
+  .src{margin:12px 0 0;font-size:10.5px;line-height:1.65;color:#8A938E;text-align:left}
+
+  /* ── modal ── */
+  .modal{
+    border:0;border-radius:24px;padding:0;width:min(92vw,400px);max-height:86vh;
+    background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.28);
+  }
+  .modal::backdrop{background:rgba(24,34,30,.55)}
+  .modal-head{position:relative;padding:20px 18px 0}
+  .modal-x{
+    position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer;color:var(--ink);line-height:1;
+  }
+  .modal-body{padding:12px 18px 18px;overflow:auto}
+  .m-table{margin:0;background:var(--paper);border-radius:16px;padding:2px 14px;box-shadow:var(--shadow-soft)}
+  .m-table > div{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.55}
+  .m-table > div:first-child{border-top:0}
+  .m-table dt{flex:0 0 64px;color:var(--muted);font-size:12px;padding-top:1px}
+  .m-table dd{flex:1;margin:0;min-width:0}
+  .m-table dd b{font-weight:700;color:var(--green)}
+  .m-table small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .m-h{margin:14px 0 0;font-size:13px;font-weight:700;letter-spacing:-.01em;color:var(--ink);display:flex;align-items:center;gap:6px}
+  .m-h::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--green)}
+  .m-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:5px}
+  .m-list li{position:relative;padding:8px 12px 8px 24px;background:var(--paper);border-radius:11px;font-size:12.5px;line-height:1.55;box-shadow:var(--shadow-soft)}
+  .m-list li::before{content:"";position:absolute;left:11px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--green)}
+  .m-flow{margin:8px 0 0;background:var(--paper);border-radius:13px;padding:10px 13px;font-size:12.5px;line-height:1.7;box-shadow:var(--shadow-soft)}
+  .modal .steps{margin-top:10px}
+  .modal .btn{margin-top:10px}
+
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
+    background:#1F5C3A;color:#FBF8EF;font-size:13px;line-height:1.45;
+    padding:10px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22);
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:60;
+    max-width:88vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    h1{font-size:27px}
+    h2{font-size:21px}
+    .s-v{font-size:26px}
+    .s-v2{font-size:17px}
+    .steps4{gap:5px}
+    .steps4 b{font-size:10.5px}
+    .who3{gap:5px}
+    .who3 b{font-size:11px}
+  }
+
+  /* ── 되살림 상점 미리보기 상단 바 (상점으로 돌아가기 + 예시·준비중) ── */
+  .pv-sticky{position:sticky;top:0;z-index:30}
+  .pv-sticky .top{position:static;z-index:auto}
+  .pv-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    min-height:36px;padding:0 18px;
+    background:var(--green-deep);color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  }
+  .pv-back{
+    display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;
+    color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pv-back .pv-ar{font-size:13px;line-height:1;flex:none}
+  .pv-back:hover{text-decoration:underline}
+  .pv-badge{
+    flex:none;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+    background:#FFE9B8;color:#6B4000;border:1px solid #EEC572;
+    font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+  }
+  @media (max-width:360px){
+    .pv-bar{padding:0 14px;font-size:11.5px;gap:6px}
+    .pv-badge{height:20px;padding:0 7px;font-size:10px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 되살림 상점 미리보기 상단 바 -->
+  <div class="pv-sticky">
+    <nav class="pv-bar" aria-label="되살림 상점 미리보기 안내">
+      <a class="pv-back" href="../../"><span class="pv-ar" aria-hidden="true">←</span> 되살림 상점으로 돌아가기</a>
+      <span class="pv-badge">예시 · 준비중</span>
+    </nav>
+    <header class="top">
+      <div class="brand">캔차나유 <span class="dot">·</span> <span class="farm">화양연화 치유팜</span></div>
+      <div class="top-tag">치유농업 × 업사이클링 캔아트</div>
+    </header>
+  </div>
+
+  <main>
+
+    <!-- 01 / HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img hero-img" src="assets/01_hero_bright.png" width="1024" height="356" alt="햇살 드는 야외 테이블 위, 꽃무늬와 도트무늬로 꾸민 알루미늄 캔카 세 대에 다육식물과 미니어처 집을 심어 놓은 모습">
+        <figcaption class="photo-note"><span>연출 이미지 · 프로그램 분위기 참고</span></figcaption>
+      </figure>
+
+      <div class="wrap hero-copy">
+        <p class="kicker">화양연화 치유팜 · 체험 프로그램</p>
+        <h1 id="hero-title">버려진 캔이<br><em class="hl">다시 달리고</em>,<br><em class="hl hl-y">다시 피어납니다</em></h1>
+        <p class="story">알루미늄 캔으로 캔카를 만들고 경주하고, 캔카 위에 다육이 정원을 심어요. <b>‘즐거움을 넘어 치유로’</b> — 캔차나유의 치유농업 × 업사이클링 캔아트 체험이에요.</p>
+
+        <ul class="tags" aria-label="체험 키워드">
+          <li class="t-green">#치유농업</li>
+          <li class="t-blue">#업사이클링캔아트</li>
+          <li class="t-yellow">#가족·학교체험</li>
+        </ul>
+
+        <div class="summary" aria-label="체험비 요약">
+          <div class="sum-row">
+            <div class="sum-item s1">
+              <span class="s-k">공생마켓 현장 체험비</span>
+              <span class="s-v">5,000<small>원</small></span>
+              <span class="s-note">2026.12.12~2027.1.23 매주 토<br>16:00~20:00 · 봉동 생강골시장 일원</span>
+            </div>
+            <div class="sum-item s2">
+              <span class="s-k">단체 · 출강형</span>
+              <span class="s-v2">1인 15,000<small>원~</small></span>
+              <span class="s-note">재료비 포함 <span class="eg">(예시)</span></span>
+            </div>
+          </div>
+          <p class="sum-foot">행사 현장 체험은 5,000원 · 단체·출강 일정과 견적은 문의로 정해요</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / 정원 캔카 만들기 -->
+    <section class="sec sec-first" id="making" aria-labelledby="making-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img making-img" src="assets/02_making_hands.png" width="1024" height="398" alt="아이와 어른이 안전장갑을 끼고 컬러모래와 흙을 담은 알루미늄 캔카에 다육식물을 심고 있는 모습" loading="lazy">
+        <figcaption class="photo-note"><span>연출 이미지 · 프로그램 분위기 참고</span></figcaption>
+      </figure>
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-green">02</span> 정원 캔카 만들기</p>
+        <h2 id="making-title">흙을 담고, 다육이를 심고,<br>캔카 위에<br>작은 정원을 차려요</h2>
+        <p class="body-t">알루미늄 캔 자동차 위에 흙과 컬러 모래, 다육식물과 미니어처를 심어 <b>‘나만의 작은 정원 캔카’</b>를 완성해요. 완성한 작품은 집으로 가져가 직접 돌보며 생명 감수성을 길러요.</p>
+
+        <ol class="steps4" aria-label="정원 캔카 만들기 4단계">
+          <li>
+            <span class="s-no">01</span>
+            <span class="s-ic g" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M7 13V6.6a1.5 1.5 0 0 1 3 0V11"/><path d="M10 11V4.9a1.5 1.5 0 0 1 3 0V11"/><path d="M13 11V6a1.5 1.5 0 0 1 3 0v5"/><path d="M16 8.6a1.5 1.5 0 0 1 3 0V14c0 3.6-2.6 6.2-6.1 6.2h-1.3c-2 0-3.5-.8-4.7-2.4L3.7 13a1.6 1.6 0 0 1 2.4-2.1L7 12"/></svg>
+            </span>
+            <b>안전장갑</b>
+            <span class="s-d">작은 손에 맞춘 장갑을 먼저 끼고</span>
+          </li>
+          <li>
+            <span class="s-no">02</span>
+            <span class="s-ic y" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 12.5h16l-1.7 5a2 2 0 0 1-1.9 1.4H7.6a2 2 0 0 1-1.9-1.4L4 12.5z"/><path d="M8.5 12.5c.4-2.8 1.9-5 3.5-5s3.1 2.2 3.5 5"/><circle cx="9.5" cy="15.4" r=".7" fill="currentColor" stroke="none"/><circle cx="13" cy="16.2" r=".7" fill="currentColor" stroke="none"/><circle cx="15.4" cy="14.8" r=".7" fill="currentColor" stroke="none"/></svg>
+            </span>
+            <b>흙·컬러모래</b>
+            <span class="s-d">캔카에 흙을 채우고 색모래를 켜켜이</span>
+          </li>
+          <li>
+            <span class="s-no">03</span>
+            <span class="s-ic b" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M8.4 18.5h7.2"/><path d="M8.8 18.5l.9 2.3h4.6l.9-2.3"/><path d="M12 15.8V9.6"/><path d="M12 13.4c-2.4 0-3.9-1.3-4.2-3.5 2.2.2 3.6 1.3 4.2 3.5z"/><path d="M12 13.4c2.4 0 3.9-1.3 4.2-3.5-2.2.2-3.6 1.3-4.2 3.5z"/><path d="M12 9.8c-1.2-1.2-1.2-3.1 0-4.6 1.2 1.5 1.2 3.4 0 4.6z"/></svg>
+            </span>
+            <b>다육이</b>
+            <span class="s-d">다육이와 미니어처를 차곡차곡</span>
+          </li>
+          <li>
+            <span class="s-no">04</span>
+            <span class="s-ic c" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3.8 11.6L12 4.8l8.2 6.8"/><path d="M6 10.4V19h12v-8.6"/><path d="M12 16.6s-2.5-1.5-2.5-3.1a1.45 1.45 0 0 1 2.5-1 1.45 1.45 0 0 1 2.5 1c0 1.6-2.5 3.1-2.5 3.1z"/></svg>
+            </span>
+            <b>완성·가져가기</b>
+            <span class="s-d">말려서 집으로 — 매일 물 주며 돌봐요</span>
+          </li>
+        </ol>
+
+        <ul class="chips" aria-label="정원 캔카 교육 구성">
+          <li>식물 이론 교육</li>
+          <li>반려식물 분갈이 실습</li>
+          <li>결과물 가져가기</li>
+          <li>안전장갑 착용</li>
+        </ul>
+        <p class="note">※ 정원 캔카 교육 구성은 캔차나유가 공개한 프로그램 안내(식물 이론 교육 · 반려식물 분갈이 실습 · 결과물 가져가기)를 정리한 것입니다.</p>
+      </div>
+    </section>
+
+    <!-- 03 / K-캔카 만들기 & 경주대회 -->
+    <section class="sec" id="racing" aria-labelledby="racing-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img racing-img" src="assets/03_racing_track.png" width="1024" height="376" alt="실내 미니 트랙 위에서 꽃무늬 캔카 네 대가 깃발을 꽂고 나란히 달리는 모습" loading="lazy">
+        <figcaption class="photo-note"><span>연출 이미지 · 프로그램 분위기 참고</span></figcaption>
+      </figure>
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-blue">03</span> K-캔카 경주대회</p>
+        <h2 id="racing-title">만들고, 직접 레이스!<br>캔카가 트랙 위에서<br>다시 달려요</h2>
+        <p class="body-t">버려진 캔으로 나만의 ‘캔보르기니’를 만들고, 직접 꾸민 트랙에서 경주 대회를 펼쳐요. 창의 융합놀이 <b>‘캔카 만들기와 경주대회’(K-캔카)</b>는 캔차나유의 시그니처 프로그램이에요.</p>
+
+        <ol class="tl" aria-label="K-캔카 체험 진행 순서">
+          <li class="t1">
+            <span class="tno">1</span>
+            <div class="tcard">
+              <div class="t-head"><b>업사이클링 소개</b><span class="ttime">10분</span></div>
+              <p>버려진 캔이 어떻게 자동차와 예술 작품으로 다시 태어나는지 살펴보고, 재활용의 가치를 함께 생각해요.</p>
+            </div>
+          </li>
+          <li class="t2">
+            <span class="tno">2</span>
+            <div class="tcard">
+              <div class="t-head"><b>캔카 만들기</b><span class="ttime">20분</span></div>
+              <p>캔을 활용해 나만의 ‘캔보르기니’를 디자인하고 제작해요. 색상 재료나 한지로 문화예술 요소를 더할 수 있어요.</p>
+            </div>
+          </li>
+          <li class="t3">
+            <span class="tno">3</span>
+            <div class="tcard">
+              <div class="t-head"><b>캔카 경주 대회</b><span class="ttime">20분~</span></div>
+              <p>직접 만든 자동차로 안전한 트랙에서 레이스! 팀 경쟁을 통해 협력과 공정함을 배워요.</p>
+            </div>
+          </li>
+          <li class="t4">
+            <span class="tno">4</span>
+            <div class="tcard">
+              <div class="t-head"><b>마무리 토론 &amp; 인증</b><span class="ttime">마무리</span></div>
+              <p>“오늘 만든 자동차가 환경을 어떻게 지키나요?” 토론으로 마무리하고, ‘꼬마 레이서’ 인증과 선물을 받아요.</p>
+            </div>
+          </li>
+        </ol>
+
+        <ul class="chips" aria-label="K-캔카 운영 기준">
+          <li>인원 10~30명</li>
+          <li>팀 단위 활동 가능</li>
+          <li>1~2시간 또는 2~3시간</li>
+          <li>강사가 키트 제공</li>
+        </ul>
+        <p class="note">※ 진행 순서와 시간은 캔차나유가 공개한 ‘캔카 만들기와 경주대회’ 구성을 정리한 것입니다.</p>
+      </div>
+    </section>
+
+    <!-- 04 / 완성작 클로즈업 + 대상별 추천 -->
+    <section class="sec" id="who" aria-labelledby="who-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img closeup-img" src="assets/04_garden_closeup.png" width="1024" height="378" alt="파란 꽃무늬 캔카 정원에 빨간 지붕 미니어처 집, 토끼 인형, 다육식물과 작은 나무가 함께 심긴 완성작 클로즈업" loading="lazy">
+        <figcaption class="photo-note"><span>연출 이미지 · 프로그램 분위기 참고</span></figcaption>
+      </figure>
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-yellow">04</span> 완성작 · 이런 곳에</p>
+        <h2 id="who-title">꽃 피운 캔카에<br>빨간 지붕 집, 토끼 한 마리</h2>
+        <p class="body-t">다육이 잎 하나, 컬러 모래 한 줌, 작은 미니어처 하나로 캔카는 세상에 하나뿐인 작은 정원이 돼요. 읽기만 하던 환경을 손으로 만지며 돌보는 체험이에요.</p>
+
+        <ul class="who3" aria-label="대상별 추천">
+          <li class="w-g">
+            <span class="w-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4.5 10.5L12 5l7.5 5.5"/><path d="M6.2 9.6V19h11.6V9.6"/><path d="M10 19v-4.6h4V19"/><path d="M12 9.4v2.2"/></svg>
+            </span>
+            <b>초등 · 학교</b>
+            <span class="w-d">늘봄 · 창의적 체험활동 · 탄소중립 환경 수업</span>
+          </li>
+          <li class="w-b">
+            <span class="w-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 19.2s-6.4-3.8-6.4-8.7A3.7 3.7 0 0 1 12 8.4a3.7 3.7 0 0 1 6.4 2.1c0 4.9-6.4 8.7-6.4 8.7z"/></svg>
+            </span>
+            <b>가족 · 유치원</b>
+            <span class="w-d">유아 만 5세 이상 <span class="eg">(예시)</span> · 다문화가족 · 온 가족 나들이</span>
+          </li>
+          <li class="w-y">
+            <span class="w-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3.8 14.2c2.6 3 5.3 4.5 8.2 4.5s5.6-1.5 8.2-4.5"/><path d="M12 18.4v-7.2"/><path d="M12 13.2c-2.2 0-3.8-1.3-4.2-3.6 2.3.2 3.8 1.4 4.2 3.6z"/><path d="M12 12.2c2.2 0 3.8-1.3 4.2-3.6-2.3.2-3.8 1.4-4.2 3.6z"/></svg>
+            </span>
+            <b>복지관 · 치유기관</b>
+            <span class="w-d">장애인단체 · 지역아동센터 · 정서돌봄 · 원예치유</span>
+          </li>
+        </ul>
+        <p class="note">※ 위 대상은 캔차나유가 공개한 ‘정원 캔카’ 프로그램 안내를 요약한 것입니다.</p>
+      </div>
+    </section>
+
+    <!-- 05 / 실제 현장 확인 -->
+    <section class="sec" id="real" aria-labelledby="real-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-green">05</span> 실제 현장</p>
+        <h2 id="real-title">연출 컷 말고,<br>실제 체험 현장을<br>먼저 보세요</h2>
+        <p class="body-t">캔차나유가 실제로 진행한 체험과 전시를 찍은 사진이에요. 캔카의 크기와 현장 분위기를 있는 그대로 보여 드립니다.</p>
+        <p class="real-flag">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>
+          <span>실제 체험·전시 사진 (공개 전 사용 동의 확인 필요)</span>
+        </p>
+      </div>
+
+      <figure class="gbig">
+        <img src="assets/01-hero.jpg" width="800" height="515" alt="야외 트랙에서 캔으로 만든 캔카를 굴리며 노는 아이들과 캔아티스트 박진홍 대표의 실제 체험 현장" loading="lazy">
+        <figcaption class="gcap">
+          <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진</span>
+          <b>야외 트랙 캔카 경주대회</b>
+          <p>아이들과 캔아티스트 박진홍 대표가 직접 만든 캔카로 트랙을 달리는 현장이에요.</p>
+        </figcaption>
+      </figure>
+
+      <div class="ggrid">
+        <figure>
+          <img src="assets/02-canka-race.jpg" width="773" height="580" alt="실내 트랙에서 아이들이 직접 만든 K-캔카로 레이싱을 하는 캔차나유 실제 체험 현장" loading="lazy">
+          <figcaption class="gcap">
+            <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진</span>
+            <b>실내 트랙 레이싱</b>
+            <p>서노송예술제에서 진행한 캔카 경주대회</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/05-making.jpg" width="773" height="550" alt="테이블에 둘러앉은 아이들이 흙과 다육식물을 담아 정원 캔카를 만드는 실제 체험 현장" loading="lazy">
+          <figcaption class="gcap">
+            <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진</span>
+            <b>정원 캔카 만들기</b>
+            <p>공생마켓 현장에서 흙과 다육이를 심어요</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/06-family-booth.jpg" width="600" height="529" alt="축제 부스에서 가족과 시민이 캔 화분에 다육식물을 심고 있는 캔차나유 체험 현장" loading="lazy">
+          <figcaption class="gcap">
+            <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진</span>
+            <b>가족 · 시민 체험</b>
+            <p>축제 부스에서 함께 만져 보는 정원 캔카</p>
+          </figcaption>
+        </figure>
+        <figure>
+          <img src="assets/03-garden-canca.jpg" width="773" height="580" alt="기네스 한정판 캔으로 만든 알루미늄 캔카 위에 다육식물과 미니어처를 심은 정원 캔카 완성작" loading="lazy">
+          <figcaption class="gcap">
+            <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진</span>
+            <b>정원 캔카 완성작</b>
+            <p>기네스 한정판 캔으로 만든 캔카 위의 작은 정원</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <figure class="gbig">
+        <img src="assets/04-garden-detail.jpg" width="773" height="594" alt="분홍빛 캔으로 만든 정원 캔카 — 다육식물과 컬러 모래, 산타와 깃발 미니어처가 어우러진 완성작" loading="lazy">
+        <figcaption class="gcap">
+          <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진</span>
+          <b>완성한 정원 캔카</b>
+          <p>분홍 캔 위에 다육이와 미니어처, ‘선물주세요’ 깃발까지. 세상에 하나뿐인 작은 정원이에요.</p>
+        </figcaption>
+      </figure>
+
+      <p class="gsrc">사진 출처 · 캔차나유 공식 블로그(blog.naver.com/cancar88) · 완주 공생마켓 · 전주시새활용센터 다시봄 전시 · 되살림 가게 소개 캔차나유. 위 6장은 실제 사진이며, 아래 대표·전시 이력 사진 2장까지 모두 공개 전 사용 동의를 확인해 주세요.</p>
+    </section>
+
+    <!-- 06 / 체험 안내 요약 표 -->
+    <section class="sec" id="info" aria-labelledby="info-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-blue">06</span> 체험 안내</p>
+        <h2 id="info-title">한눈에 보는<br>체험 안내</h2>
+        <dl class="info-table">
+          <div><dt>대상</dt><dd>초등학생 · 유아 · 만 5세 이상 <span class="eg">(예시)</span> · 가족 · 다문화가족<br>지역아동센터 · 학교 · 장애인단체 · 복지관 · 치유기관</dd></div>
+          <div><dt>인원</dt><dd>10~30명 (팀 단위 활동 가능)<small>10명 미만 · 30명 이상은 전화로 협의 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>소요 시간</dt><dd>1~2시간 또는 2~3시간<small>제작 1시간 + 경주 대회 1시간 + 마무리 토론 · 기본 90분 진행 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>운영 시간</dt><dd>월~금 10:00~14:00 (공휴일 제외) · 사전 신청 필수<small>토요일 · 저녁 일정은 전화로 협의 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>장소</dt><dd>방문 — 완주군 고산면 읍내7길 52-5 104호 (화양연화 치유팜)<small>출강 — 학교 · 지역아동센터 · 기관 · 축제 현장 · 출강 시 왕복 이동비 별도 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>체험비</dt><dd>공생마켓 현장 체험 5,000원 (행사 기준)<small>단체 · 출강형 1인 15,000원~ · 재료비 포함 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>재료·준비물</dt><dd>버려진 캔 · 간단한 도구 · 안전장갑 — 강사가 키트로 제공<small>완성작은 그대로 가져가요 · 편한 옷 · 미끄럼 방지 신발 · 물티슈 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>현장 조건</dt><dd>트랙을 펼칠 가로 4m 이상 실내 공간 <span class="eg">(예시)</span><small>야외 진행 시 바람을 막을 텐트나 그늘 <span class="eg">(예시)</span> · 우천 시 실내 전환 또는 일정 변경 <span class="eg">(예시)</span></small></dd></div>
+          <div><dt>예약</dt><dd>2주 전 문의 권장 <span class="eg">(예시)</span></dd></div>
+          <div><dt>취소·환불</dt><dd>5일 전 전액 · 3일 전 50% · 당일 불가 <span class="eg">(예시)</span></dd></div>
+        </dl>
+        <p class="note">※ 운영 시간 · 인원 · 소요 시간 · 진행 순서 · 대상은 캔차나유가 공개한 프로그램 안내를 그대로 옮긴 것입니다. (예시) 표시 항목만 대표님 확인이 필요한 초안 값이에요.</p>
+      </div>
+    </section>
+
+    <!-- 07 / 공생마켓 현장 체험 배너 -->
+    <section class="market" id="market" aria-labelledby="market-title">
+      <div class="mk-top">
+        <span class="mk-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h16l-1.2 9a1.8 1.8 0 0 1-1.8 1.5H7a1.8 1.8 0 0 1-1.8-1.5L4 9.5z"/><path d="M8.5 9.5V8a3.5 3.5 0 0 1 7 0v1.5"/></svg>
+          07 · 현장에서 바로 만나요
+        </span>
+        <span class="mk-price"><span>체험비</span><strong>5,000<small>원</small></strong></span>
+      </div>
+      <h2 id="market-title">공생마켓 현장에서<br><em>정원 캔카</em>를 만들어요</h2>
+      <ul class="mk-list">
+        <li><b>기간</b><span>2026.12.12 ~ 2027.1.23 · 매주 토요일 (총 7회)</span></li>
+        <li><b>시간</b><span>16:00 ~ 20:00</span></li>
+        <li><b>장소</b><span>봉동 생강골시장 일원</span></li>
+        <li><b>인원</b><span>회차별 70명 (사전 35 · 현장 35)</span></li>
+      </ul>
+      <p class="mk-note">2026 완주 공생마켓 ‘설레는 정원 캔카 만들기’ 행사 기준이에요. 사전 신청과 세부 일정은 캔차나유 공식 블로그나 전화로 문의해 주세요.</p>
+    </section>
+
+    <!-- 08 / 문의 · 예약 -->
+    <section class="sec" id="contact" aria-labelledby="contact-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-yellow">08</span> 문의 · 예약</p>
+        <h2 id="contact-title">일정과 인원을 이야기해 주시면<br>맞춤으로 진행해요</h2>
+
+        <div class="contact3" aria-label="문의 창구 3가지">
+          <a class="cc cc-green" href="https://blog.naver.com/cancar88" target="_blank" rel="noopener" aria-label="캔차나유 네이버 블로그 열기">
+            <span class="cc-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 5.5h14v10.5H11l-3.6 3v-3H5z"/><path d="M8.5 9.5h7"/><path d="M8.5 12.3h4.5"/></svg>
+            </span>
+            <b>네이버 블로그</b>
+            <span class="cc-sub cc-url">blog.naver.com/<br>cancar88</span>
+            <span class="cc-arrow">블로그 보기 ↗</span>
+          </a>
+          <a class="cc cc-blue" href="mailto:wecanracing@naver.com" aria-label="wecanracing@naver.com 으로 이메일 문의하기">
+            <span class="cc-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M4.5 7.5L12 13l7.5-5.5"/></svg>
+            </span>
+            <b>이메일</b>
+            <span class="cc-sub cc-mail">wecanracing@<br>naver.com</span>
+            <span class="cc-arrow">메일 보내기 ↗</span>
+          </a>
+          <a class="cc cc-yellow" href="tel:01075793188" aria-label="010-7579-3188 전화 문의하기">
+            <span class="cc-ic" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6.2 4.5h2.9l1.4 3.6-1.9 1.3a11.6 11.6 0 0 0 5.9 5.9l1.3-1.9 3.6 1.4v2.9a1.8 1.8 0 0 1-2 1.8A15.6 15.6 0 0 1 4.4 6.5a1.8 1.8 0 0 1 1.8-2z"/></svg>
+            </span>
+            <b>전화 문의</b>
+            <span class="cc-sub cc-tel">010-7579-3188</span>
+            <span class="cc-arrow">눌러서 전화</span>
+          </a>
+        </div>
+
+        <h3 class="h3">예약은 이렇게 진행돼요</h3>
+        <ol class="steps" aria-label="예약 3단계">
+          <li><span class="n">1</span><div><b>블로그 · 이메일 · 전화로 문의</b><small>희망 날짜와 인원, 장소(방문 또는 출강)를 알려 주세요.</small></div></li>
+          <li><span class="n">2</span><div><b>날짜 · 인원 · 장소 조율</b><small>방문 체험 또는 학교 · 기관 출강 · 일정은 2주 전 문의를 권장해요 <span class="eg">(예시)</span></small></div></li>
+          <li><span class="n">3</span><div><b>예약 확정 · 체험 당일</b><small>강사가 키트와 트랙을 준비해 진행합니다.</small></div></li>
+        </ol>
+
+        <div class="copybox">
+          <p class="cb-label">단체 문의 문구</p>
+          <p id="inquiryText">안녕하세요, 캔차나유 체험 프로그램을 문의드립니다.
+- 단체명 :
+- 희망 날짜·시간 :
+- 인원 :
+- 장소 (방문 / 출강) :
+- 희망 프로그램 (정원 캔카 만들기 · K-캔카 만들기와 경주대회) :
+- 연락처 :
+확인 부탁드립니다. 감사합니다.</p>
+          <button type="button" class="copy-btn" id="copyBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M5.5 15.5v-9a2 2 0 0 1 2-2h9"/></svg>
+            문의 문구 복사하기
+          </button>
+        </div>
+
+        <div class="cta-stack">
+          <button type="button" class="btn btn-green" id="openGuide">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.6v.6"/></svg>
+            단체 · 출강 상세 안내 보기
+          </button>
+          <a class="btn btn-ghost" href="mailto:wecanracing@naver.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M4.5 7.5L12 13l7.5-5.5"/></svg>
+            이메일로 문의 보내기
+          </a>
+        </div>
+
+        <div class="visit">
+          <span class="v-ic" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21s6.5-6 6.5-11a6.5 6.5 0 0 0-13 0c0 5 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          </span>
+          <div>
+            <b>화양연화 치유팜 (방문 체험)</b>
+            <p>전북특별자치도 완주군 고산면 읍내7길 52-5 104호<br>월~금 10:00~14:00 (공휴일 제외) · <b>사전 신청 필수</b></p>
+            <p class="small">출강은 학교 · 지역아동센터 · 기관 · 축제 현장으로 찾아갑니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 / 대표 · 전시 이력 -->
+    <section class="sec" id="director" aria-labelledby="director-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-green">09</span> 만드는 사람</p>
+        <h2 id="director-title">캔을 다시 살리는<br>캔아티스트</h2>
+
+        <article class="director">
+          <img src="assets/07-director-booth.jpg" width="755" height="610" alt="공예체험 프로그램 안내판 앞에서 직접 만든 정원 캔카를 들고 웃고 있는 캔아티스트 박진홍 대표" loading="lazy">
+          <div class="director-body">
+            <span class="real-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.4 4.4L19 7.5"/></svg>실제 체험·전시 사진 (공개 전 사용 동의 확인 필요)</span>
+            <h3>캔차나유 박진홍 <small>화양연화 치유팜 대표 · 캔아티스트</small></h3>
+            <p class="quote">“즐거움을 넘어 치유로 · 캔차나유”</p>
+            <p class="d-txt">버려지는 알루미늄 캔을 씻어 다듬어 캔카와 캔아트로 되살립니다. 치유농업과 문화예술을 접목해 학교 · 지역아동센터 · 축제 현장에서 ‘캔카 만들기와 경주대회’와 ‘정원 캔카 만들기’를 진행해 왔어요.</p>
+            <ul class="creds" aria-label="자격 6종과 활동">
+              <li class="cr-g">치유농업사 1급</li>
+              <li class="cr-g">원예심리상담사 1급</li>
+              <li class="cr-g">숲체험놀이지도사</li>
+              <li class="cr-g">도시농업 전문가 1급</li>
+              <li class="cr-g">목공체험 지도사</li>
+              <li class="cr-g">학교 밖 교육활동 지도사 2급</li>
+              <li>완주공예인협회 이사</li>
+              <li>2025 완주군 창업경진대회 수상</li>
+              <li>전주기전대학 MOU</li>
+            </ul>
+          </div>
+        </article>
+
+        <h3 class="h3">전시 이력</h3>
+        <ul class="ex-list" aria-label="전시 이력">
+          <li>
+            <span class="ex-thumb"><img src="assets/08-exhibition.jpg" width="480" height="321" alt="전주시새활용센터 다시봄 전시장에서 캔아트 작품 앞에 선 박진홍 대표" loading="lazy"></span>
+            <span class="ex-txt">
+              <b>‘궁역락 캔역락(窮亦樂 Can亦樂)’</b>
+              <span>2026.9.1 ~ 10.26 · 전주시새활용센터 다시봄 3층</span>
+              <small>무료 · 주말·공휴일 휴무</small>
+            </span>
+          </li>
+          <li>
+            <span class="ex-thumb ex-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="2.4"/><path d="M4 10h16"/><path d="M8.2 3.8v3.2"/><path d="M15.8 3.8v3.2"/><path d="M8.5 14.2h2.2"/><path d="M13.3 14.2h2.2"/></svg>
+            </span>
+            <span class="ex-txt">
+              <b>‘위캔두(WE CAN DO), 출발!’</b>
+              <span>2026.12.01 ~ 12.26 · 해남군자원순환복합센터</span>
+              <small>환경기획전</small>
+            </span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="foot-brand">캔차나유 <span class="dot">·</span> <span class="farm">화양연화 치유팜</span></p>
+    <p class="foot-photo"><b>연출 이미지 안내</b>이 페이지의 연출 이미지 4컷(히어로 · 정원 캔카 만들기 · 경주대회 · 완성작)은 AI로 생성한 연출 컷입니다. 실제 체험 현장 사진이 아니며 프로그램 분위기를 참고하는 이미지예요.</p>
+    <p class="foot-photo"><b>실제 사진 안내</b>실제 체험·전시 사진 8장은 캔차나유 공식 블로그와 공개 자료에서 가져온 사진입니다. 공개 전 캔차나유 대표님의 사진 사용 동의를 확인해야 합니다.</p>
+    <p class="foot-note">※ (예시) 표기 항목은 공개 자료로 확인되지 않은 초안 예시 값입니다. 캔차나유 대표님 확인 후 확정합니다.</p>
+    <p class="foot-copy">사진 · 캔카 디자인 · 프로그램 구성의 저작권은 캔차나유에 있습니다.<br>이 페이지는 공개 전 검토용 초안입니다.</p>
+    <p class="credit">캔차나유 · 화양연화 치유팜 체험 안내 · 2026-12-25</p>
+    <p class="src">확인일 2026-12-25 · 출처: 캔차나유 공식 블로그(blog.naver.com/cancar88) · 전북문화포털 예술마루 ‘화양연화 치유팜’ · 뉴스와이어(2026-08-27) · 완주문화관광재단 공생마켓 후기 · 캔차나유 공개 프로그램 안내(2025-12-06 · 2026-01-22) · 사진: 캔차나유 공식 블로그 · 완주 공생마켓 · 전주시새활용센터 다시봄 전시</p>
+  </footer>
+</div>
+
+<!-- 단체 · 출강 상세 안내 모달 -->
+<dialog class="modal" id="guideModal" aria-labelledby="guideTitle">
+  <div class="modal-head">
+    <p class="eyebrow"><span class="num n-green">단체</span> 상세 안내</p>
+    <h2 id="guideTitle">단체 · 출강 체험 안내</h2>
+    <button type="button" class="modal-x" id="closeGuide" aria-label="상세 안내 닫기">✕</button>
+  </div>
+  <div class="modal-body">
+    <dl class="m-table">
+      <div><dt>대상</dt><dd>초등학생 · 유아 · 만 5세 이상 <span class="eg">(예시)</span> · 가족 · 다문화가족 · 지역아동센터 · 학교 · 장애인단체 · 복지관 · 치유기관</dd></div>
+      <div><dt>인원</dt><dd>10~30명 · 팀 단위 활동 가능<small>10명 미만 · 30명 이상은 전화 협의 <span class="eg">(예시)</span></small></dd></div>
+      <div><dt>소요 시간</dt><dd>1~2시간 또는 2~3시간<small>기본 90분 진행 <span class="eg">(예시)</span></small></dd></div>
+      <div><dt>단체·출강</dt><dd>1인 15,000원~ · 재료비 포함 <span class="eg">(예시)</span></dd></div>
+      <div><dt>공생마켓</dt><dd><b>현장 체험 5,000원</b> · 2026.12.12~2027.1.23 매주 토 16:00~20:00 · 봉동 생강골시장 일원</dd></div>
+      <div><dt>이동·주차</dt><dd>출강 시 왕복 이동비 별도 <span class="eg">(예시)</span><br>건물 내 주차 <span class="eg">(예시)</span></dd></div>
+      <div><dt>취소·환불</dt><dd>5일 전 전액 · 3일 전 50% · 당일 불가 <span class="eg">(예시)</span></dd></div>
+      <div><dt>우천</dt><dd>실내 전환 또는 일정 변경 <span class="eg">(예시)</span></dd></div>
+    </dl>
+    <p class="m-h">포함 내역</p>
+    <ul class="m-list">
+      <li>버려진 캔 · 간단한 도구 키트 (강사가 제공)</li>
+      <li>안전장갑 · 완성한 작품은 그대로 가져가기</li>
+      <li>정원 캔카 — 식물 이론 교육 · 반려식물 분갈이 실습</li>
+      <li>현장 운영 시 즉석 사진 인화 <span class="eg">(예시)</span></li>
+    </ul>
+    <p class="m-h">현장 조건 · 준비물</p>
+    <ul class="m-list">
+      <li>편한 옷 · 미끄럼 방지 신발 · 물티슈 <span class="eg">(예시)</span></li>
+      <li>트랙을 펼칠 수 있는 가로 4m 이상 실내 공간 <span class="eg">(예시)</span></li>
+      <li>야외 진행 시 바람을 막을 텐트나 그늘 <span class="eg">(예시)</span></li>
+    </ul>
+    <p class="m-h">K-캔카 진행 순서</p>
+    <p class="m-flow">업사이클링 소개 10분 → 캔카 만들기 20분 → 캔카 경주 대회 20분~ → 마무리 토론 &amp; ‘꼬마 레이서’ 인증</p>
+    <a class="btn btn-green" href="mailto:wecanracing@naver.com">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.4"/><path d="M4.5 7.5L12 13l7.5-5.5"/></svg>
+      이메일로 문의 보내기 <span class="arr">↗</span>
+    </a>
+    <a class="btn btn-ghost" href="tel:01075793188">전화로 문의하기 · 010-7579-3188</a>
+    <button type="button" class="btn btn-ghost" id="closeGuide2">닫기</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var modal = document.getElementById('guideModal');
+  function openModal(){ if (modal.showModal) { modal.showModal(); } else { modal.setAttribute('open',''); } }
+  function closeModal(){ if (modal.close) { modal.close(); } else { modal.removeAttribute('open'); } }
+  document.getElementById('openGuide').addEventListener('click', openModal);
+  document.getElementById('closeGuide').addEventListener('click', closeModal);
+  document.getElementById('closeGuide2').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) { closeModal(); } });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('inquiryText').textContent.replace(/^\s+|\s+$/g,'');
+    var onDone = function(ok){
+      showToast(ok ? '문의 문구를 복사했어요. 블로그·이메일에 붙여 넣어 보내 보세요!' : '복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ onDone(true); }, function(){ onDone(fallbackCopy(text)); });
+    } else {
+      onDone(fallbackCopy(text));
+    }
+  });
+})();
+</script>
+</body>
+</html>

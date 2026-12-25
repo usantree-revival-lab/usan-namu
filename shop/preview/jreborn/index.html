@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FCFBF8">
+<link rel="icon" href="../../../home/assets/favicon.png">
+<title>코듀로이(골덴) 핸드 스트랩 파우치 | 제이리본 REBORN</title>
+<meta name="description" content="제이리본 REBORN의 코듀로이(골덴) 핸드 스트랩 파우치 — 판매가 10,000원 · 배송비 3,000원(택배 실비 4,000원 중 생산자 1,000원 부담). 하나씩 손으로 만든 세상에 하나뿐인 업사이클링 파우치입니다.">
+<style>
+  :root{
+    --bg:#FCFBF8;
+    --paper:#FFFFFF;
+    --ink:#22302A;
+    --ink-2:#46534D;
+    --muted:#7C8682;
+    --line:#EFEAE0;
+    --line-soft:#F4F0E8;
+    --blue:#2E5FD1;
+    --blue-deep:#234BA8;
+    --blue-soft:#EEF4FF;
+    --pink:#C86D63;
+    --pink-soft:#FFF2F0;
+    --green:#1B5E3A;
+    --green-soft:#EAF4EE;
+    --eg-bg:#FBF0D6;
+    --eg-ink:#8F611B;
+    --shadow:0 10px 26px rgba(34,48,42,.07);
+    --shadow-soft:0 4px 14px rgba(34,48,42,.05);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:#ECE9E1;
+    color:var(--ink);
+    font-family:'Noto Sans KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Nanum Gothic',sans-serif;
+    font-size:15px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+  }
+  img{max-width:100%}
+  a{color:inherit}
+  .page{
+    max-width:430px;margin:0 auto;background:var(--bg);min-height:100vh;position:relative;
+    overflow-x:clip;box-shadow:0 0 60px rgba(34,48,42,.10);
+  }
+  .wrap{padding-left:18px;padding-right:18px}
+  .eg{
+    display:inline-block;font-size:11px;font-weight:500;line-height:1.45;color:var(--eg-ink);
+    background:var(--eg-bg);border-radius:4px;padding:0 4px;margin-left:2px;vertical-align:1px;white-space:nowrap;
+  }
+
+  /* ── top brand bar ── */
+  .top{
+    position:sticky;top:0;z-index:30;
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:12px 18px;
+    background:rgba(252,251,248,.92);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line-soft);
+  }
+  .brand{display:flex;align-items:baseline;gap:6px;font-weight:700;font-size:17px;letter-spacing:-.02em;color:var(--ink);line-height:1}
+  .brand .lat{font-size:10px;font-weight:700;letter-spacing:.22em;color:var(--pink);text-transform:uppercase}
+  .top-tag{font-size:10.5px;color:var(--muted);letter-spacing:.04em;text-align:right;line-height:1.3}
+
+  /* ── full-bleed photos ── */
+  .bleed-fig{margin:0}
+  .bleed-img{display:block;width:100%;height:auto}
+  .hero-img{width:100%;height:auto;aspect-ratio:1.85/1;object-fit:cover;object-position:57% 50%}
+  .wrist-img{width:100%;height:auto;aspect-ratio:1.95/1;object-fit:cover;object-position:52% 50%}
+  .detail-img{width:100%;height:auto;aspect-ratio:2.1/1;object-fit:cover;object-position:58% 50%}
+  .photo-note{
+    display:block;text-align:right;padding:7px 18px 0;
+    font-size:10.5px;color:#949C97;letter-spacing:.01em;line-height:1.4;
+  }
+  .photo-note::before{content:"✦ ";color:#C8CEC9}
+
+  /* ── hero copy ── */
+  .hero-copy{
+    padding-top:18px;padding-bottom:6px;
+    background:
+      radial-gradient(120% 70% at 100% 0%, rgba(255,242,240,.85) 0%, rgba(255,242,240,0) 62%),
+      radial-gradient(90% 60% at 0% 45%, rgba(238,244,255,.85) 0%, rgba(238,244,255,0) 58%);
+  }
+  .kicker{margin:0;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--blue)}
+  h1{margin:10px 0 0;font-size:31px;line-height:1.3;letter-spacing:-.035em;font-weight:700;color:var(--ink)}
+  .hl{font-style:normal;background:linear-gradient(transparent 58%, #FFDDD6 58%);padding:0 2px;margin:0 -2px;border-radius:2px}
+  .hl-blue{background:linear-gradient(transparent 58%, #D8E5FF 58%)}
+  .story{margin:12px 0 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+  .pname{margin:8px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+
+  .price-card{
+    margin-top:18px;background:var(--paper);border-radius:20px;padding:16px 18px 14px;
+    border:1px solid #F2EEE4;box-shadow:0 14px 34px rgba(46,95,209,.08);
+  }
+  .price-row{display:flex;align-items:center;gap:10px}
+  .p-item{display:flex;flex-direction:column;gap:2px;flex:1 1 auto}
+  .p-item-ship{flex:0 0 auto;padding-left:18px;border-left:1px dashed #D7E0F3;text-align:right}
+  .p-k{font-size:11.5px;color:var(--muted);letter-spacing:.02em;line-height:1.3}
+  .p-v{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.15;color:var(--ink)}
+  .p-v small{font-size:15px;font-weight:700;margin-left:1px}
+  .p-v2{font-size:22px;font-weight:700;letter-spacing:-.02em;line-height:1.25;color:var(--blue)}
+  .p-v2 small{font-size:13px;font-weight:700;margin-left:1px}
+  .p-note{
+    margin:12px 0 0;padding:7px 11px;border-radius:11px;background:var(--blue-soft);
+    color:#2B55BE;font-size:11.5px;font-weight:500;line-height:1.5;text-align:center;
+  }
+  .tags{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0}
+  .tags li{font-size:12px;font-weight:500;letter-spacing:-.01em;border-radius:999px;padding:5px 11px;line-height:1.4}
+  .t-pink{background:var(--pink-soft);color:var(--pink)}
+  .t-blue{background:var(--blue-soft);color:var(--blue)}
+  .t-green{background:var(--green-soft);color:var(--green)}
+
+  /* ── section headings ── */
+  .sec{padding-top:38px}
+  .sec-first{padding-top:30px}
+  .eyebrow{margin:0;display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;color:#6C7873}
+  .eyebrow .num{display:inline-grid;place-items:center;height:22px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em}
+  .num.n-blue{background:var(--blue-soft);color:var(--blue)}
+  .num.n-pink{background:var(--pink-soft);color:var(--pink)}
+  .num.n-green{background:var(--green-soft);color:var(--green)}
+  h2{margin:8px 0 0;font-size:23px;line-height:1.38;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
+  .body-t{margin:10px 0 0;font-size:14.5px;line-height:1.72;color:var(--ink-2)}
+  .note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:#8A938E}
+  .h3{margin:24px 0 0;font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .h3::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--blue);flex:0 0 6px}
+
+  /* ── chips ── */
+  .chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0}
+  .chips li{font-size:11.5px;color:#4F5C57;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:4px 10px;line-height:1.45}
+
+  /* ── 03 use strip ── */
+  .use-strip{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .use-strip li{
+    display:flex;flex-direction:column;align-items:center;text-align:center;gap:1px;
+    background:var(--paper);border-radius:16px;padding:11px 2px 10px;box-shadow:var(--shadow-soft);
+  }
+  .us-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;margin-bottom:4px}
+  .us-ic img{width:28px;height:28px;object-fit:contain;display:block}
+  .bg-blue{background:var(--blue-soft)}
+  .bg-pink{background:var(--pink-soft)}
+  .bg-green{background:var(--green-soft)}
+  .use-strip b{font-size:11.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3;white-space:nowrap}
+  .use-strip small{font-size:9.5px;color:var(--muted);line-height:1.35}
+
+  /* ── 04 detail cards ── */
+  .detail3{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .detail3 li{border-radius:18px;padding:14px 8px 13px;text-align:center;display:flex;flex-direction:column;align-items:center}
+  .d-ic{width:48px;height:48px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 4px 12px rgba(34,48,42,.06);margin-bottom:8px}
+  .d-ic img{width:28px;height:28px;object-fit:contain;display:block}
+  .detail3 b{font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  .detail3 span.d-desc{display:block;margin-top:4px;font-size:10.5px;line-height:1.5;color:#55615C}
+  .d-blue{background:var(--blue-soft)}
+  .d-pink{background:var(--pink-soft)}
+  .d-green{background:var(--green-soft)}
+
+  /* ── 05 real check ── */
+  .real-card{margin:14px 18px 0;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
+  .real-card > img{display:block;width:100%;height:auto}
+  .real-card figcaption{padding:13px 15px 15px}
+  .real-badge{
+    display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;
+    color:var(--green);background:var(--green-soft);border-radius:999px;padding:3px 10px 3px 7px;letter-spacing:.01em;line-height:1.5;
+  }
+  .real-badge img{width:13px;height:13px;object-fit:contain;display:block}
+  .real-card b{display:block;margin-top:8px;font-size:16.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .real-card p{margin:4px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-2)}
+  .real-card .chips{margin-top:9px}
+
+  .measure{list-style:none;margin:16px 0 0;background:var(--paper);border-radius:20px;padding:4px 15px;box-shadow:var(--shadow-soft)}
+  .measure li{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid var(--line-soft)}
+  .measure li:first-child{border-top:0}
+  .m-ic{width:36px;height:36px;border-radius:12px;background:var(--blue-soft);display:grid;place-items:center;flex:0 0 36px}
+  .m-ic img{width:22px;height:22px;object-fit:contain;display:block}
+  .m-k{font-size:12px;color:var(--muted);flex:1 1 auto;line-height:1.4}
+  .m-v{font-size:14px;font-weight:700;text-align:right;line-height:1.45;letter-spacing:-.01em}
+  .m-v small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+
+  /* ── 06 info table ── */
+  .info-table{margin:16px 0 0;background:var(--paper);border-radius:20px;padding:3px 16px;box-shadow:var(--shadow-soft)}
+  .info-table > div{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft);font-size:13px;line-height:1.6}
+  .info-table > div:first-child{border-top:0}
+  .info-table dt{flex:0 0 66px;color:var(--muted);font-size:12px;padding-top:1px}
+  .info-table dd{margin:0;flex:1;min-width:0;font-weight:500;font-size:12.5px}
+
+  /* ── 07 shipping / order ── */
+  .ship-banner{
+    margin-top:16px;display:flex;align-items:center;gap:12px;
+    background:linear-gradient(135deg,#EEF4FF 0%,#FFF2F0 100%);border-radius:20px;padding:14px 16px;
+  }
+  .truck{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:0 0 44px;box-shadow:0 4px 12px rgba(46,95,209,.10)}
+  .truck img{width:26px;height:26px;object-fit:contain;display:block}
+  .sb-txt{min-width:0}
+  .sb-k{display:block;font-size:11px;font-weight:700;color:#5D6B94;letter-spacing:.06em;line-height:1.3}
+  .sb-txt strong{font-size:22px;font-weight:700;color:var(--blue);letter-spacing:-.02em;line-height:1.3}
+  .sb-txt strong small{font-size:13px;font-weight:700;margin-left:1px}
+  .sb-note{margin:2px 0 0;font-size:11.5px;line-height:1.5;color:#55618A}
+
+  .ptable{margin-top:12px;background:var(--paper);border-radius:20px;padding:3px 16px;box-shadow:var(--shadow-soft)}
+  .pt-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line-soft)}
+  .pt-row:first-child{border-top:0}
+  .pt-k{font-size:12px;color:var(--muted);flex:0 0 auto}
+  .pt-v{font-size:13.5px;font-weight:700;text-align:right;line-height:1.5}
+  .pt-v small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+  .pt-row.pt-main .pt-k{font-size:12.5px;color:var(--ink)}
+  .pt-row.pt-main .pt-v{font-size:27px;font-weight:700;letter-spacing:-.025em;line-height:1.2;color:var(--ink)}
+  .pt-row.pt-ship .pt-v{font-size:18px;font-weight:700;color:var(--blue)}
+  .pt-row.pt-total{margin:0 -16px;padding:12px 16px;background:var(--blue-soft);border-top:0;border-radius:14px}
+  .pt-row.pt-total .pt-v{color:var(--blue);font-weight:700;font-size:17px}
+  .pt-row.pt-total .pt-k{color:var(--blue-deep)}
+  .pt-row.pt-note{display:block}
+  .pt-row.pt-note .pt-k{display:block}
+  .pt-row.pt-note .pt-v{display:block;text-align:left;font-weight:500;font-size:12.5px;color:var(--ink-2);margin-top:1px}
+  .pt-row.pt-icon{align-items:center}
+  .pt-row.pt-icon .pt-kwrap{display:flex;align-items:center;gap:7px;flex:0 0 auto}
+  .pt-row.pt-icon .pt-kwrap img{width:22px;height:22px;object-fit:contain;display:block}
+  .pt-row.pt-icon .pt-v{font-weight:600;font-size:13px}
+
+  .contact3{margin-top:16px;display:grid;grid-template-columns:1fr;gap:8px}
+  .cc{
+    display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;
+    border-radius:20px;padding:15px 5px 13px;border:0;cursor:pointer;font-family:inherit;color:var(--ink);
+    -webkit-tap-highlight-color:transparent;
+  }
+  .cc-ic{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;margin-bottom:8px;box-shadow:0 4px 12px rgba(34,48,42,.07)}
+  .cc-ic img,.cc-ic svg{width:24px;height:24px;display:block}
+  .cc b{font-size:12.5px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+  .cc .cc-sub{display:block;margin-top:4px;font-size:10px;line-height:1.5;color:#4F5C57;font-weight:500}
+  .cc-blue{background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(46,95,209,.24)}
+  .cc-blue .cc-sub{color:#E3ECFF}
+  .cc-blue .cc-sub .eg{color:var(--eg-ink)}
+  .cc-pink{background:var(--pink-soft)}
+  .cc-green{background:var(--green-soft)}
+  .cc-arrow{display:inline-block;margin-top:6px;font-size:10px;font-weight:700;color:#fff;background:rgba(255,255,255,.18);border-radius:999px;padding:3px 8px;line-height:1.4}
+  .cc .eg{margin-left:1px}
+  .cc-tel{display:block;font-size:11px;font-weight:700;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+
+  .steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:7px}
+  .steps li{
+    display:flex;gap:10px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:11px 13px;
+    font-size:13px;line-height:1.6;box-shadow:var(--shadow-soft);
+  }
+  .steps .n{flex:0 0 22px;height:22px;border-radius:50%;color:#fff;font-size:11.5px;font-weight:700;display:grid;place-items:center;margin-top:1px;line-height:1}
+  .steps li:nth-child(1) .n{background:var(--blue)}
+  .steps li:nth-child(2) .n{background:var(--pink)}
+  .steps li:nth-child(3) .n{background:var(--green)}
+  .steps b{font-weight:700}
+
+  .copybox{margin-top:12px;background:var(--paper);border:1.5px dashed #C6D3EC;border-radius:16px;padding:12px 14px}
+  .copybox p{margin:0;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .copy-btn{
+    margin-top:9px;display:inline-flex;align-items:center;gap:6px;background:var(--green);border:0;border-radius:999px;
+    padding:8px 14px;font-size:12px;font-weight:700;color:#fff;cursor:pointer;font-family:inherit;
+  }
+
+  .cta-stack{display:grid;gap:9px;margin-top:14px}
+  .btn{
+    display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;padding:11px 16px;
+    border-radius:14px;font-size:14.5px;font-weight:700;letter-spacing:-.01em;line-height:1.35;
+    text-decoration:none;cursor:pointer;font-family:inherit;
+  }
+  .btn-green{background:var(--green);color:#fff;border:1px solid var(--green);box-shadow:0 8px 18px rgba(27,94,58,.22)}
+  .btn-ghost{background:var(--paper);color:var(--green);border:1.5px solid rgba(27,94,58,.28)}
+  .btn img{width:22px;height:22px;object-fit:contain;display:block;flex:0 0 22px}
+  .btn .arr{font-weight:500}
+
+  .visit{display:flex;gap:11px;align-items:flex-start;margin-top:12px;background:var(--paper);border-radius:18px;padding:14px;box-shadow:var(--shadow-soft)}
+  .visit > img{width:36px;height:36px;object-fit:contain;flex:0 0 36px;display:block;padding:8px;background:var(--pink-soft);border-radius:12px}
+  .visit b{font-size:13.5px;font-weight:700;letter-spacing:-.01em}
+  .visit p{margin:2px 0 0;font-size:13px;line-height:1.6}
+  .visit .small{margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.6}
+
+  .check-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+  .check-list li{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;line-height:1.6;color:var(--ink-2)}
+  .check-list img{width:18px;height:18px;object-fit:contain;flex:0 0 18px;display:block;margin-top:2px}
+  .check-list b{font-weight:700;color:var(--ink)}
+
+  .shop-info{margin:14px 0 0;background:var(--paper);border-radius:18px;padding:4px 15px;box-shadow:var(--shadow-soft)}
+  .shop-info > div{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.55}
+  .shop-info > div:first-child{border-top:0}
+  .shop-info dt{flex:0 0 66px;color:var(--muted);font-size:12px;padding-top:1px}
+  .shop-info dd{flex:1;margin:0;min-width:0}
+  .shop-info dd a{color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .shop-info small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .shop-info > div.si-block{display:block}
+  .shop-info > div.si-block dt{margin-bottom:2px}
+
+  /* ── footer ── */
+  footer{padding:28px 18px 34px;margin-top:38px;background:#F6F4ED}
+  .foot-brand{display:flex;align-items:baseline;justify-content:center;gap:7px;margin:0 0 14px;font-size:16px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+  .foot-brand .lat{font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--pink)}
+  .foot-photo{margin:0;background:var(--paper);border-radius:16px;padding:12px 14px;font-size:11.5px;line-height:1.65;color:#5B6661}
+  .foot-photo b{display:block;font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+  .foot-photo + .foot-photo{margin-top:8px}
+  .foot-note{margin:10px 0 0;font-size:11.5px;line-height:1.6;color:var(--eg-ink);background:var(--eg-bg);border-radius:10px;padding:9px 11px}
+  .credit{margin:14px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em;text-align:center}
+
+  /* ── modal ── */
+  .modal{
+    border:0;border-radius:24px;padding:0;width:min(92vw,400px);max-height:86vh;
+    background:var(--bg);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.28);
+  }
+  .modal::backdrop{background:rgba(24,34,30,.55)}
+  .modal-head{position:relative;padding:20px 18px 0}
+  .modal-x{
+    position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer;color:var(--ink);line-height:1;
+  }
+  .modal-body{padding:12px 18px 18px;overflow:auto}
+  .m-table{margin:0;background:var(--paper);border-radius:16px;padding:2px 14px;box-shadow:var(--shadow-soft)}
+  .m-table > div{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line-soft);font-size:12.5px;line-height:1.55}
+  .m-table > div:first-child{border-top:0}
+  .m-table dt{flex:0 0 82px;color:var(--muted);font-size:12px;padding-top:1px}
+  .m-table dd{flex:1;margin:0;min-width:0}
+  .m-table dd b{font-weight:700;color:var(--blue)}
+  .m-table dd b.g{color:var(--ink)}
+  .m-table small{display:block;font-size:11px;color:var(--muted);margin-top:1px}
+  .modal .steps{margin-top:10px}
+  .modal .btn{margin-top:10px}
+
+  #toast{
+    position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);
+    background:#16452C;color:#FBF8EF;font-size:13px;line-height:1.45;
+    padding:10px 16px;border-radius:999px;box-shadow:0 8px 22px rgba(0,0,0,.22);
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:60;
+    max-width:88vw;text-align:center;
+  }
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:360px){
+    h1{font-size:27px}
+    h2{font-size:21px}
+    .p-v{font-size:26px}
+    .use-strip{gap:4px}
+    .use-strip b{font-size:11px}
+    .detail3{gap:6px}
+  }
+
+  /* ── 되살림 상점 미리보기 상단 바 (상점으로 돌아가기 + 예시·준비중) ── */
+  .pv-sticky{position:sticky;top:0;z-index:30}
+  .pv-sticky .top{position:static;z-index:auto}
+  .pv-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    min-height:36px;padding:0 18px;
+    background:var(--green);color:#fff;
+    font-size:12px;font-weight:700;letter-spacing:-.02em;line-height:1.2;
+  }
+  .pv-back{
+    display:inline-flex;align-items:center;gap:4px;flex:0 1 auto;min-width:0;
+    color:#fff;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .pv-back .pv-ar{font-size:13px;line-height:1;flex:none}
+  .pv-back:hover{text-decoration:underline}
+  .pv-badge{
+    flex:none;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;
+    background:#FFE9B8;color:#6B4000;border:1px solid #EEC572;
+    font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap;
+  }
+  @media (max-width:360px){
+    .pv-bar{padding:0 14px;font-size:11.5px;gap:6px}
+    .pv-badge{height:20px;padding:0 7px;font-size:10px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 되살림 상점 미리보기 상단 바 -->
+  <div class="pv-sticky">
+    <nav class="pv-bar" aria-label="되살림 상점 미리보기 안내">
+      <a class="pv-back" href="../../"><span class="pv-ar" aria-hidden="true">←</span> 되살림 상점으로 돌아가기</a>
+      <span class="pv-badge">예시 · 준비중</span>
+    </nav>
+    <header class="top">
+      <div class="brand">제이리본 <span class="lat">REBORN</span></div>
+      <div class="top-tag">업사이클링 핸드메이드</div>
+    </header>
+  </div>
+
+  <main>
+
+    <!-- 01 / HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img hero-img" src="assets/01_hero_bright.png" width="1024" height="384" alt="햇살 드는 우드 테이블 위, 아이스커피와 흰 꽃 옆에 놓인 그레이 코듀로이 핸드 스트랩 파우치">
+        <figcaption class="photo-note">배경 연출 이미지 · 제품은 실물 기반</figcaption>
+      </figure>
+
+      <div class="wrap hero-copy">
+        <p class="kicker">REBORN · HANDMADE POUCH</p>
+        <h1 id="hero-title">햇살 아래 꺼내는<br>세상에 <em class="hl">하나뿐인</em> 파우치</h1>
+        <p class="story">그레이 코듀로이에 파란 지퍼, 핑크 라벨.<br>하나씩 손으로 만든 업사이클링 핸드 스트랩 파우치예요.</p>
+        <p class="pname">코듀로이(골덴) 핸드 스트랩 파우치 <span class="eg">제품명 (예시)</span></p>
+
+        <div class="price-card" aria-label="판매 가격">
+          <div class="price-row">
+            <div class="p-item">
+              <span class="p-k">판매가</span>
+              <span class="p-v">10,000<small>원</small></span>
+            </div>
+            <div class="p-item p-item-ship">
+              <span class="p-k">배송비</span>
+              <span class="p-v2">3,000<small>원</small></span>
+            </div>
+          </div>
+          <p class="p-note">택배 실비 4,000원 중 생산자(제이리본)가 1,000원 부담</p>
+        </div>
+
+        <ul class="tags" aria-label="제품 특징">
+          <li class="t-pink">#하나뿐인조합</li>
+          <li class="t-blue">#코듀로이업사이클</li>
+          <li class="t-green">#손목스트랩</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 02 / WRIST LIFESTYLE -->
+    <section class="sec sec-first" id="wear" aria-labelledby="wear-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img wrist-img" src="assets/02_wrist_lifestyle.png" width="1024" height="381" alt="아이보리 니트 소매 위로 파우치의 코듀로이 손잡이를 손목에 걸고 든 모습" loading="lazy">
+        <figcaption class="photo-note">배경 연출 이미지 · 제품은 실물 기반</figcaption>
+      </figure>
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-blue">02</span> 손목에 가볍게</p>
+        <h2 id="wear-title">손목에 걸면,<br>두 손은 <em class="hl hl-blue">자유로워요</em></h2>
+        <p class="body-t">왼쪽 코듀로이 손잡이에 손목을 살짝 걸고 다니면 가방 없이도 가볍습니다. 커피 한 잔 들고 나서는 아침, 동네 산책길, 장 보는 날에도 편하게.</p>
+        <ul class="chips" aria-label="착용 특징">
+          <li>고리형 손목 스트랩</li>
+          <li>가방 없이 가볍게</li>
+          <li>손에 쥐어도 좋아요</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 03 / WHAT'S INSIDE -->
+    <section class="sec" id="use" aria-labelledby="use-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img" src="assets/03_whats_inside_flatlay.png" width="1024" height="365" alt="크림 빛 배경 위에 휴대폰, 카드지갑, 립밤, 열쇠, 미니 수첩과 함께 놓인 그레이 코듀로이 파우치" loading="lazy">
+        <figcaption class="photo-note">배경 연출 이미지 · 제품은 실물 기반</figcaption>
+      </figure>
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-pink">03</span> 수납 · 활용</p>
+        <h2 id="use-title">매일 드는 작은 것들을<br>한 번에</h2>
+        <p class="body-t">휴대폰·카드지갑·립밤·열쇠·미니 수첩처럼 매일 손에 드는 물건을 하나에 담아요.</p>
+        <ul class="use-strip" aria-label="함께 넣기 좋은 소지품 5가지">
+          <li>
+            <span class="us-ic bg-blue"><img src="assets/icons/icon_phone.png" width="512" height="512" alt="" loading="lazy"></span>
+            <b>휴대폰</b><small>한 대</small>
+          </li>
+          <li>
+            <span class="us-ic bg-pink"><img src="assets/icons/icon_wallet.png" width="512" height="512" alt="" loading="lazy"></span>
+            <b>카드지갑</b><small>카드·신분증</small>
+          </li>
+          <li>
+            <span class="us-ic bg-green"><img src="assets/icons/icon_lipbalm.png" width="512" height="512" alt="" loading="lazy"></span>
+            <b>립밤</b><small>하나</small>
+          </li>
+          <li>
+            <span class="us-ic bg-blue"><img src="assets/icons/icon_key.png" width="512" height="512" alt="" loading="lazy"></span>
+            <b>열쇠</b><small>한 꾸러미</small>
+          </li>
+          <li>
+            <span class="us-ic bg-pink"><img src="assets/icons/icon_notebook.png" width="512" height="512" alt="" loading="lazy"></span>
+            <b>미니수첩</b><small>메모</small>
+          </li>
+        </ul>
+        <p class="note">※ 들어가는 물건은 크기에 따라 달라요. 위 용도는 (예시)입니다.</p>
+      </div>
+    </section>
+
+    <!-- 04 / DETAIL CLOSEUP -->
+    <section class="sec" id="detail" aria-labelledby="detail-title">
+      <figure class="bleed-fig">
+        <img class="bleed-img detail-img" src="assets/04_detail_closeup.png" width="1024" height="294" alt="코듀로이 골과 파란 지퍼, HANDMADE Limited edition이라고 새겨진 핑크 가죽 라벨 클로즈업" loading="lazy">
+        <figcaption class="photo-note">배경 연출 이미지 · 제품은 실물 기반</figcaption>
+      </figure>
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-blue">04</span> 디테일</p>
+        <h2 id="detail-title">가까이서 보면,<br>더 선명한 손맛</h2>
+        <p class="body-t">코듀로이 골 사이로 파란 지퍼가 쏙. 핑크 가죽 라벨에는 HANDMADE Limited edition이라고 새겨져 있어요.</p>
+        <ul class="detail3" aria-label="디테일 포인트 3가지">
+          <li class="d-blue">
+            <span class="d-ic"><img src="assets/icons/icon_ring_strap.png" width="512" height="512" alt="고리형 손잡이 아이콘" loading="lazy"></span>
+            <b>손목 고리 손잡이</b>
+            <span class="d-desc">왼쪽에 달린 코듀로이 스트랩. 손목에 걸거나 손에 쥐어요.</span>
+          </li>
+          <li class="d-pink">
+            <span class="d-ic"><img src="assets/icons/icon_stitch.png" width="512" height="512" alt="바늘과 실 아이콘" loading="lazy"></span>
+            <b>한 땀 손바느질</b>
+            <span class="d-desc">하나씩 손으로 만드는 업사이클링 파우치.</span>
+          </li>
+          <li class="d-green">
+            <span class="d-ic"><img src="assets/icons/icon_unique.png" width="512" height="512" alt="별과 하트 아이콘" loading="lazy"></span>
+            <b>하나뿐인 조합</b>
+            <span class="d-desc">원단·지퍼·라벨 조합이 세상에 하나뿐.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 05 / REAL CHECK -->
+    <section class="sec" id="real" aria-labelledby="real-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-pink">05</span> 실물 확인</p>
+        <h2 id="real-title">연출 컷 말고,<br>실제 사진으로 먼저 확인하세요</h2>
+        <p class="body-t">제품을 그대로 찍은 실물 사진입니다. 주문 전에 실제 안쪽과 크기를 먼저 확인해 보세요.</p>
+      </div>
+
+      <figure class="real-card">
+        <img src="assets/03-inside.jpg" width="1160" height="878" alt="파란 지퍼를 활짝 연 파우치 안쪽 모습. 밝은 회색 안감으로 매끈하게 마감되어 있고, 위쪽에 핑크색 HANDMADE 라벨이 보입니다." loading="lazy">
+        <figcaption>
+          <span class="real-badge"><img src="assets/icons/icon_check.png" width="512" height="512" alt="" loading="lazy">실물 그대로 촬영</span>
+          <b>지퍼를 연 안쪽</b>
+          <p>파란 지퍼를 열면 안쪽은 밝은 회색 안감으로 매끈하게 마감되어 있습니다.</p>
+          <ul class="chips">
+            <li>밝은 회색 안감</li>
+            <li>재질 · 폴리에스터 <span class="eg">(예시)</span></li>
+            <li>세탁 · 찬물 손세탁 <span class="eg">(예시)</span></li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <figure class="real-card">
+        <img src="assets/04-size-phone.jpg" width="1160" height="683" alt="그레이 코듀로이 핸드 스트랩 파우치 위쪽에 스마트폰을 가로로 나란히 놓고 찍은 크기 비교 사진." loading="lazy">
+        <figcaption>
+          <span class="real-badge"><img src="assets/icons/icon_check.png" width="512" height="512" alt="" loading="lazy">실물 그대로 촬영</span>
+          <b>스마트폰과 크기 비교</b>
+          <p>스마트폰을 함께 놓고 찍은 컷입니다. 파우치가 스마트폰보다 조금 넓고, 손잡이가 옆으로 길게 나와 있어요.</p>
+        </figcaption>
+      </figure>
+
+      <div class="wrap">
+        <ul class="measure" aria-label="크기 안내">
+          <li>
+            <span class="m-ic"><img src="assets/icons/icon_arrow_w.png" width="512" height="512" alt="가로 화살표 아이콘" loading="lazy"></span>
+            <span class="m-k">가로 <small>(손잡이 제외)</small></span>
+            <span class="m-v">약 22 cm <span class="eg">(예시)</span></span>
+          </li>
+          <li>
+            <span class="m-ic"><img src="assets/icons/icon_arrow_h.png" width="512" height="512" alt="세로 화살표 아이콘" loading="lazy"></span>
+            <span class="m-k">세로</span>
+            <span class="m-v">약 13.5 cm <span class="eg">(예시)</span></span>
+          </li>
+          <li>
+            <span class="m-ic"><img src="assets/icons/icon_arrow_strap.png" width="512" height="512" alt="손잡이 길이 화살표 아이콘" loading="lazy"></span>
+            <span class="m-k">손잡이 길이</span>
+            <span class="m-v">펼친 약 26 cm <span class="eg">(예시)</span><small>접힌 약 13 cm <span class="eg">(예시)</span></small></span>
+          </li>
+        </ul>
+        <p class="note">※ 위 숫자는 대표님 실측 확인 전까지의 (예시) 값입니다. 손잡이를 뺀 가로·세로 기준이에요.</p>
+      </div>
+    </section>
+
+    <!-- 06 / PRODUCT INFO -->
+    <section class="sec" id="info" aria-labelledby="info-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-blue">06</span> 제품 정보</p>
+        <h2 id="info-title">한눈에 보는 제품 정보</h2>
+        <dl class="info-table">
+          <div><dt>제품명</dt><dd>코듀로이(골덴) 핸드 스트랩 파우치 <span class="eg">(예시)</span></dd></div>
+          <div><dt>소재</dt><dd>겉감 코듀로이 · 안감 폴리에스터 <span class="eg">(예시)</span></dd></div>
+          <div><dt>구성</dt><dd>핸드 스트랩 파우치 1개 <span class="eg">(예시)</span></dd></div>
+          <div><dt>크기</dt><dd>가로 약 22 × 세로 약 13.5 cm <span class="eg">(예시)</span><br>손잡이 펼친 약 26 · 접힌 약 13 cm <span class="eg">(예시)</span></dd></div>
+          <div><dt>세탁</dt><dd>찬물 손세탁, 그늘에서 건조 <span class="eg">(예시)</span></dd></div>
+          <div><dt>발송</dt><dd>주문 확인 후 2~4일 이내 <span class="eg">(예시)</span></dd></div>
+          <div><dt>제조·판매</dt><dd>제이리본 (reborn) · 전북 완주 삼례</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 07 / SHIPPING · ORDER -->
+    <section class="sec" id="order" aria-labelledby="order-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-green">07</span> 배송 · 주문</p>
+        <h2 id="order-title">가격과 주문 방법,<br>한눈에 정리했어요</h2>
+
+        <div class="ship-banner">
+          <span class="truck"><img src="assets/icons/icon_truck.png" width="512" height="512" alt="" loading="lazy"></span>
+          <div class="sb-txt">
+            <span class="sb-k">배송비</span>
+            <strong>3,000<small>원</small></strong>
+            <p class="sb-note">택배 실비 4,000원 중 생산자(제이리본)가 1,000원 부담</p>
+          </div>
+        </div>
+
+        <div class="ptable" role="table" aria-label="가격 요약표">
+          <div class="pt-row pt-main" role="row">
+            <span class="pt-k" role="cell">판매가</span>
+            <span class="pt-v" role="cell">10,000원</span>
+          </div>
+          <div class="pt-row pt-ship" role="row">
+            <span class="pt-k" role="cell">배송비</span>
+            <span class="pt-v" role="cell">3,000원</span>
+          </div>
+          <div class="pt-row pt-note" role="row">
+            <span class="pt-k" role="cell">배송비 안내</span>
+            <span class="pt-v">택배 실비 4,000원 중 생산자(제이리본)가 1,000원 부담</span>
+          </div>
+          <div class="pt-row pt-total" role="row">
+            <span class="pt-k" role="cell">1개 주문 합계</span>
+            <span class="pt-v" role="cell">13,000원 <small>판매가 10,000원 + 배송비 3,000원</small></span>
+          </div>
+          <div class="pt-row pt-icon" role="row">
+            <span class="pt-kwrap"><img src="assets/icons/icon_truck.png" width="512" height="512" alt="" loading="lazy"><span class="pt-k">발송</span></span>
+            <span class="pt-v">주문 확인 후 2~4일 이내 <span class="eg">(예시)</span></span>
+          </div>
+          <div class="pt-row" role="row">
+            <span class="pt-k" role="cell">제주·도서산간</span>
+            <span class="pt-v">추가 배송비 3,000원 <span class="eg">(예시)</span></span>
+          </div>
+        </div>
+
+        <h3 class="h3">문의 · 주문 창구</h3>
+        <div class="contact3" aria-label="문의·주문 창구 — 인스타그램 DM">
+          <a class="cc cc-blue" href="https://ig.me/m/jreborn.kr" target="_blank" rel="noopener" aria-label="인스타그램 DM으로 주문 문의하기">
+            <span class="cc-ic"><img src="assets/icons/icon_dm.png" width="512" height="512" alt="" loading="lazy"></span>
+            <b>인스타 DM</b>
+            <span class="cc-sub">@jreborn.kr</span>
+            <span class="cc-arrow">주문·문의 보내기 ↗</span>
+          </a>
+        </div>
+        <p class="note">※ 판매·결제·배송은 판매자(제이리본)가 직접 하며, 되살림공유연구소는 소개만 합니다.</p>
+
+        <h3 class="h3">주문은 이렇게 진행돼요</h3>
+        <ol class="steps" aria-label="주문 3단계">
+          <li><span class="n">1</span><div>인스타그램 <b>@jreborn.kr</b> DM으로 주문·문의를 보냅니다.</div></li>
+          <li><span class="n">2</span><div>현재 보유한 <b>실물 사진을 먼저 보여 드리고</b>, 확인 후 주문을 받아요.</div></li>
+          <li><span class="n">3</span><div><b>입금·주소를 확인한 뒤</b> 발송해 드립니다. (판매가 10,000원 + 배송비 3,000원)</div></li>
+        </ol>
+
+        <div class="copybox">
+          <p id="dmText">안녕하세요! 제이리본 코듀로이 핸드 스트랩 파우치 주문 문의드립니다. 현재 보유 중인 실물 사진을 먼저 보여 주세요 :)</p>
+          <button type="button" class="copy-btn" id="copyBtn">이 문구 복사하기</button>
+        </div>
+
+        <div class="cta-stack">
+          <button type="button" class="btn btn-green" id="openOrder">주문 안내 자세히 보기</button>
+          <a class="btn btn-ghost" href="https://place.map.kakao.com/1538142660" target="_blank" rel="noopener">
+            <img src="assets/icons/icon_pin.png" width="512" height="512" alt="" loading="lazy">
+            카카오맵에서 가게 위치 보기
+          </a>
+        </div>
+
+        <div class="visit">
+          <img src="assets/icons/icon_pin.png" width="512" height="512" alt="" loading="lazy">
+          <div>
+            <b>가게 방문 (오프라인)</b>
+            <p>전북특별자치도 완주군 삼례읍 상서만경길 37<br>10:00 ~ 17:00 · <b>방문 전 꼭 연락해 주세요</b></p>
+            <p class="small">사업자 등록 주소이며, 실제 작업은 자택에서 해요. 방문 직거래 가능 여부는 대표님 확인 중이에요<span class="eg">(예시)</span>.</p>
+          </div>
+        </div>
+
+        <h3 class="h3">주문 전 확인해 주세요</h3>
+        <ul class="check-list" aria-label="주문 전 확인">
+          <li><img src="assets/icons/icon_check.png" width="512" height="512" alt="" loading="lazy"><span>같은 디자인이어도 원단·지퍼·라벨 조합은 <b>하나씩 달라요</b>.</span></li>
+          <li><img src="assets/icons/icon_check.png" width="512" height="512" alt="" loading="lazy"><span>주문 전 <b>현재 보유한 실물 사진</b>을 먼저 보여 드려요.</span></li>
+          <li><img src="assets/icons/icon_check.png" width="512" height="512" alt="" loading="lazy"><span><span class="eg">(예시)</span> 표시 항목은 대표님 확인 후 바뀔 수 있어요.</span></li>
+        </ul>
+
+        <dl class="shop-info" aria-label="가게 정보">
+          <div><dt>가게</dt><dd>제이리본 (reborn) · 완주 삼례</dd></div>
+          <div><dt>인스타그램</dt><dd><a href="https://www.instagram.com/jreborn.kr/" target="_blank" rel="noopener">@jreborn.kr</a></dd></div>
+          <div class="si-block"><dt>주소</dt><dd>전북특별자치도 완주군 삼례읍 상서만경길 37<small>사업자 등록 주소 · 방문 전 연락</small></dd></div>
+          <div><dt>영업시간</dt><dd>10:00 ~ 17:00</dd></div>
+          <div class="si-block"><dt>다른 창구</dt><dd>카카오톡 채널 · 스마트스토어 — 준비 중 <span class="eg">(예시)</span></dd></div>
+        </dl>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p class="foot-brand">제이리본 <span class="lat">REBORN</span></p>
+    <p class="foot-photo"><b>사진 안내</b>연출 이미지 4컷은 배경·소품을 연출한 이미지이며, 제품은 실물 기반입니다. 실물 사진 2장(안쪽·스마트폰 크기 비교)은 제품을 그대로 촬영했습니다.</p>
+    <p class="foot-note">※ (예시) 표기 항목은 초안 예시입니다. 제이리본 대표님(장현진님) 확정 내용을 받으면 바로 바꿔 넣습니다.</p>
+    <p class="credit">제이리본 REBORN · 2026-12-25</p>
+  </footer>
+</div>
+
+<!-- 주문 안내 모달 -->
+<dialog class="modal" id="orderModal" aria-labelledby="modalTitle">
+  <div class="modal-head">
+    <p class="eyebrow"><span class="num n-green">주문</span> 주문 안내</p>
+    <h2 id="modalTitle">주문은 이렇게 진행돼요</h2>
+    <button type="button" class="modal-x" id="closeOrder" aria-label="주문 안내 닫기">✕</button>
+  </div>
+  <div class="modal-body">
+    <dl class="m-table">
+      <div><dt>판매가</dt><dd><b class="g">10,000원</b></dd></div>
+      <div><dt>배송비</dt><dd><b>3,000원</b><small>택배 실비 4,000원 중 생산자(제이리본)가 1,000원 부담</small></dd></div>
+      <div><dt>1개 주문 합계</dt><dd><b>13,000원</b> <small>판매가 10,000원 + 배송비 3,000원</small></dd></div>
+      <div><dt>입금 계좌</dt><dd>입금 계좌는 DM으로 안내해 드려요 <span class="eg">(예시)</span></dd></div>
+      <div><dt>교환·환불</dt><dd>핸드메이드 제품 특성상 안내 문구는 대표님 확인 후 확정 <span class="eg">(예시)</span></dd></div>
+    </dl>
+    <ol class="steps">
+      <li><span class="n">1</span><div>인스타그램 <b>@jreborn.kr</b> DM으로 주문·문의를 보냅니다.</div></li>
+      <li><span class="n">2</span><div>현재 보유한 <b>실물 사진을 먼저 보여 드리고</b>, 확인 후 주문을 받아요.</div></li>
+      <li><span class="n">3</span><div><b>입금·주소를 확인한 뒤</b> 발송해 드립니다.</div></li>
+    </ol>
+    <a class="btn btn-green" href="https://ig.me/m/jreborn.kr" target="_blank" rel="noopener">
+      <img src="assets/icons/icon_dm.png" width="512" height="512" alt="">인스타그램 DM으로 주문 문의 <span class="arr">↗</span>
+    </a>
+    <button type="button" class="btn btn-ghost" id="closeOrder2">닫기</button>
+  </div>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var modal = document.getElementById('orderModal');
+  function openModal(){ if (modal.showModal) { modal.showModal(); } else { modal.setAttribute('open',''); } }
+  function closeModal(){ if (modal.close) { modal.close(); } else { modal.removeAttribute('open'); } }
+  document.getElementById('openOrder').addEventListener('click', openModal);
+  document.getElementById('closeOrder').addEventListener('click', closeModal);
+  document.getElementById('closeOrder2').addEventListener('click', closeModal);
+  modal.addEventListener('click', function(e){ if (e.target === modal) { closeModal(); } });
+
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2400);
+  }
+
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.getElementById('copyBtn').addEventListener('click', function(){
+    var text = document.getElementById('dmText').textContent.replace(/\s+/g,' ').trim();
+    var onDone = function(ok){
+      showToast(ok ? '주문 문구를 복사했어요. 인스타 DM에 붙여 넣어 보내 보세요!' : '복사가 막혔어요. 문구를 길게 눌러 직접 복사해 주세요.');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ onDone(true); }, function(){ onDone(fallbackCopy(text)); });
+    } else {
+      onDone(fallbackCopy(text));
+    }
+  });
+
+})();
+</script>
+</body>
+</html>

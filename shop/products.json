@@ -12,20 +12,21 @@
     "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21). 2026-12-22 신규 추가 중 페트병(PET) 새활용 상품 11개(컨티뉴 2·큐클리프 2·엘에이알 2·에코드림 리클 3·project 1907 2)에도 같은 keywords를 넣어 검색되게 함.",
     "new_brands_note": "2026-12-22 사용자 승인으로 전국 업사이클링 브랜드 10곳(컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·에코드림 리클·project 1907·베이크솔) 신규 상품 28개와 전북 지역(퓨린 2·한그루 4·숲쟁이협동조합 1) 7개를 추가. 스티치 오브 스토리즈는 공식 플랫폼에 가격·이미지만 있고 구매 버튼 없이 견적·협찬 문의만 가능해 상품 추가 보류. 컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·project 1907·퓨린·한그루·숲쟁이협동조합은 2026-12-22 공식몰·스마트스토어·완주몰에서 판매 상태 확인, 품절이던 래코드 Airbag backpack(S)·Airbag Tote Bag, 오운유 프로텍트 써클 파우치(라이트 그린), LAR 얼스니트 씨블루·포레스트 아이보리, project 1907 Re-PET Apron_Half, 베이크솔 외 상품은 제외.",
     "joajigu_note": "2026-12-25 사용자 지시(\"ㅇㅋ 우선 하나 입점해\")로 전북 완주 조아지구(스마트스토어 '같이놀자 조아지구')의 비건점토분말 1종을 추가. 제품 93→94개·가게 30→31곳·전북 27→28개. 스마트스토어 상품 페이지에서 판매중(InStock)·가격 30,000원·배송비 3,500원(10만 원 이상 무료)·추가 옵션·안전인증 CB061N024-5001 확인.",
-    "short_code_note": "2026-12-25 되살림 상점 각 제품에 고정 짧은 번호 p(1~94)를 부여. 현재 배열 순서대로 1~94이며 새 제품은 맨 끝에 추가할 때 다음 번호(p=95, 96…)를 붙이면 기존 링크(?p=번호)가 바뀌지 않음. 삭제해도 번호는 다시 쓰지 않음. 상점의 '🔗 링크 복사' 버튼은 https://usantree-revival-lab.github.io/usan-namu/shop/?p=<번호> 를 복사함."
+    "short_code_note": "2026-12-25 되살림 상점 각 제품에 고정 짧은 번호 p(1~94)를 부여. 현재 배열 순서대로 1~94이며 새 제품은 맨 끝에 추가할 때 다음 번호(p=95, 96…)를 붙이면 기존 링크(?p=번호)가 바뀌지 않음. 삭제해도 번호는 다시 쓰지 않음. 상점의 '🔗 링크 복사' 버튼은 https://usantree-revival-lab.github.io/usan-namu/shop/?p=<번호> 를 복사함.",
+    "preview_note": "2026-12-25 사용자 확인용 준비중·예시 2종을 맨 끝에 추가(p=95 제이리본 코듀로이 핸드 스트랩 파우치·p=96 캔차나유 정원 캔카 만들기 & K-캔카 경주대회 체험). is_preview=true 카드는 상점 카드에서 '준비중' 배지와 '상세페이지 보기 (준비중) →' 버튼으로 보이고 ./preview/jreborn/·./preview/cancarnayu/ 미리보기 상세페이지로 연결됨(이미지는 shop/images/에 복사). 두 곳은 no_channel_partners(문의 연결 5곳)에도 남아 있어 shops_total 38은 shops_with_products 33 + shops_no_channel 5 합산 기준. 정식 판매처가 열리면 product_url·channel·note를 교체하고 is_preview를 지움."
   },
   "summary": {
     "checked_on": "2026-12-22",
-    "shops_total": 36,
-    "shops_with_products": 31,
+    "shops_total": 38,
+    "shops_with_products": 33,
     "shops_no_channel": 5,
-    "products_total": 94,
-    "products_partner": 23,
+    "products_total": 96,
+    "products_partner": 25,
     "products_map": 71,
-    "image_url_filled": 94,
-    "price_filled": 94,
-    "product_url_filled": 94,
-    "products_local": 28,
+    "image_url_filled": 96,
+    "price_filled": 96,
+    "product_url_filled": 96,
+    "products_local": 30,
     "products_nation": 66
   },
   "by_shop": {
@@ -181,6 +182,16 @@
     },
     "조아지구": {
       "is_partner": false,
+      "count": 1,
+      "region": "전북·완주"
+    },
+    "제이리본": {
+      "is_partner": true,
+      "count": 1,
+      "region": "전북·완주"
+    },
+    "캔차나유": {
+      "is_partner": true,
       "count": 1,
       "region": "전북·완주"
     }
@@ -1577,6 +1588,34 @@
       "product_url": "https://smartstore.naver.com/joajigu3/products/12690296660",
       "channel": "네이버 스마트스토어",
       "note": "확인일 2026-12-25. 커피박·들깻묵·쌀가루 식물성 부산물로 만든 비건점토 분말(공예·체험 재료). 스마트스토어 '같이놀자 조아지구'(주식회사 조아지구·대표 이선미·완주 봉동). 추가 옵션 점토락 1종 세트·벌크형 — 커피점토가루·들깻묵점토가루·쌀점토가루 각 +15,000원. 배송비 3,500원(100,000원 이상 무료). 어린이제품 안전인증 CB061N024-5001(한국건설생활환경시험연구원). 판매중."
+    },
+    {
+      "p": 95,
+      "is_partner": true,
+      "shop": "제이리본",
+      "region": "전북·완주",
+      "category": "가방·잡화",
+      "name": "코듀로이 핸드 스트랩 파우치 (준비중·예시)",
+      "price": 10000,
+      "image_url": "images/p95-jreborn-pouch-1000.jpg",
+      "product_url": "./preview/jreborn/",
+      "channel": "예시 페이지 (준비중)",
+      "is_preview": true,
+      "note": "예시 시안(준비중). 판매가 10,000원·배송비 3,000원(택배 실비 4,000원 중 생산자 1,000원 부담). 스마트스토어·완주몰 등록 시 공식 판매처 링크로 교체 예정."
+    },
+    {
+      "p": 96,
+      "is_partner": true,
+      "shop": "캔차나유",
+      "region": "전북·완주",
+      "category": "체험·투어",
+      "name": "정원 캔카 만들기 & K-캔카 경주대회 체험 (준비중·예시)",
+      "price": 5000,
+      "image_url": "images/p96-cancarnayu-1000.jpg",
+      "product_url": "./preview/cancarnayu/",
+      "channel": "예시 페이지 (준비중)",
+      "is_preview": true,
+      "note": "예시 시안(준비중). 공생마켓 현장 체험 5,000원 기준. 단체·출강 조건 및 사진 공개 동의 확인 후 정식 반영 예정."
     }
   ],
   "no_channel_partners": [
