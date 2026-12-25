@@ -408,6 +408,7 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 }
 .link-quick .ar{font-size:11px;opacity:.7}
 .link-quick:hover{border-color:var(--green);background:#fff}
+@media (max-width:350px){.link-quick{padding:6px 10px;font-size:10px}}
 
 /* ── 푸터 ───────────────────────────── */
 .foot{margin-top:34px;border-top:1px solid var(--line);background:#fff;padding:24px 0 30px}
