@@ -158,7 +158,23 @@
   .d-pink{background:var(--pink-soft)}
   .d-green{background:var(--green-soft)}
 
-  /* ── 05 real check ── */
+  /* ── 05 design lineup ── */
+  .eg-note{display:inline-flex;align-items:center;margin-top:9px;font-size:11px;font-weight:700;color:var(--eg-ink);background:var(--eg-bg);border-radius:6px;padding:3px 9px;line-height:1.5}
+  .lineup{margin:14px 0 0;position:relative;border-radius:20px;overflow:hidden;background:#EDECE7;box-shadow:var(--shadow)}
+  .lineup img{display:block;width:100%;height:auto}
+  .pin{position:absolute;width:27px;height:27px;margin:-13.5px 0 0 -13.5px;border-radius:50%;background:#fff;border:1.5px solid rgba(34,48,42,.55);color:var(--ink);font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1;box-shadow:0 2px 9px rgba(0,0,0,.22);letter-spacing:0}
+  .lineup-cap{margin:9px 0 0;font-size:11px;color:#7C8682;line-height:1.5}
+  .opt-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:7px}
+  .opt-list li{display:flex;gap:11px;align-items:flex-start;background:var(--paper);border-radius:14px;padding:11px 13px;box-shadow:var(--shadow-soft)}
+  .opt-key{flex:0 0 27px;height:27px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1;margin-top:1px}
+  .opt-txt{min-width:0}
+  .opt-txt b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.02em;line-height:1.4}
+  .opt-txt b .opt-tag{display:inline-block;margin-left:5px;font-size:10px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:1px 7px;vertical-align:1.5px;letter-spacing:0;line-height:1.5}
+  .opt-txt span{display:block;margin-top:2px;font-size:12px;line-height:1.55;color:var(--ink-2)}
+  .dm-eg{margin:10px 0 0;padding:9px 12px;border-radius:12px;background:var(--blue-soft);color:#2B55BE;font-size:12px;line-height:1.6}
+  .dm-eg b{font-weight:700}
+
+  /* ── 06 real check ── */
   .real-card{margin:14px 18px 0;background:var(--paper);border-radius:20px;overflow:hidden;box-shadow:var(--shadow)}
   .real-card > img{display:block;width:100%;height:auto}
   .real-card figcaption{padding:13px 15px 15px}
@@ -331,14 +347,6 @@
   }
   #toast.show{opacity:1;transform:translate(-50%,0)}
 
-  @media (max-width:360px){
-    h1{font-size:27px}
-    h2{font-size:21px}
-    .p-v{font-size:26px}
-    .use-strip{gap:4px}
-    .use-strip b{font-size:11px}
-    .detail3{gap:6px}
-  }
 
   /* ── 되살림 상점 미리보기 상단 바 (상점으로 돌아가기 + 예시·준비중) ── */
   .pv-sticky{position:sticky;top:0;z-index:30}
@@ -364,6 +372,14 @@
   @media (max-width:360px){
     .pv-bar{padding:0 14px;font-size:11.5px;gap:6px}
     .pv-badge{height:20px;padding:0 7px;font-size:10px}
+  }
+  @media (max-width:360px){
+    h1{font-size:27px}
+    h2{font-size:21px}
+    .p-v{font-size:26px}
+    .use-strip{gap:4px}
+    .use-strip b{font-size:11px}
+    .detail3{gap:6px}
   }
 </style>
 </head>
@@ -503,10 +519,45 @@
       </div>
     </section>
 
-    <!-- 05 / REAL CHECK -->
+    <!-- 05 / DESIGN LINEUP -->
+    <section class="sec" id="design" aria-labelledby="design-title">
+      <div class="wrap">
+        <p class="eyebrow"><span class="num n-pink">05</span> 디자인 · 색상 선택</p>
+        <h2 id="design-title">디자인·색상 선택 안내 <span class="eg">(예시)</span></h2>
+        <p class="body-t">하나씩 다르게 만드는 핸드메이드라, 아래 사진의 기호를 보시고 <b>DM으로 ‘A번 주세요’처럼 골라 주문</b>하실 수 있어요.</p>
+        <p style="margin:0"><span class="eg-note">(예시 · 재고·판매 여부는 판매자 확인 필요)</span></p>
+
+        <figure class="lineup" aria-label="제이리본 핸드 스트랩 파우치 7종 디자인 모음 (A~G)">
+          <img src="assets/05-design-lineup.jpg" width="536" height="588" alt="제이리본 파우치 7종을 한눈에 모아 놓은 사진. A 그레이 코듀로이·블루 지퍼, B 데님 포켓, C 카멜, D 핑크 스트라이프, E 보태니컬 플라워, F 블루 플라워, G 트로피컬 리프" loading="lazy">
+          <span class="pin" style="left:73.1%;top:57.1%" aria-label="A">A</span>
+          <span class="pin" style="left:30.8%;top:15.3%" aria-label="B">B</span>
+          <span class="pin" style="left:69.4%;top:16.2%" aria-label="C">C</span>
+          <span class="pin" style="left:26.1%;top:51.9%" aria-label="D">D</span>
+          <span class="pin" style="left:48.9%;top:54.1%" aria-label="E">E</span>
+          <span class="pin" style="left:10.8%;top:23.0%" aria-label="F">F</span>
+          <span class="pin" style="left:8.2%;top:57.0%" aria-label="G">G</span>
+        </figure>
+        <p class="lineup-cap">사진 속 기호 A~G는 아래 표의 디자인 이름과 짝을 이뤄요. (사진은 실제 파우치 7종을 모아 찍은 컷)</p>
+
+        <ul class="opt-list" aria-label="디자인 옵션 A~G">
+          <li><span class="opt-key">A</span><div class="opt-txt"><b>코듀로이 그레이 · 블루 지퍼 <span class="opt-tag">이 페이지 대표</span></b><span>차분한 회색 골덴에 파란 지퍼. 이 페이지 대표 사진의 파우치예요.</span></div></li>
+          <li><span class="opt-key">B</span><div class="opt-txt"><b>청바지 데님 포켓</b><span>밝은 데님에 진청 지퍼, 청바지 포켓과 오렌지 라벨이 포인트예요.</span></div></li>
+          <li><span class="opt-key">C</span><div class="opt-txt"><b>카멜 · 베이지 지퍼</b><span>따뜻한 카멜(베이지) 원단에 차분한 베이지빛 지퍼, 회색 손목 스트랩이에요.</span></div></li>
+          <li><span class="opt-key">D</span><div class="opt-txt"><b>핑크 스트라이프</b><span>핑크·화이트 줄무늬 원단에 밝은 지퍼, 갈색 가죽 라벨이에요.</span></div></li>
+          <li><span class="opt-key">E</span><div class="opt-txt"><b>보태니컬 플라워</b><span>크림 바탕에 초록·노랑 꽃무늬, 네이비 지퍼와 오렌지 라벨이에요.</span></div></li>
+          <li><span class="opt-key">F</span><div class="opt-txt"><b>블루 플라워</b><span>화이트 바탕에 파란 꽃무늬, 검정 지퍼 손잡이가 포인트예요.</span></div></li>
+          <li><span class="opt-key">G</span><div class="opt-txt"><b>트로피컬 리프</b><span>짙은 네이비 바탕에 핑크·초록 열대 잎 패턴이에요.</span></div></li>
+        </ul>
+
+        <p class="dm-eg">DM 예시 — “안녕하세요! <b>A번</b> 주문하고 싶어요. 실물 사진 먼저 보여 주세요 :)”</p>
+        <p class="note">※ 위 기호(A~G)와 색상 이름은 설명을 돕기 위한 (예시)예요. 사진의 파우치는 현재 보유 현황과 다를 수 있고, 원단·지퍼·라벨 조합은 하나씩 달라요. 재고·판매 여부는 판매자(제이리본)에게 DM으로 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- 06 / REAL CHECK -->
     <section class="sec" id="real" aria-labelledby="real-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="num n-pink">05</span> 실물 확인</p>
+        <p class="eyebrow"><span class="num n-blue">06</span> 실물 확인</p>
         <h2 id="real-title">연출 컷 말고,<br>실제 사진으로 먼저 확인하세요</h2>
         <p class="body-t">제품을 그대로 찍은 실물 사진입니다. 주문 전에 실제 안쪽과 크기를 먼저 확인해 보세요.</p>
       </div>
@@ -530,7 +581,7 @@
         <figcaption>
           <span class="real-badge"><img src="assets/icons/icon_check.png" width="512" height="512" alt="" loading="lazy">실물 그대로 촬영</span>
           <b>스마트폰과 크기 비교</b>
-          <p>스마트폰을 함께 놓고 찍은 컷입니다. 파우치가 스마트폰보다 조금 넓고, 손잡이가 옆으로 길게 나와 있어요.</p>
+          <p>스마트폰을 함께 놓고 찍은 컷입니다. 파우치가 스마트폰보다 조금 넓고, 손잡이가 옆으로 길게 나와 있어요. (배경만 밝은 스튜디오 톤으로 정리했고, 파우치·스마트폰은 실물 그대로예요)</p>
         </figcaption>
       </figure>
 
@@ -556,10 +607,10 @@
       </div>
     </section>
 
-    <!-- 06 / PRODUCT INFO -->
+    <!-- 07 / PRODUCT INFO -->
     <section class="sec" id="info" aria-labelledby="info-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="num n-blue">06</span> 제품 정보</p>
+        <p class="eyebrow"><span class="num n-pink">07</span> 제품 정보</p>
         <h2 id="info-title">한눈에 보는 제품 정보</h2>
         <dl class="info-table">
           <div><dt>제품명</dt><dd>코듀로이(골덴) 핸드 스트랩 파우치 <span class="eg">(예시)</span></dd></div>
@@ -573,10 +624,10 @@
       </div>
     </section>
 
-    <!-- 07 / SHIPPING · ORDER -->
+    <!-- 08 / SHIPPING · ORDER -->
     <section class="sec" id="order" aria-labelledby="order-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="num n-green">07</span> 배송 · 주문</p>
+        <p class="eyebrow"><span class="num n-green">08</span> 배송 · 주문</p>
         <h2 id="order-title">가격과 주문 방법,<br>한눈에 정리했어요</h2>
 
         <div class="ship-banner">
@@ -676,7 +727,7 @@
 
   <footer>
     <p class="foot-brand">제이리본 <span class="lat">REBORN</span></p>
-    <p class="foot-photo"><b>사진 안내</b>연출 이미지 4컷은 배경·소품을 연출한 이미지이며, 제품은 실물 기반입니다. 실물 사진 2장(안쪽·스마트폰 크기 비교)은 제품을 그대로 촬영했습니다.</p>
+    <p class="foot-photo"><b>사진 안내</b>연출 이미지 4컷은 배경·소품을 연출한 이미지이며, 제품은 실물 기반입니다. 실물 사진 2장(안쪽·스마트폰 크기 비교)은 제품을 그대로 촬영했고, 크기 비교 컷은 배경만 밝은 스튜디오 톤으로 정리했습니다. 디자인 모음 사진은 실제 파우치 7종을 모아 찍은 컷입니다.</p>
     <p class="foot-note">※ (예시) 표기 항목은 초안 예시입니다. 제이리본 대표님(장현진님) 확정 내용을 받으면 바로 바꿔 넣습니다.</p>
     <p class="credit">제이리본 REBORN · 2026-12-25</p>
   </footer>
