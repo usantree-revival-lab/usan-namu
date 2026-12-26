@@ -6,12 +6,12 @@
 <meta name="google-site-verification" content="vQYyKIqw8jww978uutGsjdLAxamOV7dUWFHJAlprzas" />
 <meta name="naver-site-verification" content="67cb1a32c02fb71dfc580058ccfd75afa2297e0e" />
 <title>홍보 자료실 — 영상·소식지·만화·활동 사진 | 되살림공유연구소</title>
-<meta name="keywords" content="되살림공유연구소, 되살림공유플랫폼, 홍보 자료실, 주간 되살림 소식지, 되살림 상점, 되살림순환지도, 우산나무, 공유우산, 4컷 만화, 홍보 영상">
+<meta name="keywords" content="되살림공유연구소, 되살림공유플랫폼, 홍보 자료실, 주간 되살림 소식지, 되살림 상점, 되살림순환지도, 우산나무, 공유우산, 4컷 만화, 홍보 영상, AI 활용 기록">
 <link rel="canonical" href="https://usantree-revival-lab.github.io/usan-namu/home/album/">
-<meta name="description" content="되살림공유연구소가 만든 홍보 자료를 한곳에 모았습니다. 홍보 영상·릴스 8편, 주간 되살림 소식지 창간호 6장, 4컷 만화와 설명서 10편, 활동 사진 7장을 크게 보고 내려받습니다.">
+<meta name="description" content="되살림공유연구소가 만든 홍보 자료를 한곳에 모았습니다. 홍보 영상·릴스 8편, 주간 되살림 소식지 창간호 6장, 4컷 만화와 설명서 10편, 활동 사진 7장, AI 활용 기록 4편을 크게 보고 내려받습니다.">
 <meta name="theme-color" content="#0E4A31">
 <meta property="og:title" content="홍보 자료실 — 되살림공유연구소 | 되살림공유플랫폼">
-<meta property="og:description" content="홍보 영상·릴스, 주간 되살림 소식지 창간호, 4컷 만화와 설명서, 활동 사진까지 — 되살림을 알리는 자료 31편을 한눈에 모았습니다.">
+<meta property="og:description" content="홍보 영상·릴스, 주간 되살림 소식지 창간호, 4컷 만화와 설명서, 활동 사진, AI 활용 기록까지 — 되살림을 알리는 자료 35편을 한눈에 모았습니다.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/home/album/">
 <meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/home/album/assets/thumb-jb-10-27.jpg">
@@ -144,6 +144,52 @@
 .alb-guide .phead-act{margin-top:20px}
 
 .lb-cap{color:#D6E6DC;font-size:13px;font-weight:700;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* ── 2026-12-26 AI 활용 기록 탭 ─────────────── */
+.ai-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:760px){.ai-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media (min-width:1040px){.ai-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}}
+
+.ai-media{
+  position:relative;display:flex;align-items:center;justify-content:center;
+  width:100%;aspect-ratio:4/5;max-height:440px;padding:14px;overflow:hidden;
+  background:linear-gradient(160deg,#F8FAF4 0%,#ECF4EC 100%);
+}
+.ai-media img{display:block;width:100%;height:100%;object-fit:contain}
+.ai-media--contain img,.ai-media--video img{border-radius:6px;filter:drop-shadow(0 10px 18px rgba(15,36,27,.16))}
+.ai-media--video{cursor:pointer}
+.ai-media--video:focus-visible{outline:3px solid rgba(27,125,76,.55);outline-offset:-3px}
+.ai-media--typo{flex-direction:column;gap:6px;padding:20px;text-align:center;background:linear-gradient(155deg,#F1F8F3 0%,#E3F0E6 100%)}
+.ai-typo-emoji{font-size:46px;line-height:1}
+.ai-typo-t{margin-top:6px;font-size:15px;font-weight:800;letter-spacing:-.02em;line-height:1.4;color:var(--deep);word-break:keep-all}
+.ai-typo-s{font-size:12px;font-weight:600;line-height:1.5;color:var(--dim);word-break:keep-all}
+@media (min-width:760px){.ai-typo-t{font-size:16px}}
+
+.ai-body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+@media (min-width:760px){.ai-body{padding:16px 18px 18px}}
+.ai-k{font-size:11px;font-weight:800;letter-spacing:.02em;line-height:1.3;color:var(--brand)}
+.ai-t{font-size:16px;font-weight:800;line-height:1.4;letter-spacing:-.03em;color:var(--ink);word-break:keep-all}
+.ai-d{font-size:13px;line-height:1.66;color:var(--dim);word-break:keep-all}
+@media (min-width:1040px){.ai-t{font-size:15px}.ai-d{font-size:12.5px}}
+
+.ai-p{font-size:12.5px;line-height:1.65;color:var(--body);word-break:keep-all}
+.ai-steps{counter-reset:ai-step;display:grid;gap:6px;margin-top:8px}
+.ai-steps li{counter-increment:ai-step;display:flex;align-items:flex-start;gap:8px;font-size:13px;font-weight:600;line-height:1.5;letter-spacing:-.01em;color:var(--body);word-break:keep-all}
+.ai-steps li::before{content:counter(ai-step);flex:none;display:flex;align-items:center;justify-content:center;width:19px;height:19px;margin-top:1px;border-radius:50%;background:var(--tint-2);color:var(--deep);font-size:11px;font-weight:800;line-height:1}
+@media (min-width:1040px){.ai-steps li{font-size:12.5px}}
+
+.ai-fold{margin-top:8px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--tint)}
+.ai-fold summary{display:flex;align-items:center;gap:8px;padding:9px 0;list-style:none;cursor:pointer;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:var(--deep)}
+.ai-fold summary::-webkit-details-marker{display:none}
+.ai-fold summary::after{content:"";width:6px;height:6px;margin-left:auto;border-right:1.7px solid var(--green);border-bottom:1.7px solid var(--green);transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.ai-fold[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.ai-fold summary:focus-visible{outline:2px solid rgba(27,125,76,.5);outline-offset:2px;border-radius:8px}
+.ai-fold .ai-steps{margin:0 0 12px}
+
+.ai-note{margin-top:auto;padding-top:10px;font-size:12px;font-weight:700;line-height:1.5;color:var(--deep)}
+.ai-foot{margin-top:auto;padding-top:12px}
+.ai-link{height:42px;padding:0 16px;font-size:13px;align-self:flex-start}
+.ai-credit{margin-top:18px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--tint);font-size:12.5px;line-height:1.6;color:var(--dim);word-break:keep-all}
 </style>
 <script type="application/ld+json">
 {
@@ -227,18 +273,19 @@
   <div class="wrap">
     <nav class="pcrumbs" aria-label="지금 위치"><a href="../">되살림공유플랫폼</a><span class="sep" aria-hidden="true">/</span><b>홍보 자료실</b></nav>
     <h1>홍보 <em>자료실</em></h1>
-    <p class="alb-phead-sub">영상·릴스 · 소식지·카드뉴스 · 만화·설명서 · 활동 사진</p>
+    <p class="alb-phead-sub">영상·릴스 · 소식지·카드뉴스 · 만화·설명서 · 활동 사진 · AI 활용 기록</p>
   </div>
 </div>
 
 <div class="alb-tabs-wrap">
   <div class="wrap">
     <nav class="alb-tabs" aria-label="자료 분류">
-      <button type="button" class="alb-tab on" data-filter="all" aria-pressed="true">전체 <span class="n">31</span></button>
+      <button type="button" class="alb-tab on" data-filter="all" aria-pressed="true">전체 <span class="n">35</span></button>
       <button type="button" class="alb-tab" data-filter="video" aria-pressed="false">🎬 영상·릴스 <span class="n">8</span></button>
       <button type="button" class="alb-tab" data-filter="news" aria-pressed="false">📰 소식지·카드뉴스 <span class="n">6</span></button>
       <button type="button" class="alb-tab" data-filter="comic" aria-pressed="false">🎨 만화·설명서 <span class="n">10</span></button>
       <button type="button" class="alb-tab" data-filter="scene" aria-pressed="false">📷 활동 사진 <span class="n">7</span></button>
+      <button type="button" class="alb-tab" data-filter="ai" aria-pressed="false">🤖 AI 활용 기록 <span class="n">4</span></button>
     </nav>
   </div>
 </div>
@@ -674,6 +721,98 @@
 </section>
 
 
+<!-- ── 5. AI 활용 기록 ─────────────────────── -->
+<section class="alb-sec alb-ai" id="ai-records" data-cat="ai" aria-labelledby="albAiT">
+  <div class="wrap">
+    <div class="sec-tit">
+      <p class="kicker">🤖 AI 활용 기록</p>
+      <h2 id="albAiT">AI와 함께 일한 과정과 원리</h2>
+      <p>홍보영상 제작, 회의방 구성, 상세페이지 개선까지 — 사람과 AI가 역할을 나눠 일한 과정과 원리를 정리했습니다. 누구나 자기 일에 응용할 수 있도록 방법 중심으로 담았습니다.</p>
+    </div>
+    <div class="ai-grid">
+
+      <article class="alb-card ai-card">
+        <div class="ai-media ai-media--contain">
+          <img src="assets/ai-record-01-guide.jpg" alt="A4 9쪽 교재 《AI 직원들과 함께 홍보 영상 만드는 법》 v1.1 표지 — 사람 한 명과 AI 캐릭터 네 명이 함께하는 만화 표지" width="720" height="1018" loading="lazy" decoding="async">
+        </div>
+        <div class="ai-body">
+          <p class="ai-k">01 · 📘 교재 요약</p>
+          <h3 class="ai-t">AI 협업으로 홍보영상 만들기 (v1.1)</h3>
+          <p class="ai-d">A4 9쪽 교재 핵심 요약 · 사람과 AI 역할 분담 · 제작 5단계.</p>
+          <details class="ai-fold" open>
+            <summary>제작 5단계</summary>
+            <ol class="ai-steps">
+              <li>목표·청자 1줄 정하기</li>
+              <li>자료·실사 모으기</li>
+              <li>쉬운 말 대본 쓰기</li>
+              <li>영상 조립·자막 검수</li>
+              <li>발행·기록</li>
+            </ol>
+          </details>
+          <p class="ai-note">상세 PDF는 요청 시 안내해 드립니다.</p>
+        </div>
+      </article>
+
+      <article class="alb-card ai-card">
+        <a class="ai-media ai-media--video" href="https://youtube.com/shorts/_x0AXZLG6L4" target="_blank" rel="noopener" aria-label="만화 10컷 × 실사 9장 세로 영상 제작기 — 완성 영상(유튜브 쇼츠) 보기 (새 창)">
+          <img src="assets/ai-record-02-video.jpg" alt="‘만화 10컷으로 보는 AI 홍보 영상 만들기’ 세로 영상 썸네일 — 만화 10컷 미리보기와 A4 9쪽 PDF 교재 표지" width="720" height="1280" loading="lazy" decoding="async">
+          <span class="alb-play" aria-hidden="true">▶</span>
+        </a>
+        <div class="ai-body">
+          <p class="ai-k">02 · 🎬 영상 제작기</p>
+          <h3 class="ai-t">만화 10컷 × 실사 9장 세로 영상 제작기</h3>
+          <p class="ai-d">내부 전문용어를 걷어낸 쉬운 대본, 워터마크 정리, 검정 띠 없는 큰 자막 원칙으로 만든 46초 세로 홍보영상 제작 과정.</p>
+          <div class="ai-foot">
+            <a class="btn btn-solid ai-link" href="https://youtube.com/shorts/_x0AXZLG6L4" target="_blank" rel="noopener">완성 영상(유튜브 쇼츠) 보기 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="alb-card ai-card">
+        <div class="ai-media ai-media--typo" aria-hidden="true">
+          <span class="ai-typo-emoji">💬</span>
+          <p class="ai-typo-t">Google 시트 + Apps Script</p>
+          <p class="ai-typo-s">서버·도메인 없이 비공개 회의방</p>
+        </div>
+        <div class="ai-body">
+          <p class="ai-k">03 · 💬 회의방 구조</p>
+          <h3 class="ai-t">서버비 0원 AI 회의방 구조</h3>
+          <p class="ai-d">별도 서버·도메인 없이 Google 시트 + Apps Script로 비공개 회의방을 만드는 원리와 3단계.</p>
+          <p class="ai-p">Google 시트 하나를 대화 저장소 삼아, Apps Script 웹 앱이 화면과 저장을 맡는 구조입니다. 빌린 서버나 도메인이 없어 추가 비용이 들지 않습니다.</p>
+          <ol class="ai-steps">
+            <li>시트 탭 3개 준비</li>
+            <li>웹 앱 코드 연결</li>
+            <li>‘나만’ 비공개 배포</li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="alb-card ai-card">
+        <div class="ai-media ai-media--typo" aria-hidden="true">
+          <span class="ai-typo-emoji">🛍️</span>
+          <p class="ai-typo-t">실제 사진 · 스튜디오 톤 · 옵션 카드</p>
+          <p class="ai-typo-s">소규모 공방 상세페이지 개선</p>
+        </div>
+        <div class="ai-body">
+          <p class="ai-k">04 · 🛍️ 상세페이지 개선</p>
+          <h3 class="ai-t">소규모 공방 상세페이지 개선 5단계</h3>
+          <p class="ai-d">실제 제품 사진을 살리고 정보를 카드로 나눠, 모바일에서 읽기 편한 상세페이지로 다듬는 5단계 방법입니다.</p>
+          <ol class="ai-steps">
+            <li>실제 제품 사진 살리기</li>
+            <li>배경 정리(스튜디오 톤)</li>
+            <li>사이즈·비교 사진 한 장으로 정리</li>
+            <li>색상·옵션 핀(A~D) 카드화</li>
+            <li>모바일 읽기 편한 이미지 순서 구성</li>
+          </ol>
+        </div>
+      </article>
+
+    </div>
+    <p class="ai-credit">※ 과정·원리는 자유롭게 참고하실 수 있으나 출처를 밝혀 주시고, 상업적 무단 복제·재배포는 삼가 주세요. — 되살림공유연구소</p>
+  </div>
+</section>
+
+
 <!-- ── 다른 곳 둘러보기 ───────────────────── -->
 <section class="alb-sec" aria-label="다른 곳 둘러보기">
   <div class="wrap">
@@ -697,13 +836,14 @@
     <div class="sec-tit">
       <p class="kicker">되살림공유연구소 · 홍보 자료실</p>
       <h2 id="albGuideT">되살림을 알리는 자료,<br>한곳에 <em>모았습니다</em></h2>
-      <p>홍보 영상과 릴스, 주간 되살림 소식지, 4컷 만화와 설명서, 활동 사진까지 — 되살림공유연구소가 만든 홍보 자료를 한자리에 모았습니다. 그림을 누르면 크게 넘겨 보고, 영상 카드는 영상이나 안내 페이지로 이어집니다.</p>
+      <p>홍보 영상과 릴스, 주간 되살림 소식지, 4컷 만화와 설명서, 활동 사진, AI 활용 기록까지 — 되살림공유연구소가 만든 홍보 자료를 한자리에 모았습니다. 그림을 누르면 크게 넘겨 보고, 영상 카드는 영상이나 안내 페이지로 이어집니다.</p>
     </div>
     <ul class="phead-facts">
       <li><b data-fact="video">8</b>영상·릴스</li>
       <li><b data-fact="news">6</b>소식지·카드뉴스</li>
       <li><b data-fact="comic">10</b>만화·설명서</li>
       <li><b data-fact="scene">7</b>활동 사진</li>
+      <li><b data-fact="ai">4</b>AI 활용 기록</li>
     </ul>
     <div class="phead-act">
       <a class="btn btn-solid" href="../add/" target="_blank" rel="noopener">새 활동 사진·만화·영상 올리기 <span class="ar" aria-hidden="true">→</span></a>
