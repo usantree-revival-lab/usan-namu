@@ -38,6 +38,16 @@
 .um-guide-lead{margin-top:12px;max-width:40em;font-size:15px;line-height:1.8;color:var(--body)}
 .um-guide .phead-facts{margin-top:18px}
 .um-guide .phead-act{margin-top:20px}
+
+/* 2026-12-27 — 머리말에 대표 그림(수채화 우산 수리 그림 hero-comic.jpg). 폰은 목차 아래 전체 너비, 넓은 화면은 제목 오른쪽 */
+.um-phead .wrap{display:grid;grid-template-columns:minmax(0,1fr)}
+.um-hero{margin:16px 0 0;border-radius:18px;overflow:hidden;border:1px solid #D8E8DE;background:#fff;box-shadow:0 10px 24px rgba(15,36,27,.08)}
+.um-hero img{display:block;width:100%;height:auto}
+@media (min-width:900px){
+  .um-phead .wrap{grid-template-columns:minmax(0,1fr) minmax(0,480px);column-gap:36px;align-items:center}
+  .um-phead .wrap > :not(.um-hero){grid-column:1}
+  .um-hero{grid-column:2;grid-row:1 / span 4;margin:0}
+}
 </style>
 <script type="application/ld+json">
 {
@@ -115,7 +125,7 @@
 
 <main>
 
-<div class="phead phead-compact">
+<div class="phead phead-compact um-phead">
   <div class="wrap">
     <nav class="pcrumbs" aria-label="지금 위치"><a href="../">되살림공유플랫폼</a><span class="sep" aria-hidden="true">/</span><b>우산나무</b></nav>
     <p class="phead-kick">우산나무 · 공유우산</p>
@@ -129,6 +139,9 @@
       <a href="#scenes">활동 사진</a>
       <a href="#activity-video">활동 영상</a>
     </nav>
+    <figure class="um-hero">
+      <img src="../assets/hero-comic.jpg" alt="손그림 수채화풍 그림 — 가게 앞 탁자에서 노란 우산을 고치는 사람, 가지런한 우산 꽂이, 자전거와 화분이 있는 밝은 골목" width="1600" height="900">
+    </figure>
   </div>
 </div>
 

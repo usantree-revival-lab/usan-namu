@@ -158,22 +158,17 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
   .nav-blog,.nav-cta,.nav-call{margin:0;height:44px;padding:0 8px;font-size:13.5px}
 }
 
-/* ── 첫 화면 (그림 배너) ────────────────── */
-.hero{position:relative;isolation:isolate;overflow:hidden;background:#FFFCF4;color:var(--body)}
-.hero-media{position:absolute;inset:0;z-index:0}
-.hero-media picture{display:block;width:100%;height:100%}
-.hero-media img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    linear-gradient(94deg,rgba(255,252,244,.97) 0%,rgba(255,252,244,.93) 25%,rgba(255,252,244,.66) 43%,rgba(255,252,244,.16) 62%,rgba(255,252,244,0) 76%),
-    linear-gradient(180deg,rgba(255,252,244,0) 66%,rgba(255,252,244,.45) 100%);
-}
+/* ── 첫 화면 (마을 그림 배너) ─────────────── */
+/* 2026-12-27 — 히어로 그림을 되살림공유플랫폼 마을 일러스트로 교체.
+   네 귀퉁이 인물까지 다 보이게 object-fit:cover 대신 비율 그대로(contain)로 두고,
+   제목·버튼은 그림 아래에 둔다. 그림은 width 100% · height auto, 큰 화면에서만 높이 상한(430px)을 둔다. */
+.hero{position:relative;display:flex;flex-direction:column;background:#FFFCF4;color:var(--body)}
+.hero-media{position:relative;z-index:0;flex:none;background:#FFFCF4}
+.hero-media img{display:block;width:100%;height:auto;max-height:430px;object-fit:contain;object-position:50% 50%}
 .hero-in{
   position:relative;z-index:2;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  min-height:clamp(430px,66vh,560px);
-  padding-top:54px;padding-bottom:24px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  padding-top:22px;padding-bottom:22px;
 }
 .hero .eyebrow{color:rgba(14,74,49,.72)}
 .hero h1{color:var(--deep);font-size:clamp(2rem,7.4vw,2.9rem);text-shadow:0 1px 0 rgba(255,255,255,.55)}
@@ -181,21 +176,14 @@ h3{font-size:15px;font-weight:800;letter-spacing:-.02em}
 .hero .lead{color:#33493E;max-width:31em;margin-top:14px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .hero-cap{margin-top:24px;font-size:11.5px;line-height:1.5;color:rgba(14,74,49,.62)}
-.hero-media img{object-position:50% 50%}
 @media (min-width:960px){
-  .hero-in{min-height:clamp(500px,76vh,680px);justify-content:center;padding-bottom:34px}
+  .hero-in{min-height:0;justify-content:flex-start;padding-top:28px;padding-bottom:32px}
   .hero h1{font-size:clamp(2.5rem,5vw,3.5rem)}
   .hero .lead{font-size:16.5px;margin-top:18px}
   .hero-cta{margin-top:26px}
   .hero-cap{position:absolute;right:34px;bottom:16px;margin:0;padding:4px 11px;border-radius:999px;background:rgba(255,252,244,.74)}
 }
 @media (max-width:959px){
-  .hero{display:flex;flex-direction:column;background:#FFFCF4}
-  .hero-media{position:relative;inset:auto;height:auto;flex:none}
-  .hero-media picture{height:auto}
-  .hero-media img{height:auto;aspect-ratio:4/3;object-fit:cover;object-position:52% 42%}
-  .hero::after{display:none}
-  .hero-in{min-height:0;justify-content:flex-start;padding-top:22px;padding-bottom:22px}
   .hero .lead{font-size:15px;color:#33493E;margin-top:12px}
   .hero h1{font-size:clamp(1.9rem,7.2vw,2.5rem)}
   .hero-cap{margin-top:16px}
