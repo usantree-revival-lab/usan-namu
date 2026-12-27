@@ -291,6 +291,34 @@
 @media (max-width:899px){.abt-facts{grid-template-columns:1fr 1fr;display:grid}}
 @media (max-width:479px){.abt-facts{grid-template-columns:1fr}}
 
+/* ── 2026-12-27 — 모두의 용기(지역순환 다회용기 구상) 입구 카드 ── */
+.modu-entry{
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+  margin-top:20px;padding:18px 20px;border:1px solid #CFE4D7;border-radius:20px;
+  background:linear-gradient(120deg,#F3F8F5 0%,#EAF3ED 100%);
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.modu-entry:hover{border-color:#A9CFB9;box-shadow:0 12px 26px rgba(15,36,27,.08);transform:translateY(-2px)}
+.modu-ico{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:46px;height:46px;border:1px solid #D8E8DE;border-radius:14px;background:#fff;
+  font-size:22px;line-height:1;
+}
+.modu-t{display:grid;gap:3px;min-width:0}
+.modu-t b{font-size:15.5px;font-weight:800;letter-spacing:-.03em;line-height:1.35;color:var(--deep)}
+.modu-t > span{font-size:12.5px;line-height:1.55;color:var(--dim)}
+.modu-go{
+  display:inline-flex;align-items:center;gap:5px;flex:none;height:38px;padding:0 15px;
+  border-radius:999px;background:var(--deep);color:#fff;
+  font-size:12.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+}
+.modu-entry:hover .modu-go{background:#0B3D28}
+@media (max-width:639px){
+  .modu-entry{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:16px 15px 15px;border-radius:18px}
+  .modu-ico{width:40px;height:40px;border-radius:12px;font-size:19px}
+  .modu-go{grid-column:2;justify-self:start;height:34px;padding:0 13px;margin-top:3px}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -538,6 +566,16 @@
           </div>
         </article>
       </div>
+
+      <!-- 2026-12-27 — 모두의 용기 (지역순환 다회용기 구상 · 의견 수렴 중) 입구 카드 -->
+      <a class="modu-entry" href="./moduyonggi/">
+        <span class="modu-ico" aria-hidden="true">🥣</span>
+        <span class="modu-t">
+          <b>모두의 용기 · 다회용기 순환 구상 (의견 수렴 중)</b>
+          <span>찜·탕·반찬 1회용기를 씻어 돌려 쓰는 지역순환 다회용기 — 30초 설문으로 의견을 듣고 있습니다.</span>
+        </span>
+        <span class="modu-go">구상 보기 <span aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
