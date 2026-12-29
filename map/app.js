@@ -57,7 +57,7 @@
     /* 세 번째 탭 — 전북·전국을 한 번에 보는 '친환경 브랜드' 모음 */
     eco:      { title: '친환경 브랜드', center: [36.1, 127.45], zoom: 7, minZoom: 7,
                 cats: ['친환경 제품·브랜드'] },
-    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (지도 247곳 data.json과 섞지 않는 별도 rvms.json) */
+    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (지도 274곳 data.json과 섞지 않는 별도 rvms.json) */
     rvms:     { title: '무인회수기',       center: [35.8, 127.1],  zoom: 8, minZoom: 7,
                 cats: ['페트병·캔 무인회수기', '공병 무인회수기', '공병 반환수집소'] }
   };
@@ -70,8 +70,10 @@
   var SYNONYMS = [
     ['수리', '수선'],
     ['새활용', '업사이클', '업사이클링', '리사이클', '리사이클링'],
-    ['다회용기', '다회용컵', '다회용', '용기', '컵'],
-    ['편집숍', '편집샵', '셀렉트숍']
+    ['다회용기', '다회용컵', '다회용', '용기', '컵', '공유용기'],
+    ['편집숍', '편집샵', '셀렉트숍'],
+    ['공유우산', '우산공유'],
+    ['자전거대여', '자전거대여소', '공영자전거']
   ];
   function searchHit(hay, t) {
     var group = null;
@@ -93,8 +95,8 @@
     popupAt: 0,
     userClosedAt: 0
   };
-  var places = [];            // 현재 화면에 쓰는 전체 데이터 (247곳 data.json + 시트)
-  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 지도 247곳과 완전히 분리)
+  var places = [];            // 현재 화면에 쓰는 전체 데이터 (274곳 data.json + 시트)
+  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 지도 274곳과 완전히 분리)
   var rvmsLoaded = false;
   var rvmsLoading = null;
   var markers = [];           // { place, marker } (좌표 있는 장소만)
@@ -628,7 +630,7 @@
     return String(state.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
   }
   function inSearch() { return searchTokens().length > 0; }
-  /* 통합 검색 대상: 되살림순환지도 173 + 전국 업사이클링 74 + 무인회수기 57 = 전체 304곳 */
+  /* 통합 검색 대상: 되살림순환지도 200 + 전국 업사이클링 74 + 무인회수기 57 = 전체 331곳 */
   function searchPool() { return places.concat(rvmsPlaces); }
   function matchPlace(p, tokens) {
     var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours, p.tip, p.status, p.source_name].join(' '));
@@ -641,7 +643,7 @@
   function filtered() {
     var tokens = searchTokens();
     if (tokens.length) {
-      /* 어느 탭에 있든 전체 304곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
+      /* 어느 탭에 있든 전체 331곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
       return searchPool().filter(function (p) { return matchPlace(p, tokens); });
     }
     return layerPlaces().filter(function (p) {
