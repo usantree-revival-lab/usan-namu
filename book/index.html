@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>돌고 도는 도돌이표 마을</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta property="og:title" content="돌고 도는 도돌이표 마을 · 그림책 미리보기">
+<meta property="og:description" content="전북 완주 우산나무(되살림공유연구소) · 되살리고 함께 쓰는 마을 이야기">
+<meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/book/pages/p01.jpg">
+<meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/book/">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #ece5d8;
+    --bg-grad: radial-gradient(circle at 50% 35%, #f5efe3 0%, #e6ddd0 100%);
+    --surface: rgba(251, 247, 238, 0.92);
+    --ink: #2b2a26;
+    --ink-soft: #5c574e;
+    --green: #1b5e3a;
+    --green-soft: #e6f0ea;
+    --line: rgba(43, 42, 38, 0.12);
+    --shadow: 0 18px 42px rgba(42, 35, 24, 0.22), 0 4px 12px rgba(42, 35, 24, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1e1c18;
+      --bg-grad: radial-gradient(circle at 50% 35%, #2a2722 0%, #171512 100%);
+      --surface: rgba(39, 36, 31, 0.92);
+      --ink: #f3eee4;
+      --ink-soft: #b8b1a4;
+      --green: #58b982;
+      --green-soft: rgba(88, 185, 130, 0.16);
+      --line: rgba(243, 238, 228, 0.14);
+      --shadow: 0 22px 48px rgba(0, 0, 0, 0.52), 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    background-image: var(--bg-grad);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    user-select: none;
+  }
+
+  .app {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    height: 100dvh;
+    padding: max(8px, env(safe-area-inset-top)) 12px max(12px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+
+  /* Top subtle bar */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 2px;
+  }
+  .book-title {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+  .book-title h1 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .book-title span {
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 44px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  /* Stage */
+  .stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    perspective: 1800px;
+    touch-action: pan-y;
+  }
+
+  .book-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    max-width: 1180px;
+  }
+
+  .book-frame {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background: #fbf7ee;
+    border-radius: 6px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease;
+  }
+
+  /* Paper stack thickness illusion */
+  .book-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 1px rgba(43, 42, 38, 0.08);
+    pointer-events: none;
+  }
+
+  .page-slot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fbf7ee;
+    overflow: hidden;
+  }
+  .page-slot img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    background: #fbf7ee;
+  }
+
+  /* Center spine shadow for two-page spread */
+  .spread-spine {
+    display: none;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 28px;
+    transform: translateX(-50%);
+    background: linear-gradient(
+      to right,
+      rgba(0,0,0,0) 0%,
+      rgba(30,24,16,0.06) 35%,
+      rgba(30,24,16,0.20) 50%,
+      rgba(30,24,16,0.06) 65%,
+      rgba(0,0,0,0) 100%
+    );
+    pointer-events: none;
+    z-index: 4;
+  }
+  .book-frame.spread .spread-spine { display: block; }
+
+  /* Subtle page-turn animations */
+  @keyframes turnNext {
+    0% { opacity: 0.35; transform: perspective(1400px) rotateY(-12deg) translateX(22px) scale(0.985); }
+    100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) translateX(0) scale(1); }
+  }
+  @keyframes turnPrev {
+    0% { opacity: 0.35; transform: perspective(1400px) rotateY(12deg) translateX(-22px) scale(0.985); }
+    100% { opacity: 1; transform: perspective(1400px) rotateY(0deg) translateX(0) scale(1); }
+  }
+  .anim-next { animation: turnNext 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+  .anim-prev { animation: turnPrev 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+
+  /* Edge click zones for turning pages */
+  .tap-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 30%;
+    z-index: 5;
+    background: transparent;
+    border: 0;
+    cursor: pointer;
+  }
+  .tap-zone.left { left: 0; }
+  .tap-zone.right { right: 0; }
+
+  /* Floating side arrows on wider screens */
+  .nav-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 22px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+    cursor: pointer;
+    z-index: 8;
+    transition: opacity 0.15s ease, transform 0.12s ease;
+  }
+  .nav-arrow:active { transform: translateY(-50%) scale(0.92); }
+  .nav-arrow:disabled { opacity: 0.25; cursor: default; }
+  .nav-arrow.prev { left: 2px; }
+  .nav-arrow.next { right: 2px; }
+
+  /* Map pill shown on pages 5 & 15 */
+  .map-banner {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .map-banner.show { display: flex; }
+  .map-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 4px 12px rgba(27, 94, 58, 0.25);
+  }
+  .map-link:active { transform: scale(0.96); }
+
+  /* Bottom bar */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 10px 14px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    max-width: 720px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .scrubber-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .page-badge {
+    min-width: 58px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  input[type="range"] {
+    flex: 1;
+    min-width: 0;
+    accent-color: var(--green);
+    height: 28px;
+    cursor: pointer;
+  }
+  .hint-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+
+  /* Thumbnail Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 18, 14, 0.55);
+    z-index: 20;
+    display: none;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: 100%;
+    max-width: 900px;
+    max-height: 78vh;
+    background: var(--surface);
+    border-radius: 20px;
+    border: 1px solid var(--line);
+    box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer-head strong { font-size: 15px; }
+  .thumb-grid {
+    padding: 14px;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 10px;
+  }
+  .thumb {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 0;
+    background: #fbf7ee;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .thumb.current { border-color: var(--green); }
+  .thumb img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 210 / 148;
+    object-fit: cover;
+  }
+  .thumb span {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 0;
+    text-align: center;
+    color: #2b2a26;
+    background: #fbf7ee;
+  }
+
+  /* Responsive sizing for arrows */
+  @media (max-width: 680px) {
+    .nav-arrow { display: none; }
+    .topbar .book-title span { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="book-title">
+      <h1>돌고 도는 도돌이표 마을</h1>
+      <span>되살리고 함께 쓰는 마을 이야기 · v8</span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="btnSpread" style="display:none;" aria-label="두 쪽 보기 전환">두 쪽</button>
+      <button type="button" class="icon-btn" id="btnGrid" aria-label="전체 쪽 보기">전체 쪽</button>
+      <button type="button" class="icon-btn" id="btnHome" aria-label="표지로 이동">표지</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="book-wrap" id="bookWrap">
+      <button type="button" class="nav-arrow prev" id="arrowPrev" aria-label="이전 쪽">‹</button>
+      <div class="book-frame" id="bookFrame">
+        <div class="page-slot" id="slotLeft"><img id="imgLeft" alt="그림책 페이지"></div>
+        <div class="page-slot" id="slotRight" style="display:none;"><img id="imgRight" alt="그림책 오른쪽 페이지"></div>
+        <div class="spread-spine"></div>
+        <button type="button" class="tap-zone left" id="tapLeft" aria-label="이전 쪽"></button>
+        <button type="button" class="tap-zone right" id="tapRight" aria-label="다음 쪽"></button>
+      </div>
+      <button type="button" class="nav-arrow next" id="arrowNext" aria-label="다음 쪽">›</button>
+    </div>
+  </main>
+
+  <div class="map-banner" id="mapBanner">
+    <a class="map-link" href="https://usantree-revival-lab.github.io/usan-namu/map/" target="_blank" rel="noopener">
+      실제 되살림순환지도 열기 ↗
+    </a>
+  </div>
+
+  <footer class="controls">
+    <div class="scrubber-row">
+      <span class="page-badge" id="pageBadge">1 / 15</span>
+      <input type="range" id="scrubber" min="1" max="15" value="1" aria-label="쪽 이동">
+      <button type="button" class="icon-btn" id="btnPrev" style="min-width:44px;padding:0;" aria-label="이전">‹</button>
+      <button type="button" class="icon-btn" id="btnNext" style="min-width:44px;padding:0;" aria-label="다음">›</button>
+    </div>
+    <div class="hint-row">
+      <span id="pageLabel">앞표지</span>
+      <span>좌우로 쓸어 넘기거나 가장자리를 눌러 보세요</span>
+    </div>
+  </footer>
+</div>
+
+<div class="drawer-backdrop" id="drawer">
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="전체 쪽 목록">
+    <div class="drawer-head">
+      <strong>전체 15쪽 한눈에 보기</strong>
+      <button type="button" class="icon-btn" id="btnCloseDrawer">닫기</button>
+    </div>
+    <div class="thumb-grid" id="thumbGrid"></div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const TOTAL = 15;
+  const LABELS = [
+    '',
+    '앞표지 · 돌고 도는 도돌이표 마을',
+    '2쪽 · 양말 할머니',
+    '3쪽 · 학교 현관 공유우산',
+    '4쪽 · 마을 플리마켓 장터',
+    '5쪽 · 공유우산 카페 (실제 QR)',
+    '6쪽 · 선풍기 수리점',
+    '7쪽 · 자전거 수리·대여',
+    '8쪽 · 옷 수선집 · 인형 수선',
+    '9쪽 · 우산나무 정자',
+    '10쪽 · 다회용기 식당',
+    '11쪽 · 다회용기 세척장',
+    '12쪽 · 제로웨이스트 가게',
+    '13쪽 · 함께 그리는 공유 지도',
+    '14쪽 · 그림으로 만나는 마을',
+    '15쪽 · 뒷표지 · 우산나무 (실제 QR)'
+  ];
+
+  // Spread groups when wide two-page mode is enabled
+  const SPREADS = [
+    [1],
+    [2, 3],
+    [4, 5],
+    [6, 7],
+    [8, 9],
+    [10, 11],
+    [12, 13],
+    [14, 15]
+  ];
+
+  const ratio = 210 / 148;
+  const stage = document.getElementById('stage');
+  const bookFrame = document.getElementById('bookFrame');
+  const slotLeft = document.getElementById('slotLeft');
+  const slotRight = document.getElementById('slotRight');
+  const imgLeft = document.getElementById('imgLeft');
+  const imgRight = document.getElementById('imgRight');
+  const pageBadge = document.getElementById('pageBadge');
+  const pageLabel = document.getElementById('pageLabel');
+  const scrubber = document.getElementById('scrubber');
+  const mapBanner = document.getElementById('mapBanner');
+  const btnPrev = document.getElementById('btnPrev');
+  const btnNext = document.getElementById('btnNext');
+  const arrowPrev = document.getElementById('arrowPrev');
+  const arrowNext = document.getElementById('arrowNext');
+  const btnSpread = document.getElementById('btnSpread');
+  const btnGrid = document.getElementById('btnGrid');
+  const btnHome = document.getElementById('btnHome');
+  const drawer = document.getElementById('drawer');
+  const btnCloseDrawer = document.getElementById('btnCloseDrawer');
+  const thumbGrid = document.getElementById('thumbGrid');
+
+  let page = 1;
+  let spreadMode = false;
+
+  // Restore last page on this device only (sessionStorage so shared links start at cover)
+  try {
+    const saved = parseInt(sessionStorage.getItem('dodori_page') || '1', 10);
+    if (saved >= 1 && saved <= TOTAL) page = saved;
+  } catch (e) {}
+
+  const srcFor = (n) => 'pages/p' + String(n).padStart(2, '0') + '.jpg';
+
+  // Preload adjacent images smoothly
+  function preload(list) {
+    list.forEach(n => {
+      if (n >= 1 && n <= TOTAL) {
+        const im = new Image();
+        im.src = srcFor(n);
+      }
+    });
+  }
+
+  function findSpreadIndex(p) {
+    for (let i = 0; i < SPREADS.length; i++) {
+      if (SPREADS[i].includes(p)) return i;
+    }
+    return 0;
+  }
+
+  function canUseSpread() {
+    return window.innerWidth >= 820 && window.innerWidth > window.innerHeight * 1.1;
+  }
+
+  function layoutBook() {
+    const wide = canUseSpread();
+    btnSpread.style.display = wide ? 'inline-flex' : 'none';
+    const activeSpread = wide && spreadMode;
+    const padX = wide ? 116 : 8;
+    const availW = Math.max(220, stage.clientWidth - padX);
+    const availH = Math.max(180, stage.clientHeight - 8);
+
+    const spreadIdx = findSpreadIndex(page);
+    const curPages = activeSpread ? SPREADS[spreadIdx] : [page];
+    const isTwo = activeSpread && curPages.length === 2;
+
+    const targetRatio = isTwo ? ratio * 2 : ratio;
+    let w = availW;
+    let h = w / targetRatio;
+    if (h > availH) {
+      h = availH;
+      w = h * targetRatio;
+    }
+    bookFrame.style.width = Math.round(w) + 'px';
+    bookFrame.style.height = Math.round(h) + 'px';
+    bookFrame.classList.toggle('spread', isTwo);
+
+    if (isTwo) {
+      slotLeft.style.width = '50%';
+      slotRight.style.width = '50%';
+      slotRight.style.display = 'flex';
+    } else {
+      slotLeft.style.width = '100%';
+      slotRight.style.display = 'none';
+    }
+  }
+
+  function render(dir) {
+    const wide = canUseSpread();
+    const activeSpread = wide && spreadMode;
+    btnSpread.classList.toggle('active', activeSpread);
+    btnSpread.textContent = activeSpread ? '한 쪽' : '두 쪽';
+
+    const spreadIdx = findSpreadIndex(page);
+    const curPages = activeSpread ? SPREADS[spreadIdx] : [page];
+
+    imgLeft.src = srcFor(curPages[0]);
+    if (curPages.length === 2) {
+      imgRight.src = srcFor(curPages[1]);
+    }
+
+    layoutBook();
+
+    if (dir === 1 || dir === -1) {
+      bookFrame.classList.remove('anim-next', 'anim-prev');
+      void bookFrame.offsetWidth;
+      bookFrame.classList.add(dir === 1 ? 'anim-next' : 'anim-prev');
+    }
+
+    if (curPages.length === 2) {
+      pageBadge.textContent = curPages[0] + '–' + curPages[1] + ' / ' + TOTAL;
+      pageLabel.textContent = curPages[0] + ' · ' + curPages[1] + '쪽 펼침';
+      scrubber.value = curPages[0];
+    } else {
+      pageBadge.textContent = curPages[0] + ' / ' + TOTAL;
+      pageLabel.textContent = LABELS[curPages[0]] || (curPages[0] + '쪽');
+      scrubber.value = curPages[0];
+    }
+
+    const showMap = curPages.includes(5) || curPages.includes(15);
+    mapBanner.classList.toggle('show', showMap);
+
+    const atStart = activeSpread ? spreadIdx === 0 : page <= 1;
+    const atEnd = activeSpread ? spreadIdx === SPREADS.length - 1 : page >= TOTAL;
+    btnPrev.disabled = arrowPrev.disabled = atStart;
+    btnNext.disabled = arrowNext.disabled = atEnd;
+
+    // Update thumbs
+    const thumbs = thumbGrid.querySelectorAll('.thumb');
+    thumbs.forEach((el, idx) => {
+      el.classList.toggle('current', curPages.includes(idx + 1));
+    });
+
+    try { sessionStorage.setItem('dodori_page', String(page)); } catch (e) {}
+    preload([page - 2, page - 1, page + 1, page + 2, page + 3]);
+  }
+
+  function step(delta) {
+    const activeSpread = canUseSpread() && spreadMode;
+    if (activeSpread) {
+      const idx = findSpreadIndex(page);
+      const nextIdx = Math.max(0, Math.min(SPREADS.length - 1, idx + delta));
+      if (nextIdx === idx) return;
+      page = SPREADS[nextIdx][0];
+      render(delta > 0 ? 1 : -1);
+    } else {
+      const next = Math.max(1, Math.min(TOTAL, page + delta));
+      if (next === page) return;
+      page = next;
+      render(delta > 0 ? 1 : -1);
+    }
+  }
+
+  // Build thumbnail grid
+  for (let i = 1; i <= TOTAL; i++) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'thumb';
+    btn.innerHTML = '<img loading="lazy" src="' + srcFor(i) + '" alt="' + i + '쪽"><span>' + (i === 1 ? '표지' : i + '쪽') + '</span>';
+    btn.addEventListener('click', () => {
+      const dir = i > page ? 1 : (i < page ? -1 : 0);
+      page = i;
+      drawer.classList.remove('open');
+      render(dir);
+    });
+    thumbGrid.appendChild(btn);
+  }
+
+  // Events
+  btnPrev.addEventListener('click', () => step(-1));
+  btnNext.addEventListener('click', () => step(1));
+  arrowPrev.addEventListener('click', () => step(-1));
+  arrowNext.addEventListener('click', () => step(1));
+  document.getElementById('tapLeft').addEventListener('click', () => step(-1));
+  document.getElementById('tapRight').addEventListener('click', () => step(1));
+  btnHome.addEventListener('click', () => {
+    if (page === 1) return;
+    page = 1;
+    render(-1);
+  });
+  btnSpread.addEventListener('click', () => {
+    spreadMode = !spreadMode;
+    render(0);
+  });
+  btnGrid.addEventListener('click', () => drawer.classList.add('open'));
+  btnCloseDrawer.addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.addEventListener('click', (e) => {
+    if (e.target === drawer) drawer.classList.remove('open');
+  });
+  scrubber.addEventListener('input', (e) => {
+    const val = parseInt(e.target.value, 10);
+    if (val !== page) {
+      page = val;
+      render(0);
+    }
+  });
+
+  // Touch swipe
+  let sx = 0, sy = 0, swiping = false;
+  stage.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+    swiping = true;
+  }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (!swiping || e.changedTouches.length !== 1) return;
+    swiping = false;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+      step(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', (e) => {
+    if (drawer.classList.contains('open')) {
+      if (e.key === 'Escape') drawer.classList.remove('open');
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'Home') { e.preventDefault(); page = 1; render(-1); }
+    else if (e.key === 'End') { e.preventDefault(); page = TOTAL; render(1); }
+  });
+
+  // Auto-enable two-page spread on wide desktop screens initially
+  if (canUseSpread()) spreadMode = true;
+  window.addEventListener('resize', () => layoutBook());
+  render(0);
+})();
+</script>
+</body>
+</html>
