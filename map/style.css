@@ -271,7 +271,7 @@ a{color:var(--green-600)}
   width:22px;height:22px;border-radius:50%;box-sizing:border-box;
   border:2px solid #fff;color:#fff;
   display:flex;align-items:center;justify-content:center;
-  box-shadow:0 2px 5px rgba(20,40,30,.38),0 0 0 1px rgba(20,40,30,.10);
+  box-shadow:0 2px 5px rgba(11,55,34,.30),0 0 0 1px rgba(19,68,42,.12);
   transform:translate(var(--sx,0px),var(--sy,0px));
   transform-origin:50% 50%;transition:transform .12s ease,box-shadow .12s ease;
 }

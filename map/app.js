@@ -109,7 +109,7 @@
   var spreadOffsets = {};     // 펼친 핀의 화면 오프셋
   var PIN_SIZE = 22;          // 핀 지름(px) — 2026-12-21 26 → 22로 줄여 지도가 덜 가리게
   var SPREAD_D = 24;          // 겹침 판정 최소 간격(px) — 핀 지름 + 2
-  var DISABLE_CLUSTER_ZOOM = 13; // 이 배율 이상에서는 묶지 않고 모두 개별 핀 (확대하면 저절로 펼쳐짐)
+  var DISABLE_CLUSTER_ZOOM = 18; // 이 배율 이상에서만 묶지 않고 개별 핀 — 그 전까지는 밀집 구역(전주 시내 등)도 숫자 묶음으로 정돈
   var collapsedGroups = {};   // 목록에서 접어 둔 분류 그룹
   var pendingScrollId = null; // 모바일에서 목록 시트를 열 때 스크롤할 장소 id
   var legendBuilt = false;
@@ -323,11 +323,13 @@
   }
 
   /* ── 지도 ───────────────────────────────────────────── */
-  /* 묶음 반경(px) — 넓게 볼 때만 크게 묶고, 가까이 갈수록 잘게 나누다가 13배율부터는 묶지 않습니다.
-     그래서 동네 화면(13배율 이상)에는 두세 곳짜리 작은 묶음이 남지 않고 핀이 쫙 펼쳐집니다. */
+  /* 묶음 반경(px) — 2026-12-30 사용자 피드백('확대했을 때 핀이 너무 빽빽하다')으로
+     넉넉하게 68~76px 유지. 18배율 이상에서만 개별 핀으로 풀려, 전주 시내처럼 밀집된
+     구역도 17배율까지는 가까운 곳끼리 숫자 묶음으로 깔끔하게 묶여 보입니다. */
   function clusterRadius(zoom) {
-    if (zoom <= 12) return 64;
-    return 0;
+    if (zoom <= 12) return 76;
+    if (zoom <= 15) return 72;
+    return 68;
   }
 
   function initMap() {
@@ -340,9 +342,9 @@
       worldCopyJump: true,
       closePopupOnClick: false   // 지도 클릭으로 닫는 것은 아래에서 직접, 탭 직후 오작동 없이 처리
     });
-    /* 기본 배경 — Esri World Topo Map(파스텔빛 지형·바다에 한국어 지명). 무료·API 키 없이 Leaflet에서 바로 뜹니다.
-       2026-12-30 확인: 처음 지정했던 CartoDB Positron(light_all·voyager)은 Carto가 API 키를 요구해
-       'API KEY REQUIRED' 안내 타일만 내려와 쓸 수 없었습니다(Stadia도 401). 예전 OpenStreetMap·Esri 거리 지도는 Layers 메뉴에 그대로 둡니다. */
+    /* 기본 배경 — OpenStreetMap(기존 표준). 2026-12-30 개편에서 잠시 Esri World Topo로 바꿨다가
+       사용자 피드백('기존 것이 오히려 나아')으로 OpenStreetMap으로 원복했습니다.
+       Esri World Topo(파스텔 지형도)·Esri 거리 지도는 우상단 Layers 메뉴에 그대로 둡니다. */
     var pastel = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
       maxZoom: 19,
       attribution: 'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — World Topo Map'
@@ -355,16 +357,16 @@
       maxZoom: 19,
       attribution: 'Tiles &copy; Esri'
     });
-    pastel.addTo(map);
-    L.control.layers({ '파스텔 지도': pastel, 'OpenStreetMap': osm, 'Esri 지도': esri }, null, { position: 'topright', collapsed: true }).addTo(map);
+    osm.addTo(map);
+    L.control.layers({ 'OpenStreetMap': osm, 'Esri 지도': esri, '파스텔 지도(Esri Topo)': pastel }, null, { position: 'topright', collapsed: true }).addTo(map);
     map.attributionControl.setPrefix(false);
     window.__map = map;
 
-    /* 숫자 묶음 클러스터 — 확대하면 저절로 풀립니다(13배율 이상은 모두 개별 핀).
+    /* 숫자 묶음 클러스터 — 확대하면 저절로 풀립니다(18배율 이상은 모두 개별 핀).
        묶음을 누르면 그 범위로 확대만 합니다 — 목록 열기·펼침 클릭은 없앴습니다. */
     cluster = L.markerClusterGroup({
       showCoverageOnHover: false,
-      spiderfyOnMaxZoom: false,     // 최대 묶음 배율(13)에서도 누르면 확대만 — 겹침은 확대 후 spreadFlatPins가 펼침
+      spiderfyOnMaxZoom: false,     // 최대 묶음 배율(17)에서도 누르면 확대만 — 겹침은 18배율 이상에서 spreadFlatPins가 펼침
       zoomToBoundsOnClick: true,    // 묶음 클릭 = 그 범위로 확대
       disableClusteringAtZoom: DISABLE_CLUSTER_ZOOM,
       maxClusterRadius: clusterRadius,
@@ -706,7 +708,7 @@
     box.innerHTML = html;
   }
 
-  /* 모든 핀은 숫자 묶음 클러스터에 넣습니다 — 넓게 보면 숫자 묶음, 13배율 이상으로 가까이 가면
+  /* 모든 핀은 숫자 묶음 클러스터에 넣습니다 — 넓게 보면 숫자 묶음, 18배율 이상으로 가까이 가면
      클러스터가 저절로 풀리며 개별 핀으로 보입니다(겹친 핀은 spreadFlatPins가 펼침). */
   function renderMarkers(list) {
     if (!cluster) return;
@@ -796,7 +798,7 @@
   }
 
   /* ── 겹친 핀 펼치기(spiderfy) ──────────────────────────
-     확대해서 개별 핀으로 보일 때(13배율 이상), 실제 위치가 너무 가까워 겹치는 핀 무리(연결 요소)를
+     확대해서 개별 핀으로 보일 때(18배율 이상), 실제 위치가 너무 가까워 겹치는 핀 무리(연결 요소)를
      찾아 한곳에 모아 펼칩니다. 확대만 하면 저절로 펼쳐지고, 따로 누를 필요가 없습니다.
      - 2~3곳: 작은 원형 부채꼴
      - 4곳 이상: 꿀벌집(격자) 배열로 촘촘하게
