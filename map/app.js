@@ -50,7 +50,7 @@
     '공병 반환수집소':      { color: '#C58B00' }  /* 골든 머스타드 — 수량 무제한·현금 즉시 지급 */
   };
   var LAYERS = {
-    jb:       { title: '되살림순환지도',   center: [35.82, 127.14], zoom: 9, minZoom: 8,
+    jb:       { title: '되살림순환지도',   center: [35.74, 127.02], zoom: 9, minZoom: 8,
                 cats: ['업사이클링·새활용', '다회용기 대여', '수리·수선', '공유', '제로웨이스트', '생태관광', '지속협·기관·단체', '친환경 제품·브랜드'] },
     national: { title: '전국 업사이클링', center: [36.35, 127.8],  zoom: 7, minZoom: 7,
                 cats: ['공공 새활용센터', '협회·유관기관', '업사이클링·새활용', '친환경 제품·브랜드', '편집숍·플랫폼'] },
@@ -335,8 +335,17 @@
       center: LAYERS[state.layer].center,
       zoom: LAYERS[state.layer].zoom,
       zoomControl: true,
+      zoomSnap: 0.25,            // 전북 기본 화면처럼 '핀 전체를 여유 있게 담되 최대한 크게' 맞출 때 반 칸·반의반 칸 배율 허용
+      zoomDelta: 1,              // ＋/− 버튼·휠은 한 단계씩(1배율) 움직입니다
       worldCopyJump: true,
       closePopupOnClick: false   // 지도 클릭으로 닫는 것은 아래에서 직접, 탭 직후 오작동 없이 처리
+    });
+    /* 기본 배경 — Esri World Topo Map(파스텔빛 지형·바다에 한국어 지명). 무료·API 키 없이 Leaflet에서 바로 뜹니다.
+       2026-12-30 확인: 처음 지정했던 CartoDB Positron(light_all·voyager)은 Carto가 API 키를 요구해
+       'API KEY REQUIRED' 안내 타일만 내려와 쓸 수 없었습니다(Stadia도 401). 예전 OpenStreetMap·Esri 거리 지도는 Layers 메뉴에 그대로 둡니다. */
+    var pastel = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: 'Tiles &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a> — World Topo Map'
     });
     var osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
@@ -346,8 +355,8 @@
       maxZoom: 19,
       attribution: 'Tiles &copy; Esri'
     });
-    osm.addTo(map);
-    L.control.layers({ 'OpenStreetMap': osm, 'Esri 지도': esri }, null, { position: 'topright', collapsed: true }).addTo(map);
+    pastel.addTo(map);
+    L.control.layers({ '파스텔 지도': pastel, 'OpenStreetMap': osm, 'Esri 지도': esri }, null, { position: 'topright', collapsed: true }).addTo(map);
     map.attributionControl.setPrefix(false);
     window.__map = map;
 
@@ -359,11 +368,13 @@
       zoomToBoundsOnClick: true,    // 묶음 클릭 = 그 범위로 확대
       disableClusteringAtZoom: DISABLE_CLUSTER_ZOOM,
       maxClusterRadius: clusterRadius,
+      /* 숫자 묶음 — 브랜드 진녹색 계열 3단계: 소(#2D7A50·26px) / 중(#1B5E3A·34px) / 대(#13442A·44px) */
       iconCreateFunction: function (c) {
         var n = c.getChildCount();
         var mini = n <= 4;                 // 그래도 생긴 작은 묶음은 작게 표시
-        var size = mini ? 26 : 34;
-        var cls = 'marker-cluster' + (mini ? ' mc-mini' : (n >= 100 ? ' mc-lg' : ''));
+        var big = n >= 50;                 // 규모가 큰 묶음은 크고 진하게
+        var size = mini ? 26 : (big ? 44 : 34);
+        var cls = 'marker-cluster' + (mini ? ' mc-mini' : (big ? ' mc-lg' : ''));
         return L.divIcon({
           html: '<div title="' + n + '곳 묶음 · 눌러서 이 범위로 확대">' + n + '</div>',
           className: cls,
@@ -1117,12 +1128,14 @@
     if (!pts.length) { map.setView(cfg.center, cfg.zoom); return; }
     if (fewMode) { fitFew(); return; }   // 적은 결과는 기존 최소줌 제한 없이 핀에 맞춤
     var bounds = L.latLngBounds(pts);
-    var fitZoom = Math.min(map.getBoundsZoom(bounds, false, L.point(72, 72)), 12);
+    /* 여유(padding 24px)는 핀 반지름보다 넉넉해 가장자리 핀이 잘리지 않습니다. zoomSnap 0.25라
+       화면 높이에 맞춰 9.75 같은 반 칸 배율로 '전북 14개 시·군을 가득·여유 있게' 담습니다. */
+    var fitZoom = Math.min(map.getBoundsZoom(bounds, false, L.point(48, 48)), 12);
     if (fitZoom < cfg.minZoom) {
       // 점이 성기게 흩어져 너무 넓게(해외까지) 보이면 권역 기본 화면으로
       map.setView(cfg.center, cfg.zoom);
     } else {
-      map.fitBounds(bounds, { padding: [36, 36], maxZoom: 12 });
+      map.fitBounds(bounds, { padding: [24, 24], maxZoom: 12 });
     }
   }
 
