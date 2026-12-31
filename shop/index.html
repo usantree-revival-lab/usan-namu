@@ -8,7 +8,7 @@
 <title>되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요 | 우산나무(되살림공유연구소)</title>
 <meta name="keywords" content="우산나무, 되살림공유연구소, 되살림공유플랫폼, 되살림 상점, 되살림 가게 소개, 가치소비 파트너, 업사이클링 제품, 친환경 선물, 제로웨이스트, 전북 완주">
 <link rel="canonical" href="https://usantree-revival-lab.github.io/usan-namu/shop/">
-<meta name="description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모은 되살림 상점입니다. 닥터하스킨, 에이트린, 널장, 천년누리전주빵, 해피로컬투어와 전북·전국 가게 34곳의 제품 98개(정식 입점 전 준비중·예시 2개 포함), 그리고 전국 업사이클링 상점·브랜드 15곳(편집숍 2곳·브랜드·작가 13곳)을 지역·분류로 골라 보고, 각 버튼으로 공식 판매처·공식 상점에 바로 연결됩니다. 우산나무(되살림공유연구소).">
+<meta name="description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모은 되살림 상점입니다. 닥터하스킨, 에이트린, 널장, 천년누리전주빵, 해피로컬투어와 전북·전국 가게 34곳의 제품 98개(정식 입점 전 준비중·예시 2개 포함)와 전국 업사이클링 상점·브랜드 15곳(편집숍 2곳·브랜드·작가 13곳), 모두 113곳을 지역·분류로 골라 보고, 각 버튼으로 공식 판매처·공식 상점에 바로 연결됩니다. 우산나무(되살림공유연구소).">
 <meta name="theme-color" content="#FAF6EE">
 <meta property="og:title" content="되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요">
 <meta property="og:description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 각 구매 버튼을 누르면 공식 판매처로 바로 연결됩니다.">
@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -66,13 +66,14 @@
       </div>
 
       <div class="filters">
-        <!-- 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품 · 업사이클링 상점 (숫자는 products.json에서 JS로 셈) -->
+        <!-- 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품·상점 · 업사이클링 상점 (숫자는 products.json에서 JS로 셈) -->
         <div class="scopes" id="scopeTabs" role="group" aria-label="지역 구분">
           <button type="button" class="scope on" data-scope="all" aria-pressed="true"><span class="lbl">전체 <span class="c">(<span class="n" id="scopeN-all">113</span>)</span></span></button>
           <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">📍</span> 전북 지역 <span class="c">(<span class="n" id="scopeN-local">32</span>)</span></span></button>
-          <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품 <span class="c">(<span class="n" id="scopeN-nation">81</span>)</span></span></button>
+          <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품·상점 <span class="c">(<span class="n" id="scopeN-nation">81</span>)</span></span></button>
           <button type="button" class="scope scope-up" data-scope="upcycle" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🏪</span> 업사이클링 상점 <span class="c">(<span class="n" id="scopeN-upcycle">15</span>)</span></span></button>
         </div>
+        <p class="list-hint scope-note">전체 113 = 제품 98개(전북 32 · 전국 66) + 업사이클링 상점 15곳 · '전국 가치 상품·상점' 탭(81)은 전국 제품 66개와 상점 15곳을 함께 셉니다.</p>
         <div class="f-top">
           <div class="selwrap">
             <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
@@ -136,6 +137,7 @@
         <h2 id="shopAboutT">되살림 상점 안내</h2>
         <p class="lead">가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 여기에 전국 <b>업사이클링 상점</b>(편집숍 2곳·브랜드·작가 13곳)도 함께 소개합니다. 각 '공식 판매처로 이동'·'공식 상점 들어가기' 버튼을 누르면 해당 판매처로 바로 연결됩니다.</p>
         <ul class="facts">
+          <li class="fact">전체 <b id="factAll">113</b>곳</li>
           <li class="fact"><b id="factTotal">98</b>개 제품</li>
           <li class="fact"><b id="factPartner">25</b>개 ★ 파트너</li>
           <li class="fact">가게 <b id="factShops">34</b>곳</li>
@@ -217,7 +219,7 @@
   var PREF_PROV = ['전북','서울','경기','인천','대전','대구','광주','울산','부산','세종','강원','충북','충남','전남','경북','경남','제주','전국'];
   var PREF_PAIR = ['전북·전주','전북·완주','전북·익산','전북·남원','전북·군산','전북·김제','전북·정읍','전북·부안','전북·고창','전북·무주','전북·진안','전북·장수','전북·임실','전북·순창'];
   var PREF_CAT = ['가방·잡화','생활·뷰티','먹거리','체험·투어','의류·패션','기타','편집숍','브랜드·작가'];
-  var SCOPE_LABEL = { all:'전체', local:'📍 전북 지역', nation:'🌏 전국 가치 상품', upcycle:'🏪 업사이클링 상점' };
+  var SCOPE_LABEL = { all:'전체', local:'📍 전북 지역', nation:'🌏 전국 가치 상품·상점', upcycle:'🏪 업사이클링 상점' };
   var MARKET_ANCHOR = {
     '캔차나유':'brand-cancarnayu',
     '프리데코':'brand-prideco',
@@ -826,6 +828,7 @@
       document.getElementById('factPartner').textContent = partnerCount;
       document.getElementById('factShops').textContent = Object.keys(shops).length;
       document.getElementById('factUpcycle').textContent = shopItems.length;
+      document.getElementById('factAll').textContent = ALL.length;
 
       /* 큰 구분 탭 숫자 — products.json에서 실제로 셉니다 */
       document.getElementById('scopeN-all').textContent = ALL.length;
