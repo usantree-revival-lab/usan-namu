@@ -36,7 +36,7 @@ input,textarea{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 [hidden]{display:none !important}
 
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 20px}
 @media (min-width:760px){.wrap{padding:0 32px}}
 
 /* ── 제호 ─────────────────────────────── */
@@ -357,3 +357,8 @@ main{padding-bottom:46px}
 .fab:active{transform:translateY(1px)}
 .fab[hidden]{display:none}
 @media (min-width:900px){.fab{right:24px;bottom:24px}}
+
+/* ── 2026-12-31 — PC 넓은 화면(1280px): 기사 지면을 3단으로 ── */
+@media (min-width:1120px){
+  .cols{column-count:3;column-gap:44px}
+}

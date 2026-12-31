@@ -35,7 +35,7 @@ ul{padding:0;list-style:none}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 20px}
+.wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 20px}
 @media (min-width:760px){.wrap{padding:0 32px}}
 
 /* ── 상단 ───────────────────────────── */
@@ -378,4 +378,9 @@ body.cm-open{overflow:hidden}
 @media (prefers-reduced-motion:no-preference){
   .card{animation:rise .28s ease both}
   @keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+}
+
+/* ── 2026-12-31 — PC 넓은 화면(1280px): 소개 카드를 3열로 ── */
+@media (min-width:1180px){
+  .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
