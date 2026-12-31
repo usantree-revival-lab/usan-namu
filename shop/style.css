@@ -125,9 +125,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .filters{padding:12px;border:1px solid var(--line);border-radius:20px;background:#fff}
 @media (min-width:760px){.filters{padding:14px 16px}}
 
-/* 지역 구분 큰 탭 — 전체 · 📍 전북 지역 · 🌏 전국 가치 상품 */
+/* 지역 구분 큰 탭 — 전체 · 📍 전북 지역 · 🌏 전국 가치 상품 · 🏪 업사이클링 상점 */
 .scopes{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
   padding:5px;margin-bottom:12px;border:1px solid #EFE6D2;border-radius:16px;background:#FBF8F1;
 }
 @media (min-width:760px){.scopes{gap:7px;padding:6px;border-radius:18px;margin-bottom:14px}}
@@ -145,11 +145,18 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scope:hover{background:#fff;border-color:#BFDCCB}
 .scope[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 14px rgba(27,94,58,.22)}
 .scope[aria-pressed="true"] .n{color:#FFE08A}
+/* 🏪 업사이클링 상점 탭 — 따로 빼 놓은 탭이라 연초록으로 살짝 눈에 띄게 */
+.scope.scope-up{background:var(--tint);border-color:#CBE3D6;color:var(--green)}
+.scope.scope-up:hover{background:#fff;border-color:var(--green)}
+.scope.scope-up[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+@media (max-width:860px){
+  .scope{font-size:12.5px;letter-spacing:-.04em;padding:6px 4px;min-height:46px}
+  .scope .e{font-size:13px}
+}
 @media (max-width:520px){
-  /* 좁은 화면에서는 숫자를 담는 오른쪽 탭을 조금 넓게 */
-  .scopes{grid-template-columns:minmax(0,.8fr) minmax(0,1.05fr) minmax(0,1.32fr)}
-  .scope{font-size:11.5px;letter-spacing:-.04em;padding:6px 3px;min-height:46px}
-  .scope .e{font-size:12px}
+  /* 좁은 화면에서는 2줄×2칸 탭으로 */
+  .scopes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .scope{font-size:12.5px;line-height:1.35}
 }
 .f-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:600px){
@@ -258,6 +265,16 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .sec-head.sec-nation{background:var(--tint);border-color:var(--line);color:var(--deep)}
 .sec-head.sec-nation .sec-n{background:var(--tint-2);color:var(--green)}
 .sec-head.sec-nation .sec-d{color:var(--faint)}
+/* 🏪 업사이클링 상점 구역 머리글 — 아이보리·진초록 */
+.sec-head.sec-upcycle{background:#FFFDF7;border-color:#CBE3D6;color:var(--deep)}
+.sec-head.sec-upcycle .sec-n{background:var(--green);color:#fff}
+.sec-head.sec-upcycle .sec-d{color:var(--dim)}
+.sec-head.sec-pick{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 8px 18px rgba(27,94,58,.16)}
+.sec-head.sec-pick .sec-n{background:rgba(255,255,255,.16);color:#FFE08A}
+.sec-head.sec-pick .sec-d{color:#CFE3D6}
+.sec-head.sec-brand{background:var(--tint);border-color:var(--line);color:var(--deep)}
+.sec-head.sec-brand .sec-n{background:var(--tint-2);color:var(--green)}
+.sec-head.sec-brand .sec-d{color:var(--faint)}
 @media (max-width:560px){.sec-head{padding:10px 12px}.sec-head .sec-d{display:none}}
 
 .card{
@@ -287,6 +304,25 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .b-soldout{background:var(--sold-bg);color:var(--sold)}
 /* 📍 전북 지역 — 따뜻한 포인트 배지(진한 호박색 글씨 + 크림빛 노란 바탕) */
 .b-local{background:#FFE9B8;color:#6B4000;border:1px solid #EEC572;font-weight:800;letter-spacing:-.02em}
+/* 🏪 업사이클링 상점 배지 — 진초록 + 소분류 라벨(편집숍 / 브랜드·작가) */
+.b-upcycle,.b-kind{
+  display:inline-flex;align-items:center;gap:3px;height:21px;padding:0 8px;border-radius:999px;
+  font-size:10.5px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;
+}
+.b-upcycle{background:var(--green);color:#fff}
+.b-upcycle > span{font-size:10.5px;line-height:1}
+.b-kind{background:#fff;border:1px solid #CBE3D6;color:var(--green)}
+/* 🏪 업사이클링 상점 카드 */
+.card.is-shop{border-color:#CBE3D6;background:linear-gradient(180deg,#F7FBF8 0%,var(--paper) 46%)}
+.card.is-shop:hover{border-color:var(--green);box-shadow:0 10px 24px rgba(27,94,58,.12)}
+.card.is-shop .shop-desc{font-size:12.5px;line-height:1.62;color:var(--body);letter-spacing:-.015em;margin-top:2px}
+.card.is-shop .ph-logo{background:#fff;display:flex;align-items:center;justify-content:center;padding:0 14%}
+.card.is-shop .ph-logo img{width:auto;max-width:100%;height:auto;object-fit:contain;transition:none}
+.card.is-shop:hover .ph-logo img{transform:none}
+.card.is-shop .ph.noimg::after{content:"🏪"}
+.card.is-shop .price-row{margin-top:auto;padding-top:6px}
+.card.is-shop .buy{margin-top:auto}
+.card.is-shop .price-row + .buy{margin-top:8px}
 .card.is-local{border-color:#EBD7AB;background:linear-gradient(180deg,#FFFDF7 0%,var(--paper) 46%)}
 .card.is-local:hover{border-color:#DCC27F;box-shadow:0 10px 24px rgba(107,64,0,.10)}
 .card .shop{font-size:11.5px;font-weight:700;color:var(--dim);letter-spacing:-.01em;line-height:1.5}
