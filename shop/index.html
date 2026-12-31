@@ -516,7 +516,7 @@
     }else if(state.scope === 'upcycle'){
       resDetail.innerHTML = parts.length
         ? scopeBase + ' 중 · ' + parts.join(' · ')
-        : scopeBase + ' · 편집숍 먼저, 브랜드·작가 다음';
+        : '편집숍 ' + SHOP_PICK + '곳 · 브랜드·작가 ' + SHOP_BRAND + '곳 · 편집숍 먼저';
     }else{
       resDetail.innerHTML = parts.length
         ? scopeBase + ' 중 · ' + parts.join(' · ')
