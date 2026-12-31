@@ -6,26 +6,27 @@
     "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일). 완주몰 상품은 상세 페이지 og:image를 그대로 씀.",
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
-    "updated_on": "2026-12-25",
+    "updated_on": "2026-12-31",
     "removal_note": "2026-12-23 사용자 요청으로 퀼트갤러리뀀 상품 1종 삭제 후 같은 날 복원",
     "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지).",
     "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21). 2026-12-22 신규 추가 중 페트병(PET) 새활용 상품 11개(컨티뉴 2·큐클리프 2·엘에이알 2·에코드림 리클 3·project 1907 2)에도 같은 keywords를 넣어 검색되게 함.",
     "new_brands_note": "2026-12-22 사용자 승인으로 전국 업사이클링 브랜드 10곳(컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·에코드림 리클·project 1907·베이크솔) 신규 상품 28개와 전북 지역(퓨린 2·한그루 4·숲쟁이협동조합 1) 7개를 추가. 스티치 오브 스토리즈는 공식 플랫폼에 가격·이미지만 있고 구매 버튼 없이 견적·협찬 문의만 가능해 상품 추가 보류. 컨티뉴·큐클리프·래코드·오운유·노플라스틱선데이·오버랩·엘에이알·project 1907·퓨린·한그루·숲쟁이협동조합은 2026-12-22 공식몰·스마트스토어·완주몰에서 판매 상태 확인, 품절이던 래코드 Airbag backpack(S)·Airbag Tote Bag, 오운유 프로텍트 써클 파우치(라이트 그린), LAR 얼스니트 씨블루·포레스트 아이보리, project 1907 Re-PET Apron_Half, 베이크솔 외 상품은 제외.",
     "joajigu_note": "2026-12-25 사용자 지시(\"ㅇㅋ 우선 하나 입점해\")로 전북 완주 조아지구(스마트스토어 '같이놀자 조아지구')의 비건점토분말 1종을 추가. 제품 93→94개·가게 30→31곳·전북 27→28개. 스마트스토어 상품 페이지에서 판매중(InStock)·가격 30,000원·배송비 3,500원(10만 원 이상 무료)·추가 옵션·안전인증 CB061N024-5001 확인.",
     "short_code_note": "2026-12-25 되살림 상점 각 제품에 고정 짧은 번호 p(1~94)를 부여. 현재 배열 순서대로 1~94이며 새 제품은 맨 끝에 추가할 때 다음 번호(p=95, 96…)를 붙이면 기존 링크(?p=번호)가 바뀌지 않음. 삭제해도 번호는 다시 쓰지 않음. 상점의 '🔗 링크 복사' 버튼은 https://usantree-revival-lab.github.io/usan-namu/shop/?p=<번호> 를 복사함.",
-    "preview_note": "2026-12-25 사용자 확인용 준비중·예시 2종을 맨 끝에 추가(p=95 제이리본 코듀로이 핸드 스트랩 파우치·p=96 캔차나유 정원 캔카 만들기 & K-캔카 경주대회 체험). is_preview=true 카드는 상점 카드에서 '준비중' 배지와 '상세페이지 보기 (준비중) →' 버튼으로 보이고 ./preview/jreborn/·./preview/cancarnayu/ 미리보기 상세페이지로 연결됨(이미지는 shop/images/에 복사). 두 곳은 no_channel_partners(문의 연결 5곳)에도 남아 있어 shops_total 38은 shops_with_products 33 + shops_no_channel 5 합산 기준. 정식 판매처가 열리면 product_url·channel·note를 교체하고 is_preview를 지움."
+    "preview_note": "2026-12-25 사용자 확인용 준비중·예시 2종을 맨 끝에 추가(p=95 제이리본 코듀로이 핸드 스트랩 파우치·p=96 캔차나유 정원 캔카 만들기 & K-캔카 경주대회 체험). is_preview=true 카드는 상점 카드에서 '준비중' 배지와 '상세페이지 보기 (준비중) →' 버튼으로 보이고 ./preview/jreborn/·./preview/cancarnayu/ 미리보기 상세페이지로 연결됨(이미지는 shop/images/에 복사). 두 곳은 no_channel_partners(문의 연결 5곳)에도 남아 있어 shops_total 38은 shops_with_products 33 + shops_no_channel 5 합산 기준. 정식 판매처가 열리면 product_url·channel·note를 교체하고 is_preview를 지움.",
+    "upcycle_art_school_note": "2026-12-31 명주님 지시(파트너 아니어도 전라북도 업사이클링 활동가·가게 제품을 블로그·인스타·스토어 등 공개 자료로 찾아 상점에 등록)로 전북 전주 업사이클아트스쿨(G마켓 미니샵 mkpium·대표 이영란)의 커피박 점토(커피클레이) 2종을 추가(p=97 1KG 26,100원·p=98 500G 15,000원, 배송비 4,000원). 제품 96→98개(준비중 2개 포함), 가게 33→34곳, 전북 28→30개. 같은 판매자의 컬러 키링 20개(16,000원)는 커피클레이용 링 부자재라 제외. 네이버 스마트스토어(smartstore.naver.com/upcycle-art-school)는 로그인 벽으로 현재 상태 미확인이어서 G마켓 상품 페이지를 공식 판매처로 연결. 후보 목록은 outputs/전북_업사이클링_후보_2026-12-31.md."
   },
   "summary": {
     "checked_on": "2026-12-22",
-    "shops_total": 38,
-    "shops_with_products": 33,
+    "shops_total": 39,
+    "shops_with_products": 34,
     "shops_no_channel": 5,
-    "products_total": 96,
+    "products_total": 98,
     "products_partner": 25,
-    "products_map": 71,
-    "image_url_filled": 96,
-    "price_filled": 96,
-    "product_url_filled": 96,
+    "products_map": 73,
+    "image_url_filled": 98,
+    "price_filled": 98,
+    "product_url_filled": 98,
     "products_local": 30,
     "products_nation": 66
   },
@@ -194,6 +195,11 @@
       "is_partner": true,
       "count": 1,
       "region": "전북·완주"
+    },
+    "업사이클아트스쿨": {
+      "is_partner": false,
+      "count": 2,
+      "region": "전북·전주"
     }
   },
   "products": [
@@ -1616,6 +1622,32 @@
       "channel": "예시 페이지 (준비중)",
       "is_preview": true,
       "note": "예시 시안(준비중). 공생마켓 현장 체험 5,000원 기준. 단체·출강 조건 및 사진 공개 동의 확인 후 정식 반영 예정."
+    },
+    {
+      "p": 97,
+      "is_partner": false,
+      "shop": "업사이클아트스쿨",
+      "region": "전북·전주",
+      "category": "기타",
+      "name": "커피박 점토 1KG 커피클레이 커피박 키링 체험 환경교육 DIY",
+      "price": 26100,
+      "image_url": "https://gdimg.gmarket.co.kr/3504730993/still/1000?ver=1783466419",
+      "product_url": "https://item.gmarket.co.kr/Item?goodsCode=3504730993",
+      "channel": "G마켓",
+      "note": "확인일 2026-12-31. 커피 찌꺼기(커피박)를 새활용한 공예·체험용 점토 '커피클레이' 1kg. 판매자 업사이클아트스쿨(전주 덕진구 송천동·대표 이영란·통신판매업 신고 2022-전주덕진-0478). 정가 29,000원에서 10% 할인된 26,100원, 배송비 4,000원(CJ택배·제주·도서산간 4,000원). 원산지 전북 전주시. 주문제작 상품."
+    },
+    {
+      "p": 98,
+      "is_partner": false,
+      "shop": "업사이클아트스쿨",
+      "region": "전북·전주",
+      "category": "기타",
+      "name": "커피박 점토 500G 커피클레이 커피박 키링 체험 환경교육 DIY",
+      "price": 15000,
+      "image_url": "https://gdimg.gmarket.co.kr/3504680538/still/1000?ver=1760477350",
+      "product_url": "https://item.gmarket.co.kr/Item?goodsCode=3504680538",
+      "channel": "G마켓",
+      "note": "확인일 2026-12-31. 커피박 새활용 공예·체험용 점토 '커피클레이' 500g. 판매자 업사이클아트스쿨(전주 덕진구 송천동·대표 이영란). 판매가 15,000원, 배송비 4,000원(CJ택배·제주·도서산간 4,000원). 원산지 전북 전주시. 주문제작 상품(주문 후 3~7일, 1/5 출발 예정 안내)."
     }
   ],
   "no_channel_partners": [
