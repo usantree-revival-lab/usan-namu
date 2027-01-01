@@ -318,6 +318,99 @@
   .modu-go{grid-column:2;justify-self:start;height:34px;padding:0 13px;margin-top:3px}
 }
 
+/* ── 2027 정미년 새해 인사 팝업 (2027-01-01 ~ 2027-01-10) ───────── */
+/* 이 기간에는 '되살림 상점 시범 오픈' 팝업 대신 이 카드만 뜹니다. */
+.ny{
+  position:fixed;inset:0;z-index:9991;
+  display:flex;align-items:center;justify-content:center;
+  padding:12px;
+  background:rgba(9,26,18,.58);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);
+  opacity:0;transition:opacity .22s ease;
+}
+.ny[hidden]{display:none}
+.ny.on{opacity:1}
+.ny-bg{position:absolute;inset:0}
+.ny-panel{
+  position:relative;z-index:1;
+  width:min(440px,100%,calc((92vh - 198px) * .752));
+  max-width:100%;max-height:92vh;
+  overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  background:#FBF8F1;
+  border-radius:24px;
+  box-shadow:0 22px 60px rgba(8,26,17,.38);
+  transform:translateY(12px);
+  transition:transform .24s cubic-bezier(.2,.8,.3,1);
+}
+.ny.on .ny-panel{transform:none}
+.ny-panel:focus{outline:none}
+.ny-img{
+  display:block;width:100%;height:auto;
+  max-height:70vh;object-fit:contain;
+  background:#E9E2D2;
+}
+.ny-cards{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+  padding:10px 10px 0;
+}
+.ny-card{
+  display:flex;flex-direction:column;gap:6px;min-width:0;
+  padding:6px 6px 8px;border:1px solid #DCE7E0;border-radius:14px;background:#fff;
+  transition:border-color .18s,box-shadow .18s,transform .18s;
+}
+.ny-card:hover{border-color:#9FC6B1;box-shadow:0 6px 14px rgba(27,94,58,.12);transform:translateY(-1px)}
+.ny-card:active{transform:none}
+.ny-card-th{
+  display:block;width:100%;height:64px;overflow:hidden;border-radius:10px;background:#F4F7F2;
+}
+.ny-card-th img{display:block;width:100%;height:100%;object-fit:cover}
+.ny-card-th.survey{background:#FAF9F5}
+.ny-card-th.survey img{object-fit:contain}
+.ny-card-b{display:flex;flex-direction:column;gap:2px;min-width:0;padding:0 2px}
+.ny-card-t{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  font-size:12.5px;font-weight:800;letter-spacing:-.03em;line-height:1.3;color:#1B5E3A;
+}
+.ny-card-ar{flex:none;font-size:11.5px;font-weight:800;line-height:1;color:#1B5E3A}
+.ny-card-s{font-size:11px;font-weight:600;letter-spacing:-.01em;line-height:1.35;color:#5E6E64;white-space:nowrap}
+.ny-x{
+  position:absolute;top:10px;right:10px;z-index:2;
+  width:36px;height:36px;border:0;border-radius:99px;cursor:pointer;
+  background:rgba(251,248,241,.94);color:#1E4631;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;line-height:1;
+  box-shadow:0 3px 10px rgba(8,26,17,.22);
+  transition:background .18s;
+}
+.ny-x:hover{background:#fff}
+.ny-act{
+  display:flex;align-items:center;gap:6px;
+  padding:10px 10px 10px 12px;
+  background:#FBF8F1;
+}
+.ny-go{
+  flex:1;min-width:0;height:46px;padding:0 10px;border-radius:13px;
+  background:#1E4631;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:clamp(12.5px,3.7vw,14.5px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;
+  box-shadow:0 8px 18px rgba(30,70,49,.22);
+  transition:background .18s,box-shadow .18s,transform .18s;
+}
+.ny-go:hover{background:#16382A;box-shadow:0 10px 22px rgba(30,70,49,.28);transform:translateY(-1px)}
+.ny-go:active{transform:none}
+.ny-hide{
+  flex:none;height:46px;padding:0 8px;border:0;border-radius:10px;
+  background:transparent;cursor:pointer;
+  font-size:clamp(11px,3.2vw,12.5px);font-weight:700;color:#5E6E64;white-space:nowrap;
+  transition:background .18s,color .18s;
+}
+.ny-hide:hover{background:rgba(30,70,49,.06);color:#1E4631}
+.ny-x:focus-visible,.ny-card:focus-visible,.ny-go:focus-visible,.ny-hide:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+body.ny-open{overflow:hidden}
+@media (prefers-reduced-motion:reduce){
+  .ny,.ny-panel{transition:none}
+}
+
 </style>
 <script type="application/ld+json">
 {
@@ -992,6 +1085,35 @@
   </div>
 </div>
 
+<!-- ── 2027 정미년 새해 인사 팝업 (2027-01-01 ~ 2027-01-10) ───────── -->
+<div class="ny" id="nyPopup" role="dialog" aria-modal="true" aria-label="2027 정미년 새해 인사" hidden>
+  <div class="ny-bg" data-ny-close></div>
+  <div class="ny-panel" tabindex="-1">
+    <button class="ny-x" type="button" data-ny-close aria-label="팝업 닫기">✕</button>
+    <img class="ny-img" src="assets/newyear-2027-card.jpg" width="1080" height="1436" decoding="async" alt="2027 정미년 새해 인사 카드 — 헌옷 퀼트로 꾸민 한옥 골목에서 두 손을 모은 모습. 따뜻한 햇살처럼, 당신의 일상에도 희망이 듭니다. 새해 복 많이 받으세요. 되살림공유연구소 드림">
+    <div class="ny-cards">
+      <a class="ny-card" href="https://forms.gle/ynQ2eyXAuoK3q1zF7" target="_blank" rel="noopener">
+        <span class="ny-card-th survey"><img src="assets/newyear-2027-th-survey.png" width="600" height="314" loading="lazy" decoding="async" alt="시민의 용기 로고"></span>
+        <span class="ny-card-b">
+          <b class="ny-card-t">시민의 용기 설문 <span class="ny-card-ar" aria-hidden="true">↗</span></b>
+          <span class="ny-card-s">1분 참여 · 사장님 환영</span>
+        </span>
+      </a>
+      <a class="ny-card" href="../market/">
+        <span class="ny-card-th"><img src="assets/newyear-2027-th-market.jpg" width="640" height="246" loading="lazy" decoding="async" alt="캔을 재활용해 화분으로 만든 캔차나유의 레드 캔 자동차"></span>
+        <span class="ny-card-b">
+          <b class="ny-card-t">파트너·가게 소식 <span class="ny-card-ar" aria-hidden="true">→</span></b>
+          <span class="ny-card-s">협력 가게 이야기 보기</span>
+        </span>
+      </a>
+    </div>
+    <div class="ny-act">
+      <a class="ny-go" href="../shop/">되살림 상점 구경하기 <span aria-hidden="true">→</span></a>
+      <button class="ny-hide" type="button" data-ny-hide>오늘 하루 보지 않기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   // 되살림 가게 소개에 새로 더한 곳. (예전 '이번 주 새로 함께한 곳' 팝업 목록 — 지금 첫 화면 팝업은 아래에서 고정으로 띄움)
@@ -1084,6 +1206,13 @@
   // 새 가게 소식을 다시 팝업으로 알리고 싶을 때 그대로 쓸 수 있습니다.
   var POP_KEY = 'usan_shop_open_pop_v1';     // '오늘 하루 보지 않기' 기록 — 되살림 상점 시범 오픈 팝업 전용 키(예전 가게 팝업 키와 분리)
 
+  // [2027-01-01] 2027 정미년 새해 인사 팝업 — KST 2027-01-01 ~ 2027-01-10까지만 뜨고,
+  // 2027-01-11 00:00(KST)부터는 자동으로 위 '되살림 상점 시범 오픈' 팝업이 다시 뜹니다.
+  var NY_KEY = 'usan_newyear_2027_pop_v1';   // 새해 인사 팝업 전용 '오늘 하루 보지 않기' 키(상점 팝업 키와 분리)
+  var NY_START = Date.parse('2027-01-01T00:00:00+09:00');
+  var NY_END = Date.parse('2027-01-11T00:00:00+09:00');
+  function newyearPeriod(){ var t = Date.now(); return t >= NY_START && t < NY_END; }
+
   function pad2(n){ return (n < 10 ? '0' : '') + n; }
   function dayKey(d){ return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
   function ready(fn){
@@ -1148,9 +1277,67 @@
     if(weekBtn) weekBtn.addEventListener('click', function(){ openPopup(); });
 
     // 오늘 이미 '보지 않기'를 눌렀으면 띄우지 않습니다. (되살림 상점 시범 오픈 팝업은 조건 없이 늘 뜸)
+    // [2027-01-01] 새해 인사 팝업 기간(2027-01-01 ~ 01-10 KST)에는 새해 인사 팝업만 뜨므로 이 상점 팝업은 쉽니다.
     var hid = null;
     try{ hid = localStorage.getItem(POP_KEY); }catch(e){}
-    if(hid !== dayKey(new Date())) window.setTimeout(openPopup, 700);
+    if(!newyearPeriod() && hid !== dayKey(new Date())) window.setTimeout(openPopup, 700);
+  });
+
+  // [2027-01-01] 2027 정미년 새해 인사 팝업 (KST 2027-01-01 ~ 2027-01-10)
+  ready(function(){
+    var ny = document.getElementById('nyPopup');
+    if(!ny || !newyearPeriod()) return;
+    var nyPanel = ny.querySelector('.ny-panel');
+    var nyLastFocus = null;
+
+    function nyOpen(){
+      if(!ny.hidden) return;
+      nyLastFocus = document.activeElement;
+      ny.hidden = false;
+      document.body.classList.add('ny-open');
+      if(window.requestAnimationFrame) requestAnimationFrame(function(){ ny.classList.add('on'); });
+      else ny.classList.add('on');
+      if(nyPanel){
+        try{ nyPanel.focus({preventScroll:true}); }catch(e){ nyPanel.focus(); }
+      }
+    }
+
+    function nyClose(remember){
+      if(ny.hidden) return;
+      ny.classList.remove('on');
+      document.body.classList.remove('ny-open');
+      if(remember){
+        try{ localStorage.setItem(NY_KEY, dayKey(new Date())); }catch(e){}
+      }
+      window.setTimeout(function(){ ny.hidden = true; }, 210);
+      if(nyLastFocus && nyLastFocus.focus){
+        try{ nyLastFocus.focus({preventScroll:true}); }catch(e){ nyLastFocus.focus(); }
+      }
+      nyLastFocus = null;
+    }
+
+    ny.addEventListener('click', function(e){
+      var t = e.target;
+      if(!t || !t.closest) return;
+      if(t.closest('[data-ny-hide]')){ e.preventDefault(); nyClose(true); return; }
+      if(t.closest('[data-ny-close]')){ e.preventDefault(); nyClose(false); }
+    });
+
+    document.addEventListener('keydown', function(e){
+      if(ny.hidden) return;
+      if(e.key === 'Escape' || e.key === 'Esc'){ e.preventDefault(); nyClose(false); return; }
+      if(e.key === 'Tab'){
+        var f = [].slice.call(ny.querySelectorAll('a[href],button')).filter(function(el){ return el.offsetParent !== null; });
+        if(!f.length) return;
+        var first = f[0], last = f[f.length - 1];
+        if(e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+      }
+    });
+
+    var nyHid = null;
+    try{ nyHid = localStorage.getItem(NY_KEY); }catch(e){}
+    if(nyHid !== dayKey(new Date())) window.setTimeout(nyOpen, 600);
   });
 })();
 </script>
