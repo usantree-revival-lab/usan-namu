@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>돌고 도는 도돌이표 마을</title>
+<title>되살림 마을</title>
 <meta name="robots" content="noindex, nofollow, noarchive">
-<meta property="og:title" content="돌고 도는 도돌이표 마을 · 그림책 미리보기">
-<meta property="og:description" content="전북 완주 우산나무(되살림공유연구소) · 되살리고 함께 쓰는 마을 이야기">
+<meta property="og:title" content="되살림 마을 · 그림책 미리보기">
+<meta property="og:description" content="전북 완주 우산나무(되살림공유연구소) · 고쳐 쓰고, 바꿔 쓰고, 다시 쓰는 우리 동네 이야기">
 <meta property="og:image" content="https://usantree-revival-lab.github.io/usan-namu/book/pages/p01.jpg">
 <meta property="og:url" content="https://usantree-revival-lab.github.io/usan-namu/book/">
 <meta property="og:type" content="website">
@@ -253,7 +253,7 @@
   .nav-arrow.prev { left: 2px; }
   .nav-arrow.next { right: 2px; }
 
-  /* Map pill shown on pages 5 & 15 */
+  /* Map pill shown on pages 5 & 20 */
   .map-banner {
     display: none;
     align-items: center;
@@ -397,8 +397,8 @@
 <div class="app">
   <header class="topbar">
     <div class="book-title">
-      <h1>돌고 도는 도돌이표 마을</h1>
-      <span>되살리고 함께 쓰는 마을 이야기 · v8</span>
+      <h1>되살림 마을</h1>
+      <span>고쳐 쓰고, 바꿔 쓰고, 다시 쓰는 우리 동네 이야기 · v12</span>
     </div>
     <div class="top-actions">
       <button type="button" class="icon-btn" id="btnSpread" style="display:none;" aria-label="두 쪽 보기 전환">두 쪽</button>
@@ -429,8 +429,8 @@
 
   <footer class="controls">
     <div class="scrubber-row">
-      <span class="page-badge" id="pageBadge">1 / 15</span>
-      <input type="range" id="scrubber" min="1" max="15" value="1" aria-label="쪽 이동">
+      <span class="page-badge" id="pageBadge">1 / 20</span>
+      <input type="range" id="scrubber" min="1" max="20" value="1" aria-label="쪽 이동">
       <button type="button" class="icon-btn" id="btnPrev" style="min-width:44px;padding:0;" aria-label="이전">‹</button>
       <button type="button" class="icon-btn" id="btnNext" style="min-width:44px;padding:0;" aria-label="다음">›</button>
     </div>
@@ -444,7 +444,7 @@
 <div class="drawer-backdrop" id="drawer">
   <div class="drawer" role="dialog" aria-modal="true" aria-label="전체 쪽 목록">
     <div class="drawer-head">
-      <strong>전체 15쪽 한눈에 보기</strong>
+      <strong>전체 20쪽 한눈에 보기</strong>
       <button type="button" class="icon-btn" id="btnCloseDrawer">닫기</button>
     </div>
     <div class="thumb-grid" id="thumbGrid"></div>
@@ -453,10 +453,10 @@
 
 <script>
 (function() {
-  const TOTAL = 15;
+  const TOTAL = 20;
   const LABELS = [
     '',
-    '앞표지 · 돌고 도는 도돌이표 마을',
+    '앞표지 · 되살림 마을',
     '2쪽 · 양말 할머니',
     '3쪽 · 학교 현관 공유우산',
     '4쪽 · 마을 플리마켓 장터',
@@ -470,7 +470,12 @@
     '12쪽 · 제로웨이스트 가게',
     '13쪽 · 함께 그리는 공유 지도',
     '14쪽 · 그림으로 만나는 마을',
-    '15쪽 · 뒷표지 · 우산나무 (실제 QR)'
+    '15쪽 · 추천사 (함께 추천해 주신 다섯 분)',
+    '16쪽 · 작가의 말',
+    '17쪽 · 실사 활동 갤러리 ①',
+    '18쪽 · 실사 활동 갤러리 ②',
+    '19쪽 · 작가 소개 · 판권',
+    '20쪽 · 뒷표지 · 우산나무 (실제 QR)'
   ];
 
   // Spread groups when wide two-page mode is enabled
@@ -482,7 +487,10 @@
     [8, 9],
     [10, 11],
     [12, 13],
-    [14, 15]
+    [14, 15],
+    [16, 17],
+    [18, 19],
+    [20]
   ];
 
   const ratio = 210 / 148;
@@ -512,7 +520,7 @@
 
   // Restore last page on this device only (sessionStorage so shared links start at cover)
   try {
-    const saved = parseInt(sessionStorage.getItem('dodori_page') || '1', 10);
+    const saved = parseInt(sessionStorage.getItem('revival_book_page') || '1', 10);
     if (saved >= 1 && saved <= TOTAL) page = saved;
   } catch (e) {}
 
@@ -604,7 +612,7 @@
       scrubber.value = curPages[0];
     }
 
-    const showMap = curPages.includes(5) || curPages.includes(15);
+    const showMap = curPages.includes(5) || curPages.includes(20);
     mapBanner.classList.toggle('show', showMap);
 
     const atStart = activeSpread ? spreadIdx === 0 : page <= 1;
@@ -618,7 +626,7 @@
       el.classList.toggle('current', curPages.includes(idx + 1));
     });
 
-    try { sessionStorage.setItem('dodori_page', String(page)); } catch (e) {}
+    try { sessionStorage.setItem('revival_book_page', String(page)); } catch (e) {}
     preload([page - 2, page - 1, page + 1, page + 2, page + 3]);
   }
 
