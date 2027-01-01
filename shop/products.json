@@ -6,7 +6,7 @@
     "image_note": "image_url은 네이버 이미지 CDN(shop-phinf.pstatic.net)의 상품 대표 이미지에 크기 파라미터 type=o1000을 붙인 것(상세 페이지 og:image와 같은 파일). 완주몰 상품은 상세 페이지 og:image를 그대로 씀.",
     "price_note": "price는 목록에 표시된 실제 판매가(할인가). 정가·할인율은 note에 기록.",
     "link_priority_applied": "① 네이버 스마트스토어/브랜드스토어 ② 공식 자사몰 ③ 쿠팡 ④ 11번가 ⑤ 마이리얼트립",
-    "updated_on": "2026-12-31",
+    "updated_on": "2027-01-01",
     "removal_note": "2026-12-23 사용자 요청으로 퀼트갤러리뀀 상품 1종 삭제 후 같은 날 복원",
     "upcycle_filter_note": "2026-12-21 사용자 기준(업사이클링 제품만·천년누리전주빵은 전북 친환경 예외)으로 아름다운가게 공식스토어 먹거리 3종(감자라면·딸기잼·통밀국수) 삭제. 나머지 상품 업사이클링 적합성 전수 점검 결과는 별도 보고. 2026-12-21 사용자 지시(\"연흥사 우산은 좀 그래. 업사이클링 우산이 아니잖아\", \"연흥사도 삭제\")로 연흥사 우산 4종을 상점에서 삭제(되살림순환지도에는 유지).",
     "keyword_note": "2026-12-21 검색 개선: 페트병(PET) 새활용 제품 8개(플리츠마마 4·터치포굿 2·우시산 2)에 keywords 필드를 넣어 '페트병'·'PET'·'폐페트병'·'새활용' 검색이 모두 잡히게 함. 플리츠마마 가방은 국내산 폐페트병을 리사이클한 원사(효성티앤씨 리젠 코리아)로 만든 제품(공식몰 pleatsmama.com 확인, 2026-12-21). 2026-12-22 신규 추가 중 페트병(PET) 새활용 상품 11개(컨티뉴 2·큐클리프 2·엘에이알 2·에코드림 리클 3·project 1907 2)에도 같은 keywords를 넣어 검색되게 함.",
@@ -15,7 +15,9 @@
     "short_code_note": "2026-12-25 되살림 상점 각 제품에 고정 짧은 번호 p(1~94)를 부여. 현재 배열 순서대로 1~94이며 새 제품은 맨 끝에 추가할 때 다음 번호(p=95, 96…)를 붙이면 기존 링크(?p=번호)가 바뀌지 않음. 삭제해도 번호는 다시 쓰지 않음. 상점의 '🔗 링크 복사' 버튼은 https://usantree-revival-lab.github.io/usan-namu/shop/?p=<번호> 를 복사함.",
     "preview_note": "2026-12-25 사용자 확인용 준비중·예시 2종을 맨 끝에 추가(p=95 제이리본 코듀로이 핸드 스트랩 파우치·p=96 캔차나유 정원 캔카 만들기 & K-캔카 경주대회 체험). is_preview=true 카드는 상점 카드에서 '준비중' 배지와 '상세페이지 보기 (준비중) →' 버튼으로 보이고 ./preview/jreborn/·./preview/cancarnayu/ 미리보기 상세페이지로 연결됨(이미지는 shop/images/에 복사). 두 곳은 no_channel_partners(문의 연결 5곳)에도 남아 있어 shops_total 38은 shops_with_products 33 + shops_no_channel 5 합산 기준. 정식 판매처가 열리면 product_url·channel·note를 교체하고 is_preview를 지움.",
     "upcycle_art_school_note": "2026-12-31 명주님 지시(파트너 아니어도 전라북도 업사이클링 활동가·가게 제품을 블로그·인스타·스토어 등 공개 자료로 찾아 상점에 등록)로 전북 전주 업사이클아트스쿨(G마켓 미니샵 mkpium·대표 이영란)의 커피박 점토(커피클레이) 2종을 추가(p=97 1KG 26,100원·p=98 500G 15,000원, 배송비 4,000원). 제품 96→98개(준비중 2개 포함), 가게 33→34곳, 전북 28→30개. 같은 판매자의 컬러 키링 20개(16,000원)는 커피클레이용 링 부자재라 제외. 네이버 스마트스토어(smartstore.naver.com/upcycle-art-school)는 로그인 벽으로 현재 상태 미확인이어서 G마켓 상품 페이지를 공식 판매처로 연결. 후보 목록은 outputs/전북_업사이클링_후보_2026-12-31.md.",
-    "upcycle_shops_note": "2026-12-31 사용자 승인으로 전국 업사이클링 상점·편집숍·브랜드 15곳(편집숍 2곳: 모레상점·자연상점, 브랜드·작가 13곳)을 upcycle_shops에 추가. 상점의 '업사이클링 상점' 전용 탭에서 모아 보고, 전체·전국 탭에서도 배지와 구역 머리글로 구분해 보임. 대표 이미지는 각 공식 페이지에서 확인한 실제 이미지(og:image·상품 이미지)를 shop/images/up-*.jpg로 내려받아 씀(자연상점은 공식 로고만 있어 로고 이미지). 링크는 2026-12-31 HTTP 확인(오늘의집 3곳은 스크립트 접근 403이나 브라우저에서 정상 열림). 2026-12-31 저녁 명주님 지시로 단일 상품 페이지로 연결돼 있던 7곳(스크랩·레더키트·리피스·로우리트 콜렉티브·우리지구우구·와인조명-업라이트·영구삼촌)을 각 브랜드·작가 페이지로 교체(29CM 스크랩 브랜드 4754, 텐바이텐 레더키트 브랜드관, 오늘의집 리피스 105743·로우리트 콜렉티브 80577, 아이디어스 작가 프로필 3곳)."
+    "upcycle_shops_note": "2026-12-31 사용자 승인으로 전국 업사이클링 상점·편집숍·브랜드 15곳(편집숍 2곳: 모레상점·자연상점, 브랜드·작가 13곳)을 upcycle_shops에 추가. 상점의 '업사이클링 상점' 전용 탭에서 모아 보고, 전체·전국 탭에서도 배지와 구역 머리글로 구분해 보임. 대표 이미지는 각 공식 페이지에서 확인한 실제 이미지(og:image·상품 이미지)를 shop/images/up-*.jpg로 내려받아 씀(자연상점은 공식 로고만 있어 로고 이미지). 링크는 2026-12-31 HTTP 확인(오늘의집 3곳은 스크립트 접근 403이나 브라우저에서 정상 열림). 2026-12-31 저녁 명주님 지시로 단일 상품 페이지로 연결돼 있던 7곳(스크랩·레더키트·리피스·로우리트 콜렉티브·우리지구우구·와인조명-업라이트·영구삼촌)을 각 브랜드·작가 페이지로 교체(29CM 스크랩 브랜드 4754, 텐바이텐 레더키트 브랜드관, 오늘의집 리피스 105743·로우리트 콜렉티브 80577, 아이디어스 작가 프로필 3곳). 2027-01-01 추가: 업사이클링 상점 15곳에도 각 곳 공개 페이지에서 확인한 대표 상품 1개(사진·이름·가격)를 rep로 붙이고, 카드는 그 상품(또는 작가 상점)으로 연결. 편집숍 2곳(모레상점·자연상점)은 대표가 아니라 예시로 고른 상품 하나(rep.example=true)라고 카드에 밝힘. 원래 상점 페이지는 카드 아래 \"상점 전체 보기\" 링크로 유지. 확인 출처는 각 rep.src(모두 2027-01-01 공개 페이지 확인). 아이디어스 작가 3곳(우리지구우구·와인조명-업라이트·영구삼촌)은 작가 상점으로 연결. 완주몰 브랜드 모아보기·욱샘작업실 스마트스토어 가게 링크(by_shop.store_url) 추가.",
+    "artists_note": "2027-01-01 명주님 결정으로 아이디어스 업사이클링 작가 86명(2026-12-31 전수조사 발굴, project 1907 제외)을 작가 탭에 추가. 한 사람당 대표 상품 1개(사진·이름·가격)를 보여 주고 카드를 누르면 그 작가의 아이디어스 작가 상점(https://www.idus.com/v2/artist/{uuid}/profile)으로 들어감. 이미지는 2027-01-01 아이디어스 공개 검색 API(api.idus.com/api/v4/srp/products)의 상품 썸네일(thumb_image_url)을 600px로 받아 shop/images/artist-01~86.jpg로 640px 이하·JPEG로 저장(베르지 #26은 상품 페이지 JSON-LD 이미지). 가격·판매중 수는 2026-12-31 조사 표 기준이고, 판매중 수(onsale)는 12-31 기준 업사이클 관련 상품 수.",
+    "store_link_note": "2027-01-01 가게 이름 링크(by_shop.store_url) 추가 — 욱샘작업실 https://smartstore.naver.com/wookaasm, 퀼트갤러리뀀 완주몰 brandCd=145, 한그루 050, 숲쟁이협동조합 058 (https://m.wanjumall.com/goods/goods_list.php?brandCd=###). 나머지 가게는 확인된 스토어 주소가 없어 이름이 링크 없이 표시됨."
   },
   "summary": {
     "checked_on": "2026-12-31",
@@ -32,7 +34,16 @@
     "products_nation": 66,
     "upcycle_shops_total": 15,
     "upcycle_shops_pick": 2,
-    "upcycle_shops_brand": 13
+    "upcycle_shops_brand": 13,
+    "artists_total": 86,
+    "all_items": 199,
+    "tabs": {
+      "all": 199,
+      "local": 32,
+      "nation": 81,
+      "upcycle": 15,
+      "art": 86
+    }
   },
   "by_shop": {
     "닥터하스킨": {
@@ -63,7 +74,8 @@
     "욱샘작업실": {
       "is_partner": false,
       "count": 4,
-      "region": "전북·전주"
+      "region": "전북·전주",
+      "store_url": "https://smartstore.naver.com/wookaasm"
     },
     "얀스무크": {
       "is_partner": false,
@@ -78,7 +90,8 @@
     "퀼트갤러리뀀": {
       "is_partner": false,
       "count": 1,
-      "region": "전북·완주"
+      "region": "전북·완주",
+      "store_url": "https://m.wanjumall.com/goods/goods_list.php?brandCd=145"
     },
     "우드블럭": {
       "is_partner": false,
@@ -178,12 +191,14 @@
     "한그루": {
       "is_partner": false,
       "count": 4,
-      "region": "전북·완주"
+      "region": "전북·완주",
+      "store_url": "https://m.wanjumall.com/goods/goods_list.php?brandCd=050"
     },
     "숲쟁이협동조합": {
       "is_partner": false,
       "count": 1,
-      "region": "전북·완주"
+      "region": "전북·완주",
+      "store_url": "https://m.wanjumall.com/goods/goods_list.php?brandCd=058"
     },
     "조아지구": {
       "is_partner": false,
@@ -1667,7 +1682,15 @@
       "image_url": "images/up-more.jpg",
       "logo": false,
       "image_source": "morestore.co.kr 업사이클 기획전 이미지(Slide1_main_1000.jpg)",
-      "keywords": "모레상점, 업사이클링, 제로웨이스트, 편집숍, 성수, 지속가능, 선물"
+      "keywords": "모레상점, 업사이클링, 제로웨이스트, 편집숍, 성수, 지속가능, 선물",
+      "rep": {
+        "name": "[지구랭스쿨] 플라스틱 병뚜껑 업사이클 '포춘 텔러 한글 키링'",
+        "price": 8000,
+        "url": "https://morestore.co.kr/product/detail.html?product_no=1145",
+        "image": "images/up-more.jpg",
+        "example": true,
+        "src": "morestore.co.kr 제품 페이지 og:title·product:price:amount=8000 (2027-01-01)"
+      }
     },
     {
       "id": "onlyeco",
@@ -1678,10 +1701,18 @@
       "desc": "업사이클링 선물세트와 환경교육 키트를 파는 편집숍. 호텔침구 재생펠트·바다유리·병뚜껑 새활용 키트.",
       "price": "8,900원~",
       "url": "https://www.onlyeco.co.kr",
-      "image_url": "images/up-onlyeco.gif",
-      "logo": true,
+      "image_url": "images/up-onlyeco.jpg",
+      "logo": false,
       "image_source": "onlyeco.co.kr 상단 로고 이미지(top_logo.gif)",
-      "keywords": "자연상점, 업사이클링, 환경교육, 환경키트, 선물세트, 재생펠트, 바다유리, 병뚜껑, 편집숍"
+      "keywords": "자연상점, 업사이클링, 환경교육, 환경키트, 선물세트, 재생펠트, 바다유리, 병뚜껑, 편집숍",
+      "rep": {
+        "name": "[자연상점] 폐자원 양말목 업사이클링 행운키링 만들기",
+        "price": 8000,
+        "url": "https://www.onlyeco.co.kr/product/자연상점-폐자원-양말목-업사이클링-행운키링-만들기/1612/",
+        "image": "images/up-onlyeco.jpg",
+        "example": true,
+        "src": "onlyeco.co.kr 제품 페이지 og:title·product:price:amount=8000 (2027-01-01)"
+      }
     },
     {
       "id": "haicycle",
@@ -1695,7 +1726,14 @@
       "image_url": "images/up-haicycle.jpg",
       "logo": false,
       "image_source": "morestore.co.kr 하이사이클 샵 ‘커피자루 업사이클링 필통 케이스’ 상품 이미지",
-      "keywords": "하이사이클, 커피자루, 커피, 폐패브릭, 호텔침구, 가방, 파우치, 필통, 다둠, 마음이, 업사이클링"
+      "keywords": "하이사이클, 커피자루, 커피, 폐패브릭, 호텔침구, 가방, 파우치, 필통, 다둠, 마음이, 업사이클링",
+      "rep": {
+        "name": "[Dadum:e] 커피자루 업사이클링 필통 케이스",
+        "price": 12000,
+        "url": "https://morestore.co.kr/product/detail.html?product_no=1122",
+        "image": "images/up-haicycle.jpg",
+        "src": "morestore.co.kr 하이사이클 공급사 페이지·제품 페이지 product:price:amount=12000 (2027-01-01)"
+      }
     },
     {
       "id": "skrap",
@@ -1709,7 +1747,14 @@
       "image_url": "images/up-skrap.jpg",
       "logo": false,
       "image_source": "29cm.co.kr 상품 페이지 og:image([SKRAP] AIR small bag Pink)",
-      "keywords": "SKRAP, 스크랩, 에어백, 나일론, 가방, 파우치, 업사이클링, 29CM"
+      "keywords": "SKRAP, 스크랩, 에어백, 나일론, 가방, 파우치, 업사이클링, 29CM",
+      "rep": {
+        "name": "[SKRAP] AIR small bag Pink",
+        "price": 64000,
+        "url": "https://www.29cm.co.kr/products/381070",
+        "image": "images/up-skrap.jpg",
+        "src": "29cm.co.kr 스크랩 브랜드 페이지 추천순 1번·64,000원 (2027-01-01)"
+      }
     },
     {
       "id": "azero",
@@ -1723,7 +1768,14 @@
       "image_url": "images/up-azero.jpg",
       "logo": false,
       "image_source": "29cm.co.kr 브랜드 페이지 og:image",
-      "keywords": "AZERO, 에이제로, 자투리 가죽, 가죽 가방, 업사이클 가죽, 29CM"
+      "keywords": "AZERO, 에이제로, 자투리 가죽, 가죽 가방, 업사이클 가죽, 29CM",
+      "rep": {
+        "name": "Soft Hobo Bag (Khaki)",
+        "price": 95000,
+        "url": "https://www.29cm.co.kr/products/3372752",
+        "image": "images/up-azero.jpg",
+        "src": "29cm.co.kr 에이제로 브랜드 페이지 추천순 1번·95,000원 (2027-01-01)"
+      }
     },
     {
       "id": "ulkin",
@@ -1737,7 +1789,14 @@
       "image_url": "images/up-ulkin.jpg",
       "logo": false,
       "image_source": "29cm.co.kr 브랜드 페이지 og:image",
-      "keywords": "ulkin, 얼킨, 회화, 작품, 아트, 가방, 업사이클링, 29CM"
+      "keywords": "ulkin, 얼킨, 회화, 작품, 아트, 가방, 업사이클링, 29CM",
+      "rep": {
+        "name": "ULKIN UPCYCLING LABEL MINI CROSS TOTE BAG PIETER",
+        "price": 152000,
+        "url": "https://www.29cm.co.kr/products/796459",
+        "image": "images/up-ulkin.jpg",
+        "src": "29cm.co.kr 제품 페이지 — 소재 UPCYCLING COW LEATHER·UPCYCLED PAINTING, 152,000원, 구매 가능 (2027-01-01)"
+      }
     },
     {
       "id": "rebud",
@@ -1751,7 +1810,14 @@
       "image_url": "images/up-rebud.jpg",
       "logo": false,
       "image_source": "29cm.co.kr 브랜드 페이지 og:image",
-      "keywords": "RE:BUD, 리버드, 교복, 교복 업사이클링, 가방, 파우치, 29CM"
+      "keywords": "RE:BUD, 리버드, 교복, 교복 업사이클링, 가방, 파우치, 29CM",
+      "rep": {
+        "name": "Soft Puff Bag Medium #2",
+        "price": 62000,
+        "url": "https://www.29cm.co.kr/products/1735346",
+        "image": "images/up-rebud.jpg",
+        "src": "29cm.co.kr 리버드 브랜드 페이지(추천순, 찜 47·리뷰 5)·62,000원 (2027-01-01)"
+      }
     },
     {
       "id": "leatherkit",
@@ -1760,12 +1826,19 @@
       "region": "서울·동대문",
       "channel": "텐바이텐",
       "desc": "자동차 시트·소파를 만들고 남은 천연가죽 자투리로 만드는 DIY 가죽공예 키트.",
-      "price": "5,500원~",
+      "price": "4,500원~",
       "url": "https://www.10x10.co.kr/street/street_brand_sub06.asp?makerid=leatherkit",
       "image_url": "images/up-leatherkit.jpg",
       "logo": false,
       "image_source": "10x10.co.kr 상품 이미지(B006229467.jpg)",
-      "keywords": "LEATHERKIT, 레더키트, 가죽공예, 가죽 키트, 자동차시트, 소파, 자투리 가죽, DIY, 텐바이텐"
+      "keywords": "LEATHERKIT, 레더키트, 가죽공예, 가죽 키트, 자동차시트, 소파, 자투리 가죽, DIY, 텐바이텐",
+      "rep": {
+        "name": "업사이클링 가죽공예 비행접시 카드지갑만들기 1세트 랜덤",
+        "price": 4500,
+        "url": "https://www.10x10.co.kr/shopping/category_prd.asp?itemid=5999320",
+        "image": "images/up-leatherkit.jpg",
+        "src": "10x10.co.kr 레더키트 브랜드 베스트셀러 1번·4,500원 (2027-01-01)"
+      }
     },
     {
       "id": "piglab",
@@ -1779,7 +1852,14 @@
       "image_url": "images/up-piglab.jpg",
       "logo": false,
       "image_source": "store.ohou.se 브랜드 페이지 og:image",
-      "keywords": "피그랩, PIGLAB, 폐어망, 폐목재, 오프너, 병따개, 언박싱 커터, 택배칼, 업사이클링"
+      "keywords": "피그랩, PIGLAB, 폐어망, 폐목재, 오프너, 병따개, 언박싱 커터, 택배칼, 업사이클링",
+      "rep": {
+        "name": "달팽이 언박싱 커터 자석 택배칼",
+        "price": 16000,
+        "url": "https://store.ohou.se/goods/2235189",
+        "image": "images/up-piglab.jpg",
+        "src": "store.ohou.se 피그랩 브랜드 홈 인기순 1번·16,000원·리뷰 1,232 (2027-01-01)"
+      }
     },
     {
       "id": "ripis",
@@ -1793,7 +1873,14 @@
       "image_url": "images/up-ripis.jpg",
       "logo": false,
       "image_source": "store.ohou.se 상품 페이지 og:image(네잎클로버 업사이클링 입체 오브제 액자)",
-      "keywords": "리피스, ripis, 폐플라스틱, 오브제 액자, 네잎클로버, 인테리어 소품, 업사이클링"
+      "keywords": "리피스, ripis, 폐플라스틱, 오브제 액자, 네잎클로버, 인테리어 소품, 업사이클링",
+      "rep": {
+        "name": "네잎클로버 업사이클링 입체 오브제 액자",
+        "price": 31900,
+        "url": "https://store.ohou.se/goods/4170502",
+        "image": "images/up-ripis.jpg",
+        "src": "store.ohou.se 리피스 브랜드 홈·31,900원 (8% 할인가) (2027-01-01)"
+      }
     },
     {
       "id": "lowlit",
@@ -1807,7 +1894,14 @@
       "image_url": "images/up-lowlit.jpg",
       "logo": false,
       "image_source": "store.ohou.se 상품 페이지 og:image(Cappie Block 캐피블럭)",
-      "keywords": "로우리트, 로우리트 콜렉티브, lowlit, 캐피블럭, 재생플라스틱, PCR, 스툴, 사이드테이블, 가구"
+      "keywords": "로우리트, 로우리트 콜렉티브, lowlit, 캐피블럭, 재생플라스틱, PCR, 스툴, 사이드테이블, 가구",
+      "rep": {
+        "name": "COSMO Boom Deep Green - 코스모 붐 업사이클링 램프 (딥그린)",
+        "price": 66000,
+        "url": "https://store.ohou.se/goods/2843171",
+        "image": "images/up-lowlit.jpg",
+        "src": "store.ohou.se 로우리트 콜렉티브 브랜드 홈 MD’s Pick·66,000원 (25% 할인가) (2027-01-01)"
+      }
     },
     {
       "id": "artandhug",
@@ -1821,7 +1915,14 @@
       "image_url": "images/up-artandhug.jpg",
       "logo": false,
       "image_source": "artandhug.com K-업사이클링 카테고리 상품 이미지(양말목 키링)",
-      "keywords": "아트앤허그, 양말목, 커피박, 청바지, 한복, 바다유리, DIY 키트, 환경교육, 업사이클링"
+      "keywords": "아트앤허그, 양말목, 커피박, 청바지, 한복, 바다유리, DIY 키트, 환경교육, 업사이클링",
+      "rep": {
+        "name": "아트앤허그 양말목 태극 팔찌 10P 세트 업사이클링 만들기",
+        "price": 20000,
+        "url": "https://artandhug.com/product/아트앤허그-양말목-태극-팔찌-10p-세트-업사이클링-만들기/560/",
+        "image": "images/up-artandhug.jpg",
+        "src": "artandhug.com K-업사이클링 카테고리 1번·제품 페이지 product:price:amount=20000 (2027-01-01)"
+      }
     },
     {
       "id": "woorigugu",
@@ -1835,7 +1936,16 @@
       "image_url": "images/up-woorigugu.jpg",
       "logo": false,
       "image_source": "idus.com 상품 페이지 og:image(양말목으로 만든 거북이키링)",
-      "keywords": "우리지구우구, 양말목, 키링, 지갑, 거북이키링, 수공예, 업사이클링, 아이디어스"
+      "keywords": "우리지구우구, 양말목, 키링, 지갑, 거북이키링, 수공예, 업사이클링, 아이디어스",
+      "rep": {
+        "name": "양말목으로 만든 거북이키링 꼬맹이버전",
+        "price": 7500,
+        "url": "https://www.idus.com/v2/artist/6909f989-26d3-4fc8-b0af-d6a44fc8f154/profile",
+        "image": "images/up-woorigugu.jpg",
+        "product_url": "https://www.idus.com/v2/product/63522022-79b2-484c-b16b-894bf178e1c3",
+        "artist": true,
+        "src": "idus.com 2026-12-31 조사 대표 상품·7,500원 (작가 상점 링크)"
+      }
     },
     {
       "id": "wine",
@@ -1849,7 +1959,16 @@
       "image_url": "images/up-wine.jpg",
       "logo": false,
       "image_source": "idus.com 상품 페이지 og:image(빈티지 로프 보틀 램프 업사이클링 조명)",
-      "keywords": "와인조명, 업라이트, 와인병, 빈병, 보틀 램프, 조명, 업사이클링, 아이디어스"
+      "keywords": "와인조명, 업라이트, 와인병, 빈병, 보틀 램프, 조명, 업사이클링, 아이디어스",
+      "rep": {
+        "name": "빈티지 로프 보틀 램프 업사이클링 조명",
+        "price": 43000,
+        "url": "https://www.idus.com/v2/artist/7fa83646-5c15-46f2-95b8-a1640ca6e8c2/profile",
+        "image": "images/up-wine.jpg",
+        "product_url": "https://www.idus.com/v2/product/8743588a-8ee7-43ee-aa5f-1ad5532f9deb",
+        "artist": true,
+        "src": "idus.com 2026-12-31 조사 대표 상품·43,000원 (작가 상점 링크)"
+      }
     },
     {
       "id": "younggu",
@@ -1863,7 +1982,964 @@
       "image_url": "images/up-younggu.jpg",
       "logo": false,
       "image_source": "idus.com 상품 페이지 og:image(전자회로 하트 목걸이, 키링)",
-      "keywords": "영구삼촌, 전자회로, 기판, PCB, 목걸이, 키링, 하트, 업사이클링, 아이디어스"
+      "keywords": "영구삼촌, 전자회로, 기판, PCB, 목걸이, 키링, 하트, 업사이클링, 아이디어스",
+      "rep": {
+        "name": "전자회로 하트 목걸이,키링 (펜던트 / 키링 / 백참)",
+        "price": 27000,
+        "url": "https://www.idus.com/v2/artist/6d445e98-5f51-4542-8d2e-bad61715161d/profile",
+        "image": "images/up-younggu.jpg",
+        "product_url": "https://www.idus.com/v2/product/b5c4c3ce-59ce-4baa-9d67-9d34ba2b699b",
+        "artist": true,
+        "src": "idus.com 2026-12-31 조사 대표 상품·27,000원 (작가 상점 링크)"
+      }
+    }
+  ],
+  "artists": [
+    {
+      "n": 1,
+      "name": "우리지구우구",
+      "material": "양말목(양말 공장 자투리)",
+      "product": "양말목으로 만든 거북이키링 꼬맹이버전",
+      "price": 7500,
+      "image": "images/artist-01.jpg",
+      "url": "https://www.idus.com/v2/artist/6909f989-26d3-4fc8-b0af-d6a44fc8f154/profile",
+      "product_url": "https://www.idus.com/v2/product/63522022-79b2-484c-b16b-894bf178e1c3",
+      "onsale": 26
+    },
+    {
+      "n": 2,
+      "name": "매직튤립",
+      "material": "업사이클 원단(벨벳·데님 프린트 등)",
+      "product": "업사이클 심리스 벨벳 에코백",
+      "price": 20000,
+      "image": "images/artist-02.jpg",
+      "url": "https://www.idus.com/v2/artist/08fa7526-118d-4f93-8497-8d7d1cd3a36e/profile",
+      "product_url": "https://www.idus.com/v2/product/53e4fa8f-755e-4c9b-9d62-1c0a9d10e547",
+      "onsale": 13
+    },
+    {
+      "n": 3,
+      "name": "이프지오",
+      "material": "리사이클 원단 의류",
+      "product": "[ifg5] [리사이클]루즈 슬리브",
+      "price": 34000,
+      "image": "images/artist-03.jpg",
+      "url": "https://www.idus.com/v2/artist/6253ac70-1bf3-4274-9513-0862acd72ff5/profile",
+      "product_url": "https://www.idus.com/v2/product/d5476223-f404-441a-b256-0f9b9a7426d2",
+      "onsale": 13
+    },
+    {
+      "n": 4,
+      "name": "네온소울(NEON SOUL)",
+      "material": "업사이클 가죽(빈티지·소가죽 패턴)",
+      "product": "💕스트릿 가방💕업사이클링 호보백_검정,청록,네이비",
+      "price": 95000,
+      "image": "images/artist-04.jpg",
+      "url": "https://www.idus.com/v2/artist/9d224f71-7e59-41a9-890d-bdf997e38320/profile",
+      "product_url": "https://www.idus.com/v2/product/e01f5ede-7b9e-4d00-b8ac-690cc912119e",
+      "onsale": 12
+    },
+    {
+      "n": 5,
+      "name": "Hülsenschmied (휠센슈미트)",
+      "material": "12게이지 탄피(사용한 산탄 탄피 추정)·가죽",
+      "product": "12게이지 탄피 키링 (레드) type1",
+      "price": 13200,
+      "image": "images/artist-05.jpg",
+      "url": "https://www.idus.com/v2/artist/c743c0f6-5dfe-466f-b321-e0122b079722/profile",
+      "product_url": "https://www.idus.com/v2/product/fec268b4-f211-4779-92aa-0382dbf1c1b5",
+      "onsale": 12
+    },
+    {
+      "n": 6,
+      "name": "페이퍼어스(PAPERUS)",
+      "material": "버려진 종이(업사이클링 종이)",
+      "product": "[ 특별한 선물 ] [ 업사이클링 제품 ] 토끼 꽂이",
+      "price": 23400,
+      "image": "images/artist-06.jpg",
+      "url": "https://www.idus.com/v2/artist/d28e71c7-cf54-447b-ad09-42821c2607ec/profile",
+      "product_url": "https://www.idus.com/v2/product/02601ece-1399-4093-a12e-4edff6c44656",
+      "onsale": 11
+    },
+    {
+      "n": 7,
+      "name": "리피스",
+      "material": "폐플라스틱",
+      "product": "업사이클링 아트, 행운을 담은 네잎클로버 오브제 액자",
+      "price": 31900,
+      "image": "images/artist-07.jpg",
+      "url": "https://www.idus.com/v2/artist/a90f7745-9b4a-472d-8628-b483d49fbb47/profile",
+      "product_url": "https://www.idus.com/v2/product/538460dd-9846-4e44-945f-900700c693a8",
+      "onsale": 10
+    },
+    {
+      "n": 8,
+      "name": "10GRAM (텐그램)",
+      "material": "리사이클 니트",
+      "product": "리사이클니트 크로스 숄더 에코백 블랙/베이지",
+      "price": 13500,
+      "image": "images/artist-08.jpg",
+      "url": "https://www.idus.com/v2/artist/c1e723ee-b4dc-43cd-8cbb-6b3d9049f60a/profile",
+      "product_url": "https://www.idus.com/v2/product/3204a1ef-f447-42cf-9b72-5af68e90a2c0",
+      "onsale": 8
+    },
+    {
+      "n": 9,
+      "name": "와인조명-업라이트",
+      "material": "빈 와인병",
+      "product": "빈티지 로프 보틀 램프 업사이클링 조명",
+      "price": 43000,
+      "image": "images/artist-09.jpg",
+      "url": "https://www.idus.com/v2/artist/7fa83646-5c15-46f2-95b8-a1640ca6e8c2/profile",
+      "product_url": "https://www.idus.com/v2/product/8743588a-8ee7-43ee-aa5f-1ad5532f9deb",
+      "onsale": 8
+    },
+    {
+      "n": 10,
+      "name": "곰복이네",
+      "material": "새활용 누빔(재생·자투리 원단)",
+      "product": "[발매트_면소재]환경을 생각하는 새활용 욕실누빔 발매트",
+      "price": 9900,
+      "image": "images/artist-10.jpg",
+      "url": "https://www.idus.com/v2/artist/cf8f4528-6c24-443a-b7aa-0a3dbed0909a/profile",
+      "product_url": "https://www.idus.com/v2/product/a9371f39-dbb1-4693-aa7f-20261e89eb36",
+      "onsale": 8
+    },
+    {
+      "n": 11,
+      "name": "이루다천연공방",
+      "material": "씨글라스(바다유리)",
+      "product": "손바닥 위 작은섬 만들기 DIY키트 발포세라믹 씨글라스",
+      "price": 8900,
+      "image": "images/artist-11.jpg",
+      "url": "https://www.idus.com/v2/artist/af4f9a3c-4245-441b-be1a-c039e4063253/profile",
+      "product_url": "https://www.idus.com/v2/product/ac673e79-8875-4c7b-a4a5-5e68beda325c",
+      "onsale": 7
+    },
+    {
+      "n": 12,
+      "name": "undone(언던)",
+      "material": "리사이클 레더",
+      "product": "[디자이너백] 친환경 리사이클 레더 언던백 UD로고",
+      "price": 261000,
+      "image": "images/artist-12.jpg",
+      "url": "https://www.idus.com/v2/artist/1f33112d-56f1-470d-b39e-fac35e29ef7f/profile",
+      "product_url": "https://www.idus.com/v2/product/430f1bc7-9fac-4d0c-bca9-b75632a81c61",
+      "onsale": 6
+    },
+    {
+      "n": 13,
+      "name": "영구삼촌",
+      "material": "폐 전자회로(PCB)",
+      "product": "전자회로 하트 목걸이,키링 (펜던트 / 키링 / 백참)",
+      "price": 27000,
+      "image": "images/artist-13.jpg",
+      "url": "https://www.idus.com/v2/artist/6d445e98-5f51-4542-8d2e-bad61715161d/profile",
+      "product_url": "https://www.idus.com/v2/product/b5c4c3ce-59ce-4baa-9d67-9d34ba2b699b",
+      "onsale": 5
+    },
+    {
+      "n": 14,
+      "name": "제로퍼센트 [0%]",
+      "material": "의류·천연가죽·플라스틱 업사이클",
+      "product": "스트라이프 니트 에코 숄더백 업싸이클 복조리백",
+      "price": 25300,
+      "image": "images/artist-14.jpg",
+      "url": "https://www.idus.com/v2/artist/5d677ffa-5c51-4eaf-9fe0-a031734c75d3/profile",
+      "product_url": "https://www.idus.com/v2/product/d45e4168-4d08-4775-97cb-88a63f3a98f0",
+      "onsale": 5
+    },
+    {
+      "n": 15,
+      "name": "꼼지락아트",
+      "material": "양말목",
+      "product": "양말목 원형방석",
+      "price": 12000,
+      "image": "images/artist-15.jpg",
+      "url": "https://www.idus.com/v2/artist/aaab48e7-f7f7-44d1-943f-ad8a0499fe21/profile",
+      "product_url": "https://www.idus.com/v2/product/a20b7bba-a85d-4a4d-8715-4ec121798b52",
+      "onsale": 5
+    },
+    {
+      "n": 16,
+      "name": "디디스튜디오 (Ablue)",
+      "material": "업사이클 데님(청바지)",
+      "product": "🏝업사이클 데님빅보스턴백/여행가방1박2일가방",
+      "price": 208000,
+      "image": "images/artist-16.jpg",
+      "url": "https://www.idus.com/v2/artist/b282c197-4cfe-4293-833c-72bef25a2dbb/profile",
+      "product_url": "https://www.idus.com/v2/product/a4ce04c6-7c21-4473-b035-175c4cb65a59",
+      "onsale": 5
+    },
+    {
+      "n": 17,
+      "name": "꽃과 하나(by 행복한도로시)",
+      "material": "양말목",
+      "product": "👛양말목. 귀요미 토트백",
+      "price": 18000,
+      "image": "images/artist-17.jpg",
+      "url": "https://www.idus.com/v2/artist/5177711f-e51c-4cdd-9e77-86e13c18fe7a/profile",
+      "product_url": "https://www.idus.com/v2/product/2735f86d-7f54-44c0-9f22-50fb9aa4ae81",
+      "onsale": 4
+    },
+    {
+      "n": 18,
+      "name": "수희마켓",
+      "material": "업사이클 한복 원단",
+      "product": "업사이클링 전통문양 한복 스카프",
+      "price": 25000,
+      "image": "images/artist-18.jpg",
+      "url": "https://www.idus.com/v2/artist/d3446e44-83af-11e4-a550-06f4fe0000b5/profile",
+      "product_url": "https://www.idus.com/v2/product/5b6fdf90-1ff2-45de-95c7-c34d7b818ecf",
+      "onsale": 4
+    },
+    {
+      "n": 19,
+      "name": "코알라공작소",
+      "material": "데님(청바지) 업사이클",
+      "product": "👖데님꽃 라피아햇👒",
+      "price": 45000,
+      "image": "images/artist-19.jpg",
+      "url": "https://www.idus.com/v2/artist/99083ad1-b7b8-44be-a005-30771341ab1e/profile",
+      "product_url": "https://www.idus.com/v2/product/6dcab5f2-c752-4404-8754-0f535f3a6fb7",
+      "onsale": 4
+    },
+    {
+      "n": 20,
+      "name": "깔마노스트라(Calma Nostra)",
+      "material": "굴껍데기(폐 굴 패각)",
+      "product": "[한국관광명품]굴껍데기로 탄생시킨 달항아리 오브제",
+      "price": 34200,
+      "image": "images/artist-20.jpg",
+      "url": "https://www.idus.com/v2/artist/baac790c-41d8-4bde-bc07-037a09081ee0/profile",
+      "product_url": "https://www.idus.com/v2/product/094c3aed-75f4-4a85-8ad4-fd18d3ccd027",
+      "onsale": 4
+    },
+    {
+      "n": 21,
+      "name": "수다쟁이",
+      "material": "청바지(데님) 업사이클",
+      "product": "청바지 입은 고래 필통",
+      "price": 29880,
+      "image": "images/artist-21.jpg",
+      "url": "https://www.idus.com/v2/artist/7622368e-274b-4ae8-9062-a6f440ff9ecb/profile",
+      "product_url": "https://www.idus.com/v2/product/5892cf02-8f5e-4c9d-9903-a1a3b6fda6e6",
+      "onsale": 4
+    },
+    {
+      "n": 22,
+      "name": "라파엘라 클레이",
+      "material": "자개·커피박",
+      "product": "업사이클 자개 커피박 친환경 환경보호 클레이 무드등",
+      "price": 29000,
+      "image": "images/artist-22.jpg",
+      "url": "https://www.idus.com/v2/artist/1d07363e-20c0-448e-900b-c1f235363d98/profile",
+      "product_url": "https://www.idus.com/v2/product/d9d7a42e-bade-47c1-a878-de52b3d39d58",
+      "onsale": 4
+    },
+    {
+      "n": 23,
+      "name": "어스어스 EARTH,US",
+      "material": "병뚜껑 업사이클",
+      "product": "병뚜껑 업사이클 그립톡",
+      "price": 19000,
+      "image": "images/artist-23.jpg",
+      "url": "https://www.idus.com/v2/artist/257da844-6d40-47fa-b2be-0a3d59ddc370/profile",
+      "product_url": "https://www.idus.com/v2/product/4be2f6ed-5f3c-48c8-bde3-c9629875eff7",
+      "onsale": 3
+    },
+    {
+      "n": 24,
+      "name": "캔가",
+      "material": "리사이클 안감(일부)",
+      "product": "(리사이클 안감) 눈표범 구슬복조리 - 가벼운 토트백",
+      "price": 56800,
+      "image": "images/artist-24.jpg",
+      "url": "https://www.idus.com/v2/artist/ff69d262-491d-437a-a58d-f92b32f88270/profile",
+      "product_url": "https://www.idus.com/v2/product/4dc6e2df-82cc-4a44-8a05-4ec585075f08",
+      "onsale": 3
+    },
+    {
+      "n": 25,
+      "name": "그리너라운지",
+      "material": "페트병 업사이클",
+      "product": "데일리 니트 텀블러 백 페트병 업사이클링 가방",
+      "price": 25900,
+      "image": "images/artist-25.jpg",
+      "url": "https://www.idus.com/v2/artist/e8a6569b-1b27-4409-8e18-0e5d6757c75c/profile",
+      "product_url": "https://www.idus.com/v2/product/8b9dd61d-d7a3-4b7e-bbde-653bb7c37749",
+      "onsale": 3
+    },
+    {
+      "n": 26,
+      "name": "베르지",
+      "material": "폐페트병 리사이클(가방)·비건 사과가죽(지갑)",
+      "product": "[친환경] 폐페트병 리사이클 숄더+크로스백 여자가방",
+      "price": 65000,
+      "image": "images/artist-26.jpg",
+      "url": "https://www.idus.com/v2/artist/abcc6ff9-3799-477e-b49c-2c7b684d5c02/profile",
+      "product_url": "https://www.idus.com/v2/product/d98820e3-1975-4188-b019-8eb03bdd5e56",
+      "onsale": 3
+    },
+    {
+      "n": 27,
+      "name": "사부작거리는날",
+      "material": "업사이클 바다 레진(바다유리 추정)",
+      "product": "업사이클링 바다 레진 헤어핀 집게핀 앞머리핀",
+      "price": 10000,
+      "image": "images/artist-27.jpg",
+      "url": "https://www.idus.com/v2/artist/4735deca-cef9-455a-a367-077b97132f34/profile",
+      "product_url": "https://www.idus.com/v2/product/2ba29896-63ee-436a-9b04-345b94f72bf5",
+      "onsale": 3
+    },
+    {
+      "n": 28,
+      "name": "수리술렁",
+      "material": "양말목",
+      "product": "[🥈은작가][3+1] 양말목 공예 꽃 키링/선물용🌸",
+      "price": 2024,
+      "image": "images/artist-28.jpg",
+      "url": "https://www.idus.com/v2/artist/9db7a2f4-68f9-4791-94d8-da2b5aaf563f/profile",
+      "product_url": "https://www.idus.com/v2/product/7033e189-ed95-49cb-8cc2-93fd58670cc1",
+      "onsale": 3
+    },
+    {
+      "n": 29,
+      "name": "주플레르",
+      "material": "양말목",
+      "product": "DIY 키트 네잎클로버 양말목 키링 만들기 세트",
+      "price": 4600,
+      "image": "images/artist-29.jpg",
+      "url": "https://www.idus.com/v2/artist/d0d9498d-0f59-4af5-a65a-95a65a3d486b/profile",
+      "product_url": "https://www.idus.com/v2/product/595d180f-d947-4030-bbac-195a0776ea85",
+      "onsale": 3
+    },
+    {
+      "n": 30,
+      "name": "싱긋",
+      "material": "양말목",
+      "product": "🧑‍🎄양말목 크리스마스 리스 도어벨🎄🔔",
+      "price": 13900,
+      "image": "images/artist-30.jpg",
+      "url": "https://www.idus.com/v2/artist/e59c2046-f709-4205-bdd3-7486daf4c643/profile",
+      "product_url": "https://www.idus.com/v2/product/9fd12c8d-ce62-48a6-b86a-6ce42a7954b1",
+      "onsale": 3
+    },
+    {
+      "n": 31,
+      "name": "메이드바이오름",
+      "material": "재생유리(유리보석)",
+      "product": "[리사이클링] 유리보석 코하쿠토 랜덤 마그넷 자석",
+      "price": 1200,
+      "image": "images/artist-31.jpg",
+      "url": "https://www.idus.com/v2/artist/2f3b1e61-7569-4d03-ad6e-9575f9c6572a/profile",
+      "product_url": "https://www.idus.com/v2/product/49223789-35b6-4ed5-a8b0-4712bd10e872",
+      "onsale": 3
+    },
+    {
+      "n": 32,
+      "name": "리베르디",
+      "material": "리사이클 나일론",
+      "product": "가벼운 투웨이 에코백(리사이클나일론) 아이보리",
+      "price": 24700,
+      "image": "images/artist-32.jpg",
+      "url": "https://www.idus.com/v2/artist/9b8bad3c-abc7-4be2-85d9-72bfb1a34a2b/profile",
+      "product_url": "https://www.idus.com/v2/product/b8fdd84e-793c-44ff-86d4-81803619aafb",
+      "onsale": 2
+    },
+    {
+      "n": 33,
+      "name": "방구석유리쟁이",
+      "material": "폐 유리병",
+      "product": "유리병트레이",
+      "price": 20000,
+      "image": "images/artist-33.jpg",
+      "url": "https://www.idus.com/v2/artist/5e64976d-0b83-11e5-8878-06a6fa0000b9/profile",
+      "product_url": "https://www.idus.com/v2/product/b37255c5-d5e3-405b-8c42-c8cbeabf4f51",
+      "onsale": 2
+    },
+    {
+      "n": 34,
+      "name": "유나온(unaon)",
+      "material": "커피박·자개",
+      "product": "[펀딩154%성공] 커피박 자개 노리개 '행복주는나비'",
+      "price": 38000,
+      "image": "images/artist-34.jpg",
+      "url": "https://www.idus.com/v2/artist/8076fa1d-1e50-4f54-af8a-9ba0cc59f512/profile",
+      "product_url": "https://www.idus.com/v2/product/72a0df9c-6303-423d-b217-2cfd9a093332",
+      "onsale": 2
+    },
+    {
+      "n": 35,
+      "name": "메리모스",
+      "material": "커피박",
+      "product": "커피박화분 무지개모스 스칸디아모스화분 업사이클링키트",
+      "price": 9900,
+      "image": "images/artist-35.jpg",
+      "url": "https://www.idus.com/v2/artist/146049db-8016-43ea-b0d1-3bc592257e26/profile",
+      "product_url": "https://www.idus.com/v2/product/e22e6c55-5b58-4f0d-8fc9-ae8653f5e71d",
+      "onsale": 2
+    },
+    {
+      "n": 36,
+      "name": "이경애(ROSA)",
+      "material": "업사이클 빈티지 데님",
+      "product": "업싸이클 빈티지 데님 여행가방",
+      "price": 199000,
+      "image": "images/artist-36.jpg",
+      "url": "https://www.idus.com/v2/artist/ab77619e-d713-4041-b763-0ab5d8a22a23/profile",
+      "product_url": "https://www.idus.com/v2/product/8c1cc358-0fe3-4d54-9cce-7b9c22332abb",
+      "onsale": 2
+    },
+    {
+      "n": 37,
+      "name": "우디로그",
+      "material": "자투리 원단·자투리 보드지·커피자루",
+      "product": "[랜덤박스]자투리원단+자투리보드지=자투리메모장 4개팩",
+      "price": 23000,
+      "image": "images/artist-37.jpg",
+      "url": "https://www.idus.com/v2/artist/c1653a1d-8ac5-4bc9-bc79-7d85d70873db/profile",
+      "product_url": "https://www.idus.com/v2/product/1f74bc2c-c68f-4f5a-8b8e-5d148f67c0dc",
+      "onsale": 2
+    },
+    {
+      "n": 38,
+      "name": "아트샵쓰담",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "업사이클링 액막이 명태 키링",
+      "price": 5400,
+      "image": "images/artist-38.jpg",
+      "url": "https://www.idus.com/v2/artist/c6d1ee4c-4b41-4fac-b76b-4cd2c772ee19/profile",
+      "product_url": "https://www.idus.com/v2/product/8ff3c444-af68-4df9-8a2f-547272398a41",
+      "onsale": 2
+    },
+    {
+      "n": 39,
+      "name": "뿌뻬바이제이엔",
+      "material": "자투리 원단(인형 가방)",
+      "product": "자투리 인형 가방 0003",
+      "price": 120000,
+      "image": "images/artist-39.jpg",
+      "url": "https://www.idus.com/v2/artist/5df6732a-d611-4e82-bf17-aebb5a817b77/profile",
+      "product_url": "https://www.idus.com/v2/product/9d39b65a-1ea4-452a-8d38-3f54b3db9417",
+      "onsale": 2
+    },
+    {
+      "n": 40,
+      "name": "디어드로잉",
+      "material": "리사이클 원단",
+      "product": "리사이클 원단으로 만든 노트북 파우치",
+      "price": 58500,
+      "image": "images/artist-40.jpg",
+      "url": "https://www.idus.com/v2/artist/4351c1d1-f2c1-4eea-83a6-76378346d25b/profile",
+      "product_url": "https://www.idus.com/v2/product/40917dbf-34ea-4685-bf8c-417b2803dbf5",
+      "onsale": 2
+    },
+    {
+      "n": 41,
+      "name": "온조 도자기",
+      "material": "폐도자기",
+      "product": "해태 담배피던 시절 - 업사이클링 인센스 홀더",
+      "price": 35000,
+      "image": "images/artist-41.jpg",
+      "url": "https://www.idus.com/v2/artist/53e54e0c-867a-407c-b4b0-cafd35eb35da/profile",
+      "product_url": "https://www.idus.com/v2/product/3825edf8-3340-4809-af0f-7eff8f6a4c0c",
+      "onsale": 2
+    },
+    {
+      "n": 42,
+      "name": "와이즈에코 (WisEco)",
+      "material": "남은 커피 원두(커피박)",
+      "product": "커피를 내리고 남은 원두 업사이클링 불멍 화로",
+      "price": 24900,
+      "image": "images/artist-42.jpg",
+      "url": "https://www.idus.com/v2/artist/424b90e9-b742-4735-b54d-181517c4742c/profile",
+      "product_url": "https://www.idus.com/v2/product/a81024a1-4fe1-4d8c-911c-2141049beca6",
+      "onsale": 2
+    },
+    {
+      "n": 43,
+      "name": "율 유리작업실",
+      "material": "유리 조각",
+      "product": "랜덤 유리조각 키링",
+      "price": 13000,
+      "image": "images/artist-43.jpg",
+      "url": "https://www.idus.com/v2/artist/af1a101f-4fe8-4d29-9b12-5b53fdca2bf5/profile",
+      "product_url": "https://www.idus.com/v2/product/05168bdc-0d32-4fd8-817a-94f77b061ade",
+      "onsale": 2
+    },
+    {
+      "n": 44,
+      "name": "킴자매작업실",
+      "material": "업사이클링(양말목 키링 포함)",
+      "product": "업사이클링 키링 인사이동 승진 퇴사 답례품 단체 선물",
+      "price": 14500,
+      "image": "images/artist-44.jpg",
+      "url": "https://www.idus.com/v2/artist/b78f0df3-3aaf-4375-aa51-4c9ab7cd1338/profile",
+      "product_url": "https://www.idus.com/v2/product/83fbd0fa-e5b2-4b85-8dcc-40d2e0c9b67f",
+      "onsale": 2
+    },
+    {
+      "n": 45,
+      "name": "각인선물",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "업사이클링 메이커 키링 로프 스트랩 스마트폰 고리",
+      "price": 21900,
+      "image": "images/artist-45.jpg",
+      "url": "https://www.idus.com/v2/artist/247d0fcb-41bf-4fb9-a525-486996048a90/profile",
+      "product_url": "https://www.idus.com/v2/product/bf23eda4-eb00-4a90-82d3-cf7b8c919cfb",
+      "onsale": 2
+    },
+    {
+      "n": 46,
+      "name": "야월메이",
+      "material": "양말목",
+      "product": "[⚾승리요정] 양말목 야구 꽃키링 비즈 응원 굿즈",
+      "price": 6900,
+      "image": "images/artist-46.jpg",
+      "url": "https://www.idus.com/v2/artist/642905b3-e4e6-4a94-929a-6711009b7b36/profile",
+      "product_url": "https://www.idus.com/v2/product/ce8e1719-3eb1-4e99-853f-c8b87ed85650",
+      "onsale": 2
+    },
+    {
+      "n": 47,
+      "name": "똥딴지맘한코한코",
+      "material": "양말목",
+      "product": "당일발송 크리스마스 양말목 티코스터&냄비받침 단체선물",
+      "price": 5000,
+      "image": "images/artist-47.jpg",
+      "url": "https://www.idus.com/v2/artist/86bdc859-15e8-4b32-96b6-49a69fddf433/profile",
+      "product_url": "https://www.idus.com/v2/product/d2219576-e1c6-41ea-ae71-2f4b7265ad21",
+      "onsale": 2
+    },
+    {
+      "n": 48,
+      "name": "슈슈상점 (SHU SHU)",
+      "material": "양말목",
+      "product": "곰돌이 ) 🍀양말목 네잎클로버 키링🍀",
+      "price": 4500,
+      "image": "images/artist-48.jpg",
+      "url": "https://www.idus.com/v2/artist/f82ae971-b55b-4727-8501-9260ff89c496/profile",
+      "product_url": "https://www.idus.com/v2/product/eca26769-f45d-4b86-9224-23ff98d2ddb7",
+      "onsale": 2
+    },
+    {
+      "n": 49,
+      "name": "코튼블루",
+      "material": "업사이클 데님",
+      "product": "업사이클 데님 에코백 #61",
+      "price": 38000,
+      "image": "images/artist-49.jpg",
+      "url": "https://www.idus.com/v2/artist/1951c893-145b-44f3-a7d4-f45d53abefae/profile",
+      "product_url": "https://www.idus.com/v2/product/323174ca-50fb-499b-87ab-c6509878a8d3",
+      "onsale": 1
+    },
+    {
+      "n": 50,
+      "name": "타임.Thyme",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "⍣공룡인형⍣ 제법 하찮은 브라키오사우르스 ♛업사이클링♛",
+      "price": 20000,
+      "image": "images/artist-50.jpg",
+      "url": "https://www.idus.com/v2/artist/a8e61f06-540c-4bfa-80ce-3d8f16bd6e47/profile",
+      "product_url": "https://www.idus.com/v2/product/ebf7a113-7358-49a4-a006-21f5cded8829",
+      "onsale": 1
+    },
+    {
+      "n": 51,
+      "name": "랑 공방",
+      "material": "업사이클 데님",
+      "product": "빈티지 업사이클 데님 자켓 토트백",
+      "price": 63000,
+      "image": "images/artist-51.jpg",
+      "url": "https://www.idus.com/v2/artist/d33e229f-4a12-4922-86a4-88e126b2c219/profile",
+      "product_url": "https://www.idus.com/v2/product/c5d38f9c-f9a9-4a41-b216-78851f9d390a",
+      "onsale": 1
+    },
+    {
+      "n": 52,
+      "name": "그린니들(Greenneedle)",
+      "material": "새활용 타이벡",
+      "product": "새활용 타이벡 필통",
+      "price": 10800,
+      "image": "images/artist-52.jpg",
+      "url": "https://www.idus.com/v2/artist/0a4719d3-2ea7-4734-aa9c-95d3afb85ed8/profile",
+      "product_url": "https://www.idus.com/v2/product/00f4ce2b-0a8e-4f7b-986d-d498bf8ae769",
+      "onsale": 1
+    },
+    {
+      "n": 53,
+      "name": "비치나다",
+      "material": "플라스틱 병뚜껑",
+      "product": "[업사이클링] 플라스틱 병뚜껑 유치원 키링 이름표 네임",
+      "price": 5000,
+      "image": "images/artist-53.jpg",
+      "url": "https://www.idus.com/v2/artist/b6ccea47-d87b-4c6a-a52f-6de0f57f350d/profile",
+      "product_url": "https://www.idus.com/v2/product/a28ea652-22cb-4306-927a-c4ad6e5557f2",
+      "onsale": 1
+    },
+    {
+      "n": 54,
+      "name": "아임문 I'm MOON",
+      "material": "씨글라스(바다유리)",
+      "product": "[업싸이클아트] 씨글라스 유리조각 아트액자 ♡ 둘도없는",
+      "price": 32300,
+      "image": "images/artist-54.jpg",
+      "url": "https://www.idus.com/v2/artist/7b6f9860-c003-446e-9889-f60d1da05dfe/profile",
+      "product_url": "https://www.idus.com/v2/product/64dc0e44-be76-494e-b1e1-27f5d9a40a3b",
+      "onsale": 1
+    },
+    {
+      "n": 55,
+      "name": "아이나리",
+      "material": "현수막",
+      "product": "[제로웨이스트] 여름에 딱 어울리는 현수막 클러치",
+      "price": 45000,
+      "image": "images/artist-55.jpg",
+      "url": "https://www.idus.com/v2/artist/d41856a5-8a61-418a-a911-35868137f23c/profile",
+      "product_url": "https://www.idus.com/v2/product/e39623d7-e727-45bd-b693-7e84682afe61",
+      "onsale": 1
+    },
+    {
+      "n": 56,
+      "name": "꼼지락미나리씨공방",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "동백꽃 키링 가방 키링 업사이클링 백참 3p",
+      "price": 13000,
+      "image": "images/artist-56.jpg",
+      "url": "https://www.idus.com/v2/artist/0e3539d2-e600-4616-bfbd-844bc732335b/profile",
+      "product_url": "https://www.idus.com/v2/product/99de01a9-fa75-4359-9316-d2c0a854bd90",
+      "onsale": 1
+    },
+    {
+      "n": 57,
+      "name": "댕실댕설💛",
+      "material": "방화복(소방관 옷)",
+      "product": "소방굿즈 소방관 방화복 파우치 임용 승진 수능",
+      "price": 20000,
+      "image": "images/artist-57.jpg",
+      "url": "https://www.idus.com/v2/artist/0ef1a744-a806-4bc6-8a83-de26732b129a/profile",
+      "product_url": "https://www.idus.com/v2/product/c396ce30-091d-41da-b806-284c5ab08fe2",
+      "onsale": 1
+    },
+    {
+      "n": 58,
+      "name": "유라희(Yourahee)",
+      "material": "양말목",
+      "product": "(크리스마스 세트 출시) 양말목 티코스터, 컵받침 🌏",
+      "price": 10900,
+      "image": "images/artist-58.jpg",
+      "url": "https://www.idus.com/v2/artist/60d0c700-23a6-44c7-ad5b-b4f5eb1e66ac/profile",
+      "product_url": "https://www.idus.com/v2/product/2d1bc0aa-9b29-4283-a851-54e3a644fcbe",
+      "onsale": 1
+    },
+    {
+      "n": 59,
+      "name": "어리틀모어",
+      "material": "리사이클 뜨개",
+      "product": "리사이클 뜨개 카드지갑 (6 color)",
+      "price": 20000,
+      "image": "images/artist-59.jpg",
+      "url": "https://www.idus.com/v2/artist/dc8d9433-4427-44ba-9e27-bdb270b391b9/profile",
+      "product_url": "https://www.idus.com/v2/product/df041815-1dfa-4e8d-9eec-694f5f076b4d",
+      "onsale": 1
+    },
+    {
+      "n": 60,
+      "name": "화이트스티치 (whitestitch)",
+      "material": "리사이클 나일론",
+      "product": "[베이지] 리사이클 나일론 토트백 친환경원단 물병포켓",
+      "price": 48500,
+      "image": "images/artist-60.jpg",
+      "url": "https://www.idus.com/v2/artist/d813a9aa-e133-4c00-8fa2-eda2fc629da1/profile",
+      "product_url": "https://www.idus.com/v2/product/a536f6aa-1710-4946-987b-3c2a68798e90",
+      "onsale": 1
+    },
+    {
+      "n": 61,
+      "name": "amugona",
+      "material": "리폼(구찌 에코백 리폼)",
+      "product": "❤️명품 구찌 호랑이에코백 리사이클 리폼 파우치 가방",
+      "price": 28000,
+      "image": "images/artist-61.jpg",
+      "url": "https://www.idus.com/v2/artist/15ae2668-a3aa-4249-b7ff-0b2d9913be14/profile",
+      "product_url": "https://www.idus.com/v2/product/f863b6ea-ea80-4a8b-924b-2207a3ca5e90",
+      "onsale": 1
+    },
+    {
+      "n": 62,
+      "name": "에귀유",
+      "material": "리나일론(재생 나일론)",
+      "product": "[시즌마감] 리나일론 카바스백 (+파우치세트)",
+      "price": 42000,
+      "image": "images/artist-62.jpg",
+      "url": "https://www.idus.com/v2/artist/dda9f019-4b2a-4c56-95a3-0915e6623f6f/profile",
+      "product_url": "https://www.idus.com/v2/product/772492aa-255a-4399-b87f-24c42a48addf",
+      "onsale": 1
+    },
+    {
+      "n": 63,
+      "name": "밀크웨이브[Milk wave]",
+      "material": "리사이클 원단(나일론)",
+      "product": "[리사이클 원단] 미드라인 이지 크로스백 [나일론]",
+      "price": 73920,
+      "image": "images/artist-63.jpg",
+      "url": "https://www.idus.com/v2/artist/6b683643-c070-448a-82d4-5bdefb999f85/profile",
+      "product_url": "https://www.idus.com/v2/product/bc518a88-ebdd-4072-94a0-57dc57068686",
+      "onsale": 1
+    },
+    {
+      "n": 64,
+      "name": "텐바이텐 아티스트 콜라보",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "[디즈니] 미키&미니_샤쉐 (업사이클링, 4종)",
+      "price": 12350,
+      "image": "images/artist-64.jpg",
+      "url": "https://www.idus.com/v2/artist/404cb267-ac06-44b3-8ca4-0958c48020c8/profile",
+      "product_url": "https://www.idus.com/v2/product/4a8a046e-94a2-444c-8e1a-287abc6e23c9",
+      "onsale": 1
+    },
+    {
+      "n": 65,
+      "name": "캐시랑",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "일월오봉도 업사이클링 카드지갑 백참",
+      "price": 29000,
+      "image": "images/artist-65.jpg",
+      "url": "https://www.idus.com/v2/artist/4f2a97fd-8c0f-48d3-aff0-15c598dbdc17/profile",
+      "product_url": "https://www.idus.com/v2/product/c7001698-36ad-4029-822f-534f1683f84c",
+      "onsale": 1
+    },
+    {
+      "n": 66,
+      "name": "우드아워",
+      "material": "업사이클링 나무(폐목재 여부 상세 미확인)",
+      "product": "[프리미엄] 업사이클링 나무 우드 로봇 키링 열쇠고리",
+      "price": 18000,
+      "image": "images/artist-66.jpg",
+      "url": "https://www.idus.com/v2/artist/21e50f31-dd31-42c9-b119-bf73b02e138d/profile",
+      "product_url": "https://www.idus.com/v2/product/bfb25172-39c8-4336-9d4f-4c39212c0e1c",
+      "onsale": 1
+    },
+    {
+      "n": 67,
+      "name": "카라영 인센스",
+      "material": "커피(커피박 추정)",
+      "product": "[🏕️캠핑/야외용] 커피 캠퍼 인센스☕ 업사이클링",
+      "price": 21800,
+      "image": "images/artist-67.jpg",
+      "url": "https://www.idus.com/v2/artist/ccc56c84-df15-4c1e-896d-63d729f5607b/profile",
+      "product_url": "https://www.idus.com/v2/product/62e047bb-d562-40b4-b7ca-a6c7492acb52",
+      "onsale": 1
+    },
+    {
+      "n": 68,
+      "name": "병뚜껑연구소",
+      "material": "병뚜껑",
+      "product": "⭐️특별한선물⭐️병뚜껑이름제작(기본두글자)",
+      "price": 80000,
+      "image": "images/artist-68.jpg",
+      "url": "https://www.idus.com/v2/artist/aff1fbc9-d7a7-4576-a82c-3f5c1d3a6dff/profile",
+      "product_url": "https://www.idus.com/v2/product/9e0ce077-5e32-4804-b96b-927d24d6df6f",
+      "onsale": 1
+    },
+    {
+      "n": 69,
+      "name": "느린그린",
+      "material": "업사이클링(소재 상세 미확인)",
+      "product": "업사이클링 쓸모 기획 세트 (비누 트레이+비누)",
+      "price": 27300,
+      "image": "images/artist-69.jpg",
+      "url": "https://www.idus.com/v2/artist/691f9a4b-c1d1-4039-81f6-303966785f32/profile",
+      "product_url": "https://www.idus.com/v2/product/3203c51e-aede-4b67-8e97-6507fb28f809",
+      "onsale": 1
+    },
+    {
+      "n": 70,
+      "name": "하루다미",
+      "material": "양말목",
+      "product": "양말목 티코스터☕",
+      "price": 3600,
+      "image": "images/artist-70.jpg",
+      "url": "https://www.idus.com/v2/artist/69dcb6a9-4a67-40fd-9c7c-a2b34979495b/profile",
+      "product_url": "https://www.idus.com/v2/product/b48a146d-3c9b-4aa3-80f0-c1e83b4a6216",
+      "onsale": 1
+    },
+    {
+      "n": 71,
+      "name": "초이스아잇 (유리공예 소품샵)",
+      "material": "스테인드글라스 업사이클링",
+      "product": "에이닷아잇 스테인드글라스 _ 달항아리 / 업사이클링 /",
+      "price": 57000,
+      "image": "images/artist-71.jpg",
+      "url": "https://www.idus.com/v2/artist/5ef9b3d3-ab61-446b-b2f7-a4fb1579cfea/profile",
+      "product_url": "https://www.idus.com/v2/product/022366dd-ab69-4701-9260-74075078cb8b",
+      "onsale": 1
+    },
+    {
+      "n": 72,
+      "name": "깃들다",
+      "material": "업사이클링 수제종이",
+      "product": "업사이클링 수제종이 엽서봉투&실링왁스세트감사봉투",
+      "price": 8000,
+      "image": "images/artist-72.jpg",
+      "url": "https://www.idus.com/v2/artist/f2efc009-f8d5-49a5-af37-16b402affd85/profile",
+      "product_url": "https://www.idus.com/v2/product/3e50c9c7-4f3d-488d-8dad-0646cc136411",
+      "onsale": 1
+    },
+    {
+      "n": 73,
+      "name": "좋은친구들",
+      "material": "데님 조각 업사이클",
+      "product": "데님 조각이야기 업사이클링 에코백",
+      "price": 83000,
+      "image": "images/artist-73.jpg",
+      "url": "https://www.idus.com/v2/artist/b38e6647-c8e7-4b11-963d-5f0850eb5bda/profile",
+      "product_url": "https://www.idus.com/v2/product/4b6a6a03-f45b-47f0-a673-c9e66e4dcc2a",
+      "onsale": 1
+    },
+    {
+      "n": 74,
+      "name": "제주루체테",
+      "material": "병뚜껑(추정)",
+      "product": "키치 병뚜껑 그립톡",
+      "price": 16000,
+      "image": "images/artist-74.jpg",
+      "url": "https://www.idus.com/v2/artist/2c116569-8965-43c6-86f0-dc098978ece7/profile",
+      "product_url": "https://www.idus.com/v2/product/7f02f95b-0d03-4330-a1fe-4103cdf7c7ca",
+      "onsale": 1
+    },
+    {
+      "n": 75,
+      "name": "작은상점 룬",
+      "material": "폐유리·모래(제스모나이트)",
+      "product": "제스모나이트 모래 폐유리 업사이클 비누트레이",
+      "price": 25520,
+      "image": "images/artist-75.jpg",
+      "url": "https://www.idus.com/v2/artist/1f115063-bff8-4808-bfbb-e573d53b69bd/profile",
+      "product_url": "https://www.idus.com/v2/product/f25433fd-4878-448a-b1d5-89dc0b82b67e",
+      "onsale": 1
+    },
+    {
+      "n": 76,
+      "name": "공이공간",
+      "material": "빈티지 그릇조각",
+      "product": "[업사이클] 빈티지플라워 그릇조각자석 3개 set",
+      "price": 12350,
+      "image": "images/artist-76.jpg",
+      "url": "https://www.idus.com/v2/artist/bc486a99-8ce6-46aa-8002-6ec8a1272763/profile",
+      "product_url": "https://www.idus.com/v2/product/bdd59224-cfc1-4f52-95e7-d5db344ee0d0",
+      "onsale": 1
+    },
+    {
+      "n": 77,
+      "name": "랄랄라타운",
+      "material": "업사이클 친환경 원단",
+      "product": "공룡 띠라노 업사이클 친환경 생리대 화장품 파우치",
+      "price": 16900,
+      "image": "images/artist-77.jpg",
+      "url": "https://www.idus.com/v2/artist/16354066-223f-4a28-9c65-ebaec66ee076/profile",
+      "product_url": "https://www.idus.com/v2/product/414c4f94-5286-4b58-9ba6-019e27a8822e",
+      "onsale": 1
+    },
+    {
+      "n": 78,
+      "name": "디데이피움",
+      "material": "커피박클레이",
+      "product": "커피박클레이 키링 or 체험키트",
+      "price": 7500,
+      "image": "images/artist-78.jpg",
+      "url": "https://www.idus.com/v2/artist/4ea5a1bc-9651-40d3-963e-6c5f62c5dd90/profile",
+      "product_url": "https://www.idus.com/v2/product/41322fdb-06a2-4498-a9d8-7cb001b7275f",
+      "onsale": 1
+    },
+    {
+      "n": 79,
+      "name": "하고하리(HAGOHARI)",
+      "material": "양말목",
+      "product": "[단체선물추천] 행운가득 네잎클로버 양말목 키링",
+      "price": 5000,
+      "image": "images/artist-79.jpg",
+      "url": "https://www.idus.com/v2/artist/45412e83-96dc-4ba1-9706-93d71a1f90d9/profile",
+      "product_url": "https://www.idus.com/v2/product/3a1078ae-e1be-4080-b49f-777b2487ac5a",
+      "onsale": 1
+    },
+    {
+      "n": 80,
+      "name": "지니어스진(geniusjin)",
+      "material": "양말목",
+      "product": "(이사,개업,신년,액막이선물답례품)양말목 복 빗자루세트",
+      "price": 15000,
+      "image": "images/artist-80.jpg",
+      "url": "https://www.idus.com/v2/artist/64a761e8-1879-49d3-8bb2-77a2099df717/profile",
+      "product_url": "https://www.idus.com/v2/product/6262fb44-3372-4fab-9468-f882cccfdc71",
+      "onsale": 1
+    },
+    {
+      "n": 81,
+      "name": "핑거갬성",
+      "material": "양말목",
+      "product": "[집들이,입주] 🐻양말목 고미네 휴지케이스(5색상)",
+      "price": 16920,
+      "image": "images/artist-81.jpg",
+      "url": "https://www.idus.com/v2/artist/a0b55502-5a73-4f02-8a1f-c4c2d8f765b5/profile",
+      "product_url": "https://www.idus.com/v2/product/eb55ded2-9df0-4602-a1e3-64f37c256cb4",
+      "onsale": 1
+    },
+    {
+      "n": 82,
+      "name": "그라몽",
+      "material": "양말목",
+      "product": "🌍제로웨이스트🌍 양말목 컵받침 티코스터 답례품 5개",
+      "price": 12900,
+      "image": "images/artist-82.jpg",
+      "url": "https://www.idus.com/v2/artist/9c17f087-649d-479c-a685-4c8e66d1e1ac/profile",
+      "product_url": "https://www.idus.com/v2/product/7fc487d5-9746-44d2-9e89-5168a72a97f7",
+      "onsale": 1
+    },
+    {
+      "n": 83,
+      "name": "퍼플라움/꽃이온다",
+      "material": "양말목",
+      "product": "양말목 핸드메이드 크리스마스 트리 오너먼트",
+      "price": 20000,
+      "image": "images/artist-83.jpg",
+      "url": "https://www.idus.com/v2/artist/a10b86e6-afae-4f10-858c-fbd695bfe609/profile",
+      "product_url": "https://www.idus.com/v2/product/ed0bcad6-03bc-48cc-9e34-c2bf5b4d90b2",
+      "onsale": 1
+    },
+    {
+      "n": 84,
+      "name": "몬스터파라코드",
+      "material": "미군텐트 원단 리싸이클",
+      "product": "M8캠핑) 미군텐트원단 리싸이클 파우치",
+      "price": 75000,
+      "image": "images/artist-84.jpg",
+      "url": "https://www.idus.com/v2/artist/457b3bdd-af27-4f8c-b982-d2e98cdf912b/profile",
+      "product_url": "https://www.idus.com/v2/product/11f4a70a-a1af-42aa-96b3-4e90e5052b7d",
+      "onsale": 8
+    },
+    {
+      "n": 85,
+      "name": "피그랩",
+      "material": "폐어망·폐목재 등 업사이클링",
+      "product": "자연을 품은 딱따구리의 숲 연필꽂이",
+      "price": 45000,
+      "image": "images/artist-85.jpg",
+      "url": "https://www.idus.com/v2/artist/8d949f49-e346-481c-9852-e692a7b868fb/profile",
+      "product_url": "https://www.idus.com/v2/product/fefb7410-6b59-42e1-b2d4-bcfbd1e9e6e5",
+      "onsale": 1
+    },
+    {
+      "n": 86,
+      "name": "리글라스",
+      "material": "버려지는 유리병",
+      "product": "크리스마스할인)프리미엄 맥주컵 세트_집들이선물",
+      "price": 24990,
+      "image": "images/artist-86.jpg",
+      "url": "https://www.idus.com/v2/artist/404c5ca6-03b5-410b-a339-6dc4d7c22af6/profile",
+      "product_url": "https://www.idus.com/v2/product/b8bf3a0e-170c-4fdd-beb5-b9e0b986b08d",
+      "onsale": 1
     }
   ],
   "no_channel_partners": [
