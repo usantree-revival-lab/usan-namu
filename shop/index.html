@@ -8,7 +8,7 @@
 <title>되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요 | 우산나무(되살림공유연구소)</title>
 <meta name="keywords" content="우산나무, 되살림공유연구소, 되살림공유플랫폼, 되살림 상점, 되살림 가게 소개, 가치소비 파트너, 업사이클링 제품, 친환경 선물, 제로웨이스트, 업사이클링 작가, 아이디어스 작가, 전북 완주">
 <link rel="canonical" href="https://usantree-revival-lab.github.io/usan-namu/shop/">
-<meta name="description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모은 되살림 상점입니다. 닥터하스킨, 에이트린, 널장, 천년누리전주빵, 해피로컬투어와 전북·전국 가게 34곳의 제품 98개(정식 입점 전 준비중·예시 2개 포함), 전국 업사이클링 상점·브랜드 15곳(편집숍 2곳·브랜드·작가 13곳), 아이디어스 업사이클링 작가 86명의 대표 상품 — 모두 199곳·명을 지역·분류로 골라 보고, 각 카드로 공식 판매처·공식 상점·작가 상점에 바로 연결됩니다. 우산나무(되살림공유연구소).">
+<meta name="description" content="되살림파트너와 전북지역 작가, 전국 업사이클링 상점, 전국 작가의 제품과 대표 작품을 한곳에 모은 되살림 상점입니다. ★ 파트너 25 · 📍 전북지역 작가 32 · 🏪 전국 업사이클링 상점 81(업사이클링 상점 15곳과 전국 브랜드 제품) · 🎨 전국 작가 86명 — 모두 199곳·명을 탭과 분류로 골라 보고, 각 카드로 공식 판매처·상점 홈·작가 상점에 바로 연결됩니다. 우산나무(되살림공유연구소).">
 <meta name="theme-color" content="#FAF6EE">
 <meta property="og:title" content="되살림 상점 — 가치 있는 선물, 우리 지역에서 먼저 골라요">
 <meta property="og:description" content="가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 각 구매 버튼을 누르면 공식 판매처로 바로 연결됩니다.">
@@ -24,7 +24,7 @@
 <script src="../pwa.js?v=3" defer></script>
 <link rel="preload" as="image" href="../home/assets/brand-usan-mark.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -51,7 +51,6 @@
   <!-- ── 머리말 ───────────────────────────── -->
   <section class="intro">
     <div class="wrap">
-      <p class="kicker">되살림 상점 · REVIVAL SHOP</p>
       <h1>되살림 <em>상점</em></h1>
       <p class="sub">가치 있는 선물, 우리 지역에서 먼저 골라요</p>
       <p class="link-quick-row"><a class="link-quick" href="#linkNoticeT">연구소는 판매 당사자가 아닙니다 · 안내 보기 <span class="ar" aria-hidden="true">→</span></a></p>
@@ -61,20 +60,17 @@
   <!-- ── 제품 목록 ─────────────────────────── -->
   <section class="listing" aria-labelledby="listTitle">
     <div class="wrap">
-      <div class="list-head">
-        <h2 id="listTitle">제품·상점 골라보기</h2>
-      </div>
+      <h2 id="listTitle" class="sr">되살림 상점 목록</h2>
 
       <div class="filters">
-        <!-- 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품·상점 · 업사이클링 상점 · 아이디어스 작가 (숫자는 products.json에서 JS로 셈) -->
+        <!-- 구분 탭 4분류 + 전체: ★ 파트너 · 📍 전북지역 작가 · 🏪 전국 업사이클링 상점 · 🎨 전국 작가 (숫자는 products.json에서 JS로 셈) -->
         <div class="scopes" id="scopeTabs" role="group" aria-label="구분 탭">
-          <button type="button" class="scope on" data-scope="all" aria-pressed="true"><span class="lbl">전체 <span class="c">(<span class="n" id="scopeN-all">199</span>)</span></span></button>
-          <button type="button" class="scope" data-scope="local" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">📍</span> 전북 지역 <span class="c">(<span class="n" id="scopeN-local">32</span>)</span></span></button>
-          <button type="button" class="scope" data-scope="nation" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🌏</span> 전국 가치 상품·상점 <span class="c">(<span class="n" id="scopeN-nation">81</span>)</span></span></button>
-          <button type="button" class="scope scope-up" data-scope="upcycle" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🏪</span> 업사이클링 상점 <span class="c">(<span class="n" id="scopeN-upcycle">15</span>)</span></span></button>
-          <button type="button" class="scope scope-art" data-scope="art" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🎨</span> 작가 <span class="c">(<span class="n" id="scopeN-art">86</span>)</span></span></button>
+          <button type="button" class="scope scope-all on" data-scope="all" aria-pressed="true"><span class="lbl">전체 <span class="c">(<span class="n" id="scopeN-all">199</span>)</span></span></button>
+          <button type="button" class="scope scope-partner" data-scope="partner" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">★</span> 파트너 <span class="c">(<span class="n" id="scopeN-partner">25</span>)</span></span></button>
+          <button type="button" class="scope scope-local" data-scope="local" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">📍</span> 전북지역 작가 <span class="c">(<span class="n" id="scopeN-local">32</span>)</span></span></button>
+          <button type="button" class="scope scope-up" data-scope="upcycle" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🏪</span> 전국 업사이클링 상점 <span class="c">(<span class="n" id="scopeN-upcycle">81</span>)</span></span></button>
+          <button type="button" class="scope scope-art" data-scope="art" aria-pressed="false"><span class="lbl"><span class="e" aria-hidden="true">🎨</span> 전국 작가 <span class="c">(<span class="n" id="scopeN-art">86</span>)</span></span></button>
         </div>
-        <p class="list-hint scope-note">전체 199 = 제품 98개(전북 32 · 전국 66) + 업사이클링 상점 15곳 + 🎨 아이디어스 작가 86명 · '전국 가치 상품·상점' 탭(81)은 전국 제품 66개와 상점 15곳을 함께 셉니다. 🎨 작가 탭은 한 사람당 대표 상품 1개를 보여 주고, 카드를 누르면 그 작가의 아이디어스 작가 상점으로 갑니다.</p>
         <div class="f-top">
           <div class="selwrap">
             <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg>
@@ -89,15 +85,13 @@
             <button type="button" class="clear" id="qClear" aria-label="검색어 지우기">✕</button>
           </div>
         </div>
-        <div class="f-chips">
-          <button type="button" class="toggle" id="partnerOnly" aria-pressed="false"><span class="star" aria-hidden="true">★</span> 파트너만 보기</button>
-          <span class="f-div" aria-hidden="true"></span>
+        <div class="f-chips" id="catChipsWrap">
           <div class="chips" id="catChips" role="group" aria-label="분류 선택"></div>
         </div>
       </div>
 
       <p class="resline" aria-live="polite">
-        <span><b id="resCount">–</b><span id="resUnit">개 제품</span></span>
+        <span><b id="resCount">–</b><span id="resUnit">곳·명</span></span>
         <span class="detail" id="resDetail"></span>
         <button type="button" class="reset" id="reset" hidden>조건 초기화</button>
       </p>
@@ -113,7 +107,7 @@
         <button type="button" class="reset" id="reset2">조건 초기화</button>
       </p>
 
-      <p class="note">가격은 2026-12-25~31 공개 판매처에서 확인한 실제 판매가(할인가)이며, 배송비는 상품마다 다릅니다. 가격·재고·배송 조건은 바뀔 수 있으니 구매 전 각 판매처에서 확인해 주세요. 🏪 업사이클링 상점 15곳의 대표 상품과 🎨 아이디어스 작가 86명의 대표 상품 사진·이름·가격은 2026-12-31~2027-01-01 각 공식 페이지에서 확인했습니다(작가 상품 가격은 2026-12-31 조사 기준). 편집숍 2곳(모레상점·자연상점)에 보이는 상품은 대표가 아니라 예시로 고른 상품 하나입니다.</p>
+      <p class="note">가격은 2026-12-25~31 공개 판매처에서 확인한 실제 판매가(할인가)이며, 배송비는 상품마다 다릅니다. 가격·재고·배송 조건은 구매 전 각 판매처에서 확인해 주세요. 업사이클링 상점 15곳과 전국 작가 86명은 대표 상품 1점씩이며(편집숍 2곳은 예시로 고른 상품), 2027-01-01 공식 페이지에서 확인했습니다.</p>
     </div>
   </section>
 
@@ -123,7 +117,7 @@
       <div class="nochannel-in">
         <p class="kicker">문의 연결 파트너 · 전북 (판매처 준비 중)</p>
         <h2 id="ncTitle">온라인 판매처가 없어 <em>직접 문의</em>로 잇는 전북 파트너</h2>
-        <p class="nc-desc">체험·방문·맞춤 제작처럼 <b>전화나 채널로 문의</b>해야 하는 <b>전북 지역 파트너 5곳</b>입니다. 아직 온라인 판매처가 없어 되살림 가게 소개와 연락 방법으로 잇습니다.</p>
+        <p class="nc-desc">온라인 판매처가 없어 <b>전화·채널로 문의</b>하는 <b>전북 파트너 5곳</b>입니다. 되살림 가게 소개에서 이어 봅니다.</p>
         <ul class="nc-list" id="ncList">
           <li class="nc-card"><div class="nc-main"><p class="nc-memo">불러오는 중…</p></div></li>
         </ul>
@@ -136,7 +130,7 @@
     <div class="wrap">
       <div class="shop-about-in">
         <h2 id="shopAboutT">되살림 상점 안내</h2>
-        <p class="lead">가치소비 파트너와 전국 순환지도 가게의 실제 제품을 한곳에 모았습니다. 여기에 전국 <b>업사이클링 상점</b>(편집숍 2곳·브랜드·작가 13곳)과 <b>아이디어스 업사이클링 작가 86명</b>의 대표 상품도 함께 소개합니다. 카드를 누르면 해당 판매처의 상품 페이지나 공식 상점·작가 상점으로 바로 연결됩니다.</p>
+        <p class="lead">되살림파트너, 전북·전국의 되살림 가게 제품, 전국 업사이클링 상점과 작가의 대표 상품을 한곳에 모았습니다. 카드를 누르면 공식 판매처·상점 홈·작가 상점으로 연결됩니다.</p>
         <ul class="facts">
           <li class="fact">전체 <b id="factAll">199</b>곳·명</li>
           <li class="fact"><b id="factTotal">98</b>개 제품</li>
@@ -146,8 +140,6 @@
           <li class="fact"><span aria-hidden="true">🎨</span> 아이디어스 작가 <b id="factArtists">86</b>명</li>
           <li class="fact">2026-12-25 조사 · 2026-12-31 추가 · 2027-01-01 대표 상품·작가</li>
         </ul>
-        <p class="list-hint"><b>📍 전북 지역</b> 제품을 먼저, 그다음 전국 가치 상품, 맨 끝에 <b>🏪 업사이클링 상점</b>과 <b>🎨 아이디어스 작가</b>를 보여 드립니다. 각 구역 안에서 <b>★ 파트너</b>·판매 중 제품을 먼저, 품절 상품은 맨 뒤에 표시합니다. 상단 <b>🏪 업사이클링 상점</b> 탭을 누르면 편집숍과 브랜드·작가 15곳만, <b>🎨 작가</b> 탭을 누르면 아이디어스 작가 86명의 대표 상품만 모아 볼 수 있습니다. 편집숍 2곳(모레상점·자연상점)은 대표 상품 대신 <b>예시로 고른 상품 하나</b>를 보여 드립니다.</p>
-        <p class="intro-note">되살림공유연구소는 판매 당사자가 아니며, 주문 접수·결제를 받지 않습니다. 각 가게의 공식 판매처로 잇는 자리입니다. 가격·재고·배송 조건은 판매처에서 확인해 주세요.</p>
         <aside class="link-notice" aria-labelledby="linkNoticeT">
           <p class="link-notice-t" id="linkNoticeT">판매 당사자 아님 · 공식 판매처 연결 안내</p>
           <ul class="link-notice-list">
@@ -200,8 +192,9 @@
   var ARTISTS = [];  /* 🎨 아이디어스 업사이클링 작가 86명 */
   var SHOP_URLS = {}; /* 가게 이름을 눌렀을 때 갈 스토어 주소(by_shop.store_url) — 확인된 가게만 */
   var SHOP_PICK = 0, SHOP_BRAND = 0; /* 🏪 편집숍 / 브랜드·작가 수 */
+  var BRAND_SHOPS = 0; /* 🏷️ 전국 업사이클링 브랜드 수(제품 카드가 있는 브랜드) */
   var PARTNERS = []; /* no_channel_partners */
-  var state = { q: '', region: '', cat: '전체', partner: false, scope: 'all', p: 0 }; /* p: 짧은 주소 ?p=번호 (0이면 미사용) */
+  var state = { q: '', region: '', cat: '전체', scope: 'all', p: 0 }; /* p: 짧은 주소 ?p=번호 (0이면 미사용) */
 
   var grid = document.getElementById('grid');
   var emptyEl = document.getElementById('empty');
@@ -213,7 +206,6 @@
   var regionSel = document.getElementById('region');
   var qInput = document.getElementById('q');
   var qClear = document.getElementById('qClear');
-  var partnerBtn = document.getElementById('partnerOnly');
   var scopeTabs = document.getElementById('scopeTabs');
   var catChips = document.getElementById('catChips');
   var resetBtn = document.getElementById('reset');
@@ -223,7 +215,7 @@
   var PREF_PROV = ['전북','서울','경기','인천','대전','대구','광주','울산','부산','세종','강원','충북','충남','전남','경북','경남','제주','전국'];
   var PREF_PAIR = ['전북·전주','전북·완주','전북·익산','전북·남원','전북·군산','전북·김제','전북·정읍','전북·부안','전북·고창','전북·무주','전북·진안','전북·장수','전북·임실','전북·순창'];
   var PREF_CAT = ['가방·잡화','생활·뷰티','먹거리','체험·투어','의류·패션','기타','편집숍','브랜드·작가','작가'];
-  var SCOPE_LABEL = { all:'전체', local:'📍 전북 지역', nation:'🌏 전국 가치 상품·상점', upcycle:'🏪 업사이클링 상점', art:'🎨 아이디어스 작가' };
+  var SCOPE_LABEL = { all:'전체', partner:'★ 파트너', local:'📍 전북지역 작가', upcycle:'🏪 전국 업사이클링 상점', art:'🎨 전국 작가' };
   var MARKET_ANCHOR = {
     '캔차나유':'brand-cancarnayu',
     '프리데코':'brand-prideco',
@@ -278,15 +270,18 @@
     }
   }
 
-  /* 큰 구분 탭 — 전체 / 📍 전북 지역(region이 '전북'으로 시작) / 🌏 전국 가치 상품(그 밖) / 🏪 업사이클링 상점(상점만) / 🎨 작가(아이디어스 작가만) */
+  /* 큰 구분 탭 — 전체 / ★ 파트너(되살림파트너) / 📍 전북지역 작가(전북 전체) /
+     🏪 전국 업사이클링 상점(전국 제품 + 업사이클링 상점 15곳) / 🎨 전국 작가(아이디어스 작가만)
+     탭끼리 겹쳐 보일 수 있습니다(예: 전북 파트너는 ★ 파트너·📍 전북지역 작가 두 탭 모두에). */
   function inScope(p, scope){
+    if(scope === 'all') return true;
     if(scope === 'art') return !!p._art;
-    if(scope === 'upcycle') return !!p._shop;
-    if(p._art) return scope === 'all'; /* 작가는 지역이 공개되지 않아 전북·전국 탭에는 넣지 않고 전체 탭·작가 탭에만 */
-    var reg = String(p && p.region || '');
-    if(scope === 'local') return reg.indexOf('전북') === 0;
-    if(scope === 'nation') return reg.indexOf('전북') !== 0;
-    return true;
+    if(p._art) return false; /* 작가는 지역이 공개되지 않아 전북·전국 탭에는 넣지 않고 전체 탭·전국 작가 탭에만 */
+    if(scope === 'partner') return !p._shop && !!p.is_partner;
+    if(p._shop) return scope === 'upcycle';
+    if(scope === 'local') return !!p._local;
+    if(scope === 'upcycle') return !p._local;
+    return false;
   }
   function scopeList(scope){
     var sc = scope || 'all';
@@ -367,6 +362,9 @@
       html += '<button type="button" class="chip" data-cat="' + esc(c) + '" aria-pressed="false">' + esc(c) + '<span class="n">' + counts[c] + '</span></button>';
     });
     catChips.innerHTML = html;
+    /* 분류가 한 가지뿐인 탭(🎨 전국 작가 등)에서는 칩 줄을 접어 첫 화면을 짧게 */
+    var wrap = document.getElementById('catChipsWrap');
+    if(wrap) wrap.hidden = cats.length <= 1;
   }
 
   /* '전북·전주' → '전주' (§ 세부 지역만) */
@@ -381,38 +379,35 @@
     return '<a class="buy buy-preview" href="' + esc(p._url) + '" data-shop="' + esc(p.shop) + '" data-name="' + esc(p.name) + '"' + (p.is_partner ? ' data-partner="1"' : '') + ' data-preview="1" aria-label="' + esc(p.name) + ' 상세페이지 보기 (준비중)">상세페이지 보기 (준비중) <span class="ar" aria-hidden="true">→</span></a>';
   }
 
-  /* 목록 구역 — 전북 지역 / 전국 가치 상품 / 업사이클링 상점(상점 탭에서는 편집숍·브랜드로 세분) / 아이디어스 작가 */
+  /* 목록 구역 — ★ 파트너 / 📍 전북지역 작가 / 🏪 업사이클링 상점 / 🏷️ 전국 업사이클링 브랜드 / 🎨 전국 작가 */
   function groupOf(p){
     if(p._art) return 'art';
-    if(p._shop) return state.scope === 'upcycle' ? 'shop:' + p.category : 'upcycle';
-    return p._local ? 'local' : 'nation';
+    if(p.is_partner) return 'partner';
+    if(p._shop) return 'shop';
+    if(p._local) return 'local';
+    return 'brand';
   }
   function secHeadHtml(g, n){
-    if(g === 'local') return '<li class="sec-head sec-local"><span class="sec-ic" aria-hidden="true">📍</span><span class="sec-t">전북 지역</span><span class="sec-n">' + n + '개</span><span class="sec-d">우리 지역부터 먼저</span></li>';
-    if(g === 'nation') return '<li class="sec-head sec-nation"><span class="sec-ic" aria-hidden="true">🌏</span><span class="sec-t">전국 가치 상품</span><span class="sec-n">' + n + '개</span><span class="sec-d">전국 업사이클링 브랜드</span></li>';
-    if(g === 'upcycle') return '<li class="sec-head sec-upcycle"><span class="sec-ic" aria-hidden="true">🏪</span><span class="sec-t">업사이클링 상점</span><span class="sec-n">' + n + '곳</span><span class="sec-d">편집숍 ' + SHOP_PICK + '곳 · 브랜드·작가 ' + SHOP_BRAND + '곳</span></li>';
-    if(g === 'shop:편집숍') return '<li class="sec-head sec-upcycle sec-pick"><span class="sec-ic" aria-hidden="true">🏪</span><span class="sec-t">편집숍</span><span class="sec-n">' + n + '곳</span><span class="sec-d">대표 대신 예시로 고른 상품 하나</span></li>';
-    if(g === 'shop:브랜드·작가') return '<li class="sec-head sec-upcycle sec-brand"><span class="sec-ic" aria-hidden="true">🎨</span><span class="sec-t">브랜드·작가·전문몰</span><span class="sec-n">' + n + '곳</span><span class="sec-d">버려지는 소재로 다시 만드는 브랜드 · 대표 상품 1개</span></li>';
-    if(g === 'art') return '<li class="sec-head sec-art"><span class="sec-ic" aria-hidden="true">🎨</span><span class="sec-t">아이디어스 작가</span><span class="sec-n">' + n + '명</span><span class="sec-d">한 사람당 대표 상품 1개 · 카드를 누르면 작가 상점으로</span></li>';
+    if(g === 'partner') return '<li class="sec-head sec-partner"><span class="sec-ic" aria-hidden="true">★</span><span class="sec-t">파트너</span><span class="sec-n">' + n + '개</span><span class="sec-d">되살림파트너</span></li>';
+    if(g === 'local') return '<li class="sec-head sec-local"><span class="sec-ic" aria-hidden="true">📍</span><span class="sec-t">전북지역 작가</span><span class="sec-n">' + n + '개</span><span class="sec-d">전북 로컬 가게·작가</span></li>';
+    if(g === 'shop') return '<li class="sec-head sec-upcycle"><span class="sec-ic" aria-hidden="true">🏪</span><span class="sec-t">업사이클링 상점</span><span class="sec-n">' + n + '곳</span><span class="sec-d">편집숍 ' + SHOP_PICK + '곳 · 브랜드·작가 ' + SHOP_BRAND + '곳 · 대표 상품 1개</span></li>';
+    if(g === 'brand') return '<li class="sec-head sec-brand"><span class="sec-ic" aria-hidden="true">🏷️</span><span class="sec-t">전국 업사이클링 브랜드</span><span class="sec-n">' + n + '개</span><span class="sec-d">' + BRAND_SHOPS + '개 브랜드 공식 판매처</span></li>';
+    if(g === 'art') return '<li class="sec-head sec-art"><span class="sec-ic" aria-hidden="true">🎨</span><span class="sec-t">전국 작가</span><span class="sec-n">' + n + '명</span><span class="sec-d">한 사람당 대표 작품 1점</span></li>';
     return '';
   }
 
-  /* 🏪 업사이클링 상점 카드 — 상점/브랜드명 · 소분류/지역 · 소재/취급 한 줄 소개 · 대표 상품(사진·이름·가격) · 버튼
-     대표 상품(rep)이 있으면 카드 전체를 누를 때 그 상품 페이지(아이디어스 작가는 작가 상점)로 갑니다.
-     편집숍(모레상점·자연상점)의 상품은 대표가 아니라 예시로 고른 상품 하나라서 카드에 그렇게 밝히고,
-     카드 아래 '상점 전체 보기' 링크로 원래 상점 페이지도 그대로 둡니다. */
+  /* 🏪 업사이클링 상점 카드 — 상점/브랜드명 · 분류/지역 · 한 줄 소개 · 대표 상품(사진·이름·가격)
+     카드를 누르면 15곳 모두 그 상점 홈으로 갑니다. 편집숍(모레상점·자연상점)의 상품은 대표가 아니라
+     예시로 고른 상품 하나라서 카드에 그렇게 밝힙니다. */
   function regionDisp(reg){ return String(reg || '').replace(/·/g, ' '); }
   function shopCardHtml(p){
     var cls = 'card is-shop ' + (p.category === '편집숍' ? 'is-pick' : 'is-brand') + (p._logo ? ' is-logo' : '');
     var rep = p._rep;
     if(rep){
-      var sameUrl = rep._url === p._url;
-      var btnTxt = rep.artist ? '작가 상점 들어가기' : (rep.example ? '예시로 고른 상품 보기' : '대표 상품 보기');
-      var foot = sameUrl ? '' : '<p class="rep-foot">' + (rep.example ? '<span class="ex-cap">예시로 고른 상품 하나</span> · ' : '') + '<a href="' + esc(p._url) + '" target="_blank" rel="noopener" data-upcycle="1" data-shop="' + esc(p.name) + '" data-name="' + esc(p.name) + ' 상점 전체">' + esc(rep.example ? '상점 전체 보기' : '공식 상점 전체 보기') + ' →</a></p>';
       return '<li class="' + cls + '">' +
-        '<a class="card-a" href="' + esc(rep._url) + '" target="_blank" rel="noopener" data-upcycle="1" data-shop="' + esc(p.name) + '" data-name="' + esc(rep.name) + '" aria-label="' + esc(p.name) + ' ' + esc(rep.name) + (rep.artist ? ' — 작가 상점으로 이동 (새 창)' : ' — 상품 페이지로 이동 (새 창)') + '">' +
+        '<a class="card-a" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-upcycle="1" data-shop="' + esc(p.name) + '" data-name="' + esc(rep.name) + '" aria-label="' + esc(p.name) + ' 상점 홈으로 이동 (새 창)">' +
           '<div class="ph">' +
-            '<img src="' + esc(rep._img) + '" alt="' + esc(rep.name) + ' 사진" loading="lazy" decoding="async">' +
+            '<img src="' + esc(rep._img) + '" alt="' + esc(p.name) + ' 대표 상품 ' + esc(rep.name) + ' 사진" loading="lazy" decoding="async">' +
           '</div>' +
           '<div class="body">' +
             '<div class="badges">' +
@@ -423,30 +418,32 @@
             '<h3 class="name">' + esc(p.name) + '</h3>' +
             '<p class="shop-desc">' + esc(p.desc) + '</p>' +
             '<div class="rep">' +
+              '<p class="rep-cap">' + (rep.example ? '예시로 고른 상품' : '대표 상품') + '</p>' +
               '<p class="rep-name">' + esc(rep.name) + '</p>' +
               '<div class="price-row"><span class="price">' + fmt(rep.price) + '원</span></div>' +
             '</div>' +
-            '<span class="buy buy-shop">' + btnTxt + ' <span class="ar" aria-hidden="true">↗</span></span>' +
+            '<span class="buy buy-shop">상점 홈 보기 <span class="ar" aria-hidden="true">↗</span></span>' +
           '</div>' +
         '</a>' +
-        foot +
       '</li>';
     }
     return '<li class="' + cls + '">' +
-      '<div class="ph' + (p._logo ? ' ph-logo' : '') + '">' +
-        '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + ' 공식 대표 이미지" loading="lazy" decoding="async">' +
-      '</div>' +
-      '<div class="body">' +
-        '<div class="badges">' +
-          '<span class="b-upcycle"><span aria-hidden="true">🏪</span> 업사이클링 상점</span>' +
-          '<span class="b-kind">' + esc(p.category) + '</span>' +
+      '<a class="card-a" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-upcycle="1" data-shop="' + esc(p.name) + '" data-name="' + esc(p.name) + '" aria-label="' + esc(p.name) + ' 상점 홈으로 이동 (새 창)">' +
+        '<div class="ph' + (p._logo ? ' ph-logo' : '') + '">' +
+          '<img src="' + esc(p.image_url) + '" alt="' + esc(p.name) + ' 공식 대표 이미지" loading="lazy" decoding="async">' +
         '</div>' +
-        '<p class="shop">' + esc(regionDisp(p.region)) + (p.channel ? ' · ' + esc(p.channel) : '') + '</p>' +
-        '<h3 class="name">' + esc(p.name) + '</h3>' +
-        '<p class="shop-desc">' + esc(p.desc) + '</p>' +
-        (p.price ? '<div class="price-row"><span class="price">' + esc(p.price) + '</span></div>' : '') +
-        '<a class="buy buy-shop" href="' + esc(p._url) + '" target="_blank" rel="noopener" data-shop="' + esc(p.name) + '" data-name="' + esc(p.name) + '" data-upcycle="1" aria-label="' + esc(p.name) + ' 공식 상점으로 이동 (새 창)">공식 상점 들어가기 <span class="ar" aria-hidden="true">↗</span></a>' +
-      '</div>' +
+        '<div class="body">' +
+          '<div class="badges">' +
+            '<span class="b-upcycle"><span aria-hidden="true">🏪</span> 업사이클링 상점</span>' +
+            '<span class="b-kind">' + esc(p.category) + '</span>' +
+          '</div>' +
+          '<p class="shop">' + esc(regionDisp(p.region)) + (p.channel ? ' · ' + esc(p.channel) : '') + '</p>' +
+          '<h3 class="name">' + esc(p.name) + '</h3>' +
+          '<p class="shop-desc">' + esc(p.desc) + '</p>' +
+          (p.price ? '<div class="price-row"><span class="price">' + esc(p.price) + '</span></div>' : '') +
+          '<span class="buy buy-shop">상점 홈 보기 <span class="ar" aria-hidden="true">↗</span></span>' +
+        '</div>' +
+      '</a>' +
     '</li>';
   }
 
@@ -501,7 +498,7 @@
   }
 
   function anyFilter(){
-    return !!(state.p || state.q || state.region || state.cat !== '전체' || state.partner || state.scope !== 'all');
+    return !!(state.p || state.q || state.region || state.cat !== '전체' || state.scope !== 'all');
   }
 
   function render(){
@@ -510,7 +507,6 @@
       /* 짧은 주소 ?p=번호 — 그 번호의 제품 딱 1개만 보여 드립니다. */
       if(state.p) return p.code === state.p;
       if(!inScope(p, state.scope)) return false;
-      if(state.partner && !p.is_partner) return false;
       if(state.cat !== '전체' && p.category !== state.cat) return false;
       if(state.region && !regionMatch(p.region, state.region)) return false;
       if(q){
@@ -522,9 +518,9 @@
     });
 
     if(list.length){
-      /* 구역 머리글 — 전체·전국 탭에서는 📍 전북 지역 / 🌏 전국 가치 상품 / 🏪 업사이클링 상점 / 🎨 아이디어스 작가,
-         🏪 업사이클링 상점 탭에서는 편집숍 / 브랜드·작가로 나눠 보여 드립니다(필터가 없을 때만). */
-      var showHeads = (!state.p && (state.scope === 'all' || state.scope === 'nation' || state.scope === 'upcycle' || state.scope === 'art') && !state.region && !state.q && state.cat === '전체' && !state.partner);
+      /* 구역 머리글 — 전체·📍 전북지역 작가·🏪 전국 업사이클링 상점 탭에서만, 필터가 없을 때만:
+         ★ 파트너 / 📍 전북지역 작가 / 🏪 업사이클링 상점 / 🏷️ 전국 업사이클링 브랜드 / 🎨 전국 작가 */
+      var showHeads = (!state.p && (state.scope === 'all' || state.scope === 'local' || state.scope === 'upcycle') && !state.region && !state.q && state.cat === '전체');
       var gCount = {};
       list.forEach(function(p){ var g = groupOf(p); gCount[g] = (gCount[g] || 0) + 1; });
       var html = '', prevGroup = null;
@@ -560,42 +556,41 @@
       list.forEach(function(p){ if(p._shop) nShopIn++; if(p._art) nArtIn++; });
       var nProdIn = list.length - nShopIn - nArtIn;
       if(state.p) resUnit.textContent = '개 제품';
-      else if(nArtIn && !nShopIn && !nProdIn) resUnit.textContent = '명 아이디어스 작가';
-      else if(nShopIn && !nArtIn && !nProdIn) resUnit.textContent = '곳 업사이클링 상점';
-      else if(nArtIn || nShopIn){
-        var sumParts = [];
-        if(nProdIn) sumParts.push('제품 ' + nProdIn + '개');
-        if(nShopIn) sumParts.push('업사이클링 상점 ' + nShopIn + '곳');
-        if(nArtIn) sumParts.push('작가 ' + nArtIn + '명');
-        resUnit.textContent = '곳·명 (' + sumParts.join(' · ') + ')';
-      }
-      else resUnit.textContent = '개 제품';
+      else if(nArtIn && !nShopIn && !nProdIn) resUnit.textContent = '명';
+      else if(nShopIn && !nArtIn && !nProdIn) resUnit.textContent = '곳';
+      else if(nShopIn && nProdIn && !nArtIn) resUnit.textContent = '곳·개';
+      else if(nArtIn || nShopIn) resUnit.textContent = '곳·명';
+      else resUnit.textContent = '개';
     }
 
     var scopeItems = scopeList(state.scope);
-    var scopeShop = 0;
-    scopeItems.forEach(function(p){ if(p._shop) scopeShop++; });
-    var scopeBase = SCOPE_LABEL[state.scope] + ' ' + scopeItems.length + (state.scope === 'art' ? '명' : (state.scope === 'all' ? '곳·명' : (scopeShop ? '곳' : '개')));
+    var scopeBase = SCOPE_LABEL[state.scope] + ' ' + scopeItems.length + (state.scope === 'art' ? '명' : (state.scope === 'all' ? '곳·명' : (state.scope === 'upcycle' ? '곳·개' : '개')));
     var parts = [];
     if(state.region) parts.push('지역 <b>' + esc(state.region) + '</b>');
     if(state.cat !== '전체') parts.push('분류 <b>' + esc(state.cat) + '</b>');
     if(state.q) parts.push('검색 “' + esc(state.q) + '”');
-    if(state.partner) parts.push('<span class="star">★</span> 파트너만');
+
+    /* 구역별 건수 — 지금 화면에 보이는 목록에서 셉니다(필터가 없을 때만 쓰는 짧은 한 줄 안내) */
+    var gc = {};
+    list.forEach(function(p){ var g = groupOf(p); gc[g] = (gc[g] || 0) + 1; });
+    var cpLocal = 0;
+    list.forEach(function(p){ if(groupOf(p) === 'partner' && p._local) cpLocal++; });
+
     if(state.p){
       var pItem = list.length ? list[0] : null;
       resDetail.innerHTML = '짧은 주소 <b>#' + state.p + '</b>' + (pItem ? ' · ' + esc(pItem.shop) + ' · ' + esc(pItem.region) : '');
+    }else if(parts.length){
+      resDetail.innerHTML = scopeBase + ' 중 · ' + parts.join(' · ');
+    }else if(state.scope === 'partner'){
+      resDetail.innerHTML = '전북 파트너 ' + cpLocal + ' · 전국 파트너 ' + ((gc.partner || 0) - cpLocal);
+    }else if(state.scope === 'local'){
+      resDetail.innerHTML = '<span class="star">★</span> 파트너 ' + (gc.partner || 0) + ' · 전북 작가 ' + (gc.local || 0);
     }else if(state.scope === 'upcycle'){
-      resDetail.innerHTML = parts.length
-        ? scopeBase + ' 중 · ' + parts.join(' · ')
-        : '편집숍 ' + SHOP_PICK + '곳 · 브랜드·작가 ' + SHOP_BRAND + '곳 · 편집숍 먼저 · 카드를 누르면 대표 상품으로';
+      resDetail.innerHTML = '<span class="star">★</span> 파트너 ' + (gc.partner || 0) + ' · 업사이클링 상점 ' + (gc.shop || 0) + '곳 · 브랜드 제품 ' + (gc.brand || 0) + '개';
     }else if(state.scope === 'art'){
-      resDetail.innerHTML = parts.length
-        ? scopeBase + ' 중 · ' + parts.join(' · ')
-        : '아이디어스 업사이클링 작가 ' + ARTISTS.length + '명 · 카드를 누르면 작가 상점으로';
+      resDetail.innerHTML = '한 사람당 대표 작품 1점 · 카드를 누르면 작가 홈으로';
     }else{
-      resDetail.innerHTML = parts.length
-        ? scopeBase + ' 중 · ' + parts.join(' · ')
-        : scopeBase + (state.scope === 'all' ? ' · <span class="pin">📍</span> 전북 지역 먼저' : '') + ' · <span class="star">★</span> 파트너 먼저';
+      resDetail.innerHTML = '';
     }
 
     resetBtn.hidden = !anyFilter();
@@ -620,9 +615,8 @@
   }
 
   function resetAll(){
-    state.q = ''; state.region = ''; state.cat = '전체'; state.partner = false; state.scope = 'all'; state.p = 0;
+    state.q = ''; state.region = ''; state.cat = '전체'; state.scope = 'all'; state.p = 0;
     qInput.value = '';
-    partnerBtn.setAttribute('aria-pressed', 'false');
     buildRegions('all');
     buildCats('all');
     regionSel.value = '';
@@ -719,7 +713,7 @@
     }).join('');
   }
 
-  /* 이벤트 — 큰 구분 탭: 전체 · 전북 지역 · 전국 가치 상품 */
+  /* 이벤트 — 큰 구분 탭: 전체 · ★ 파트너 · 📍 전북지역 작가 · 🏪 전국 업사이클링 상점 · 🎨 전국 작가 */
   scopeTabs.addEventListener('click', function(e){
     var btn = e.target.closest ? e.target.closest('.scope') : null;
     if(!btn) return;
@@ -730,10 +724,10 @@
     state.region = '';                       /* 세부 지역은 '전체 지역'으로 되돌림 */
     buildRegions(sc);
     regionSel.value = '';
-    /* 새 탭에 없는 분류를 골라 두었으면 빈 화면이 되지 않게 '전체'로 */
-    var has = {};
-    scopeList(sc).forEach(function(p){ has[p.category] = 1; });
-    if(state.cat !== '전체' && !has[state.cat]) state.cat = '전체';
+    /* 새 탭에 없는 분류를 골라 두었으면 빈 화면이 되지 않게 '전체'로 (분류가 한 가지뿐인 탭도 '전체'로) */
+    var has = {}, ncat = 0;
+    scopeList(sc).forEach(function(p){ if(!has[p.category]){ has[p.category] = 1; ncat++; } });
+    if(state.cat !== '전체' && (!has[state.cat] || ncat <= 1)) state.cat = '전체';
     buildCats(sc);
     render();
   });
@@ -763,14 +757,6 @@
   });
   qClear.addEventListener('click', function(){
     qInput.value = ''; state.q = ''; exitShort(); syncUrl(); render(); qInput.focus();
-  });
-
-  /* 이벤트 — ★ 파트너만 보기 */
-  partnerBtn.addEventListener('click', function(){
-    exitShort();
-    state.partner = !state.partner;
-    partnerBtn.setAttribute('aria-pressed', state.partner ? 'true' : 'false');
-    render();
   });
 
   resetBtn.addEventListener('click', resetAll);
@@ -872,8 +858,8 @@
           _url: p.is_preview ? p.product_url : withUtm(p.product_url)   /* 준비중 예시는 상대경로 그대로(미리보기 페이지) */
         };
       });
-      /* 🏪 업사이클링 상점 15곳 — 제품과 같은 목록에 이어 붙여 전체·전국·업사이클링 상점 탭에서 함께 보여 드립니다.
-         각 곳의 대표 상품(rep)이 있으면 카드는 그 상품(작가 상점)으로 연결됩니다. */
+      /* 🏪 업사이클링 상점 15곳 — 제품과 같은 목록에 이어 붙여 전체·전국 업사이클링 상점 탭에서 함께 보여 드립니다.
+         대표 상품(rep)은 사진·이름·가격만 보여 주고, 카드를 누르면 그 상점 홈(s.url)으로 갑니다. */
       var shopItems = SHOPS.map(function(s, i){
         var r = s.rep || null;
         return {
@@ -912,13 +898,26 @@
           _url: withUtm(a.url)
         };
       });
+      /* 기본 정렬: ★ 파트너 → 📍 전북지역 작가 → 🏪 업사이클링 상점 → 🏷️ 전국 업사이클링 브랜드 → 🎨 전국 작가.
+         각 구역 안에서는 📍 전북 먼저 → 판매 중 먼저 → 원래 순서(제품 다음에 업사이클링 상점, 맨 끝에 전국 작가) */
+      function groupRank(p){
+        if(p._art) return 4;
+        if(p.is_partner) return 0;
+        if(p._shop) return 2;
+        if(p._local) return 1;
+        return 3;
+      }
       ALL = prodItems.concat(shopItems).concat(artItems).sort(function(a, b){
-        /* 기본 정렬: 📍 전북 지역 먼저 → 판매 중 먼저 → ★ 파트너 먼저 → 원래 순서(제품 다음에 업사이클링 상점, 맨 끝에 아이디어스 작가) */
+        var ga = groupRank(a), gb = groupRank(b);
+        if(ga !== gb) return ga - gb;
         if(a._local !== b._local) return a._local ? -1 : 1;
         if(a._soldout !== b._soldout) return a._soldout ? 1 : -1;
-        if(a.is_partner !== b.is_partner) return a.is_partner ? -1 : 1;
         return a.orig - b.orig;
       });
+
+      /* 🏷️ 전국 업사이클링 브랜드(제품 카드가 있는 전국 브랜드) 수 — 구역 머리글에 씁니다 */
+      BRAND_SHOPS = 0;
+      (function(){ var seen = {}; ALL.forEach(function(p){ if(groupOf(p) === 'brand' && !seen[p.shop]){ seen[p.shop] = 1; BRAND_SHOPS++; } }); })();
 
       /* 머리말 숫자 */
       var shops = {};
@@ -933,8 +932,8 @@
 
       /* 큰 구분 탭 숫자 — products.json에서 실제로 셉니다 */
       document.getElementById('scopeN-all').textContent = ALL.length;
+      document.getElementById('scopeN-partner').textContent = scopeList('partner').length;
       document.getElementById('scopeN-local').textContent = scopeList('local').length;
-      document.getElementById('scopeN-nation').textContent = scopeList('nation').length;
       document.getElementById('scopeN-upcycle').textContent = scopeList('upcycle').length;
       document.getElementById('scopeN-art').textContent = scopeList('art').length;
 

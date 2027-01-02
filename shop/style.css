@@ -126,7 +126,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 @media (min-width:760px){.filters{padding:14px 16px}}
 .scope-note{margin:-6px 2px 12px;line-height:1.55}
 
-/* 지역 구분 큰 탭 — 전체 · 📍 전북 지역 · 🌏 전국 가치 상품 · 🏪 업사이클링 상점 · 🎨 작가 */
+/* 구분 탭 — 전체 · ★ 파트너 · 📍 전북지역 작가 · 🏪 전국 업사이클링 상점 · 🎨 전국 작가 */
 .scopes{
   display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;
   padding:5px;margin-bottom:12px;border:1px solid #EFE6D2;border-radius:16px;background:#FBF8F1;
@@ -146,6 +146,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .scope:hover{background:#fff;border-color:#BFDCCB}
 .scope[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 6px 14px rgba(27,94,58,.22)}
 .scope[aria-pressed="true"] .n{color:#FFE08A}
+/* ★ 파트너 탭 — 되살림파트너. 따뜻한 크림빛으로 살짝 눈에 띄게 */
+.scope.scope-partner{background:#FFF6E8;border-color:#EAD6B0;color:#7A4A0B}
+.scope.scope-partner:hover{background:#fff;border-color:#C79445}
+.scope.scope-partner[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 /* 🏪 업사이클링 상점 탭 — 따로 빼 놓은 탭이라 연초록으로 살짝 눈에 띄게 */
 .scope.scope-up{background:var(--tint);border-color:#CBE3D6;color:var(--green)}
 .scope.scope-up:hover{background:#fff;border-color:var(--green)}
@@ -158,11 +162,20 @@ button{font:inherit;color:inherit;cursor:pointer}
   .scope{font-size:12.5px;letter-spacing:-.04em;padding:6px 4px;min-height:46px}
   .scope .e{font-size:13px}
 }
+@media (max-width:899px){
+  /* 641~899px: 3칸 — 전체·★파트너·📍전북지역 작가 / 🏪전국 업사이클링 상점(2칸)·🎨전국 작가 */
+  .scopes{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .scope.scope-up{grid-column:span 2}
+}
 @media (max-width:640px){
-  /* 좁은 화면에서는 2줄×2칸 탭으로, 다섯 번째 '작가' 탭은 한 줄 전체를 차지 */
+  /* 좁은 화면: 2칸 — 전체·★파트너 / 📍전북지역 작가·🎨전국 작가 / 🏪전국 업사이클링 상점(한 줄 전체) */
   .scopes{grid-template-columns:repeat(2,minmax(0,1fr))}
   .scope{font-size:12.5px;line-height:1.35}
-  .scope.scope-art{grid-column:1 / -1}
+  .scope.scope-all{order:1}
+  .scope.scope-partner{order:2}
+  .scope.scope-local{order:3}
+  .scope.scope-art{order:4}
+  .scope.scope-up{order:5;grid-column:1 / -1}
 }
 .f-top{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 @media (min-width:600px){
@@ -268,6 +281,10 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .sec-head.sec-local{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 8px 18px rgba(27,94,58,.16)}
 .sec-head.sec-local .sec-n{background:rgba(255,255,255,.16);color:#FFE08A}
 .sec-head.sec-local .sec-d{color:#CFE3D6}
+/* ★ 파트너 구역 머리글 — 크림빛 바탕에 호박색 숫자 */
+.sec-head.sec-partner{background:#FFF8EB;border-color:#EAD6B0;color:var(--deep)}
+.sec-head.sec-partner .sec-n{background:#7A4A0B;color:#fff}
+.sec-head.sec-partner .sec-d{color:#8A6A3A}
 .sec-head.sec-nation{background:var(--tint);border-color:var(--line);color:var(--deep)}
 .sec-head.sec-nation .sec-n{background:var(--tint-2);color:var(--green)}
 .sec-head.sec-nation .sec-d{color:var(--faint)}
@@ -325,7 +342,8 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 /* 🏪 업사이클링 상점 카드 */
 .card.is-shop{border-color:#CBE3D6;background:linear-gradient(180deg,#F7FBF8 0%,var(--paper) 46%)}
 .card.is-shop:hover{border-color:var(--green);box-shadow:0 10px 24px rgba(27,94,58,.12)}
-.card.is-shop .shop-desc{font-size:12.5px;line-height:1.62;color:var(--body);letter-spacing:-.015em;margin-top:2px}
+.card.is-shop .shop-desc{font-size:12.5px;line-height:1.62;color:var(--body);letter-spacing:-.015em;margin-top:2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card.is-shop .ph-logo{background:#fff;display:flex;align-items:center;justify-content:center;padding:0 14%}
 .card.is-shop .ph-logo img{width:auto;max-width:100%;height:auto;object-fit:contain;transition:none}
 .card.is-shop:hover .ph-logo img{transform:none}
@@ -342,6 +360,8 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .card .card-a .price-row + .buy{margin-top:8px}
 /* 업사이클링 상점 카드의 대표 상품 한 칸 */
 .card.is-shop .rep{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
+.card .rep-cap{font-size:10.5px;font-weight:800;letter-spacing:.02em;line-height:1.35;color:var(--green)}
+.card.is-pick .rep-cap{color:#7A4A0B}
 .card .rep-name{font-size:12.5px;font-weight:700;color:var(--ink);line-height:1.45;letter-spacing:-.02em;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card .rep-foot{margin:0;padding:0 11px 11px;font-size:11.3px;line-height:1.5;color:var(--dim);letter-spacing:-.015em}
@@ -525,6 +545,23 @@ select.sel:focus{outline:none;border-color:#BFDCCB;box-shadow:0 0 0 3px rgba(27,
 .foot-nav{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;font-weight:700;color:var(--dim)}
 .foot-nav a:hover{color:var(--green)}
 .foot-bottom{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:11.5px;color:var(--faint)}
+
+/* ── 좁은 화면(≤640px): 탭과 첫 카드가 첫 화면에 바로 보이도록 위·아래 여백을 줄입니다 ── */
+@media (max-width:640px){
+  .intro{padding:12px 0 10px}
+  .intro h1{font-size:clamp(1.7rem,6.6vw,2.2rem)}
+  .intro .sub{margin-top:4px}
+  .link-quick-row{margin-top:8px}
+  .listing{padding:14px 0 10px}
+  .filters{padding:10px}
+  .scopes{gap:4px;padding:4px;margin-bottom:8px}
+  .scope{min-height:42px;padding:5px 4px}
+  .resline{margin:10px 2px 8px}
+  /* 분류 칩은 한 줄로 옆으로 밀어 보게 해서 세로 길이를 줄입니다 */
+  .f-chips{margin-top:8px}
+  .f-chips .chips{width:100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:2px}
+  .f-chips .chips::-webkit-scrollbar{display:none}
+}
 
 /* 스크롤로 들어올 때 살짝 (모션 줄이는 설정이면 끔) */
 @media (prefers-reduced-motion:no-preference){
