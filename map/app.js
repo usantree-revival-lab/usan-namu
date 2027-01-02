@@ -57,7 +57,7 @@
     /* 세 번째 탭 — 전북·전국을 한 번에 보는 '친환경 브랜드' 모음 */
     eco:      { title: '친환경 브랜드', center: [36.1, 127.45], zoom: 7, minZoom: 7,
                 cats: ['친환경 제품·브랜드'] },
-    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (지도 276곳 data.json과 섞지 않는 별도 rvms.json) */
+    /* 네 번째 탭 — 무인회수기·공병 반환수집소 (지도 278곳 data.json과 섞지 않는 별도 rvms.json) */
     rvms:     { title: '무인회수기',       center: [35.8, 127.1],  zoom: 8, minZoom: 7,
                 cats: ['페트병·캔 무인회수기', '공병 무인회수기', '공병 반환수집소'] }
   };
@@ -95,8 +95,8 @@
     popupAt: 0,
     userClosedAt: 0
   };
-  var places = [];            // 현재 화면에 쓰는 전체 데이터 (276곳 data.json + 시트)
-  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 지도 276곳과 완전히 분리)
+  var places = [];            // 현재 화면에 쓰는 전체 데이터 (278곳 data.json + 시트)
+  var rvmsPlaces = [];        // ♻️ 무인회수기 탭 전용 데이터 (별도 rvms.json — 기존 지도 278곳과 완전히 분리)
   var rvmsLoaded = false;
   var rvmsLoading = null;
   var markers = [];           // { place, marker } (좌표 있는 장소만)
@@ -643,7 +643,7 @@
     return String(state.q || '').trim().split(/\s+/).map(norm).filter(Boolean);
   }
   function inSearch() { return searchTokens().length > 0; }
-  /* 통합 검색 대상: 되살림순환지도 202 + 전국 업사이클링 74 + 무인회수기 57 = 전체 333곳 */
+  /* 통합 검색 대상: 되살림순환지도 203 + 전국 업사이클링 75 + 무인회수기 57 = 전체 335곳 */
   function searchPool() { return places.concat(rvmsPlaces); }
   function matchPlace(p, tokens) {
     var hay = norm([p.name, p.region, p.cat, p.desc, p.addr, p.note, p.hours, p.tip, p.status, p.source_name].join(' '));
@@ -656,7 +656,7 @@
   function filtered() {
     var tokens = searchTokens();
     if (tokens.length) {
-      /* 어느 탭에 있든 전체 333곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
+      /* 어느 탭에 있든 전체 335곳에서 찾습니다 — 탭에 갇히지 않는 통합 검색 */
       return searchPool().filter(function (p) { return matchPlace(p, tokens); });
     }
     return layerPlaces().filter(function (p) {
@@ -1494,7 +1494,7 @@
     bind();
     window.addEventListener('resize', function () { if (map) map.invalidateSize(); });
 
-    fetch('data.json?v=34', { cache: 'no-store' })
+    fetch('data.json?v=35', { cache: 'no-store' })
       .then(function (r) { return r.json(); })
       .then(function (json) {
         places = (json.places || []).map(function (p) {
